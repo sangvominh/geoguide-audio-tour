@@ -2,13 +2,22 @@
 
 Khách đi tới gần một địa điểm, điện thoại tự đọc lời giới thiệu của nơi đó, kể cả khi không có mạng.
 
+## Dùng ngay
+
+- **Trang web** cho quản trị viên và chủ quán: https://geoguide-cms.onrender.com. Khi lâu không có ai dùng, lần mở đầu có thể mất khoảng một phút.
+- **App Android** (từ Android 5.0): đăng nhập GitHub, mở [lần tạo app thành công mới nhất](https://github.com/sangvominh/geoguide-audio-tour/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess), tải `geoguide-android-apk` ở cuối trang, giải nén rồi chép file APK vào điện thoại để cài.
+
+Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, chạm vào thông báo đó để tải giọng.
+
+Dữ liệu ban đầu có 11 địa điểm ở TP.HCM, gồm phố ẩm thực Vĩnh Khánh và một số quán ở đó. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
+
 ## Ai dùng, làm gì
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
 | Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
-| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, in mã QR, xem thống kê lượt nghe |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, in mã QR, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
 
 ## Mã nguồn
 
@@ -34,7 +43,7 @@ Muốn sửa phần nào thì mở:
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
 | Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
-| Địa điểm mẫu | `src/GeoGuide.Cms/Data/Seed` |
+| Địa điểm ban đầu | `src/GeoGuide.Cms/Data/Seed` |
 
 ## Tính năng tự đọc hoạt động thế nào
 
@@ -66,6 +75,10 @@ dotnet run --project src/GeoGuide.Cms --launch-profile http
 dotnet test tests/GeoGuide.Tests
 ```
 
-Tài khoản trên máy phát triển nằm trong `src/GeoGuide.Cms/appsettings.Development.json`.
+Lệnh đầu mở trang web ở http://localhost:5005, tự tạo bảng và các địa điểm ban đầu. Đăng nhập bằng `admin@geoguide.local`, mật khẩu nằm trong `src/GeoGuide.Cms/appsettings.Development.json`.
 
-Không cần cài công cụ Android: mỗi lần đẩy mã lên, GitHub Actions tạo file APK và chạy thử trên điện thoại ảo.
+Không cần cài công cụ Android: mỗi khi mã của app thay đổi, GitHub Actions tạo file APK và chạy thử trên điện thoại ảo.
+
+## Đưa bản mới lên mạng
+
+Nhánh chính để làm việc là `develop`. Khi mã được gộp vào nhánh này, Render tự cập nhật server. Cách tạo server từ đầu, đổi địa chỉ server và thử trước khi dùng nằm trong [docs/trien-khai.md](docs/trien-khai.md).

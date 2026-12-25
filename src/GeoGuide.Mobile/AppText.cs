@@ -31,8 +31,21 @@ public static class AppText
     public static string OpenSettings => Pick("Mở Cài đặt", "Open Settings");
 
     public static string NoVoice(string languageCode) => languageCode == Languages.English
-        ? Pick("Điện thoại chưa có giọng đọc tiếng Anh. Hãy tải giọng đọc trong Cài đặt.", "This phone has no English voice. Install one in Settings.")
-        : Pick("Điện thoại chưa có giọng đọc tiếng Việt. Hãy tải giọng đọc trong Cài đặt.", "This phone has no Vietnamese voice. Install one in Settings.");
+        ? Pick("Điện thoại chưa có giọng đọc tiếng Anh.", "This phone has no English voice.")
+        : Pick("Điện thoại chưa có giọng đọc tiếng Việt.", "This phone has no Vietnamese voice.");
+
+    public static string TapToDownloadVoice(string languageCode) =>
+        $"{NoVoice(languageCode)} {Pick("Chạm để tải giọng.", "Tap to download it.")}";
+
+    public static string HowToDownloadVoice(string languageCode) => languageCode == Languages.English
+        ? Pick(
+            "Khi có mạng, chọn English trong màn hình sắp mở, chạm biểu tượng tải về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
+            "While online, choose English on the next screen, tap the download icon, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.")
+        : Pick(
+            "Khi có mạng, chọn Tiếng Việt (Vietnamese) trong màn hình sắp mở, chạm biểu tượng tải về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
+            "While online, choose Vietnamese (Tiếng Việt) on the next screen, tap the download icon, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.");
+
+    public static string Download => Pick("Tải giọng", "Download");
 
     public static string Nearest(string name, string distance) =>
         Pick($"Gần nhất: {name} ({distance})", $"Nearest: {name} ({distance})");

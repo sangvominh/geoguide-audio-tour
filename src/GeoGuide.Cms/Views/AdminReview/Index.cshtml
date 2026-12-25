@@ -40,6 +40,7 @@
             <div class="d-flex flex-wrap gap-2 align-items-start">
                 <form asp-action="Approve" method="post">
                     <input type="hidden" name="id" value="@poi.Id" />
+                    <input type="hidden" name="version" value="@poi.UpdatedAt.UtcTicks" />
                     <button type="submit" class="btn btn-success">Duyệt</button>
                 </form>
                 <a class="btn btn-outline-primary" asp-controller="PoisAdmin" asp-action="Edit" asp-route-id="@poi.Id">Sửa</a>
@@ -47,6 +48,7 @@
                     <summary class="btn btn-outline-danger">Từ chối…</summary>
                     <form asp-action="Reject" method="post" class="mt-2">
                         <input type="hidden" name="id" value="@poi.Id" />
+                    <input type="hidden" name="version" value="@poi.UpdatedAt.UtcTicks" />
                         <label class="form-label" for="note-@poi.Id">Lý do, chủ quán sẽ đọc được</label>
                         <textarea id="note-@poi.Id" name="note" class="form-control mb-2" rows="2" maxlength="500" required></textarea>
                         <button type="submit" class="btn btn-danger">Từ chối địa điểm</button>

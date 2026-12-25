@@ -41,12 +41,17 @@ public class AdminReviewController(ApplicationDbContext dbContext) : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Approve(Guid id)
+    public async Task<IActionResult> Approve(Guid id, long version)
     {
         var poi = await dbContext.Pois.FirstOrDefaultAsync(p => p.Id == id);
         if (poi is null)
         {
             return NotFound();
+        }
+
+        if (HasChangedSince(poi, version))
+        {
+            return RedirectToAction(nameof(Index));
         }
 
         poi.ApprovalStatus = PoiApprovalStatus.Approved;
@@ -62,12 +67,17 @@ public class AdminReviewController(ApplicationDbContext dbContext) : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Reject(Guid id, string? note)
+    public async Task<IActionResult> Reject(Guid id, long version, string? note)
     {
         var poi = await dbContext.Pois.FirstOrDefaultAsync(p => p.Id == id);
         if (poi is null)
         {
             return NotFound();
+        }
+
+        if (HasChangedSince(poi, version))
+        {
+            return RedirectToAction(nameof(Index));
         }
 
         poi.ApprovalStatus = PoiApprovalStatus.Rejected;
@@ -80,6 +90,18 @@ public class AdminReviewController(ApplicationDbContext dbContext) : Controller
         TempData["Notice"] = $"Đã từ chối {poi.Name}.";
 
         return RedirectToAction(nameof(Index));
+    }
+
+    /// <summary>The seller can change a place while the admin reads it. The admin must see the new text before deciding.</summary>
+    private bool HasChangedSince(Poi poi, long version)
+    {
+        if (poi.UpdatedAt.UtcTicks == version)
+        {
+            return false;
+        }
+
+        TempData["Warning"] = $"{poi.Name} vừa được sửa sau khi bạn mở trang. Hãy đọc lại rồi quyết định.";
+        return true;
     }
 
     private static PendingPoi ToPending(Poi poi)
