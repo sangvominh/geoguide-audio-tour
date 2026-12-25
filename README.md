@@ -1,47 +1,58 @@
 # GeoGuide
 
-Repo nay duoc to chuc lai de de hieu va de van hanh hon.
+Khách đi tới gần một địa điểm, điện thoại tự đọc lời giới thiệu của nơi đó, kể cả khi không có mạng.
 
-## Thu muc chinh
+## Ai dùng, làm gì
 
-- `src/GeoGuide.Mobile/`: ung dung mobile .NET MAUI
-- `src/GeoGuide.Cms/`: CMS web admin va backend API
-- `docs/product/`: PRD va acceptance criteria
-- `docs/architecture/`: architecture, ERD, workflow, va reference alignment
-- `docs/database/`: script va tai lieu database
-- `docs/demo/`: demo script
-- `docs/internal/`: tai lieu phuc vu dot song song truoc day
-- `tools/`: script ho tro local
+| Người dùng | Ở đâu | Làm được gì |
+| --- | --- | --- |
+| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, chọn tiếng Việt hoặc tiếng Anh |
+| Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, xem thống kê lượt nghe |
 
-## Bat dau nhanh
+## Mã nguồn
 
-### Chay CMS
-
-```powershell
-dotnet run --project src/GeoGuide.Cms
+```
+src/GeoGuide.Shared   Phần app và server dùng chung: dữ liệu trao đổi và luật tự đọc
+src/GeoGuide.Cms      Server: trang web quản trị, trang chủ quán, API cho app (ASP.NET Core, PostgreSQL)
+src/GeoGuide.Mobile   App Android (.NET MAUI)
+tests/GeoGuide.Tests      Test cho luật tự đọc và server
+tests/android-emulator    Kiểm tra app thật trên điện thoại ảo
+docs/trien-khai.md    Cách đưa server lên mạng và tạo file cài đặt cho điện thoại
 ```
 
-### Chay mobile
+Muốn sửa phần nào thì mở:
 
-Mo:
+| Phần | Nơi sửa |
+| --- | --- |
+| Khi nào thì tự đọc | `src/GeoGuide.Shared/AutoPlayRule.cs` |
+| Chọn ngôn ngữ, chọn lời đọc | `src/GeoGuide.Shared/Narration.cs` |
+| Dữ liệu app nhận và gửi | `src/GeoGuide.Shared/ApiContracts.cs` |
+| Màn hình bản đồ | `src/GeoGuide.Mobile/Features/Map` |
+| Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
+| Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
+| Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
+| Địa điểm mẫu | `src/GeoGuide.Cms/Data/Seed` |
 
-- `src/GeoGuide.Mobile/GeoGuide.Mobile.slnx`
+## Tính năng tự đọc hoạt động thế nào
 
-hoac:
+1. App tải mọi địa điểm đang hiện cùng lời thuyết minh rồi lưu vào máy. Khi mất mạng, app dùng bản đã lưu.
+2. Khi đang mở, app nhận vị trí GPS khoảng 3 giây một lần.
+3. Khách ở trong bán kính của một địa điểm đủ 8 giây thì app bắt đầu đọc. Nếu có nhiều nơi, app chọn nơi gần nhất.
+4. App không ngắt lời đang đọc. Mỗi nơi chỉ đọc lại sau khi khách đã rời đi và hết thời gian chờ.
+5. App báo lượt nghe về server. Lượt nghe lúc mất mạng được gửi sau.
 
-```powershell
-dotnet build .\src\GeoGuide.Mobile\GeoGuide.Mobile.csproj -f net10.0-windows10.0.19041.0
+Giới hạn hiện tại: app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
+
+## Chạy trên máy
+
+Cần .NET 10 và PostgreSQL ở `localhost` (tài khoản `postgres`, mật khẩu `1234`).
+
+```
+dotnet run --project src/GeoGuide.Cms --launch-profile http
+dotnet test tests/GeoGuide.Tests
 ```
 
-## What changed by role
+Tài khoản trên máy phát triển nằm trong `src/GeoGuide.Cms/appsettings.Development.json`.
 
-- **User App**: Mobile UI with debug panel, map interface, sync status, offline cache fallback, and manual narration playback.
-- **Seller/Owner**: Seller portal to register, submit POIs, check status of submissions, and use AI Advisor to enhance POI descriptions.
-- **Admin**: Control center dashboard, review and approve/reject POI submissions, view system status.
-- **Backend/API**: Authentication, role-based access control (RBAC), POI CRUD, fake AI Advisor endpoint (local demo fallback), and Reference Workflow Console for Localization/Audio/Map API simulation.
-- **Demo limitations**: GPS trigger is simulated or manual. AI Advisor uses a deterministic local fallback if no Gemini key is provided. Reference Workflow Consoles simulate third-party service responses.
-
-## UI-Complete vs API/Placeholder
-
-- **UI-Complete**: Admin Control Center, Seller Portal, Admin Review Submission, Mobile Debug Panel, AI Advisor UI form, Reference Workflow Console UI.
-- **API/Placeholder**: AI Advisor real processing (has local fallback), Audio/TTS generation (simulated in console), Offline Map tile packaging (simulated in console), Localization translation (simulated in console).
+Không cần cài công cụ Android: mỗi lần đẩy mã lên, GitHub Actions tạo file APK và chạy thử trên điện thoại ảo.

@@ -27,7 +27,11 @@ screenshot() { adb exec-out screencap -p > "result/$1.png"; }
 fail() {
   echo "FAILED: $1"
   screenshot failed || true
-  screen_text > result/screen.xml
+  echo "On screen:"
+  screen_text | grep -oP 'text="\K[^"]+' || true
+  echo "App and speech log:"
+  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime|TextToSpeech|TTS' | tail -40 || true
+  adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
   exit 1
 }
 
