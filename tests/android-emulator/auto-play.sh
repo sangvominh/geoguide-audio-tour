@@ -66,7 +66,7 @@ tap() {
 
 heard() {
   [ "$(psql -h localhost -U postgres -d geoguide -Atc \
-    "select count(*) from \"PlaybackLogs\" l join \"Pois\" p on p.\"Id\" = l.\"PoiId\" where p.\"Name\" = '$1' and l.\"TriggerType\" = 'gps'")" -ge 1 ]
+    "select count(*) from playback_logs l join pois p on p.id = l.poi_id where p.name = '$1' and l.trigger_type = 'gps'")" -ge 1 ]
 }
 
 place() { jq -r ".[$1] | \"\(.name)|\(.longitude)|\(.latitude)\"" result/pois.json; }
