@@ -2,9 +2,11 @@ using GeoGuide.Shared;
 using Mapsui;
 using Mapsui.Extensions;
 using Mapsui.Layers;
+using Mapsui.Nts;
 using Mapsui.Projections;
 using Mapsui.Styles;
 using Mapsui.UI.Maui;
+using NetTopologySuite.Geometries;
 using Brush = Mapsui.Styles.Brush;
 using Color = Mapsui.Styles.Color;
 
@@ -24,6 +26,8 @@ public sealed class PoiMap
     private readonly MemoryLayer _places = new() { Name = "Places", Style = null };
     private readonly MemoryLayer _playing = new() { Name = "Playing", Style = null };
     private readonly MemoryLayer _visitor = new() { Name = "Visitor", Style = VisitorDot() };
+    private readonly MemoryLayer _route = new() { Name = "Route", Style = new VectorStyle { Line = new Pen(Color.FromString(VisitorColor), 4) } };
+    private List<Guid> _stops = [];
 
     public event EventHandler<PoiDto>? PlaceTapped;
 
@@ -33,6 +37,7 @@ public sealed class PoiMap
 
         _control = control;
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
+        _control.Map.Layers.Add(_route);
         _control.Map.Layers.Add(_visitor);
         _control.Map.Layers.Add(_places);
         _control.Map.Layers.Add(_playing);
@@ -49,10 +54,30 @@ public sealed class PoiMap
     public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId)
     {
         var places = pois.ToLookup(poi => poi.Id == playingId);
-        _places.Features = places[false].Select(poi => Place(poi, Pin(PlaceColor, 0.9))).ToList();
-        _playing.Features = places[true].Select(poi => Place(poi, Pin(PlayingColor, 1.3), NameBelowPin(poi.Name))).ToList();
+        _places.Features = places[false].Select(poi => Place(poi, Pin(PlaceColor, 0.9), NumberInPin(poi, PlaceColor, 0.9))).ToList();
+        _playing.Features = places[true].Select(poi => Place(poi, Pin(PlayingColor, 1.3), NumberInPin(poi, PlayingColor, 1.3), NameBelowPin(poi.Name))).ToList();
         _places.DataHasChanged();
         _playing.DataHasChanged();
+    }
+
+    /// <summary>Joins the stops of a tour with a line; ShowPlaces then puts their numbers in the pins. An empty list removes both.</summary>
+    public void ShowRoute(IReadOnlyList<PoiDto> stops)
+    {
+        var points = stops.Select(stop => ToMap(stop.Latitude, stop.Longitude)).ToList();
+
+        _route.Features = points.Count < 2
+            ? []
+            : [new GeometryFeature(new LineString(points.Select(point => new Coordinate(point.X, point.Y)).ToArray()))];
+        _route.DataHasChanged();
+        _stops = stops.Select(stop => stop.Id).ToList();
+    }
+
+    /// <summary>Shows all these places at once.</summary>
+    public void ZoomTo(IReadOnlyList<PoiDto> pois)
+    {
+        var points = pois.Select(poi => ToMap(poi.Latitude, poi.Longitude)).ToList();
+        var box = new MRect(points.Min(p => p.X), points.Min(p => p.Y), points.Max(p => p.X), points.Max(p => p.Y));
+        _control.Map.Navigator.ZoomToBox(box.Grow(Math.Max(box.Width, box.Height) * 0.3 + 100));
     }
 
     public void ShowVisitor(double latitude, double longitude)
@@ -94,11 +119,26 @@ public sealed class PoiMap
         {
             Source = "svg-content://<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"36\" height=\"46\" viewBox=\"0 0 36 46\">"
                 + $"<path d=\"M18 2C9 2 2 9 2 18c0 11 16 26 16 26s16-15 16-26C34 9 27 2 18 2z\" fill=\"{color}\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>"
-                + "<circle cx=\"18\" cy=\"18\" r=\"6\" fill=\"#FFFFFF\"/></svg>"
+                + "<circle cx=\"18\" cy=\"18\" r=\"9\" fill=\"#FFFFFF\"/></svg>"
         },
         SymbolScale = scale,
         RelativeOffset = new RelativeOffset(0, 0.5)
     };
+
+    /// <summary>The number of a stop in the white circle of its pin; empty when the place is not on the tour.</summary>
+    private LabelStyle NumberInPin(PoiDto poi, string color, double pinScale)
+    {
+        var index = _stops.IndexOf(poi.Id);
+        return new LabelStyle
+        {
+            Text = $"{index + 1}",
+            Enabled = index >= 0,
+            Font = new Mapsui.Styles.Font { Size = 13 * pinScale, Bold = true },
+            ForeColor = Color.FromString(color),
+            BackColor = null,
+            Offset = new Offset(0, -28 * pinScale)
+        };
+    }
 
     private static LabelStyle NameBelowPin(string name) => new()
     {

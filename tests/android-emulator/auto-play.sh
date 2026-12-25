@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
 # in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
+# At the end it follows a tour from the first stop to the last.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -147,26 +148,61 @@ adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
 screenshot 6-online-again
 
+# A tour leads from stop to stop, and goes on where it was after the app was closed.
+curl -sf "$SERVER/api/v1/tours" > result/tours.json
+COUNT=$(jq '.[0].poiIds | length' result/tours.json)
+stand_at_stop() {
+  local id
+  id=$(jq -r ".[0].poiIds[$1 - 1]" result/tours.json)
+  stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
+}
+
+stand_at 106.6000 10.9000 # away from every place
+wait_for "the list of tours opened" tap "Tour đi bộ"
+screenshot 7-tours
+wait_for "the first tour was started" tap "Bắt đầu"
+wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
+screenshot 8-tour-started
+stand_at_stop 1
+wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
+screenshot 9-tour-stop-1
+adb shell am force-stop $APP
+stand_at 106.6000 10.9000
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the tour goes on after the app was closed" shows "Điểm tiếp theo 2/$COUNT"
+for ((stop = 2; stop <= COUNT; stop++)); do
+  stand_at_stop $stop
+  if [ $stop -lt "$COUNT" ]; then
+    wait_for "stop $stop was read" shows "Điểm tiếp theo $((stop + 1))/$COUNT"
+  fi
+done
+wait_for "the tour is finished" shows "Bạn đã đi hết tour."
+screenshot 10-tour-finished
+wait_for "the tour was ended" tap "Kết thúc"
+wait_for "all places are back" shows "Tour đi bộ"
+
 # The page of a place, and what the app says when something is missing.
 hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }
 
+stand_at "$SECOND_LNG" "$SECOND_LAT"
+wait_for "the visitor is back at '$SECOND'" shows "Gần nhất: $SECOND"
 wait_for "a place was chosen in the list" tap "$SECOND"
 wait_for "its page opened" shows "Quay lại"
-screenshot 7-place
+screenshot 11-place
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back" shows "Tự đọc khi đến gần"
 
 NO_INTERNET="Không có mạng."
 adb shell cmd connectivity airplane-mode enable
 wait_for "the app says that there is no internet" shows "$NO_INTERNET"
-screenshot 8-no-internet
+screenshot 12-no-internet
 adb shell cmd connectivity airplane-mode disable
 wait_for "the message went away with internet" hides "$NO_INTERNET"
 
 GPS_OFF="Vị trí trên điện thoại đang tắt."
 adb shell settings put secure location_mode 0
 wait_for "the app says that location is off" shows "$GPS_OFF"
-screenshot 9-location-off
+screenshot 13-location-off
 adb shell settings put secure location_mode 3
 wait_for "the message went away with location" hides "$GPS_OFF"
 
@@ -175,5 +211,5 @@ adb shell pm revoke $APP android.permission.ACCESS_FINE_LOCATION
 adb shell pm revoke $APP android.permission.ACCESS_COARSE_LOCATION
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the app asks for location access" shows "App chưa được phép dùng vị trí"
-screenshot 10-no-permission
+screenshot 14-no-permission
 echo "All checks passed."

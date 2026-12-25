@@ -3,7 +3,7 @@ using GeoGuide.Shared;
 namespace GeoGuide.Mobile;
 
 /// <summary>Interface text in the language the visitor chose.</summary>
-public static class AppText
+public static partial class AppText
 {
     public static string AutoPlay => Pick("Tự đọc khi đến gần", "Play when I am near");
     public static string Search => Pick("Tìm địa điểm", "Search places");

@@ -99,6 +99,14 @@
         <Setter Property="MinimumHeightRequest" Value="48" />
     </Style>
 
+    <!-- A white box with a thin frame, for one item in a list or a panel on the map -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+        <Setter Property="Stroke" Value="{StaticResource Line}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+    </Style>
+
     <!-- The rounded box around an Entry -->
     <Style x:Key="InputBox" TargetType="Border">
         <Setter Property="BackgroundColor" Value="{StaticResource SurfaceMuted}" />
