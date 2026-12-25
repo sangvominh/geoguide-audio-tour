@@ -2,14 +2,13 @@
 @using GeoGuide.Cms.Security
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
-@inject UserManager<ApplicationUser> UserManager
 
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - GeoGuide CMS</title>
+    <title>@ViewData["Title"] - GeoGuide</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -56,10 +55,9 @@
                     <div class="d-flex align-items-center gap-3">
                         @if (SignInManager.IsSignedIn(User))
                         {
-                            var currentUser = await UserManager.GetUserAsync(User);
-                            <span class="navbar-text text-white small">
-                                @(currentUser?.DisplayName ?? User.Identity?.Name)
-                            </span>
+                            <a class="navbar-text text-white small" asp-controller="Account" asp-action="ChangePassword" title="Đổi mật khẩu">
+                                @(User.FindFirst(DisplayNameClaims.ClaimType)?.Value ?? User.Identity?.Name)
+                            </a>
                             <form asp-controller="Account" asp-action="Logout" method="post" class="mb-0">
                                 @Html.AntiForgeryToken()
                                 <button type="submit" class="btn btn-outline-light btn-sm">Đăng xuất</button>
@@ -76,6 +74,14 @@
     </header>
     <div class="container">
         <main role="main" class="pb-4">
+            @if (TempData["Notice"] is string notice)
+            {
+                <div class="alert alert-success" role="status">@notice</div>
+            }
+            @if (TempData["Warning"] is string warning)
+            {
+                <div class="alert alert-warning" role="alert">@warning</div>
+            }
             @RenderBody()
         </main>
     </div>

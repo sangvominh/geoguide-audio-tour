@@ -21,17 +21,18 @@ Chọn **New > Blueprint** rồi chọn kho mã này. Render đọc `render.yaml
 
 Server tự tạo bảng và địa điểm mẫu trong lần chạy đầu. Đăng nhập bằng `admin@geoguide.local` và mật khẩu vừa đặt.
 
-Muốn có sẵn tài khoản chủ quán để demo thì đặt thêm `CmsBootstrap__Tenant__Password` hoặc `CmsBootstrap__VinhKhanhTenant__Password`.
+Giá trị trên Render chỉ dùng để tạo tài khoản quản trị lần đầu. Sau đó, muốn đổi mật khẩu thì đăng nhập rồi bấm vào tên của bạn ở góc trên bên phải.
+
+Muốn có sẵn tài khoản chủ quán để demo thì đặt thêm `CmsBootstrap__Tenant__Password` hoặc `CmsBootstrap__VinhKhanhTenant__Password`. Đừng dùng mật khẩu mẫu trong mã nguồn: ai cũng xem được, nên server trên mạng sẽ không nhận.
 
 Gói miễn phí của Render tắt server khi không có ai dùng, nên lần mở đầu tiên có thể mất khoảng một phút. App vẫn dùng dữ liệu đã lưu trong lúc chờ.
 
 ## 3. Tạo file APK
 
-1. Trên GitHub, vào **Settings > Secrets and variables > Actions > Variables**, thêm biến `SERVER_URL` là địa chỉ Render, ví dụ `https://geoguide-cms.onrender.com`.
-2. Vào **Actions > Android app > Run workflow**.
-3. Khi chạy xong, tải `geoguide-android-apk`, chép file APK vào điện thoại và cài.
+1. Mỗi khi mã của app thay đổi, GitHub tự tạo APK mới. Trên GitHub, vào **Actions > Android app** và mở lần chạy mới nhất.
+2. Tải `geoguide-android-apk`, chép file APK vào điện thoại và cài.
 
-Khi chưa có `SERVER_URL`, app chỉ dùng được địa điểm có sẵn trong máy và không gửi được lượt nghe.
+APK kết nối tới `https://geoguide-cms.onrender.com`. Nếu đổi server, vào **Settings > Secrets and variables > Actions > Variables**, đặt biến `SERVER_URL` là địa chỉ mới rồi chạy lại.
 
 App và server phải cùng phiên bản: khi đổi `ApiContracts.cs`, hãy triển khai lại server và cài lại app.
 

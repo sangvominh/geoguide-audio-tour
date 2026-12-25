@@ -1,8 +1,3 @@
 namespace GeoGuide.Cms.ViewModels;
 
-public class ErrorViewModel
-{
-    public string? RequestId { get; set; }
-
-    public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
-}
+public sealed record ErrorViewModel(string Title, string Message);

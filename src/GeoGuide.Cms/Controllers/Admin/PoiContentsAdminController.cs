@@ -4,7 +4,6 @@ using GeoGuide.Cms.Security;
 using GeoGuide.Cms.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeoGuide.Cms.Controllers.Admin;
@@ -62,7 +61,7 @@ public class PoiContentsAdminController(ApplicationDbContext dbContext) : Contro
             return NotFound();
         }
 
-        ValidateContent(content, ModelState);
+        await ValidateContentAsync(content, poi.Id);
         if (!ModelState.IsValid)
         {
             ViewBag.PoiName = poi.Name;
@@ -70,6 +69,7 @@ public class PoiContentsAdminController(ApplicationDbContext dbContext) : Contro
             return View(content);
         }
 
+        content.ContentType = TypeOf(content);
         content.Id = Guid.NewGuid();
         content.CreatedAt = DateTimeOffset.UtcNow;
         content.UpdatedAt = DateTimeOffset.UtcNow;
@@ -119,7 +119,7 @@ public class PoiContentsAdminController(ApplicationDbContext dbContext) : Contro
             return NotFound();
         }
 
-        ValidateContent(content, ModelState);
+        await ValidateContentAsync(content, poi.Id);
         if (!ModelState.IsValid)
         {
             ViewBag.PoiName = poi.Name;
@@ -128,7 +128,7 @@ public class PoiContentsAdminController(ApplicationDbContext dbContext) : Contro
         }
 
         existing.LanguageCode = content.LanguageCode;
-        existing.ContentType = content.ContentType;
+        existing.ContentType = TypeOf(content);
         existing.AudioUrl = content.AudioUrl;
         existing.TtsContent = content.TtsContent;
         existing.UpdatedAt = DateTimeOffset.UtcNow;
@@ -176,19 +176,23 @@ public class PoiContentsAdminController(ApplicationDbContext dbContext) : Contro
         return RedirectToAction(nameof(Index), new { poiId = content.PoiId });
     }
 
-    private static void ValidateContent(PoiAudio content, ModelStateDictionary modelState)
+    private async Task ValidateContentAsync(PoiAudio content, Guid poiId)
     {
-        if (content.ContentType == PoiContentType.AudioFile
-            && string.IsNullOrWhiteSpace(content.AudioUrl))
+        if (string.IsNullOrWhiteSpace(content.TtsContent) && string.IsNullOrWhiteSpace(content.AudioUrl))
         {
-            modelState.AddModelError(nameof(PoiAudio.AudioUrl), "Khi chọn File audio, bạn phải nhập đường dẫn audio.");
+            ModelState.AddModelError(nameof(PoiAudio.TtsContent), "Hãy nhập lời thuyết minh.");
         }
 
-        if (content.ContentType == PoiContentType.TtsScript && string.IsNullOrWhiteSpace(content.TtsContent))
+        // The phone plays one narration per language, so a second one would never be heard.
+        if (await dbContext.PoiAudios.AnyAsync(c =>
+            c.PoiId == poiId && c.Id != content.Id && c.LanguageCode == content.LanguageCode))
         {
-            modelState.AddModelError(nameof(PoiAudio.TtsContent), "Khi chọn TTS, bạn phải nhập nội dung văn bản để đọc.");
+            ModelState.AddModelError(nameof(PoiAudio.LanguageCode), "Địa điểm này đã có lời thuyết minh bằng ngôn ngữ này. Hãy sửa lời đã có.");
         }
     }
+
+    private static PoiContentType TypeOf(PoiAudio content) =>
+        string.IsNullOrWhiteSpace(content.AudioUrl) ? PoiContentType.TtsScript : PoiContentType.AudioFile;
 
     private Task<Poi?> FindPoiAsync(Guid poiId) => dbContext.Pois.FirstOrDefaultAsync(p => p.Id == poiId);
 }

@@ -11,63 +11,55 @@
     </div>
 </div>
 
-<h4 class="mb-3">Đang chờ duyệt</h4>
-<div class="card shadow-sm mb-4">
-    <div class="table-responsive">
-        <table class="table table-striped align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>Địa điểm</th>
-                    <th>Chủ quán</th>
-                    <th>Danh mục</th>
-                    <th>Vị trí</th>
-                    <th>Cập nhật</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (!Model.PendingPois.Any())
-                {
-                    <tr>
-                        <td colspan="6" class="text-center py-4 text-muted">Không có địa điểm nào chờ duyệt.</td>
-                    </tr>
-                }
-                @foreach (var poi in Model.PendingPois)
-                {
-                    <tr>
-                        <td>
-                            <div class="fw-semibold">@poi.Name</div>
-                        </td>
-                        <td>@(poi.Tenant?.Name ?? "Hệ thống")</td>
-                        <td>@poi.CategoryLabel</td>
-                        <td>
-                            <div>@poi.Latitude.ToString("F4"), @poi.Longitude.ToString("F4")</div>
-                            <a href="@FormattableString.Invariant($"https://www.openstreetmap.org/?mlat={poi.Latitude}&mlon={poi.Longitude}#map=18/{poi.Latitude}/{poi.Longitude}")" target="_blank" rel="noopener" class="small">Xem bản đồ</a>
-                        </td>
-                        <td>@poi.UpdatedAt.ToLocalTime().ToString("g")</td>
-                        <td>
-                            <div class="d-flex gap-2">
-                                <form asp-action="Approve" method="post">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="id" value="@poi.Id" />
-                                    <button type="submit" class="btn btn-sm btn-success">Duyệt</button>
-                                </form>
-                                <form asp-action="Reject" method="post">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="id" value="@poi.Id" />
-                                    <button type="submit" class="btn btn-sm btn-danger">Từ chối</button>
-                                </form>
-                                <a class="btn btn-sm btn-outline-primary" asp-controller="PoisAdmin" asp-action="Edit" asp-route-id="@poi.Id">Sửa</a>
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+<h2 class="h5 mb-3">Đang chờ duyệt</h2>
+@if (Model.PendingPois.Count == 0)
+{
+    <p class="text-muted mb-4">Không có địa điểm nào chờ duyệt.</p>
+}
+@foreach (var (poi, spokenText, hasOwnNarration) in Model.PendingPois)
+{
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <h3 class="h5 mb-1">@poi.Name</h3>
+            <p class="text-muted small">
+                @(poi.Tenant?.Name ?? "Không có chủ quán") · @poi.CategoryLabel · gửi lúc @poi.UpdatedAt.ToVietnamText() ·
+                <a href="@FormattableString.Invariant($"https://www.openstreetmap.org/?mlat={poi.Latitude}&mlon={poi.Longitude}#map=18/{poi.Latitude}/{poi.Longitude}")" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
+            </p>
+            @if (hasOwnNarration)
+            {
+                <p class="mb-2"><strong>Chủ quán viết:</strong> <span style="white-space: pre-line">@poi.Description</span></p>
+            }
+            <p><strong>App sẽ đọc:</strong> <span style="white-space: pre-line">@spokenText</span></p>
+            @if (hasOwnNarration)
+            {
+                <div class="alert alert-warning py-2">
+                    Địa điểm này có lời thuyết minh riêng, không tự đổi theo lời chủ quán vừa sửa.
+                    <a asp-controller="PoiContentsAdmin" asp-action="Index" asp-route-poiId="@poi.Id">Xem lời thuyết minh</a>
+                </div>
+            }
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+                <form asp-action="Approve" method="post">
+                    <input type="hidden" name="id" value="@poi.Id" />
+                    <input type="hidden" name="version" value="@poi.UpdatedAt.UtcTicks" />
+                    <button type="submit" class="btn btn-success">Duyệt</button>
+                </form>
+                <a class="btn btn-outline-primary" asp-controller="PoisAdmin" asp-action="Edit" asp-route-id="@poi.Id">Sửa</a>
+                <details class="flex-grow-1">
+                    <summary class="btn btn-outline-danger">Từ chối…</summary>
+                    <form asp-action="Reject" method="post" class="mt-2">
+                        <input type="hidden" name="id" value="@poi.Id" />
+                    <input type="hidden" name="version" value="@poi.UpdatedAt.UtcTicks" />
+                        <label class="form-label" for="note-@poi.Id">Lý do, chủ quán sẽ đọc được</label>
+                        <textarea id="note-@poi.Id" name="note" class="form-control mb-2" rows="2" maxlength="500" required></textarea>
+                        <button type="submit" class="btn btn-danger">Từ chối địa điểm</button>
+                    </form>
+                </details>
+            </div>
+        </div>
     </div>
-</div>
+}
 
-<h4 class="mb-3">Đã xử lý gần đây</h4>
+<h2 class="h5 mt-4 mb-3">Đã xử lý gần đây</h2>
 <div class="card shadow-sm">
     <div class="table-responsive">
         <table class="table table-striped align-middle mb-0">
@@ -91,7 +83,7 @@
                 {
                     <tr>
                         <td><div class="fw-semibold">@poi.Name</div></td>
-                        <td>@(poi.Tenant?.Name ?? "Hệ thống")</td>
+                        <td>@(poi.Tenant?.Name ?? "Không có")</td>
                         <td>
                             @if (poi.ApprovalStatus == GeoGuide.Cms.Models.PoiApprovalStatus.Approved)
                             {
@@ -102,7 +94,7 @@
                                 <span class="badge text-bg-danger">Từ chối</span>
                             }
                         </td>
-                        <td>@poi.UpdatedAt.ToLocalTime().ToString("g")</td>
+                        <td>@poi.UpdatedAt.ToVietnamText()</td>
                         <td class="text-end">
                             <a class="btn btn-sm btn-outline-secondary" asp-controller="PoisAdmin" asp-action="Edit" asp-route-id="@poi.Id">Xem</a>
                         </td>

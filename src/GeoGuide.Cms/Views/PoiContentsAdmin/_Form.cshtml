@@ -11,14 +11,10 @@
         </select>
         <span asp-validation-for="LanguageCode" class="text-danger"></span>
     </div>
-    <div class="col-md-4">
-        <label asp-for="ContentType" class="form-label"></label>
-        <select asp-for="ContentType" asp-items="Html.GetEnumSelectList<GeoGuide.Cms.Models.PoiContentType>()" class="form-select"></select>
-        <span asp-validation-for="ContentType" class="text-danger"></span>
-    </div>
-    <div class="col-md-4">
+    <div class="col-md-8">
         <label asp-for="AudioUrl" class="form-label"></label>
         <input asp-for="AudioUrl" class="form-control" />
+        <div class="form-text">Nếu có, app phát file này thay cho giọng đọc của điện thoại.</div>
         @if (!string.IsNullOrWhiteSpace(Model.AudioUrl))
         {
             <div class="form-text">

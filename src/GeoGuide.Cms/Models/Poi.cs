@@ -22,6 +22,10 @@ public class Poi
 
     public PoiApprovalStatus ApprovalStatus { get; set; } = PoiApprovalStatus.PendingApproval;
 
+    /// <summary>Tells the seller why the place was refused.</summary>
+    [StringLength(500)]
+    public string? ReviewNote { get; set; }
+
     [Display(Name = "Tên địa điểm")]
     [Required, StringLength(200)]
     public string Name { get; set; } = string.Empty;

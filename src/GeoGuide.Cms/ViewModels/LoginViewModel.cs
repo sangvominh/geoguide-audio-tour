@@ -4,11 +4,11 @@ namespace GeoGuide.Cms.ViewModels;
 
 public class LoginViewModel
 {
-    [Required, EmailAddress]
+    [Required, EmailAddress, StringLength(256)]
     public string Email { get; set; } = string.Empty;
 
     [Display(Name = "Mật khẩu")]
-    [Required, DataType(DataType.Password)]
+    [Required, StringLength(100), DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 
     [Display(Name = "Ghi nhớ đăng nhập")]
