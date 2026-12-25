@@ -23,4 +23,4 @@ Sideloadly không phải phần mềm của Apple và cần đăng nhập Apple 
 - Với Apple ID miễn phí, app dùng được 7 ngày. Sau đó cắm máy và làm lại bước 2, dữ liệu trong app vẫn còn nếu dùng cùng Apple ID. Mỗi iPhone giữ được tối đa 3 app cài kiểu này.
 - Tài khoản Apple Developer (99 USD/năm) bỏ được giới hạn 7 ngày và cho phép gửi app cho người khác qua TestFlight.
 - App vẫn tự đọc khi khóa màn hình. Nếu vuốt tắt hẳn app thì dừng.
-- Nếu app báo thiếu giọng tiếng Việt: **Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói > Tiếng Việt**.
+- Nếu app báo thiếu giọng tiếng Việt: **Cài đặt > Trợ năng > Đọc & Nói > Giọng nói > Tiếng Việt**.

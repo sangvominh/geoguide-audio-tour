@@ -29,7 +29,11 @@ public static class AppText
     public static string TapToDownloadVoice(string languageCode) =>
         $"{NoVoice(languageCode)} {Pick("Chạm để tải giọng.", "Tap to download it.")}";
 
-    public static string HowToDownloadVoice(string languageCode) => languageCode == Languages.English
+    public static string HowToDownloadVoice(string languageCode) => DeviceInfo.Platform == DevicePlatform.iOS
+        ? Pick(
+            $"Khi có mạng, mở Cài đặt > Trợ năng > Đọc & Nói > Giọng nói, chọn {(languageCode == Languages.English ? "Tiếng Anh" : "Tiếng Việt")} rồi tải một giọng. Sau đó quay lại GeoGuide.",
+            $"While online, open Settings > Accessibility > Read & Speak > Voices, choose {(languageCode == Languages.English ? "English" : "Vietnamese")} and download a voice. Then come back to GeoGuide.")
+        : languageCode == Languages.English
         ? Pick(
             "Khi có mạng, chọn English trong màn hình sắp mở, chạm biểu tượng tải về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
             "While online, choose English on the next screen, tap the download icon, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.")

@@ -28,9 +28,9 @@ public sealed class LocationTracker
 
     public LocationTracker()
     {
-        _manager.LocationsUpdated += (_, e) => _latest = e.Locations[^1];
+        _manager.LocationsUpdated += (_, e) => _latest = e.Locations.LastOrDefault();
         // Without a handler iOS reports nothing; a temporary failure is followed by new positions.
-        _manager.Failed += (_, e) => Console.WriteLine($"GeoGuide location failed: {e.Error.LocalizedDescription}");
+        _manager.Failed += (_, e) => Console.WriteLine($"GeoGuide location failed: {e.Error?.LocalizedDescription}");
     }
 
     /// <summary>Whether positions keep coming after the visitor locks the phone.</summary>

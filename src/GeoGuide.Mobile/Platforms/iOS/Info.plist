@@ -30,6 +30,8 @@
 	<string>vi</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>GeoGuide cần vị trí để tự đọc khi bạn tới gần một địa điểm. GeoGuide uses your location to start the story of a nearby place.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>GeoGuide dùng máy ảnh để quét mã QR tại địa điểm. GeoGuide uses the camera to scan the QR code of a place.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
