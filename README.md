@@ -6,7 +6,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần bấm để nghe hoặc quét mã QR tại địa điểm, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
 | Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, in mã QR, xem thống kê lượt nghe |
 
