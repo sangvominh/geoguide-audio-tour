@@ -30,6 +30,13 @@ public sealed class ServerFixture : WebApplicationFactory<Program>
         builder.UseSetting("CmsBootstrap:Admin:Password", Password);
     }
 
+    /// <summary>Gives every client its own address, because the server limits requests per address.</summary>
+    protected override void ConfigureClient(HttpClient client)
+    {
+        base.ConfigureClient(client);
+        client.DefaultRequestHeaders.Add("CF-Connecting-IP", new IPAddress(Random.Shared.NextInt64(1, uint.MaxValue)).ToString());
+    }
+
     public async Task<T> QueryAsync<T>(Func<ApplicationDbContext, Task<T>> query)
     {
         await using var scope = Services.CreateAsyncScope();

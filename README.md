@@ -8,7 +8,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 | --- | --- | --- |
 | Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, đi theo một tour, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
-| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, xem thống kê lượt nghe |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
 
 ## Mã nguồn
 
@@ -33,7 +33,7 @@ Muốn sửa phần nào thì mở:
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
 | Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
-| Địa điểm mẫu | `src/GeoGuide.Cms/Data/Seed` |
+| Địa điểm ban đầu | `src/GeoGuide.Cms/Data/Seed` |
 
 ## Tính năng tự đọc hoạt động thế nào
 

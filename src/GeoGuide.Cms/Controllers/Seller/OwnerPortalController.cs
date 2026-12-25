@@ -6,7 +6,9 @@ using GeoGuide.Cms.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace GeoGuide.Cms.Controllers.Seller;
 
@@ -16,6 +18,9 @@ public class OwnerPortalController(
     UserManager<ApplicationUser> userManager,
     SignInManager<ApplicationUser> signInManager) : Controller
 {
+    /// <summary>Keeps one account from filling the admin's review list.</summary>
+    public const int MaxPendingPois = 20;
+
     [HttpGet]
     public async Task<IActionResult> Index()
     {
@@ -46,6 +51,7 @@ public class OwnerPortalController(
 
     [HttpPost("Register")]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting(RequestLimits.Account)]
     public async Task<IActionResult> Register(SellerRegisterViewModel model)
     {
         if (!ModelState.IsValid)
@@ -56,6 +62,38 @@ public class OwnerPortalController(
             ModelState.AddModelError("Email", "Email này đã được đăng ký.");
             return View(model);
         }
+
+        IdentityResult result;
+        try
+        {
+            result = await dbContext.Database.CreateExecutionStrategy().ExecuteAsync(() => CreateSellerAsync(model));
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            // The form was sent twice at the same moment, and the other request created the account.
+            result = IdentityResult.Failed(userManager.ErrorDescriber.DuplicateEmail(model.Email));
+        }
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return View(model);
+        }
+
+        var user = await userManager.FindByEmailAsync(model.Email);
+        await signInManager.SignInAsync(user!, isPersistent: false);
+        TempData["Notice"] = "Đã tạo tài khoản. Hãy thêm địa điểm đầu tiên của bạn.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    private async Task<IdentityResult> CreateSellerAsync(SellerRegisterViewModel model)
+    {
+        // This runs again from the start when the connection drops.
+        dbContext.ChangeTracker.Clear();
 
         var tenant = new PoiTenant
         {
@@ -85,17 +123,9 @@ public class OwnerPortalController(
         {
             await userManager.AddToRoleAsync(user, CmsRoles.PoiTenant);
             await transaction.CommitAsync();
-            await signInManager.SignInAsync(user, isPersistent: false);
-            TempData["Notice"] = "Đã tạo tài khoản. Hãy thêm địa điểm đầu tiên của bạn.";
-            return RedirectToAction(nameof(Index));
         }
 
-        foreach (var error in result.Errors)
-        {
-            ModelState.AddModelError(string.Empty, error.Description);
-        }
-
-        return View(model);
+        return result;
     }
 
     [Authorize(Roles = CmsRoles.PoiTenant)]
@@ -115,6 +145,13 @@ public class OwnerPortalController(
 
         var user = await userManager.GetUserAsync(User);
         if (user?.TenantId == null) return Unauthorized();
+
+        if (await dbContext.Pois.CountAsync(p =>
+            p.TenantId == user.TenantId && p.ApprovalStatus == PoiApprovalStatus.PendingApproval) >= MaxPendingPois)
+        {
+            ModelState.AddModelError(string.Empty, $"Bạn đang có {MaxPendingPois} địa điểm chờ duyệt. Hãy đợi quản trị viên duyệt bớt rồi gửi thêm.");
+            return View(model);
+        }
 
         var poi = new Poi { Id = Guid.NewGuid(), TenantId = user.TenantId };
         dbContext.Pois.Add(poi);

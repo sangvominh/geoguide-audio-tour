@@ -14,7 +14,7 @@ public class SellerPoiViewModel
     public string CategoryLabel { get; set; } = "Ẩm thực";
 
     [Display(Name = "Lời giới thiệu")]
-    [Required]
+    [Required, StringLength(3000)]
     public string Description { get; set; } = string.Empty;
 
     [Display(Name = "Vĩ độ")]

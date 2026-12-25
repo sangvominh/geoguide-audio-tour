@@ -37,6 +37,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<PlaybackLogQueue>();
         builder.Services.AddSingleton<LocationTracker>();
         builder.Services.AddSingleton<AutoPlayRule>();
+        builder.Services.AddSingleton<PhoneVoice>();
         builder.Services.AddSingleton<TourGuide>();
         builder.Services.AddSingleton<NarrationPlayer>();
         builder.Services.AddTransient<StartupPage>();

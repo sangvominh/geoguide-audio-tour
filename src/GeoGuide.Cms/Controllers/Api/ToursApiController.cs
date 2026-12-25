@@ -1,7 +1,9 @@
 using GeoGuide.Cms.Data;
 using GeoGuide.Cms.ViewModels;
+using GeoGuide.Cms.Web;
 using GeoGuide.Shared;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeoGuide.Cms.Controllers.Api;
@@ -12,6 +14,7 @@ namespace GeoGuide.Cms.Controllers.Api;
 public class ToursApiController(ApplicationDbContext dbContext) : ControllerBase
 {
     [HttpGet]
+    [OutputCache(PolicyName = AppContentCache.Policy)]
     public async Task<IReadOnlyList<TourDto>> GetAll(CancellationToken cancellationToken)
     {
         return await dbContext.Tours

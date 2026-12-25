@@ -86,8 +86,11 @@ public class TourTests(ServerFixture server) : IClassFixture<ServerFixture>
     private async Task<Guid[]> PlaceIdsAsync(int count) =>
         (await server.CreateClient().GetFromJsonAsync<List<PoiDto>>(ApiRoutes.Pois))!.Take(count).Select(p => p.Id).ToArray();
 
-    private Task<int> SetActiveAsync(Guid id, bool isActive) =>
-        server.QueryAsync(db => db.Pois.Where(p => p.Id == id).ExecuteUpdateAsync(s => s.SetProperty(p => p.IsActive, isActive)));
+    private Task<int> SetActiveAsync(Guid id, bool isActive) => server.QueryAsync(async db =>
+    {
+        (await db.Pois.SingleAsync(p => p.Id == id)).IsActive = isActive;
+        return await db.SaveChangesAsync();
+    });
 
     private static async Task SaveAsync(HttpClient admin, string page, string name, Guid[] stops, bool isActive = true)
     {
