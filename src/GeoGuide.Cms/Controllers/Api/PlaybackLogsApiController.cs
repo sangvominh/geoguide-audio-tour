@@ -15,7 +15,7 @@ public class PlaybackLogsApiController(ApplicationDbContext dbContext) : Control
     public async Task<IActionResult> Create(PlaybackLogDto request, CancellationToken cancellationToken)
     {
         if (request.Id == Guid.Empty
-            || request.TriggerType is not (TriggerTypes.Gps or TriggerTypes.Manual)
+            || request.TriggerType is not (TriggerTypes.Gps or TriggerTypes.Manual or TriggerTypes.Qr)
             || request.DurationSeconds is < 0 or > 86400
             || string.IsNullOrWhiteSpace(request.DeviceId)
             || request.DeviceId.Length > 200)

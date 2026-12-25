@@ -2,10 +2,12 @@ using System.Reflection;
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Map;
 using GeoGuide.Mobile.Features.Narration;
+using GeoGuide.Mobile.Features.Scan;
 using GeoGuide.Mobile.Features.Startup;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Shared;
 using SkiaSharp.Views.Maui.Controls.Hosting;
+using ZXing.Net.Maui.Controls;
 
 namespace GeoGuide.Mobile;
 
@@ -17,6 +19,7 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseSkiaSharp()
+            .UseBarcodeReader()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -36,6 +39,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<LocationTracker>();
         builder.Services.AddSingleton<AutoPlayRule>();
         builder.Services.AddSingleton<NarrationPlayer>();
+        builder.Services.AddSingleton<PlaceLinkInbox>();
         builder.Services.AddTransient<StartupPage>();
         builder.Services.AddTransient<MapPage>();
 

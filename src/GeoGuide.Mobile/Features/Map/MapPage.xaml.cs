@@ -1,5 +1,6 @@
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Narration;
+using GeoGuide.Mobile.Features.Scan;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Shared;
 
@@ -18,13 +19,14 @@ public partial class MapPage : ContentPage
     private readonly LocationTracker _tracker;
     private readonly AutoPlayRule _autoPlay;
     private readonly NarrationPlayer _player;
+    private readonly PlaceLinkInbox _links;
     private readonly PoiMap _map;
 
     private IReadOnlyList<PoiListItem> _items = [];
     private Position? _position;
     private bool _isStarted;
 
-    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player)
+    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PlaceLinkInbox links)
     {
         InitializeComponent();
         _store = store;
@@ -32,6 +34,7 @@ public partial class MapPage : ContentPage
         _tracker = tracker;
         _autoPlay = autoPlay;
         _player = player;
+        _links = links;
         _map = new PoiMap(MapView);
 
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
@@ -61,6 +64,7 @@ public partial class MapPage : ContentPage
             _map.CenterOn(_items[0].Poi.Latitude, _items[0].Poi.Longitude);
         }
 
+        _links.Listen(poiId => _ = PlayScannedAsync(poiId));
         await StartTrackingAsync();
         await DownloadAsync();
         Dispatcher.StartTimer(DownloadInterval, () =>
@@ -72,7 +76,8 @@ public partial class MapPage : ContentPage
 
     // ----- Places -----
 
-    private async Task DownloadAsync()
+    /// <returns>Whether the server answered.</returns>
+    private async Task<bool> DownloadAsync()
     {
         var pois = await _store.DownloadAsync();
         if (pois is not null)
@@ -82,6 +87,7 @@ public partial class MapPage : ContentPage
         }
 
         ShowPlayer(pois is null ? AppText.Offline : null);
+        return pois is not null;
     }
 
     private void ShowPlaces(IReadOnlyList<PoiDto> pois)
@@ -207,10 +213,10 @@ public partial class MapPage : ContentPage
 
     // ----- Player -----
 
-    private async Task PlayAsync(PoiDto poi)
+    private async Task PlayAsync(PoiDto poi, string triggerType = TriggerTypes.Manual)
     {
         _autoPlay.MarkPlayed(poi.Id, DateTimeOffset.UtcNow);
-        await _player.PlayAsync(poi, TriggerTypes.Manual);
+        await _player.PlayAsync(poi, triggerType);
     }
 
     private void ShowPlayer(string? idleMessage = null)
@@ -263,6 +269,7 @@ public partial class MapPage : ContentPage
     private void ApplyLanguage()
     {
         LanguageButton.Text = AppSettings.Language == Languages.English ? "EN" : "VI";
+        ScanButton.Text = AppText.Scan;
         AutoPlayLabel.Text = AppText.AutoPlay;
         SearchEntry.Placeholder = AppText.Search;
         EmptyLabel.Text = AppText.NoPlaces;

@@ -6,9 +6,9 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần bấm để nghe hoặc quét mã QR tại địa điểm, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
-| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, xem thống kê lượt nghe |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, in mã QR, xem thống kê lượt nghe |
 
 ## Mã nguồn
 
@@ -29,6 +29,8 @@ Muốn sửa phần nào thì mở:
 | Chọn ngôn ngữ, chọn lời đọc | `src/GeoGuide.Shared/Narration.cs` |
 | Dữ liệu app nhận và gửi | `src/GeoGuide.Shared/ApiContracts.cs` |
 | Màn hình bản đồ | `src/GeoGuide.Mobile/Features/Map` |
+| Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
+| Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
 | Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
@@ -42,7 +44,18 @@ Muốn sửa phần nào thì mở:
 4. App không ngắt lời đang đọc. Mỗi nơi chỉ đọc lại sau khi khách đã rời đi và hết thời gian chờ.
 5. App báo lượt nghe về server. Lượt nghe lúc mất mạng được gửi sau.
 
-Giới hạn hiện tại: app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
+## Mã QR
+
+Quản trị viên in mã ở **Địa điểm > In mã QR** rồi đặt tại địa điểm. Mã chứa địa chỉ `https://<server>/p/<mã địa điểm>`.
+
+- Quét bằng nút **Quét QR** trong app: app đọc ngay, không cần GPS. Nếu máy đã lưu địa điểm thì cũng không cần mạng.
+- Quét bằng máy ảnh của điện thoại: trang web của địa điểm mở ra, có nút mở app và nút nghe ngay trên web.
+
+Mã đã in vẫn dùng được trong app khi đổi server, nhưng trang web thì không, vì địa chỉ trong mã là của server cũ.
+
+## Giới hạn hiện tại
+
+App phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
 
 ## Chạy trên máy
 

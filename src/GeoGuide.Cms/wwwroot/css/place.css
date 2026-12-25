@@ -1,0 +1,80 @@
+body {
+  margin: 0;
+  background: #fff;
+  color: #1a1b1f;
+  font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .5rem 1.25rem;
+  background: #0d2340;
+  color: #fff;
+}
+
+header a {
+  padding: .5rem 0;
+  color: #cce1ff;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+audio {
+  width: 100%;
+}
+
+.category {
+  margin: 0;
+  color: #5a6170;
+  font-size: 1rem;
+}
+
+.button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 .75rem;
+  padding: .85rem 1rem;
+  border: 2px solid #0058bc;
+  border-radius: 14px;
+  background: #0058bc;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: #fff;
+  color: #0058bc;
+}
+
+.note {
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  background: #eaf1ff;
+  font-size: 1rem;
+}
+
+.narration {
+  margin-top: 1.5rem;
+  white-space: pre-line;
+}
+
+[hidden] {
+  display: none;
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself.
+# Then checks that the QR code of a place does the same, from a link and through the camera.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -64,9 +65,10 @@ tap() {
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
+# heard <place> [gps|qr]
 heard() {
   [ "$(psql -h localhost -U postgres -d geoguide -Atc \
-    "select count(*) from playback_logs l join pois p on p.id = l.poi_id where p.name = '$1' and l.trigger_type = 'gps'")" -ge 1 ]
+    "select count(*) from playback_logs l join pois p on p.id = l.poi_id where p.name = '$1' and l.trigger_type = '${2:-gps}'")" -ge 1 ]
 }
 
 place() { jq -r ".[$1] | \"\(.name)|\(.longitude)|\(.latitude)\"" result/pois.json; }
@@ -110,4 +112,20 @@ adb shell am force-stop $APP
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
 screenshot 4-online-again
+
+# The web page behind a QR code opens the app with this link, here while the app is closed.
+IFS='|' read -r THIRD _ <<< "$(place 2)"
+adb shell am force-stop $APP
+adb shell am start -W -a android.intent.action.VIEW -d "geoguide://p/$(jq -r '.[2].id' result/pois.json)" > /dev/null
+wait_for "the link of '$THIRD' was read aloud" heard "$THIRD" qr
+screenshot 5-link
+
+# The emulator shows a room with the poster from .github/workflows/android.yml on the wall.
+POSTER=$(jq -r --arg id "$POSTER_PLACE_ID" '.[] | select(.id == $id) | .name' result/pois.json)
+wait_for "the scanner opened" tap "Scan QR"
+wait_for "the scanner asks for a code" shows "Point the camera"
+adb emu automation play Walk_to_image_room || true
+(sleep 5; screenshot 6-scanner) &
+wait_for "the scanned code of '$POSTER' was read aloud" heard "$POSTER" qr
+screenshot 7-scanned
 echo "All checks passed."

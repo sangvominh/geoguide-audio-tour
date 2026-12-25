@@ -214,8 +214,44 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         }
     }
 
+    [Fact]
+    public async Task A_visitor_opens_the_address_in_the_printed_code_without_an_account()
+    {
+        var poi = (await GetPoisAsync())[0];
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var address = $"http://localhost{PlaceLink.PathFor(poi.Id)}";
+        Assert.Contains(address, await admin.GetStringAsync($"/PlaceQrAdmin?poiId={poi.Id}"));
+
+        var visitor = server.CreateClient();
+        foreach (var language in (string[])[Languages.Vietnamese, Languages.English])
+        {
+            var html = WebUtility.HtmlDecode(await visitor.GetStringAsync($"{address}?lang={language}"));
+            Assert.Contains(Narration.For(poi, language).Text, html);
+        }
+    }
+
+    [Fact]
+    public async Task A_place_that_is_not_published_has_no_page_and_no_code()
+    {
+        var name = $"Quán {Guid.NewGuid():N}";
+        await SubmitPlaceAsync(await RegisterSellerAsync(), name);
+        var id = await FindIdAsync(name);
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+
+        Assert.Equal(HttpStatusCode.NotFound, (await server.CreateClient().GetAsync(PlaceLink.PathFor(id))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await admin.GetAsync($"/PlaceQrAdmin?poiId={id}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task A_listen_from_a_code_is_counted()
+    {
+        var log = await NewLogAsync() with { TriggerType = TriggerTypes.Qr };
+        var response = await server.CreateClient().PostAsJsonAsync(ApiRoutes.PlaybackLogs, log);
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
+
     private static readonly string[] AdminPages =
-        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin"];
+        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin", "/PlaceQrAdmin"];
 
     private async Task<List<PoiDto>> GetPoisAsync() =>
         await server.CreateClient().GetFromJsonAsync<List<PoiDto>>(ApiRoutes.Pois) ?? [];

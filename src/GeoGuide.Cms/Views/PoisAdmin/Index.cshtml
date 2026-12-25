@@ -11,7 +11,10 @@
             App chỉ hiện các địa điểm đã bật.
         </p>
     </div>
-    <a class="btn btn-primary" asp-action="Create">Thêm địa điểm</a>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" asp-controller="PlaceQrAdmin" asp-action="Index">In mã QR</a>
+        <a class="btn btn-primary" asp-action="Create">Thêm địa điểm</a>
+    </div>
 </div>
 
 <form method="get" class="card shadow-sm mb-3 p-3">
@@ -83,6 +86,10 @@
                         <td>@poi.UpdatedAt.ToVietnamText()</td>
                         <td class="text-end">
                             <a class="btn btn-sm btn-outline-secondary" asp-controller="PoiContentsAdmin" asp-action="Index" asp-route-poiId="@poi.Id">Lời thuyết minh</a>
+                            @if (poi.IsActive)
+                            {
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="PlaceQrAdmin" asp-action="Index" asp-route-poiId="@poi.Id">Mã QR</a>
+                            }
                             <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@poi.Id">Sửa</a>
                             <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@poi.Id">Xóa</a>
                         </td>

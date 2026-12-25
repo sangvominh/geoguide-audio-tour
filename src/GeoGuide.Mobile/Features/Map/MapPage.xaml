@@ -30,6 +30,10 @@
                 BackgroundColor="White" TextColor="#0058BC" BorderColor="#D5DCE6" BorderWidth="1"
                 HorizontalOptions="End" VerticalOptions="End" />
 
+        <Button x:Name="ScanButton" Grid.Row="1" Clicked="OnScanClicked"
+                FontSize="16" FontAttributes="Bold" HeightRequest="52" CornerRadius="26" Padding="22,0" Margin="16"
+                BackgroundColor="#0058BC" TextColor="White" HorizontalOptions="Start" VerticalOptions="End" />
+
         <!-- Now playing -->
         <Grid Grid.Row="2" BackgroundColor="#121826" Padding="16,10" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <VerticalStackLayout VerticalOptions="Center">
