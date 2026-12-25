@@ -8,7 +8,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 | --- | --- | --- |
 | Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
-| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, xem thống kê lượt nghe |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
 
 ## Mã nguồn
 

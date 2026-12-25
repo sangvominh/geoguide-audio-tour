@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.RegularExpressions;
 using GeoGuide.Cms.Controllers.Seller;
 using GeoGuide.Shared;
 using Microsoft.EntityFrameworkCore;
@@ -356,8 +357,62 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         Assert.Empty(open);
     }
 
+    [Fact]
+    public async Task A_locked_seller_cannot_sign_in_and_the_places_are_hidden()
+    {
+        var (seller, email) = await RegisterSellerWithEmailAsync();
+        var name = $"Quán {Guid.NewGuid():N}";
+        await SubmitPlaceAsync(seller, name);
+        var id = await FindIdAsync(name);
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        await DecideAsync(admin, id, await FindVersionAsync(id));
+        Assert.Contains(await GetPoisAsync(), p => p.Name == name);
+
+        var userId = await FindUserIdAsync(email);
+        await ServerFixture.SubmitAsync(admin, "/SellersAdmin", new() { ["id"] = userId, ["hidePlaces"] = "true" }, "/SellersAdmin/Lock");
+        Assert.DoesNotContain(await GetPoisAsync(), p => p.Name == name);
+        Assert.Contains(name, WebUtility.HtmlDecode(await admin.GetStringAsync("/AdminReview")));
+        Assert.Equal(HttpStatusCode.OK, (await TrySignInAsync(email, ServerFixture.Password)).StatusCode);
+
+        await ServerFixture.SubmitAsync(admin, "/SellersAdmin", new() { ["id"] = userId }, "/SellersAdmin/Unlock");
+        await server.SignInAsync(email);
+    }
+
+    [Fact]
+    public async Task A_seller_signs_in_with_the_password_the_admin_created()
+    {
+        var (_, email) = await RegisterSellerWithEmailAsync();
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+
+        await ServerFixture.SubmitAsync(
+            admin, "/SellersAdmin", new() { ["id"] = await FindUserIdAsync(email) }, "/SellersAdmin/ResetPassword");
+        var page = WebUtility.HtmlDecode(await admin.GetStringAsync("/SellersAdmin"));
+        var password = Regex.Match(page, $"Mật khẩu mới của {Regex.Escape(email)}: (\\S+)").Groups[1].Value;
+
+        Assert.Equal(HttpStatusCode.OK, (await TrySignInAsync(email, ServerFixture.Password)).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, (await TrySignInAsync(email, password)).StatusCode);
+    }
+
+    [Fact]
+    public async Task The_admin_account_cannot_be_locked()
+    {
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var response = await ServerFixture.SubmitAsync(admin, "/Account/ChangePassword",
+            new() { ["id"] = await FindUserIdAsync(ServerFixture.AdminEmail) }, "/SellersAdmin/Lock");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        await server.SignInAsync(ServerFixture.AdminEmail);
+    }
+
+    private Task<string> FindUserIdAsync(string email) =>
+        server.QueryAsync(db => db.Users.Where(u => u.Email == email).Select(u => u.Id).SingleAsync());
+
+    private Task<HttpResponseMessage> TrySignInAsync(string email, string password) => ServerFixture.SubmitAsync(
+        server.CreateClient(new() { AllowAutoRedirect = false }),
+        "/Account/Login", new() { ["Email"] = email, ["Password"] = password });
+
     private static readonly string[] AdminPages =
-        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin"];
+        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin", "/SellersAdmin"];
 
     private async Task<List<PoiDto>> GetPoisAsync() =>
         await server.CreateClient().GetFromJsonAsync<List<PoiDto>>(ApiRoutes.Pois) ?? [];
@@ -372,13 +427,15 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         DeviceId = "test"
     };
 
-    private async Task<HttpClient> RegisterSellerAsync()
+    private async Task<HttpClient> RegisterSellerAsync() => (await RegisterSellerWithEmailAsync()).Client;
+
+    private async Task<(HttpClient Client, string Email)> RegisterSellerWithEmailAsync()
     {
         var fields = SellerFields();
         var response = await ServerFixture.SubmitAsync(
             server.CreateClient(new() { AllowAutoRedirect = false }), "/OwnerPortal/Register", fields);
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-        return await server.SignInAsync(fields["Email"]);
+        return (await server.SignInAsync(fields["Email"]), fields["Email"]);
     }
 
     private static Dictionary<string, string> SellerFields()
