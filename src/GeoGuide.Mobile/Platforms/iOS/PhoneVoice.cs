@@ -11,7 +11,7 @@ namespace GeoGuide.Mobile.Features.Narration;
 /// </summary>
 public sealed class PhoneVoice
 {
-    private static readonly TimeSpan SpeechStartTimeout = TimeSpan.FromSeconds(20);
+    private static readonly TimeSpan SpeechStartTimeout = TimeSpan.FromSeconds(45);
 
     private readonly AVSpeechSynthesizer _synthesizer = new();
 

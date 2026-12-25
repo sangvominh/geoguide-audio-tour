@@ -5,12 +5,12 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 ## Dùng ngay
 
 - **Trang web** cho quản trị viên và chủ quán: https://geoguide-cms.onrender.com. Khi lâu không có ai dùng, lần mở đầu có thể mất khoảng một phút.
-- **App Android** (từ Android 5.0): đăng nhập GitHub, mở [lần tạo app thành công mới nhất](https://github.com/sangvominh/geoguide-audio-tour/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess), tải `geoguide-android-apk` ở cuối trang, giải nén rồi chép file APK vào điện thoại để cài.
-- **App iPhone** (từ iOS 15): Apple bắt buộc ký app trước khi cài, làm được trên máy Windows với Apple ID miễn phí. Xem [docs/cai-iphone.md](docs/cai-iphone.md).
+- **App Android** (Android 5.0 trở lên, máy 64-bit): [tải geoguide.apk](https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk) ngay trên điện thoại rồi mở file để cài, không cần đăng nhập. Link này luôn là bản mới nhất đã đạt bài thử trên điện thoại ảo. Nếu máy đã có bản cũ, hãy gỡ ra trước khi cài.
+- **App iPhone** (iOS 15 trở lên): [tải GeoGuide.ipa](https://github.com/sangvominh/geoguide-audio-tour/releases/download/iphone/GeoGuide.ipa) về máy tính. Apple bắt buộc ký app trước khi cài; [docs/cai-iphone.md](docs/cai-iphone.md) hướng dẫn cách làm miễn phí trên Windows.
 
-Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, chạm vào thông báo đó để tải giọng.
+Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
-Dữ liệu ban đầu có 11 địa điểm ở TP.HCM, gồm phố ẩm thực Vĩnh Khánh và một số quán ở đó. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
+Dữ liệu ban đầu có 11 địa điểm ở TP.HCM và 2 tour: trung tâm Sài Gòn và phố ẩm thực Vĩnh Khánh. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
 
 ## Ai dùng, làm gì
 
@@ -59,6 +59,13 @@ Muốn sửa phần nào thì mở:
 4. App không ngắt lời đang đọc. Mỗi nơi chỉ đọc lại sau khi khách đã rời đi và hết thời gian chờ.
 5. App báo lượt nghe về server. Lượt nghe lúc mất mạng được gửi sau.
 
+## Tour hoạt động thế nào
+
+1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
+2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
+3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
+4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
+
 ## Mã QR
 
 Quản trị viên in mã ở **Địa điểm > In mã QR** rồi đặt tại địa điểm. Mã chứa địa chỉ `https://<server>/p/<mã địa điểm>`.
@@ -72,13 +79,6 @@ Mã đã in vẫn dùng được trong app khi đổi server, nhưng trang web t
 
 Trên Android, app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Trên iPhone, app vẫn tự đọc khi khóa màn hình, miễn là chưa vuốt tắt app. Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
 
-## Tour hoạt động thế nào
-
-1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
-2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
-3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
-4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
-
 ## Chạy trên máy
 
 Cần .NET 10 và PostgreSQL ở `localhost` (tài khoản `postgres`, mật khẩu `1234`).
@@ -90,7 +90,7 @@ dotnet test tests/GeoGuide.Tests
 
 Lệnh đầu mở trang web ở http://localhost:5005, tự tạo bảng và các địa điểm ban đầu. Đăng nhập bằng `admin@geoguide.local`, mật khẩu nằm trong `src/GeoGuide.Cms/appsettings.Development.json`.
 
-Không cần cài công cụ Android: mỗi khi mã của app thay đổi, GitHub Actions tạo file APK và chạy thử trên điện thoại ảo.
+Không cần cài công cụ Android: mỗi khi mã của app thay đổi, GitHub Actions tạo file APK và chạy thử trên điện thoại ảo. Bản trên `develop` đạt bài thử thì thay cho file ở link tải.
 
 ## Đưa bản mới lên mạng
 

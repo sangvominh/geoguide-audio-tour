@@ -6,7 +6,7 @@ Apple chỉ cho cài app đã được ký bằng một Apple ID. Cách dưới 
 
 - iPhone chạy iOS 15 trở lên, cáp nối máy tính.
 - Máy Windows cài [iTunes bản tải từ web Apple](https://www.apple.com/itunes/download/win64) và [Sideloadly](https://sideloadly.io/). Sideloadly cần thêm iCloud bản web, có liên kết trên trang của họ. Bản iTunes và iCloud lấy từ Microsoft Store không dùng được, hãy gỡ trước.
-- File `GeoGuide.ipa`: trên GitHub, vào **Actions > iPhone app**, mở lần chạy mới nhất và tải `geoguide-iphone-ipa`, rồi giải nén.
+- File [GeoGuide.ipa](https://github.com/sangvominh/geoguide-audio-tour/releases/download/iphone/GeoGuide.ipa), tải về máy tính. Link này luôn là bản mới nhất đã đạt bài thử trên iPhone ảo.
 
 Sideloadly không phải phần mềm của Apple và cần đăng nhập Apple ID để ký. Nên dùng một Apple ID phụ, không dùng tài khoản chính.
 

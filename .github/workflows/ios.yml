@@ -80,7 +80,7 @@ jobs:
           # Set the SERVER_URL repository variable to build for another server.
           ServerUrl: ${{ vars.SERVER_URL || 'https://geoguide-cms.onrender.com' }}
         run: |
-          dotnet build src/GeoGuide.Mobile -c Release -r ios-arm64 -p:EnableCodeSigning=false
+          dotnet build src/GeoGuide.Mobile -c Release -r ios-arm64 -p:EnableCodeSigning=false -p:ApplicationVersion=${{ github.run_number }}
           mkdir Payload
           cp -R src/GeoGuide.Mobile/bin/Release/net10.0-ios/ios-arm64/*.app Payload/
           zip -qry GeoGuide.ipa Payload
@@ -90,3 +90,29 @@ jobs:
           name: geoguide-iphone-ipa
           path: GeoGuide.ipa
           if-no-files-found: error
+
+  # Puts the tested file behind a fixed link that needs no GitHub account:
+  # https://github.com/sangvominh/geoguide-audio-tour/releases/download/iphone/GeoGuide.ipa
+  release:
+    needs: [simulator, phone]
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: geoguide-iphone-ipa
+      - name: Publish the file
+        run: |
+          cat > notes.md <<EOF
+          Tải **GeoGuide.ipa** về máy tính rồi làm theo [hướng dẫn cài lên iPhone](https://github.com/${{ github.repository }}/blob/develop/docs/cai-iphone.md).
+
+          Bản dựng số ${{ github.run_number }}, từ mã ${{ github.sha }}, đã qua bài thử trên iPhone ảo.
+          EOF
+          gh release view iphone > /dev/null 2>&1 || gh release create iphone --target "$GITHUB_SHA" --latest=false --title "GeoGuide cho iPhone" --notes-file notes.md
+          gh release upload iphone GeoGuide.ipa --clobber
+          gh release edit iphone --notes-file notes.md
