@@ -4,29 +4,23 @@ namespace GeoGuide.Cms.ViewModels;
 
 public class SellerRegisterViewModel
 {
-    [Required]
-    [StringLength(200)]
+    [Display(Name = "Tên quán")]
+    [Required, StringLength(200)]
     public string TenantName { get; set; } = string.Empty;
 
-    [Required]
-    [StringLength(100)]
-    [RegularExpression(@"^[a-z0-9-]+$", ErrorMessage = "Chỉ dùng chữ thường không dấu, số và dấu gạch ngang.")]
-    public string TenantSlug { get; set; } = string.Empty;
+    [Display(Name = "Tên của bạn")]
+    [Required, StringLength(200)]
+    public string OwnerDisplayName { get; set; } = string.Empty;
 
-    [Required]
-    [EmailAddress]
+    [Required, EmailAddress]
     public string Email { get; set; } = string.Empty;
 
-    [Required]
-    [StringLength(100, MinimumLength = 10)]
-    [DataType(DataType.Password)]
     [Display(Name = "Mật khẩu")]
+    [Required, StringLength(100, MinimumLength = 10), DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 
-    [DataType(DataType.Password)]
     [Display(Name = "Nhập lại mật khẩu")]
-    [Compare("Password", ErrorMessage = "Hai mật khẩu không giống nhau.")]
+    [Required, DataType(DataType.Password)]
+    [Compare(nameof(Password), ErrorMessage = "Hai mật khẩu không giống nhau.")]
     public string ConfirmPassword { get; set; } = string.Empty;
-
-    public string OwnerDisplayName { get; set; } = string.Empty;
 }

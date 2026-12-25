@@ -21,13 +21,17 @@
             <thead>
                 <tr>
                     <th>Ngôn ngữ</th>
-                    <th>File audio</th>
+                    <th>File ghi âm</th>
                     <th>Lời đọc</th>
                     <th>Cập nhật lúc</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
+                @if (Model.Contents.Count == 0)
+                {
+                    <tr><td colspan="5" class="text-center py-4 text-muted">Chưa có lời thuyết minh. App sẽ đọc tên và mô tả của địa điểm.</td></tr>
+                }
                 @foreach (var content in Model.Contents)
                 {
                     <tr>
@@ -39,7 +43,7 @@
                             }
                         </td>
                         <td class="small">@content.TtsContent</td>
-                        <td>@content.UpdatedAt.ToUniversalTime().ToString("u")</td>
+                        <td>@content.UpdatedAt.ToVietnamText()</td>
                         <td class="text-end">
                             <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@content.Id">Sửa</a>
                             <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@content.Id">Xóa</a>

@@ -56,16 +56,98 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         await SubmitPlaceAsync(seller, name);
         Assert.DoesNotContain(await GetPoisAsync(), p => p.Name == name);
 
-        var id = await server.QueryAsync(db => db.Pois.Where(p => p.Name == name).Select(p => p.Id).SingleAsync());
+        var id = await FindIdAsync(name);
         var admin = await server.SignInAsync(ServerFixture.AdminEmail);
         await ApproveAsync(admin, id);
         Assert.Contains(await GetPoisAsync(), p => p.Name == name);
 
         // A change is reviewed again before visitors can hear it.
         var editPage = $"/OwnerPortal/Pois/Edit/{id}";
-        var edited = await ServerFixture.SubmitAsync(seller, editPage, PlaceFields(name, id));
+        var edited = await ServerFixture.SubmitAsync(seller, editPage, PlaceFields(name));
         Assert.Equal(HttpStatusCode.Redirect, edited.StatusCode);
         Assert.DoesNotContain(await GetPoisAsync(), p => p.Name == name);
+    }
+
+    [Fact]
+    public async Task A_seller_reads_why_a_place_was_refused()
+    {
+        var seller = await RegisterSellerAsync();
+        var name = $"Quán {Guid.NewGuid():N}";
+        await SubmitPlaceAsync(seller, name);
+        var id = await FindIdAsync(name);
+
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        await ServerFixture.SubmitAsync(
+            admin, "/AdminReview", new() { ["id"] = id.ToString(), ["note"] = "Sai dia chi" }, "/AdminReview/Reject");
+
+        Assert.Contains("Sai dia chi", await seller.GetStringAsync("/OwnerPortal"));
+        Assert.DoesNotContain(await GetPoisAsync(), p => p.Name == name);
+
+        await ServerFixture.SubmitAsync(seller, $"/OwnerPortal/Pois/Edit/{id}", PlaceFields(name));
+        Assert.DoesNotContain("Sai dia chi", await seller.GetStringAsync("/OwnerPortal"));
+    }
+
+    [Theory]
+    [InlineData("0", "0")]
+    [InlineData("", "")]
+    public async Task A_place_without_a_position_is_refused(string latitude, string longitude)
+    {
+        var name = $"Quán {Guid.NewGuid():N}";
+        var fields = PlaceFields(name);
+        fields["Latitude"] = latitude;
+        fields["Longitude"] = longitude;
+
+        var seller = await RegisterSellerAsync();
+        var fromSeller = await ServerFixture.SubmitAsync(seller, "/OwnerPortal/Pois/Create", fields);
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var fromAdmin = await ServerFixture.SubmitAsync(admin, "/PoisAdmin/Create", fields);
+
+        Assert.Equal(HttpStatusCode.OK, fromSeller.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, fromAdmin.StatusCode);
+        Assert.False(await server.QueryAsync(db => db.Pois.AnyAsync(p => p.Name == name)));
+    }
+
+    [Fact]
+    public async Task A_second_narration_in_the_same_language_is_refused()
+    {
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var id = (await GetPoisAsync())[0].Id;
+
+        var response = await ServerFixture.SubmitAsync(admin, $"/PoiContentsAdmin/Create?poiId={id}", new()
+        {
+            ["PoiId"] = id.ToString(),
+            ["LanguageCode"] = "vi",
+            ["TtsContent"] = "Lời thứ hai"
+        }, "/PoiContentsAdmin/Create");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(1, await server.QueryAsync(db => db.PoiAudios.CountAsync(c => c.PoiId == id && c.LanguageCode == "vi")));
+    }
+
+    [Fact]
+    public async Task Listens_are_counted_by_the_day_in_Vietnam()
+    {
+        // 23:30 UTC on 1 March is already 2 March in Vietnam.
+        var log = await NewLogAsync() with { PlayedAt = new(2020, 3, 1, 23, 30, 0, TimeSpan.Zero) };
+        await server.CreateClient().PostAsJsonAsync(ApiRoutes.PlaybackLogs, log);
+
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        const string noListens = "colspan=\"3\"";
+        Assert.Contains(noListens, await admin.GetStringAsync("/AnalyticsAdmin?startDate=2020-03-01&endDate=2020-03-01"));
+        Assert.DoesNotContain(noListens, await admin.GetStringAsync("/AnalyticsAdmin?startDate=2020-03-02&endDate=2020-03-02"));
+    }
+
+    [Fact]
+    public async Task A_missing_page_is_explained_but_the_api_only_sends_the_status()
+    {
+        var client = server.CreateClient();
+        var page = await client.GetAsync("/khong-co");
+        var api = await client.GetAsync("/api/khong-co");
+
+        Assert.Equal(HttpStatusCode.NotFound, page.StatusCode);
+        Assert.NotEmpty(await page.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.NotFound, api.StatusCode);
+        Assert.Empty(await api.Content.ReadAsStringAsync());
     }
 
     [Fact]
@@ -74,7 +156,7 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         var owner = await RegisterSellerAsync();
         var name = $"Quán {Guid.NewGuid():N}";
         await SubmitPlaceAsync(owner, name);
-        var id = await server.QueryAsync(db => db.Pois.Where(p => p.Name == name).Select(p => p.Id).SingleAsync());
+        var id = await FindIdAsync(name);
 
         var other = await RegisterSellerAsync();
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/OwnerPortal/Pois/Edit/{id}")).StatusCode);
@@ -163,7 +245,6 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         return new()
         {
             ["TenantName"] = "Quán Ốc",
-            ["TenantSlug"] = slug,
             ["OwnerDisplayName"] = "Chủ quán",
             ["Email"] = $"{slug}@example.com",
             ["Password"] = ServerFixture.Password,
@@ -177,22 +258,17 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
     }
 
-    private static Dictionary<string, string> PlaceFields(string name, Guid? id = null)
+    private static Dictionary<string, string> PlaceFields(string name) => new()
     {
-        var fields = new Dictionary<string, string>
-        {
-            ["Name"] = name,
-            ["Description"] = "Quán ốc lâu năm.",
-            ["Latitude"] = "10.7601",
-            ["Longitude"] = "106.7035"
-        };
-        if (id is not null)
-        {
-            fields["Id"] = id.Value.ToString();
-        }
+        ["Name"] = name,
+        ["CategoryLabel"] = "Ẩm thực",
+        ["Description"] = "Quán ốc lâu năm.",
+        ["Latitude"] = "10.7601",
+        ["Longitude"] = "106.7035"
+    };
 
-        return fields;
-    }
+    private Task<Guid> FindIdAsync(string name) =>
+        server.QueryAsync(db => db.Pois.Where(p => p.Name == name).Select(p => p.Id).SingleAsync());
 
     private static async Task ApproveAsync(HttpClient admin, Guid id)
     {

@@ -9,7 +9,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - GeoGuide CMS</title>
+    <title>@ViewData["Title"] - GeoGuide</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -76,6 +76,10 @@
     </header>
     <div class="container">
         <main role="main" class="pb-4">
+            @if (TempData["Notice"] is string notice)
+            {
+                <div class="alert alert-success" role="status">@notice</div>
+            }
             @RenderBody()
         </main>
     </div>

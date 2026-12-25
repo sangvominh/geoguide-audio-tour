@@ -2,6 +2,7 @@ using GeoGuide.Cms.Data;
 using GeoGuide.Cms.Models;
 using GeoGuide.Cms.Security;
 using GeoGuide.Cms.ViewModels;
+using GeoGuide.Cms.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -12,7 +13,8 @@ namespace GeoGuide.Cms.Controllers.Seller;
 [Route("[controller]")]
 public class OwnerPortalController(
     ApplicationDbContext dbContext,
-    UserManager<ApplicationUser> userManager) : Controller
+    UserManager<ApplicationUser> userManager,
+    SignInManager<ApplicationUser> signInManager) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Index()
@@ -49,12 +51,6 @@ public class OwnerPortalController(
         if (!ModelState.IsValid)
             return View(model);
 
-        if (await dbContext.PoiTenants.AnyAsync(t => t.Slug == model.TenantSlug))
-        {
-            ModelState.AddModelError("TenantSlug", "Tên viết liền này đã có người dùng.");
-            return View(model);
-        }
-
         if (await userManager.FindByEmailAsync(model.Email) != null)
         {
             ModelState.AddModelError("Email", "Email này đã được đăng ký.");
@@ -65,7 +61,7 @@ public class OwnerPortalController(
         {
             Id = Guid.NewGuid(),
             Name = model.TenantName,
-            Slug = model.TenantSlug,
+            Slug = await NewTenantSlugAsync(model.TenantName),
             IsActive = true,
             UpdatedAt = DateTimeOffset.UtcNow
         };
@@ -89,7 +85,9 @@ public class OwnerPortalController(
         {
             await userManager.AddToRoleAsync(user, CmsRoles.PoiTenant);
             await transaction.CommitAsync();
-            return Redirect("/Account/Login?registered=true");
+            await signInManager.SignInAsync(user, isPersistent: false);
+            TempData["Notice"] = "Đã tạo tài khoản. Hãy thêm địa điểm đầu tiên của bạn.";
+            return RedirectToAction(nameof(Index));
         }
 
         foreach (var error in result.Errors)
@@ -104,91 +102,94 @@ public class OwnerPortalController(
     [HttpGet("Pois/Create")]
     public IActionResult CreatePoi()
     {
-        return View();
+        return View(new SellerPoiViewModel());
     }
 
     [Authorize(Roles = CmsRoles.PoiTenant)]
     [HttpPost("Pois/Create")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> CreatePoi(PoiCreateViewModel model)
+    public async Task<IActionResult> CreatePoi(SellerPoiViewModel model)
     {
-        if (!ModelState.IsValid)
-            return View(model);
+        ModelState.RequirePosition(model.Latitude, model.Longitude);
+        if (!ModelState.IsValid) return View(model);
 
         var user = await userManager.GetUserAsync(User);
         if (user?.TenantId == null) return Unauthorized();
 
-        var poi = new Poi
-        {
-            Id = Guid.NewGuid(),
-            TenantId = user.TenantId,
-            Name = model.Name,
-            Description = model.Description,
-            Latitude = model.Latitude,
-            Longitude = model.Longitude,
-            ImageUrl = model.ImageUrl,
-            ApprovalStatus = PoiApprovalStatus.PendingApproval,
-            IsActive = false,
-            CreatedAt = DateTimeOffset.UtcNow,
-            UpdatedAt = DateTimeOffset.UtcNow
-        };
-
+        var poi = new Poi { Id = Guid.NewGuid(), TenantId = user.TenantId };
         dbContext.Pois.Add(poi);
-        await dbContext.SaveChangesAsync();
-
-        return RedirectToAction(nameof(Index));
+        return await SubmitForReviewAsync(poi, model);
     }
 
     [Authorize(Roles = CmsRoles.PoiTenant)]
     [HttpGet("Pois/Edit/{id:guid}")]
     public async Task<IActionResult> EditPoi(Guid id)
     {
-        var user = await userManager.GetUserAsync(User);
-        if (user?.TenantId == null) return Unauthorized();
-
-        var poi = await dbContext.Pois.FirstOrDefaultAsync(p => p.Id == id && p.TenantId == user.TenantId);
+        var poi = await FindOwnPoiAsync(id);
         if (poi == null) return NotFound();
 
-        var model = new PoiEditViewModel
+        return View(new SellerPoiViewModel
         {
-            Id = poi.Id,
             Name = poi.Name,
+            CategoryLabel = poi.CategoryLabel,
             Description = poi.Description,
             Latitude = poi.Latitude,
             Longitude = poi.Longitude,
-            ImageUrl = poi.ImageUrl
-        };
-
-        return View(model);
+            ReviewNote = poi.ReviewNote
+        });
     }
 
     [Authorize(Roles = CmsRoles.PoiTenant)]
     [HttpPost("Pois/Edit/{id:guid}")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> EditPoi(Guid id, PoiEditViewModel model)
+    public async Task<IActionResult> EditPoi(Guid id, SellerPoiViewModel model)
     {
-        if (id != model.Id) return BadRequest();
-        if (!ModelState.IsValid) return View(model);
-
-        var user = await userManager.GetUserAsync(User);
-        if (user?.TenantId == null) return Unauthorized();
-
-        var poi = await dbContext.Pois.FirstOrDefaultAsync(p => p.Id == id && p.TenantId == user.TenantId);
+        var poi = await FindOwnPoiAsync(id);
         if (poi == null) return NotFound();
 
+        ModelState.RequirePosition(model.Latitude, model.Longitude);
+        if (!ModelState.IsValid)
+        {
+            model.ReviewNote = poi.ReviewNote;
+            return View(model);
+        }
+
+        return await SubmitForReviewAsync(poi, model);
+    }
+
+    private async Task<IActionResult> SubmitForReviewAsync(Poi poi, SellerPoiViewModel model)
+    {
         poi.Name = model.Name;
+        poi.SetCategory(model.CategoryLabel);
         poi.Description = model.Description;
         poi.Latitude = model.Latitude;
         poi.Longitude = model.Longitude;
-        poi.ImageUrl = model.ImageUrl;
 
         // Visitors only hear what an admin has approved, so every change is reviewed again.
         poi.ApprovalStatus = PoiApprovalStatus.PendingApproval;
         poi.IsActive = false;
+        poi.ReviewNote = null;
         poi.UpdatedAt = DateTimeOffset.UtcNow;
 
         await dbContext.SaveChangesAsync();
 
+        TempData["Notice"] = $"Đã gửi {poi.Name}. App sẽ hiện địa điểm này sau khi quản trị viên duyệt.";
         return RedirectToAction(nameof(Index));
+    }
+
+    private async Task<Poi?> FindOwnPoiAsync(Guid id)
+    {
+        var user = await userManager.GetUserAsync(User);
+        return user?.TenantId is { } tenantId
+            ? await dbContext.Pois.FirstOrDefaultAsync(p => p.Id == id && p.TenantId == tenantId)
+            : null;
+    }
+
+    private async Task<string> NewTenantSlugAsync(string name)
+    {
+        var slug = Slug.From(name);
+        return slug.Length > 0 && !await dbContext.PoiTenants.AnyAsync(t => t.Slug == slug)
+            ? slug
+            : $"{slug}-{Guid.NewGuid().ToString("N")[..8]}".TrimStart('-');
     }
 }

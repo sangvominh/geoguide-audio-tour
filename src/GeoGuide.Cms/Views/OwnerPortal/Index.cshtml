@@ -24,14 +24,14 @@
         </div>
 
         <div class="card shadow-sm">
-            <div class="card-body p-0">
+            <div class="table-responsive">
                 <table class="table table-hover mb-0">
                     <thead class="table-light">
                         <tr>
                             <th>Tên</th>
                             <th>Trạng thái</th>
                             <th>Hiện trên app</th>
-                            <th>Ngày gửi</th>
+                            <th>Gửi lúc</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -39,7 +39,13 @@
                         @foreach (var poi in Model)
                         {
                             <tr>
-                                <td class="align-middle fw-medium">@poi.Name</td>
+                                <td class="align-middle">
+                                    <div class="fw-medium">@poi.Name</div>
+                                    @if (poi.ReviewNote is not null)
+                                    {
+                                        <div class="small text-danger">Lý do từ chối: @poi.ReviewNote</div>
+                                    }
+                                </td>
                                 <td class="align-middle">
                                     @switch (poi.ApprovalStatus)
                                     {
@@ -60,7 +66,7 @@
                                 <td class="align-middle">
                                     @(poi.IsActive ? "Có" : "Không")
                                 </td>
-                                <td class="align-middle text-muted">@poi.CreatedAt.ToString("g")</td>
+                                <td class="align-middle text-muted">@poi.UpdatedAt.ToVietnamText()</td>
                                 <td class="align-middle">
                                     <a href="/OwnerPortal/Pois/Edit/@poi.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
                                 </td>
