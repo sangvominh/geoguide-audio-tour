@@ -2,6 +2,7 @@ using GeoGuide.Cms.Data;
 using GeoGuide.Cms.Models;
 using GeoGuide.Cms.Security;
 using GeoGuide.Cms.ViewModels;
+using GeoGuide.Cms.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,12 +12,20 @@ namespace GeoGuide.Cms.Controllers.Admin;
 [Authorize(Roles = CmsRoles.SystemAdmin)]
 public class AnalyticsAdminController(ApplicationDbContext dbContext) : Controller
 {
-    public async Task<IActionResult> Index(DateTimeOffset? startDate = null, DateTimeOffset? endDate = null)
+    public async Task<IActionResult> Index(DateOnly? startDate = null, DateOnly? endDate = null)
     {
-        var range = NormalizeRange(startDate, endDate);
+        var lastDay = endDate ?? VietnamTime.Today;
+        var firstDay = startDate ?? lastDay.AddDays(-30);
+        if (firstDay > lastDay)
+        {
+            (firstDay, lastDay) = (lastDay, firstDay);
+        }
+
+        var start = VietnamTime.StartOfDay(firstDay);
+        var end = VietnamTime.StartOfDay(lastDay.AddDays(1));
 
         var query = dbContext.PlaybackLogs
-            .Where(log => log.PlayedAt >= range.StartUtc && log.PlayedAt < range.EndExclusiveUtc);
+            .Where(log => log.PlayedAt >= start && log.PlayedAt < end);
 
         var totalUsers = await query
             .Select(log => log.DeviceId)
@@ -65,10 +74,8 @@ public class AnalyticsAdminController(ApplicationDbContext dbContext) : Controll
 
         var vm = new AnalyticsDashboardViewModel
         {
-            StartDate = range.StartUtc,
-            EndDate = range.EndExclusiveUtc.AddTicks(-1),
-            StartDateInput = range.StartDateInput,
-            EndDateInput = range.EndDateInput,
+            StartDateInput = firstDay.ToString("yyyy-MM-dd"),
+            EndDateInput = lastDay.ToString("yyyy-MM-dd"),
             TotalUsers = totalUsers,
             TotalListens = totalListens,
             AverageDurationSeconds = averageDurationSeconds,
@@ -76,37 +83,5 @@ public class AnalyticsAdminController(ApplicationDbContext dbContext) : Controll
         };
 
         return View(vm);
-    }
-
-    private static AnalyticsRange NormalizeRange(DateTimeOffset? startDate, DateTimeOffset? endDate)
-    {
-        var localToday = DateTime.Today;
-        var startLocalDate = startDate?.Date ?? localToday.AddDays(-30);
-        var endLocalDate = endDate?.Date ?? localToday;
-
-        if (startLocalDate > endLocalDate)
-        {
-            (startLocalDate, endLocalDate) = (endLocalDate, startLocalDate);
-        }
-
-        var startLocal = new DateTimeOffset(startLocalDate, TimeZoneInfo.Local.GetUtcOffset(startLocalDate));
-        var endExclusiveLocalDate = endLocalDate.AddDays(1);
-        var endExclusiveLocal = new DateTimeOffset(endExclusiveLocalDate, TimeZoneInfo.Local.GetUtcOffset(endExclusiveLocalDate));
-
-        return new AnalyticsRange
-        {
-            StartUtc = startLocal.ToUniversalTime(),
-            EndExclusiveUtc = endExclusiveLocal.ToUniversalTime(),
-            StartDateInput = startLocalDate.ToString("yyyy-MM-dd"),
-            EndDateInput = endLocalDate.ToString("yyyy-MM-dd")
-        };
-    }
-
-    private sealed class AnalyticsRange
-    {
-        public required DateTimeOffset StartUtc { get; init; }
-        public required DateTimeOffset EndExclusiveUtc { get; init; }
-        public required string StartDateInput { get; init; }
-        public required string EndDateInput { get; init; }
     }
 }

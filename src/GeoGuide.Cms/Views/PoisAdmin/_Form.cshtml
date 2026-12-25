@@ -6,7 +6,7 @@
     <div class="col-md-6">
         <label asp-for="TenantId" class="form-label">Chủ quán</label>
         <select asp-for="TenantId" asp-items="ViewBag.TenantOptions" class="form-select">
-            <option value="">Chọn chủ quán</option>
+            <option value="">Không có chủ quán</option>
         </select>
         <span asp-validation-for="TenantId" class="text-danger"></span>
     </div>
@@ -15,14 +15,10 @@
         <input asp-for="Name" class="form-control" />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
-    <div class="col-md-3">
-        <label asp-for="CategoryKey" class="form-label"></label>
-        <input asp-for="CategoryKey" class="form-control" />
-        <span asp-validation-for="CategoryKey" class="text-danger"></span>
-    </div>
-    <div class="col-md-3">
+    <div class="col-md-6">
         <label asp-for="CategoryLabel" class="form-label"></label>
-        <input asp-for="CategoryLabel" class="form-control" />
+        <input asp-for="CategoryLabel" class="form-control" list="categories" />
+        <partial name="_CategorySuggestions" />
         <span asp-validation-for="CategoryLabel" class="text-danger"></span>
     </div>
     <div class="col-12">
@@ -30,35 +26,23 @@
         <textarea asp-for="Description" class="form-control" rows="3"></textarea>
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
-    <div class="col-md-3">
-        <label asp-for="Latitude" class="form-label"></label>
-        <input asp-for="Latitude" class="form-control" />
-        <span asp-validation-for="Latitude" class="text-danger"></span>
+    <div class="col-12">
+        <partial name="_LocationPicker" model="(Model.Latitude, Model.Longitude)" />
     </div>
-    <div class="col-md-3">
-        <label asp-for="Longitude" class="form-label"></label>
-        <input asp-for="Longitude" class="form-control" />
-        <span asp-validation-for="Longitude" class="text-danger"></span>
-    </div>
-    <div class="col-md-3">
+    <div class="col-md-4">
         <label asp-for="TriggerRadiusMeters" class="form-label"></label>
         <input asp-for="TriggerRadiusMeters" class="form-control" />
         <span asp-validation-for="TriggerRadiusMeters" class="text-danger"></span>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-4">
         <label asp-for="CooldownMinutes" class="form-label"></label>
         <input asp-for="CooldownMinutes" class="form-control" />
         <span asp-validation-for="CooldownMinutes" class="text-danger"></span>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-4">
         <label asp-for="Priority" class="form-label"></label>
         <input asp-for="Priority" class="form-control" />
         <span asp-validation-for="Priority" class="text-danger"></span>
-    </div>
-    <div class="col-md-4">
-        <label asp-for="ImageUrl" class="form-label"></label>
-        <input asp-for="ImageUrl" class="form-control" />
-        <span asp-validation-for="ImageUrl" class="text-danger"></span>
     </div>
     <div class="col-md-6 d-flex align-items-end">
         <div class="form-check mb-2">

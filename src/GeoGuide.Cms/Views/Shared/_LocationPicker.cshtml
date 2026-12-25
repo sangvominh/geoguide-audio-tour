@@ -1,0 +1,29 @@
+@* Position fields of a place form. The page must also render _LocationPickerScripts. *@
+@model (double Latitude, double Longitude)
+@{
+    string Text(double value) => Model is (0, 0) ? "" : value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    string Field(string name, double value) => ViewData.ModelState[name]?.AttemptedValue ?? Text(value);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+    <div>
+        <div class="form-label mb-0">Vị trí</div>
+        <div class="form-text mt-0">Bấm vào bản đồ đúng chỗ của địa điểm. Có thể kéo ghim để chỉnh.</div>
+    </div>
+    <button type="button" id="use-my-location" class="btn btn-sm btn-outline-primary">Dùng vị trí hiện tại của tôi</button>
+</div>
+<div id="location-picker" class="border rounded" style="height: 320px"></div>
+<div id="location-message" class="form-text" role="status"></div>
+<div class="row g-3 mt-0">
+    @foreach (var (name, label, value, max) in new[] { ("Latitude", "Vĩ độ", Model.Latitude, 90), ("Longitude", "Kinh độ", Model.Longitude, 180) })
+    {
+        <div class="col-sm-6">
+            <label for="@name" class="form-label">@label</label>
+            <input id="@name" name="@name" class="form-control" inputmode="decimal" value="@Field(name, value)"
+                   data-val="true" data-val-required="Hãy chọn vị trí trên bản đồ."
+                   data-val-number="@label phải là số, ví dụ 10.76."
+                   data-val-range="@label phải từ -@max đến @max." data-val-range-min="-@max" data-val-range-max="@max" />
+            @Html.ValidationMessage(name, new { @class = "text-danger" })
+        </div>
+    }
+</div>
