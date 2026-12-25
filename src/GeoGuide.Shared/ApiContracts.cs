@@ -4,6 +4,7 @@ namespace GeoGuide.Shared;
 public static class ApiRoutes
 {
     public const string Pois = "api/v1/pois";
+    public const string Tours = "api/v1/tours";
     public const string PlaybackLogs = "api/v1/playback-logs";
 }
 
@@ -28,6 +29,17 @@ public sealed record PoiContentDto
     public string LanguageCode { get; init; } = string.Empty;
     public string? Script { get; init; }
     public string? AudioUrl { get; init; }
+}
+
+/// <summary>A walk along several places. The places themselves come from <see cref="ApiRoutes.Pois"/>.</summary>
+public sealed record TourDto
+{
+    public Guid Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+    public string Description { get; init; } = string.Empty;
+
+    /// <summary>In walking order.</summary>
+    public IReadOnlyList<Guid> PoiIds { get; init; } = [];
 }
 
 public sealed record PlaybackLogDto

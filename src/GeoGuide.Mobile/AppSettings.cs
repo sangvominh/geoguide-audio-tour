@@ -16,6 +16,23 @@ public static class AppSettings
         set => Preferences.Default.Set("auto_play", value);
     }
 
+    /// <summary>The tour the visitor is on; null when there is none.</summary>
+    public static Guid? TourId
+    {
+        get => Guid.TryParse(Preferences.Default.Get<string?>("tour_id", null), out var id) ? id : null;
+        set => Preferences.Default.Set("tour_id", value?.ToString());
+    }
+
+    /// <summary>Stops of that tour which the visitor has heard or skipped.</summary>
+    public static IReadOnlyCollection<Guid> TourDone
+    {
+        get => Preferences.Default.Get("tour_done", string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries)
+            .Select(Guid.Parse)
+            .ToList();
+        set => Preferences.Default.Set("tour_done", string.Join(',', value));
+    }
+
     /// <summary>A random id, only used to count how many phones have listened.</summary>
     public static string DeviceId
     {

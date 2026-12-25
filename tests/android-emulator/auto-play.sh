@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
 # in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
+# At the end it follows a tour from the first stop to the last.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -97,10 +98,15 @@ IFS='|' read -r FIRST FIRST_LNG FIRST_LAT <<< "$(place 0)"
 IFS='|' read -r SECOND SECOND_LNG SECOND_LAT <<< "$(place 1)"
 
 # A slow emulator may say that its own home screen "isn't responding", on top of the app.
+# The setting stops new messages; one that came up while the emulator started must be closed.
 adb shell settings put global hide_error_dialogs 1
 adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
-wait_for "the first screen asks for a language" shows "English"
+first_screen() {
+  ! shows "isn't responding" || tap "Wait" || true
+  shows "English"
+}
+wait_for "the first screen asks for a language" first_screen
 screenshot 1-language
 wait_for "Vietnamese was chosen" tap "Tiếng Việt"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
@@ -145,4 +151,37 @@ adb shell am force-stop $APP
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
 screenshot 6-online-again
+
+# A tour leads from stop to stop, and goes on where it was after the app was closed.
+curl -sf "$SERVER/api/v1/tours" > result/tours.json
+COUNT=$(jq '.[0].poiIds | length' result/tours.json)
+stand_at_stop() {
+  local id
+  id=$(jq -r ".[0].poiIds[$1 - 1]" result/tours.json)
+  stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
+}
+
+stand_at 106.6000 10.9000 # away from every place
+wait_for "the list of tours opened" tap "Tour đi bộ"
+screenshot 7-tours
+wait_for "the first tour was started" tap "Bắt đầu"
+wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
+screenshot 8-tour-started
+stand_at_stop 1
+wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
+screenshot 9-tour-stop-1
+adb shell am force-stop $APP
+stand_at 106.6000 10.9000
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the tour goes on after the app was closed" shows "Điểm tiếp theo 2/$COUNT"
+for ((stop = 2; stop <= COUNT; stop++)); do
+  stand_at_stop $stop
+  if [ $stop -lt "$COUNT" ]; then
+    wait_for "stop $stop was read" shows "Điểm tiếp theo $((stop + 1))/$COUNT"
+  fi
+done
+wait_for "the tour is finished" shows "Bạn đã đi hết tour."
+screenshot 10-tour-finished
+wait_for "the tour was ended" tap "Kết thúc"
+wait_for "all places are back" shows "Tour đi bộ"
 echo "All checks passed."

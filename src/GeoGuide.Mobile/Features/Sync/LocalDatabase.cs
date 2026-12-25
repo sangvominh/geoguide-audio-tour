@@ -2,7 +2,7 @@ using SQLite;
 
 namespace GeoGuide.Mobile.Features.Sync;
 
-/// <summary>SQLite file on the phone: the last places received, and listening logs not sent yet.</summary>
+/// <summary>SQLite file on the phone: the last places and tours received, and listening logs not sent yet.</summary>
 public sealed class LocalDatabase
 {
     private readonly Lazy<Task<SQLiteAsyncConnection>> _connection = new(OpenAsync);
@@ -17,6 +17,18 @@ public sealed class LocalDatabase
     {
         var connection = await _connection.Value;
         await connection.InsertOrReplaceAsync(new SavedPois { Json = json });
+    }
+
+    public async Task<string?> GetToursJsonAsync()
+    {
+        var connection = await _connection.Value;
+        return (await connection.FindAsync<SavedTours>(SavedTours.OnlyId))?.Json;
+    }
+
+    public async Task SaveToursJsonAsync(string json)
+    {
+        var connection = await _connection.Value;
+        await connection.InsertOrReplaceAsync(new SavedTours { Json = json });
     }
 
     public async Task AddPendingLogAsync(PendingLog log)
@@ -41,12 +53,22 @@ public sealed class LocalDatabase
     {
         var connection = new SQLiteAsyncConnection(Path.Combine(FileSystem.AppDataDirectory, "geoguide.db3"));
         await connection.CreateTableAsync<SavedPois>();
+        await connection.CreateTableAsync<SavedTours>();
         await connection.CreateTableAsync<PendingLog>();
         return connection;
     }
 }
 
 public sealed class SavedPois
+{
+    public const int OnlyId = 1;
+
+    [PrimaryKey]
+    public int Id { get; set; } = OnlyId;
+    public string Json { get; set; } = string.Empty;
+}
+
+public sealed class SavedTours
 {
     public const int OnlyId = 1;
 

@@ -73,4 +73,14 @@ public sealed class AutoPlayRule
         _playedAt[poiId] = now;
         _playedThisVisit.Add(poiId);
     }
+
+    /// <summary>Lets places play again at once, because the visitor starts a tour and expects to hear every stop.</summary>
+    public void Forget(IEnumerable<Guid> poiIds)
+    {
+        foreach (var id in poiIds)
+        {
+            _playedAt.Remove(id);
+            _playedThisVisit.Remove(id);
+        }
+    }
 }
