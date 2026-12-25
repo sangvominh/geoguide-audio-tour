@@ -13,18 +13,22 @@ public partial class MapPage : ContentPage
 {
     private static readonly TimeSpan DownloadInterval = TimeSpan.FromMinutes(5);
 
+    /// <summary>A voice keeps downloading after the visitor has come back to the app.</summary>
+    private static readonly TimeSpan VoiceCheckInterval = TimeSpan.FromSeconds(10);
+
     private readonly PoiStore _store;
     private readonly PlaybackLogQueue _logs;
     private readonly LocationTracker _tracker;
     private readonly AutoPlayRule _autoPlay;
     private readonly NarrationPlayer _player;
+    private readonly PhoneVoice _voice;
     private readonly PoiMap _map;
 
     private IReadOnlyList<PoiListItem> _items = [];
     private Position? _position;
     private bool _isStarted;
 
-    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player)
+    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PhoneVoice voice)
     {
         InitializeComponent();
         _store = store;
@@ -32,6 +36,7 @@ public partial class MapPage : ContentPage
         _tracker = tracker;
         _autoPlay = autoPlay;
         _player = player;
+        _voice = voice;
         _map = new PoiMap(MapView);
 
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
@@ -60,6 +65,13 @@ public partial class MapPage : ContentPage
         {
             _map.CenterOn(_items[0].Poi.Latitude, _items[0].Poi.Longitude);
         }
+
+        await CheckVoicesAsync();
+        Dispatcher.StartTimer(VoiceCheckInterval, () =>
+        {
+            _ = CheckVoicesAsync();
+            return true;
+        });
 
         await StartTrackingAsync();
         await DownloadAsync();
@@ -153,7 +165,7 @@ public partial class MapPage : ContentPage
             position.Longitude,
             position.AccuracyMeters,
             DateTimeOffset.UtcNow,
-            canPlay: AppSettings.AutoPlay && _player.Current is null);
+            canPlay: poi => AppSettings.AutoPlay && _player.Current is null && _player.CanPlay(poi));
 
         if (next is not null)
         {
@@ -205,6 +217,19 @@ public partial class MapPage : ContentPage
     /// <summary>Android only reports the position while the app is on screen, so the screen must not turn off.</summary>
     private static void KeepScreenOn() => DeviceDisplay.Current.KeepScreenOn = AppSettings.AutoPlay;
 
+    // ----- Voice -----
+
+    private Task CheckVoicesAsync() => _player.CheckVoicesAsync(_items.Select(item => item.Poi));
+
+    private async void OnVoiceClicked(object? sender, EventArgs e)
+    {
+        if (_player.MissingVoice is { } language
+            && await DisplayAlertAsync(AppText.NoVoice(language), AppText.HowToDownloadVoice(language), AppText.Download, AppText.Close))
+        {
+            await _voice.OpenDownloadAsync(language);
+        }
+    }
+
     // ----- Player -----
 
     private async Task PlayAsync(PoiDto poi)
@@ -219,6 +244,9 @@ public partial class MapPage : ContentPage
         PlayerTitle.IsVisible = StopButton.IsVisible = current is not null;
         PlayerTitle.Text = current?.Name;
         PlayerStatus.Text = current is not null ? AppText.Playing : _player.Error ?? idleMessage ?? AppText.Ready;
+
+        VoiceButton.IsVisible = _player.MissingVoice is not null;
+        VoiceButton.Text = _player.MissingVoice is { } language ? AppText.TapToDownloadVoice(language) : null;
 
         RefreshPlaces();
         _map.ShowPlaces(_items.Select(item => item.Poi), current?.Id);
@@ -257,6 +285,7 @@ public partial class MapPage : ContentPage
         {
             AppSettings.Language = choice == "English" ? Languages.English : Languages.Vietnamese;
             ApplyLanguage();
+            await CheckVoicesAsync();
         }
     }
 
