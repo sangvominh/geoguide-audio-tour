@@ -71,7 +71,7 @@ public class LocalizationTaskStore
 
     private static string NormalizeLanguage(string languageCode)
     {
-        return string.IsNullOrWhiteSpace(languageCode) ? "vi" : languageCode.Trim().ToLowerInvariant();
+        return LanguageCodes.Normalize(languageCode, "vi");
     }
 }
 
@@ -81,6 +81,8 @@ public class AudioLocalizationService(
     LocalizationTaskStore taskStore)
 {
     private const string Provider = "local-demo-placeholder";
+    private const string DeviceProvider = "device-tts";
+    private const string SourceLanguage = "vi";
     private const string AudioDirectorySegment = "static/audio";
 
     private static readonly VoiceDto[] Voices =
@@ -129,12 +131,7 @@ public class AudioLocalizationService(
             .Take(request.Limit)
             .ToListAsync(cancellationToken);
 
-        return await GenerateForPoisAsync(
-            "hotset",
-            languageCode,
-            pois,
-            request.ForceRegenerate,
-            cancellationToken);
+        return ResolveForPois("hotset", languageCode, pois);
     }
 
     public async Task<LocalizationJobResponseDto> WarmupAsync(
@@ -149,12 +146,7 @@ public class AudioLocalizationService(
             .ThenBy(p => p.Name)
             .ToListAsync(cancellationToken);
 
-        return await GenerateForPoisAsync(
-            "warmup",
-            languageCode,
-            pois,
-            request.ForceRegenerate,
-            cancellationToken);
+        return ResolveForPois("warmup", languageCode, pois);
     }
 
     public async Task<LocalizationJobResponseDto?> OnDemandAsync(
@@ -172,13 +164,7 @@ public class AudioLocalizationService(
             return null;
         }
 
-        return await GenerateForPoisAsync(
-            "on-demand",
-            languageCode,
-            [poi],
-            request.ForceRegenerate,
-            cancellationToken,
-            request.Text);
+        return ResolveForPois("on-demand", languageCode, [poi], request.Text);
     }
 
     public LocalizationTaskStatusDto? GetTaskStatus(string taskId)
@@ -210,7 +196,7 @@ public class AudioLocalizationService(
 
         if (normalized is not null)
         {
-            query = query.Where(a => a.LanguageCode == normalized);
+            query = query.Where(a => a.LanguageCode == normalized || a.LanguageCode.StartsWith(normalized + "-"));
         }
 
         var audios = await query
@@ -226,68 +212,17 @@ public class AudioLocalizationService(
         };
     }
 
-    private async Task<LocalizationJobResponseDto> GenerateForPoisAsync(
+    private LocalizationJobResponseDto ResolveForPois(
         string scope,
         string languageCode,
         IReadOnlyList<Poi> pois,
-        bool forceRegenerate,
-        CancellationToken cancellationToken,
         string? overrideText = null)
     {
         var taskId = $"{scope}-{languageCode}-{Guid.NewGuid():N}";
-        taskStore.Upsert(taskId, languageCode, scope, "running", pois.Count, 0, 0);
+        var assets = pois.Select(poi => ResolveContent(poi, languageCode, overrideText)).ToList();
+        var generated = assets.Count(asset => asset.Status == "generated");
+        var skipped = assets.Count - generated;
 
-        var generated = 0;
-        var skipped = 0;
-        var assets = new List<AudioAssetDto>();
-
-        foreach (var poi in pois)
-        {
-            var existing = poi.Audios
-                .Where(a => a.LanguageCode == languageCode)
-                .OrderByDescending(a => a.AudioUrl != null)
-                .ThenByDescending(a => a.UpdatedAt)
-                .FirstOrDefault();
-
-            if (!forceRegenerate && existing?.AudioUrl is not null)
-            {
-                skipped++;
-                assets.Add(MapAudio(existing, "skipped-existing"));
-                taskStore.Upsert(taskId, languageCode, scope, "running", pois.Count, generated, skipped);
-                continue;
-            }
-
-            var sourceText = string.IsNullOrWhiteSpace(overrideText)
-                ? existing?.TtsContent ?? BuildDemoLocalizedText(poi, languageCode)
-                : overrideText;
-            var text = NormalizeText(sourceText);
-            var tts = await GenerateTtsAsync(
-                new TtsRequestDto { Text = text, LanguageCode = languageCode },
-                cancellationToken);
-            var audio = existing ?? new PoiAudio
-            {
-                Id = Guid.NewGuid(),
-                PoiId = poi.Id,
-                LanguageCode = languageCode,
-                CreatedAt = DateTimeOffset.UtcNow
-            };
-
-            audio.ContentType = PoiContentType.AudioFile;
-            audio.AudioUrl = tts.AudioUrl;
-            audio.TtsContent = text;
-            audio.UpdatedAt = DateTimeOffset.UtcNow;
-
-            if (existing is null)
-            {
-                dbContext.PoiAudios.Add(audio);
-            }
-
-            generated++;
-            assets.Add(MapAudio(audio, "generated"));
-            taskStore.Upsert(taskId, languageCode, scope, "running", pois.Count, generated, skipped);
-        }
-
-        await dbContext.SaveChangesAsync(cancellationToken);
         taskStore.Upsert(taskId, languageCode, scope, "completed", pois.Count, generated, skipped);
 
         return new LocalizationJobResponseDto
@@ -299,6 +234,54 @@ public class AudioLocalizationService(
             GeneratedCount = generated,
             SkippedCount = skipped,
             Assets = assets
+        };
+    }
+
+    // Returns recorded audio when there is any, otherwise a script for the device to read aloud.
+    // LanguageCode is the language of the returned text, which differs from the requested one
+    // when the POI has no content in that language.
+    private static AudioAssetDto ResolveContent(Poi poi, string languageCode, string? overrideText)
+    {
+        if (!string.IsNullOrWhiteSpace(overrideText))
+        {
+            return BuildScriptAsset(poi, languageCode, NormalizeText(overrideText));
+        }
+
+        var available = poi.Audios
+            .Where(a => !a.IsDeleted && (HasRecordedAudio(a) || !string.IsNullOrWhiteSpace(a.TtsContent)))
+            .OrderByDescending(HasRecordedAudio)
+            .ThenByDescending(a => a.UpdatedAt)
+            .ToList();
+
+        var match = available.FirstOrDefault(a => NormalizeLanguage(a.LanguageCode) == languageCode);
+        if (match is not null)
+        {
+            return MapAudio(match);
+        }
+
+        if (languageCode != SourceLanguage)
+        {
+            var fallback = available.FirstOrDefault(a => NormalizeLanguage(a.LanguageCode) == "en")
+                ?? available.FirstOrDefault(a => NormalizeLanguage(a.LanguageCode) == SourceLanguage);
+            if (fallback is not null)
+            {
+                return MapAudio(fallback, "fallback");
+            }
+        }
+
+        return BuildScriptAsset(poi, SourceLanguage, NormalizeText($"{poi.Name}. {poi.Description}"));
+    }
+
+    private static AudioAssetDto BuildScriptAsset(Poi poi, string languageCode, string text)
+    {
+        return new AudioAssetDto
+        {
+            PoiId = poi.Id,
+            LanguageCode = languageCode,
+            Provider = DeviceProvider,
+            Status = "generated",
+            Text = text,
+            UpdatedAt = poi.UpdatedAt
         };
     }
 
@@ -370,32 +353,24 @@ public class AudioLocalizationService(
             PoiId = audio.PoiId,
             AudioId = audio.Id,
             LanguageCode = audio.LanguageCode,
-            AudioUrl = audio.AudioUrl ?? string.Empty,
-            Provider = IsLocalDemoAudio(audio.AudioUrl) ? Provider : "external-or-uploaded",
+            AudioUrl = HasRecordedAudio(audio) ? audio.AudioUrl! : string.Empty,
+            Provider = HasRecordedAudio(audio) ? "external-or-uploaded" : DeviceProvider,
             Status = status,
             Text = audio.TtsContent,
             UpdatedAt = audio.UpdatedAt
         };
     }
 
-    private static bool IsLocalDemoAudio(string? audioUrl)
+    // Older versions stored generated placeholder tones under this path; they are not narration.
+    private static bool HasRecordedAudio(PoiAudio audio)
     {
-        return audioUrl?.StartsWith($"/{AudioDirectorySegment}/", StringComparison.OrdinalIgnoreCase) == true;
-    }
-
-    private static string BuildDemoLocalizedText(Poi poi, string languageCode)
-    {
-        if (languageCode == "vi")
-        {
-            return $"{poi.Name}. {poi.Description}";
-        }
-
-        return $"Demo {languageCode} localization for {poi.Name}. Source description: {poi.Description}";
+        return !string.IsNullOrWhiteSpace(audio.AudioUrl)
+            && !audio.AudioUrl.StartsWith($"/{AudioDirectorySegment}/", StringComparison.OrdinalIgnoreCase);
     }
 
     private static string NormalizeLanguage(string languageCode)
     {
-        return string.IsNullOrWhiteSpace(languageCode) ? "vi" : languageCode.Trim().ToLowerInvariant();
+        return LanguageCodes.Normalize(languageCode, SourceLanguage);
     }
 
     private static string NormalizeText(string text)

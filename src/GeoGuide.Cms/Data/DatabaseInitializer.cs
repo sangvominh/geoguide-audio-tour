@@ -41,6 +41,11 @@ public static class DatabaseInitializer
         var admin = await userManager.FindByEmailAsync(options.Admin.Email);
         if (admin is null)
         {
+            if (string.IsNullOrWhiteSpace(options.Admin.Password))
+            {
+                throw new InvalidOperationException("Set CmsBootstrap__Admin__Password to create the first admin account.");
+            }
+
             admin = new ApplicationUser
             {
                 UserName = options.Admin.Email,
@@ -67,6 +72,12 @@ public static class DatabaseInitializer
         var tenantUser = await userManager.FindByEmailAsync(tenantOptions.Email);
         if (tenantUser is null)
         {
+            // Demo tenant accounts are optional: they are only created when a password is configured.
+            if (string.IsNullOrWhiteSpace(tenantOptions.Password))
+            {
+                return;
+            }
+
             tenantUser = new ApplicationUser
             {
                 UserName = tenantOptions.Email,

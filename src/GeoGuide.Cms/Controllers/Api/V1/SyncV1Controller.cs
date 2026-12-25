@@ -96,8 +96,10 @@ public class SyncV1Controller(ApplicationDbContext dbContext) : ControllerBase
 
         if (lastSyncAt.HasValue)
         {
-            poiQuery = poiQuery.Where(p => p.UpdatedAt >= lastSyncAt.Value);
-            tourQuery = tourQuery.Where(t => t.UpdatedAt >= lastSyncAt.Value);
+            // PostgreSQL only accepts UTC offsets for timestamptz parameters.
+            var since = lastSyncAt.Value.ToUniversalTime();
+            poiQuery = poiQuery.Where(p => p.UpdatedAt >= since);
+            tourQuery = tourQuery.Where(t => t.UpdatedAt >= since);
         }
         else
         {

@@ -25,6 +25,20 @@ dotnet run --project src/GeoGuide.Cms
 
 App tu dong migrate schema va seed 4 POI demo khi khoi dong.
 
+## Deploy (Render + Supabase)
+
+`render.yaml` o thu muc goc mo ta web service chay bang Docker. Khi tao Blueprint tren Render, nhap:
+
+- `ConnectionStrings__DefaultConnection`: chuoi .NET cua Supabase, loai **Session pooler**, dang
+  `Host=...pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.<project-ref>;Password=...;SSL Mode=Require;Maximum Pool Size=10`
+- `CmsBootstrap__Admin__Password`: mat khau admin lan dau, it nhat 10 ky tu, co chu hoa, chu thuong va so
+
+Mat khau mac dinh chi nam trong `appsettings.Development.json`, khong dung cho ban deploy. Tai khoan tenant demo chi duoc tao khi
+co `CmsBootstrap__Tenant__Password` / `CmsBootstrap__VinhKhanhTenant__Password`.
+
+Sau khi deploy, dien dia chi server vao `ProductionBaseUrl` trong `src/GeoGuide.Mobile/Services/PoiApiOptions.cs`;
+GitHub Actions se build APK moi.
+
 ## Useful URLs
 
 - `/`

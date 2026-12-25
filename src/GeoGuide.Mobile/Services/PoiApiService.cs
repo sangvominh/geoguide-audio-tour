@@ -62,7 +62,7 @@ public class PoiApiService
 
     public async Task<IReadOnlyList<PointOfInterest>> GetNearbyPoisAsync(double latitude, double longitude, string languageCode, CancellationToken cancellationToken = default)
     {
-        var query = $"api/v1/poi/nearby?lat={latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)}&lon={longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)}&lang={Uri.EscapeDataString(languageCode)}";
+        var query = $"api/v1/poi/nearby?lat={latitude.ToString(System.Globalization.CultureInfo.InvariantCulture)}&lng={longitude.ToString(System.Globalization.CultureInfo.InvariantCulture)}&lang={Uri.EscapeDataString(languageCode)}";
         var content = await _httpClient.GetFromJsonAsync<List<SyncPoiDto>>(query, JsonOptions, cancellationToken)
             ?? new List<SyncPoiDto>();
 
@@ -76,11 +76,11 @@ public class PoiApiService
 
     public async Task PrepareLocalizationHotsetAsync(string languageCode, CancellationToken cancellationToken = default)
     {
-        using var response = await _httpClient.GetAsync($"api/v1/localizations/prepare-hotset?lang={Uri.EscapeDataString(languageCode)}", cancellationToken);
+        using var response = await _httpClient.PostAsJsonAsync("api/v1/localizations/prepare-hotset", new { languageCode }, JsonOptions, cancellationToken);
         response.EnsureSuccessStatusCode();
     }
 
-    public async Task<LocalizationResponse?> RequestLocalizationOnDemandAsync(string poiId, string languageCode, CancellationToken cancellationToken = default)
+    public async Task<LocalizationAsset?> RequestLocalizationOnDemandAsync(string poiId, string languageCode, CancellationToken cancellationToken = default)
     {
         var payload = new
         {
@@ -94,7 +94,8 @@ public class PoiApiService
             return null;
         }
 
-        return await response.Content.ReadFromJsonAsync<LocalizationResponse>(JsonOptions, cancellationToken);
+        var result = await response.Content.ReadFromJsonAsync<LocalizationResponse>(JsonOptions, cancellationToken);
+        return result?.Assets.FirstOrDefault();
     }
 
     public async Task PostPlaybackLogAsync(PlaybackLogEntry entry, CancellationToken cancellationToken = default)
@@ -111,7 +112,7 @@ public class PoiApiService
     private static PointOfInterest MapToPoi(SyncPoiDto source)
     {
         var preferredContent = source.Contents
-            .OrderBy(static content => string.Equals(content.LanguageCode, "vi-VN", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .OrderBy(static content => LanguageCodes.SameLanguage(content.LanguageCode, "vi-VN") ? 0 : 1)
             .ThenBy(static content => string.IsNullOrWhiteSpace(content.TtsContent) ? 1 : 0)
             .ThenBy(static content => string.IsNullOrWhiteSpace(content.AudioUrl) ? 1 : 0)
             .FirstOrDefault();
@@ -141,7 +142,7 @@ public class PoiApiService
     private static PointOfInterest MapToPoi(SyncPoiDto source, string requestedLanguage)
     {
         var preferredContent = source.Contents
-            .OrderBy(content => string.Equals(content.LanguageCode, requestedLanguage, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .OrderBy(content => LanguageCodes.SameLanguage(content.LanguageCode, requestedLanguage) ? 0 : 1)
             .ThenBy(content => string.IsNullOrWhiteSpace(content.TtsContent) ? 1 : 0)
             .ThenBy(content => string.IsNullOrWhiteSpace(content.AudioUrl) ? 1 : 0)
             .FirstOrDefault();

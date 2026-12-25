@@ -159,7 +159,7 @@ public class PoiRepository
     private static PointOfInterest MapSyncPoi(SyncPoiDto source)
     {
         var preferredContent = source.Contents
-            .OrderBy(static content => string.Equals(content.LanguageCode, "vi-VN", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+            .OrderBy(static content => LanguageCodes.SameLanguage(content.LanguageCode, "vi-VN") ? 0 : 1)
             .ThenBy(static content => string.IsNullOrWhiteSpace(content.TtsContent) ? 1 : 0)
             .ThenBy(static content => string.IsNullOrWhiteSpace(content.AudioUrl) ? 1 : 0)
             .FirstOrDefault();

@@ -24,8 +24,13 @@ namespace MauiApp1
             var apiBaseUrl = Environment.GetEnvironmentVariable("POI_API_BASE_URL");
             if (string.IsNullOrWhiteSpace(apiBaseUrl))
             {
+                apiBaseUrl = PoiApiOptions.ProductionBaseUrl;
+            }
+
+            if (string.IsNullOrWhiteSpace(apiBaseUrl))
+            {
                 apiBaseUrl = DeviceInfo.Platform == DevicePlatform.Android
-                    ? "http://192.168.28.27:5005/"
+                    ? "http://10.0.2.2:5005/"
                     : "http://localhost:5005/";
             }
 
