@@ -77,7 +77,10 @@ public sealed class PoiMap
     {
         var points = pois.Select(poi => ToMap(poi.Latitude, poi.Longitude)).ToList();
         var box = new MRect(points.Min(p => p.X), points.Min(p => p.Y), points.Max(p => p.X), points.Max(p => p.Y));
-        _control.Map.Navigator.ZoomToBox(box.Grow(Math.Max(box.Width, box.Height) * 0.3 + 100));
+        box = box.Grow(Math.Max(box.Width, box.Height) * 0.3 + 100);
+
+        // The panel of the tour covers the top third of the map.
+        _control.Map.Navigator.ZoomToBox(new MRect(box.MinX, box.MinY, box.MaxX, box.MaxY + box.Height * 0.5));
     }
 
     public void ShowVisitor(double latitude, double longitude)

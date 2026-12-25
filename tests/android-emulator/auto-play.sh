@@ -164,6 +164,7 @@ stand_at_stop() {
 
 stand_at 106.6000 10.9000 # away from every place
 wait_for "the list of tours opened" tap "Tour đi bộ"
+wait_for "the first tour is shown" shows "Bắt đầu"
 screenshot 7-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
