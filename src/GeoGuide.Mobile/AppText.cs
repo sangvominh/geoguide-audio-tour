@@ -31,11 +31,11 @@ public static class AppText
 
     public static string HowToDownloadVoice(string languageCode) => languageCode == Languages.English
         ? Pick(
-            "Khi có mạng, chọn English trong màn hình sắp mở, tải giọng về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
-            "While online, choose English on the next screen, download the voice, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.")
+            "Khi có mạng, chọn English trong màn hình sắp mở, chạm biểu tượng tải về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
+            "While online, choose English on the next screen, tap the download icon, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.")
         : Pick(
-            "Khi có mạng, chọn Tiếng Việt (Vietnamese) trong màn hình sắp mở, tải giọng về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
-            "While online, choose Vietnamese (Tiếng Việt) on the next screen, download the voice, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.");
+            "Khi có mạng, chọn Tiếng Việt (Vietnamese) trong màn hình sắp mở, chạm biểu tượng tải về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
+            "While online, choose Vietnamese (Tiếng Việt) on the next screen, tap the download icon, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.");
 
     public static string Download => Pick("Tải giọng", "Download");
 

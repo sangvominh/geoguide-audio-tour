@@ -31,7 +31,7 @@ fail() {
   echo "On screen:"
   screen_text | grep -oP 'text="\K[^"]+' || true
   echo "App and speech log:"
-  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | tail -40 || true
+  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
   adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
   exit 1
 }
@@ -57,9 +57,10 @@ stand_at() {
   GPS_PID=$!
 }
 
+# Taps the element with this text or description (a regular expression).
 tap() {
   local bounds
-  bounds=$(screen_text | grep -oP "text=\"$1\"[^>]*bounds=\"\K[^\"]+" | head -1)
+  bounds=$(screen_text | grep -oP "(text|content-desc)=\"$1\"[^>]*bounds=\"\K[^\"]+" | head -1)
   [ -n "$bounds" ] || return 1
   read -r x1 y1 x2 y2 <<< "$(tr -c '0-9\n' ' ' <<< "$bounds")"
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
@@ -119,9 +120,7 @@ wait_for "the phone's voice list opened" shows "Google TTS voice data"
 scroll_to "Vietnamese (Vietnam)" || fail "Vietnamese is in the voice list"
 screenshot 3-voice-list
 wait_for "Vietnamese was chosen in the list" tap "Vietnamese \(Vietnam\)"
-sleep 5
-echo PROBE; screen_text | sed 's/<node/\n<node/g' | grep -oP '(text|content-desc|resource-id|bounds)="[^"]+"' | tr '\n' ' ' | head -c 6000; echo
-echo SHOT; adb exec-out screencap -p | python3 -c "import sys,base64;print(base64.b64encode(sys.stdin.buffer.read()).decode())" | fold -w 4000 | sed 's/^/B64 /'
+wait_for "the voice is being downloaded" tap "Download voice pack"
 
 # With the voice, the place the visitor is standing at starts without leaving it first.
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
