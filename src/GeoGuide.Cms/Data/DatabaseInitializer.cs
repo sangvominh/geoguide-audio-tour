@@ -53,8 +53,6 @@ public static class DatabaseInitializer
             }
         }
 
-        await EnsureTenantUserAsync(userManager, options.Tenant, isDevelopment);
-        await EnsureTenantUserAsync(userManager, options.VinhKhanhTenant, isDevelopment);
         await EnsureAdminUserAsync(userManager, options, isDevelopment);
     }
 
@@ -96,46 +94,6 @@ public static class DatabaseInitializer
         if (!isDevelopment && user.Password.StartsWith("ChangeThis_", StringComparison.Ordinal))
         {
             throw new InvalidOperationException($"Choose another password for {user.Email}: this one is public.");
-        }
-    }
-
-    private static async Task EnsureTenantUserAsync(UserManager<ApplicationUser> userManager, BootstrapTenantOptions tenantOptions, bool isDevelopment)
-    {
-        var tenantUser = await userManager.FindByEmailAsync(tenantOptions.Email);
-        if (tenantUser is null)
-        {
-            // Demo tenant accounts are optional: they are only created when a password is configured.
-            if (string.IsNullOrWhiteSpace(tenantOptions.Password))
-            {
-                return;
-            }
-
-            RefusePublishedPassword(tenantOptions, isDevelopment);
-            tenantUser = new ApplicationUser
-            {
-                UserName = tenantOptions.Email,
-                Email = tenantOptions.Email,
-                DisplayName = tenantOptions.DisplayName,
-                EmailConfirmed = true,
-                TenantId = tenantOptions.TenantId
-            };
-
-            var result = await userManager.CreateAsync(tenantUser, tenantOptions.Password);
-            if (!result.Succeeded)
-            {
-                throw new InvalidOperationException($"Unable to seed tenant user: {string.Join(", ", result.Errors.Select(error => error.Description))}");
-            }
-        }
-        else if (tenantUser.TenantId != tenantOptions.TenantId)
-        {
-            tenantUser.TenantId = tenantOptions.TenantId;
-            tenantUser.DisplayName = tenantOptions.DisplayName;
-            await userManager.UpdateAsync(tenantUser);
-        }
-
-        if (!await userManager.IsInRoleAsync(tenantUser, CmsRoles.PoiTenant))
-        {
-            await userManager.AddToRoleAsync(tenantUser, CmsRoles.PoiTenant);
         }
     }
 }

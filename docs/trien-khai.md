@@ -19,11 +19,9 @@ Chọn **New > Blueprint** rồi chọn kho mã này. Render đọc `render.yaml
 | `ConnectionStrings__DefaultConnection` | Chuỗi kết nối ở bước 1 |
 | `CmsBootstrap__Admin__Password` | Mật khẩu quản trị, ít nhất 10 ký tự, có chữ hoa, chữ thường và số |
 
-Server tự tạo bảng và địa điểm mẫu trong lần chạy đầu. Đăng nhập bằng `admin@geoguide.local` và mật khẩu vừa đặt.
+Server tự tạo bảng và các địa điểm ban đầu trong lần chạy đầu. Đăng nhập bằng `admin@geoguide.local` và mật khẩu vừa đặt.
 
 Giá trị trên Render chỉ dùng để tạo tài khoản quản trị lần đầu. Sau đó, muốn đổi mật khẩu thì đăng nhập rồi bấm vào tên của bạn ở góc trên bên phải.
-
-Muốn có sẵn tài khoản chủ quán để demo thì đặt thêm `CmsBootstrap__Tenant__Password` hoặc `CmsBootstrap__VinhKhanhTenant__Password`. Đừng dùng mật khẩu mẫu trong mã nguồn: ai cũng xem được, nên server trên mạng sẽ không nhận.
 
 Gói miễn phí của Render tắt server khi không có ai dùng, nên lần mở đầu tiên có thể mất khoảng một phút. App vẫn dùng dữ liệu đã lưu trong lúc chờ.
 
@@ -36,7 +34,7 @@ APK kết nối tới `https://geoguide-cms.onrender.com`. Nếu đổi server, 
 
 App và server phải cùng phiên bản: khi đổi `ApiContracts.cs`, hãy triển khai lại server và cài lại app.
 
-## 4. Thử trước khi demo
+## 4. Thử trước khi dùng
 
 1. Trong trang quản trị, thêm một địa điểm ở ngay nơi bạn đứng, bật hiện trên app và viết lời thuyết minh.
 2. Đóng hẳn app rồi mở lại để tải địa điểm mới.
