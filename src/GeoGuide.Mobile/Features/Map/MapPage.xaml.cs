@@ -1,5 +1,6 @@
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Narration;
+using GeoGuide.Mobile.Features.Places;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Shared;
 
@@ -22,6 +23,8 @@ public partial class MapPage : ContentPage
 
     private IReadOnlyList<PoiListItem> _items = [];
     private Position? _position;
+    private bool _isDownloading;
+    private bool _downloadFailed;
     private bool _isStarted;
 
     public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player)
@@ -39,6 +42,7 @@ public partial class MapPage : ContentPage
 
         _map.PlaceTapped += async (_, poi) => await ShowPlaceAsync(poi);
         _tracker.Updated += (_, position) => OnPosition(position);
+        _tracker.StateChanged += (_, _) => ShowLocation();
         _player.Changed += (_, _) => ShowPlayer();
     }
 
@@ -53,6 +57,7 @@ public partial class MapPage : ContentPage
         _isStarted = true;
         Window.Resumed += async (_, _) => await StartTrackingAsync();
         Window.Stopped += (_, _) => _tracker.Stop();
+        Connectivity.ConnectivityChanged += (_, _) => Dispatcher.Dispatch(OnConnectivityChanged);
         KeepScreenOn();
 
         ShowPlaces(await _store.LoadSavedAsync());
@@ -74,14 +79,52 @@ public partial class MapPage : ContentPage
 
     private async Task DownloadAsync()
     {
+        if (_isDownloading)
+        {
+            return;
+        }
+
+        _isDownloading = true;
         var pois = await _store.DownloadAsync();
+        _isDownloading = false;
+        _downloadFailed = pois is null;
+        ShowConnection();
+
         if (pois is not null)
         {
             ShowPlaces(pois);
+            ShowLocation();
             await _logs.SendPendingAsync();
         }
+    }
 
-        ShowPlayer(pois is null ? AppText.Offline : null);
+    private void OnConnectivityChanged()
+    {
+        ShowConnection();
+        if (_downloadFailed && IsOnline)
+        {
+            _ = DownloadAsync();
+        }
+    }
+
+    private void ShowConnection()
+    {
+        if (!IsOnline)
+        {
+            OfflineNotice.Show(AppText.NoInternet);
+        }
+        else
+        {
+            OfflineNotice.Show(_downloadFailed ? AppText.ServerUnreachable : null, AppText.Retry);
+        }
+    }
+
+    private static bool IsOnline => Connectivity.NetworkAccess == NetworkAccess.Internet;
+
+    private async void OnRetryClicked(object? sender, EventArgs e)
+    {
+        OfflineNotice.Show(null);
+        await DownloadAsync();
     }
 
     private void ShowPlaces(IReadOnlyList<PoiDto> pois)
@@ -118,10 +161,11 @@ public partial class MapPage : ContentPage
 
     private async Task ShowPlaceAsync(PoiDto poi)
     {
-        var narration = Shared.Narration.For(poi, AppSettings.Language ?? Languages.Vietnamese);
-        if (await DisplayAlertAsync(poi.Name, narration.Text, AppText.Listen, AppText.Close))
+        // A double tap must not open the place twice.
+        if (Navigation.ModalStack.Count == 0)
         {
-            await PlayAsync(poi);
+            var distance = _items.FirstOrDefault(item => item.Poi.Id == poi.Id)?.DistanceMeters;
+            await Navigation.PushModalAsync(new PlacePage(poi, distance, _player, _tracker, PlayAsync));
         }
     }
 
@@ -137,6 +181,7 @@ public partial class MapPage : ContentPage
     {
         var isFirst = _position is null;
         _position = position;
+        RecenterButton.IsVisible = true;
         _map.ShowVisitor(position.Latitude, position.Longitude);
         if (isFirst)
         {
@@ -167,18 +212,36 @@ public partial class MapPage : ContentPage
 
         LocationLabel.Text = _tracker.State switch
         {
-            TrackingState.NeedsPermission => AppText.NeedPermission,
-            TrackingState.NeedsGps => AppText.TurnOnGps,
+            TrackingState.NeedsPermission or TrackingState.NeedsGps => AppText.UnknownLocation,
             _ when _position is null => AppText.FindingLocation,
             _ when _position.AccuracyMeters > AutoPlayRule.WorstUsableAccuracyMeters => AppText.WeakGps,
             _ when nearest?.DistanceMeters is { } meters => AppText.Nearest(nearest.Name, PoiListItem.FormatDistance(meters)),
             _ => string.Empty
         };
+
+        switch (_tracker.State)
+        {
+            case TrackingState.NeedsPermission:
+                LocationNotice.Show(AppText.NeedPermission, AppText.Allow);
+                break;
+            case TrackingState.NeedsGps:
+                LocationNotice.Show(AppText.GpsIsOff, AppText.TurnOn);
+                break;
+            default:
+                LocationNotice.Show(null);
+                break;
+        }
     }
 
-    private async void OnLocationTapped(object? sender, TappedEventArgs e)
+    private async void OnLocationClicked(object? sender, EventArgs e)
     {
-        if (_tracker.State == TrackingState.NeedsPermission && !await LocationTracker.RequestPermissionAsync())
+        if (_tracker.State == TrackingState.NeedsGps)
+        {
+            LocationTracker.OpenGpsSettings();
+            return;
+        }
+
+        if (!await LocationTracker.RequestPermissionAsync())
         {
             // Android no longer shows the question after two refusals; only its settings can change that.
             AppInfo.ShowSettingsUI();
@@ -199,8 +262,11 @@ public partial class MapPage : ContentPage
     private void OnAutoPlayToggled(object? sender, ToggledEventArgs e)
     {
         AppSettings.AutoPlay = e.Value;
+        ShowAutoPlay();
         KeepScreenOn();
     }
+
+    private void ShowAutoPlay() => AutoPlayHint.Text = AppSettings.AutoPlay ? AppText.AutoPlayOn : AppText.AutoPlayOff;
 
     /// <summary>Android only reports the position while the app is on screen, so the screen must not turn off.</summary>
     private static void KeepScreenOn() => DeviceDisplay.Current.KeepScreenOn = AppSettings.AutoPlay;
@@ -213,12 +279,12 @@ public partial class MapPage : ContentPage
         await _player.PlayAsync(poi, TriggerTypes.Manual);
     }
 
-    private void ShowPlayer(string? idleMessage = null)
+    private void ShowPlayer()
     {
         var current = _player.Current;
-        PlayerTitle.IsVisible = StopButton.IsVisible = current is not null;
+        PlayerBar.IsVisible = current is not null;
         PlayerTitle.Text = current?.Name;
-        PlayerStatus.Text = current is not null ? AppText.Playing : _player.Error ?? idleMessage ?? AppText.Ready;
+        PlayerNotice.Show(_player.Error);
 
         RefreshPlaces();
         _map.ShowPlaces(_items.Select(item => item.Poi), current?.Id);
@@ -238,6 +304,14 @@ public partial class MapPage : ContentPage
     }
 
     private void OnStopClicked(object? sender, EventArgs e) => _player.Stop();
+
+    private async void OnPlayerTapped(object? sender, TappedEventArgs e)
+    {
+        if (_player.Current is { } poi)
+        {
+            await ShowPlaceAsync(poi);
+        }
+    }
 
     private async void OnPlaceTapped(object? sender, TappedEventArgs e)
     {
@@ -264,9 +338,15 @@ public partial class MapPage : ContentPage
     {
         LanguageButton.Text = AppSettings.Language == Languages.English ? "EN" : "VI";
         AutoPlayLabel.Text = AppText.AutoPlay;
+        PlayerStatus.Text = AppText.Playing;
+        StopButton.Text = AppText.Stop;
         SearchEntry.Placeholder = AppText.Search;
         EmptyLabel.Text = AppText.NoPlaces;
+        SemanticProperties.SetDescription(LanguageButton, AppText.ChooseLanguage);
+        SemanticProperties.SetDescription(RecenterButton, AppText.MyLocation);
+        ShowAutoPlay();
         ShowLocation();
-        ShowPlayer(_isStarted ? null : AppText.Loading);
+        ShowConnection();
+        ShowPlayer();
     }
 }

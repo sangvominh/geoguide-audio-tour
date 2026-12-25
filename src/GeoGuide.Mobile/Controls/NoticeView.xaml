@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GeoGuide.Mobile.Controls.NoticeView"
+             IsVisible="False">
+
+    <Grid BackgroundColor="{StaticResource Warning}" Padding="16,8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+        <Label x:Name="IconLabel" Style="{StaticResource IconText}" TextColor="{StaticResource OnWarning}" />
+        <Label x:Name="MessageLabel" Grid.Column="1" FontSize="15" TextColor="{StaticResource OnWarning}" VerticalOptions="Center" />
+        <Button x:Name="ActionButton" Grid.Column="2" Clicked="OnActionClicked" VerticalOptions="Center"
+                BackgroundColor="{StaticResource OnWarning}" TextColor="{StaticResource Surface}" FontSize="15" />
+    </Grid>
+
+</ContentView>

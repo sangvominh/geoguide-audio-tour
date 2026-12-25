@@ -5,6 +5,7 @@ using GeoGuide.Mobile.Features.Narration;
 using GeoGuide.Mobile.Features.Startup;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Shared;
+using Microsoft.Maui.Handlers;
 using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace GeoGuide.Mobile;
@@ -23,6 +24,10 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialIcons");
             });
+
+        // Entries sit in a rounded InputBox, so Android's own underline would be a second frame.
+        EntryHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>
+            handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent));
 
         builder.Services.AddSingleton(new HttpClient
         {

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Globalization;
+using GeoGuide.Mobile.Controls;
 using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Map;
@@ -21,6 +22,7 @@ public sealed class PoiListItem(PoiDto poi) : INotifyPropertyChanged
         {
             _distanceMeters = value;
             Notify(nameof(Details));
+            Notify(nameof(IsHere));
         }
     }
 
@@ -30,18 +32,25 @@ public sealed class PoiListItem(PoiDto poi) : INotifyPropertyChanged
         set
         {
             _isPlaying = value;
+            Notify(nameof(IsPlaying));
             Notify(nameof(Icon));
+            Notify(nameof(ListenDescription));
         }
     }
 
     public string Name => Poi.Name;
 
+    /// <summary>The visitor is close enough for the place to play by itself.</summary>
+    public bool IsHere => DistanceMeters <= Poi.TriggerRadiusMeters;
+
     public string Details => DistanceMeters is { } meters
-        ? $"{Poi.CategoryLabel} • {FormatDistance(meters)}"
+        ? $"{(IsHere ? AppText.YouAreHere : FormatDistance(meters))} • {Poi.CategoryLabel}"
         : Poi.CategoryLabel;
 
-    /// <summary>Material icon: stop or play.</summary>
-    public string Icon => IsPlaying ? "\ue047" : "\ue037";
+    public string Icon => IsPlaying ? Icons.Stop : Icons.Play;
+
+    /// <summary>What a screen reader says for the icon.</summary>
+    public string ListenDescription => $"{(IsPlaying ? AppText.Stop : AppText.Listen)}: {Name}";
 
     public static string FormatDistance(double meters) => meters < 1000
         ? $"{Math.Round(meters)} m"

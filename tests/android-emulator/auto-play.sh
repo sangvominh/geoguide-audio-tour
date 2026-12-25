@@ -110,4 +110,39 @@ adb shell am force-stop $APP
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
 screenshot 4-online-again
+
+# The rest of the interface, in Vietnamese.
+open_app() { adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null; }
+hides() { ! shows "$1"; }
+
+wait_for "the language menu opened" tap "EN"
+wait_for "Vietnamese was chosen" tap "Tiếng Việt"
+wait_for "the interface is in Vietnamese" shows "Tự đọc khi đến gần"
+screenshot 5-vietnamese
+wait_for "a place was chosen in the list" tap "$SECOND"
+wait_for "its page opened" shows "Quay lại"
+screenshot 6-place
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back" shows "Tự đọc khi đến gần"
+
+NO_INTERNET="Không có mạng."
+adb shell cmd connectivity airplane-mode enable
+wait_for "the app says that there is no internet" shows "$NO_INTERNET"
+screenshot 7-no-internet
+adb shell cmd connectivity airplane-mode disable
+wait_for "the message went away with internet" hides "$NO_INTERNET"
+
+GPS_OFF="Vị trí trên điện thoại đang tắt."
+adb shell settings put secure location_mode 0
+wait_for "the app says that location is off" shows "$GPS_OFF"
+screenshot 8-location-off
+adb shell settings put secure location_mode 3
+wait_for "the message went away with location" hides "$GPS_OFF"
+
+# Taking the permission away closes the app.
+adb shell pm revoke $APP android.permission.ACCESS_FINE_LOCATION
+adb shell pm revoke $APP android.permission.ACCESS_COARSE_LOCATION
+open_app
+wait_for "the app asks for location access" shows "App chưa được phép dùng vị trí"
+screenshot 9-no-permission
 echo "All checks passed."
