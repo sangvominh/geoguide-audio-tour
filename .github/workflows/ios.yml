@@ -16,8 +16,8 @@ env:
   MobilePlatform: ios
 
 jobs:
-  # The file is not signed: Apple's signature belongs to whoever installs it. See docs/cai-iphone.md.
-  build:
+  # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
+  simulator:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -27,7 +27,6 @@ jobs:
           dotnet-version: 10.0.x
       - name: Install MAUI iOS workload
         run: |
-          ls -d /Applications/Xcode*
           xcodebuild -version
           dotnet workload install maui-ios
           dotnet workload list
@@ -45,8 +44,22 @@ jobs:
           name: iphone-simulator-screenshots
           path: result/
           if-no-files-found: ignore
+
+  # The file is not signed: Apple's signature belongs to whoever installs it. See docs/cai-iphone.md.
+  phone:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install MAUI iOS workload
+        run: |
+          xcodebuild -version
+          dotnet workload install maui-ios
+          dotnet workload list
       - name: Build for real iPhones
-        if: always()
         env:
           # Set the SERVER_URL repository variable to build for another server.
           ServerUrl: ${{ vars.SERVER_URL || 'https://geoguide-cms.onrender.com' }}
@@ -57,7 +70,6 @@ jobs:
           zip -qry GeoGuide.ipa Payload
           ls -lh GeoGuide.ipa
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: geoguide-iphone-ipa
           path: GeoGuide.ipa
