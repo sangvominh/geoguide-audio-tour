@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+.git/
+.github/
+docs/
+src/GeoGuide.Mobile/
+**/appsettings.Development.json

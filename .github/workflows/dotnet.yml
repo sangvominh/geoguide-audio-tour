@@ -3,10 +3,16 @@ name: Build Backend CMS
 on:
   push:
     paths:
-      - 'CmsBackend/**' # Chỉ chạy khi có thay đổi trong folder này
+      - 'src/GeoGuide.Cms/**' # Chỉ chạy khi có thay đổi trong folder này
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/dotnet.yml'
   pull_request:
     paths:
-      - 'CmsBackend/**'
+      - 'src/GeoGuide.Cms/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/dotnet.yml'
 
 jobs:
   build:
@@ -16,8 +22,10 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
       - name: Restore dependencies
-        run: dotnet restore CmsBackend/GeoGuide.Cms/GeoGuide.Cms.csproj
+        run: dotnet restore src/GeoGuide.Cms/GeoGuide.Cms.csproj
       - name: Build
-        run: dotnet build CmsBackend/GeoGuide.Cms/GeoGuide.Cms.csproj --no-restore
+        run: dotnet build src/GeoGuide.Cms/GeoGuide.Cms.csproj --no-restore
+      - name: Build Docker image
+        run: docker build -t geoguide-cms .

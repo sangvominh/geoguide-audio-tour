@@ -8,8 +8,6 @@ public class PrepareLocalizationHotsetRequestDto
 
     [Range(1, 200)]
     public int Limit { get; init; } = 25;
-
-    public bool ForceRegenerate { get; init; }
 }
 
 public class LocalizationOnDemandRequestDto
@@ -20,15 +18,11 @@ public class LocalizationOnDemandRequestDto
     public string LanguageCode { get; init; } = "vi";
 
     public string? Text { get; init; }
-
-    public bool ForceRegenerate { get; init; } = true;
 }
 
 public class LocalizationWarmupRequestDto
 {
     public string LanguageCode { get; init; } = "vi";
-
-    public bool ForceRegenerate { get; init; }
 }
 
 public class TtsRequestDto
@@ -100,9 +94,9 @@ public class LocalizationJobResponseDto
 
     public IReadOnlyList<AudioAssetDto> Assets { get; init; } = [];
 
-    public string Provider { get; init; } = "local-demo-placeholder";
+    public string Provider { get; init; } = "device-tts";
 
-    public string Note { get; init; } = "Fallback generated deterministic WAV demo placeholders because Edge-TTS is not configured.";
+    public string Note { get; init; } = "Assets without audioUrl carry the text for the device to read aloud.";
 }
 
 public class LocalizationTaskStatusDto

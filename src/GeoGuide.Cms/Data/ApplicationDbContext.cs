@@ -1,10 +1,11 @@
 using GeoGuide.Cms.Models;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeoGuide.Cms.Data;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options), IDataProtectionKeyContext
 {
     public DbSet<Poi> Pois => Set<Poi>();
     public DbSet<PoiAudio> PoiAudios => Set<PoiAudio>();
@@ -12,6 +13,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<PoiTenant> PoiTenants => Set<PoiTenant>();
     public DbSet<Tour> Tours => Set<Tour>();
     public DbSet<TourPoiMapping> TourPoiMappings => Set<TourPoiMapping>();
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -1,5 +1,6 @@
 using GeoGuide.Cms.Models;
 using GeoGuide.Cms.Models.Api;
+using GeoGuide.Cms.Services;
 
 namespace GeoGuide.Cms.Controllers.Api.V1;
 
@@ -91,8 +92,7 @@ internal static class PoiApiMapper
 
     private static string NormalizeLanguage(string? languageCode)
     {
-        var normalized = languageCode?.Trim().ToLowerInvariant();
-        return string.IsNullOrWhiteSpace(normalized) ? "en" : normalized;
+        return LanguageCodes.Normalize(languageCode, "en");
     }
 
     private static int GetFallbackRank(string languageCode, IReadOnlyList<string> fallbackChain)

@@ -173,10 +173,9 @@ public class NarrationService
 
     private async Task ExecutePlaybackAsync(NarrationQueueItem item, CancellationToken cancellationToken)
     {
-        var audioUri = await _mediaPrefetchService.ResolvePlaybackUriAsync(item.Poi.AudioUrl, cancellationToken);
-        if (audioUri != null && item.PlayAudioAsync != null)
+        var attemptedAudioUrl = item.Poi.AudioUrl;
+        if (await TryPlayAudioAsync(item, cancellationToken))
         {
-            await item.PlayAudioAsync(audioUri, cancellationToken);
             return;
         }
 
@@ -190,8 +189,8 @@ public class NarrationService
             var localization = await _poiApiService.RequestLocalizationOnDemandAsync(item.Poi.Id, targetLanguage, cancellationToken);
             if (localization != null)
             {
-                item.Poi.AudioUrl = localization.AudioUrl ?? item.Poi.AudioUrl;
-                item.Poi.TtsScript = localization.TtsContent ?? item.Poi.TtsScript;
+                item.Poi.AudioUrl = localization.AudioUrl ?? string.Empty;
+                item.Poi.TtsScript = localization.Text ?? string.Empty;
                 if (!string.IsNullOrWhiteSpace(localization.LanguageCode))
                 {
                     item.Poi.LanguageCode = localization.LanguageCode;
@@ -199,16 +198,15 @@ public class NarrationService
             }
         }
 
-        audioUri = await _mediaPrefetchService.ResolvePlaybackUriAsync(item.Poi.AudioUrl, cancellationToken);
-        if (audioUri != null && item.PlayAudioAsync != null)
+        if (item.Poi.AudioUrl != attemptedAudioUrl && await TryPlayAudioAsync(item, cancellationToken))
         {
-            await item.PlayAudioAsync(audioUri, cancellationToken);
             return;
         }
 
         var narrationText = BuildNarrationText(item.Poi);
-        var locale = await ResolveLocaleAsync(targetLanguage);
-        var softWarning = BuildSoftVoiceWarning(targetLanguage, locale);
+        // Read with a voice for the text's own language, which may be a fallback for the requested one.
+        var locale = await ResolveLocaleAsync(item.Poi.LanguageCode);
+        var softWarning = BuildSoftVoiceWarning(item.Poi.LanguageCode, locale);
         if (!string.IsNullOrWhiteSpace(softWarning))
         {
             PublishPlaybackState(item.Poi, NarrationPlaybackState.Queued, softWarning);
@@ -217,9 +215,30 @@ public class NarrationService
         await SpeakWithFallbackAsync(narrationText, locale, ttsSettings, cancellationToken);
     }
 
+    private async Task<bool> TryPlayAudioAsync(NarrationQueueItem item, CancellationToken cancellationToken)
+    {
+        var audioUri = await _mediaPrefetchService.ResolvePlaybackUriAsync(item.Poi.AudioUrl, cancellationToken);
+        if (audioUri == null || item.PlayAudioAsync == null)
+        {
+            return false;
+        }
+
+        try
+        {
+            await item.PlayAudioAsync(audioUri, cancellationToken);
+            return true;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // The file is missing or unreachable; let the device read the text instead.
+            System.Diagnostics.Debug.WriteLine($"Audio playback failed: {ex.Message}");
+            return false;
+        }
+    }
+
     private static bool NeedsMissingTargetLanguageContent(PointOfInterest poi, string targetLanguage)
     {
-        var languageMismatch = !string.Equals(poi.LanguageCode, targetLanguage, StringComparison.OrdinalIgnoreCase);
+        var languageMismatch = !LanguageCodes.SameLanguage(poi.LanguageCode, targetLanguage);
         var missingAudioOrTts = string.IsNullOrWhiteSpace(poi.AudioUrl) && string.IsNullOrWhiteSpace(poi.TtsScript);
         return languageMismatch || missingAudioOrTts;
     }

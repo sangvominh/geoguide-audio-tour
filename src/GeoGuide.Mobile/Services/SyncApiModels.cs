@@ -38,7 +38,12 @@ public sealed class SyncPoiContentDto
 
 public sealed class LocalizationResponse
 {
+    public IReadOnlyList<LocalizationAsset> Assets { get; init; } = [];
+}
+
+public sealed class LocalizationAsset
+{
     public string LanguageCode { get; init; } = string.Empty;
     public string? AudioUrl { get; init; }
-    public string? TtsContent { get; init; }
+    public string? Text { get; init; }
 }

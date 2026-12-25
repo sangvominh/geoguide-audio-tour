@@ -11,7 +11,6 @@ public class CmsBootstrapOptions
     public BootstrapTenantOptions VinhKhanhTenant { get; set; } = new()
     {
         Email = "tenant-vinhkhanh@geoguide.local",
-        Password = "ChangeThis_VinhKhanh123!",
         DisplayName = "Vinh Khanh Tenant Manager",
         TenantId = Models.PoiTenant.VinhKhanhTenantId,
         TenantName = "Vinh Khanh Food Street",
@@ -23,7 +22,7 @@ public class BootstrapUserOptions
 {
     public string Email { get; set; } = "admin@geoguide.local";
 
-    public string Password { get; set; } = "ChangeThis_Admin123!";
+    public string Password { get; set; } = string.Empty;
 
     public string DisplayName { get; set; } = "System Admin";
 }
