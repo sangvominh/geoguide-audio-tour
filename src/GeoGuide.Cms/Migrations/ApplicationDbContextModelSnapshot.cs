@@ -241,14 +241,12 @@ namespace GeoGuide.Cms.Migrations
                             CooldownMinutes = 15,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Description = "Khu chợ nổi tiếng ở trung tâm Thành phố Hồ Chí Minh.",
-                            ImageUrl = "https://images.unsplash.com/photo-1555921015-5532091f6026",
                             IsActive = true,
                             IsDeleted = false,
                             Latitude = 10.772,
                             Longitude = 106.6983,
                             Name = "Chợ Bến Thành",
                             Priority = 1,
-                            TenantId = new Guid("6eb3f509-c1a5-4d8d-9bb4-e307db6d0a75"),
                             TriggerRadiusMeters = 80,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -261,14 +259,12 @@ namespace GeoGuide.Cms.Migrations
                             CooldownMinutes = 15,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Description = "Nhà thờ Đức Bà Sài Gòn với kiến trúc Pháp tiêu biểu.",
-                            ImageUrl = "https://images.unsplash.com/photo-1583417267826-aebc4d1542e1",
                             IsActive = true,
                             IsDeleted = false,
                             Latitude = 10.7798,
                             Longitude = 106.699,
                             Name = "Nhà thờ Đức Bà",
                             Priority = 2,
-                            TenantId = new Guid("6eb3f509-c1a5-4d8d-9bb4-e307db6d0a75"),
                             TriggerRadiusMeters = 90,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -281,14 +277,12 @@ namespace GeoGuide.Cms.Migrations
                             CooldownMinutes = 15,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Description = "Công viên xanh phù hợp cho đi bộ và thư giãn.",
-                            ImageUrl = "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
                             IsActive = true,
                             IsDeleted = false,
                             Latitude = 10.774521999999999,
                             Longitude = 106.69280500000001,
                             Name = "Công viên Tao Đàn",
                             Priority = 3,
-                            TenantId = new Guid("6eb3f509-c1a5-4d8d-9bb4-e307db6d0a75"),
                             TriggerRadiusMeters = 150,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -301,14 +295,12 @@ namespace GeoGuide.Cms.Migrations
                             CooldownMinutes = 15,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Description = "Bảo tàng giới thiệu lịch sử và văn hóa thành phố.",
-                            ImageUrl = "https://images.unsplash.com/photo-1518998053901-5348d3961a04",
                             IsActive = true,
                             IsDeleted = false,
                             Latitude = 10.775911000000001,
                             Longitude = 106.69962099999999,
                             Name = "Bảo tàng Thành phố Hồ Chí Minh",
                             Priority = 4,
-                            TenantId = new Guid("6eb3f509-c1a5-4d8d-9bb4-e307db6d0a75"),
                             TriggerRadiusMeters = 75,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -327,7 +319,6 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.701314,
                             Name = "Phố ẩm thực Vĩnh Khánh",
                             Priority = 1,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 40,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -346,7 +337,6 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.702156,
                             Name = "Ốc Phát",
                             Priority = 2,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 25,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -365,7 +355,6 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.702364,
                             Name = "Ốc Thảo",
                             Priority = 3,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 25,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -384,7 +373,6 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.70269500000001,
                             Name = "Ốc Vũ",
                             Priority = 4,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 30,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -403,7 +391,6 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.703174,
                             Name = "Ốc Oanh",
                             Priority = 5,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 35,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -422,7 +409,6 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.705416,
                             Name = "Lãng Quán",
                             Priority = 6,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 30,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -441,7 +427,6 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.706806,
                             Name = "Bún thịt nướng Cô Nga",
                             Priority = 7,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 30,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
@@ -772,24 +757,6 @@ namespace GeoGuide.Cms.Migrations
                         .IsUnique();
 
                     b.ToTable("poi_tenants", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("6eb3f509-c1a5-4d8d-9bb4-e307db6d0a75"),
-                            IsActive = true,
-                            Name = "Demo POI Tenant",
-                            Slug = "demo-poi-tenant",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            IsActive = true,
-                            Name = "Vinh Khanh Food Street",
-                            Slug = "vinh-khanh-food-street",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        });
                 });
 
             modelBuilder.Entity("GeoGuide.Cms.Models.Tour", b =>
@@ -844,7 +811,7 @@ namespace GeoGuide.Cms.Migrations
                             IsActive = true,
                             IsDeleted = false,
                             Name = "Điểm đến trung tâm Sài Gòn",
-                            ThumbnailUrl = "https://example.com/images/tour-sai-gon-central.jpg",
+                            ThumbnailUrl = "",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -855,7 +822,7 @@ namespace GeoGuide.Cms.Migrations
                             IsActive = true,
                             IsDeleted = false,
                             Name = "Phố ẩm thực Vĩnh Khánh",
-                            ThumbnailUrl = "https://example.com/images/tour-vinh-khanh-food-walk.jpg",
+                            ThumbnailUrl = "",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
                 });

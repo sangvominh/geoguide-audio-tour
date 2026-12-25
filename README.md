@@ -32,7 +32,7 @@ Muốn sửa phần nào thì mở:
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
 | Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
-| Địa điểm mẫu | `src/GeoGuide.Cms/Data/Seed` |
+| Địa điểm ban đầu | `src/GeoGuide.Cms/Data/Seed` |
 
 ## Tính năng tự đọc hoạt động thế nào
 

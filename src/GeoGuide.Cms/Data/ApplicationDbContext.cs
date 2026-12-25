@@ -182,7 +182,6 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
-        modelBuilder.Entity<PoiTenant>().HasData(PoiSeedData.Tenants);
         modelBuilder.Entity<Poi>().HasData(PoiSeedData.All);
         modelBuilder.Entity<PoiAudio>().HasData(PoiContentSeedData.All);
         modelBuilder.Entity<Tour>().HasData(TourSeedData.Tours);
