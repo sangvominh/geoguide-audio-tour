@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:mapsui="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
+             xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
              xmlns:map="clr-namespace:GeoGuide.Mobile.Features.Map"
              x:Class="GeoGuide.Mobile.Features.Map.MapPage"
              BackgroundColor="White">
@@ -29,6 +30,7 @@
                 WidthRequest="52" HeightRequest="52" CornerRadius="26" Padding="0" Margin="16"
                 BackgroundColor="White" TextColor="#0058BC" BorderColor="#D5DCE6" BorderWidth="1"
                 HorizontalOptions="End" VerticalOptions="End" />
+        <tours:TourBar x:Name="TourBar" Grid.Row="1" Margin="12" VerticalOptions="Start" />
 
         <!-- Now playing -->
         <Grid Grid.Row="2" BackgroundColor="#121826" Padding="16,10" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="12">

@@ -1,6 +1,7 @@
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Narration;
 using GeoGuide.Mobile.Features.Sync;
+using GeoGuide.Mobile.Features.Tours;
 using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Map;
@@ -18,13 +19,16 @@ public partial class MapPage : ContentPage
     private readonly LocationTracker _tracker;
     private readonly AutoPlayRule _autoPlay;
     private readonly NarrationPlayer _player;
+    private readonly TourGuide _tours;
     private readonly PoiMap _map;
 
+    private IReadOnlyList<PoiDto> _pois = [];
     private IReadOnlyList<PoiListItem> _items = [];
     private Position? _position;
+    private Guid? _shownTourId;
     private bool _isStarted;
 
-    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player)
+    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, TourGuide tours)
     {
         InitializeComponent();
         _store = store;
@@ -32,6 +36,7 @@ public partial class MapPage : ContentPage
         _tracker = tracker;
         _autoPlay = autoPlay;
         _player = player;
+        _tours = tours;
         _map = new PoiMap(MapView);
 
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
@@ -40,6 +45,8 @@ public partial class MapPage : ContentPage
         _map.PlaceTapped += async (_, poi) => await ShowPlaceAsync(poi);
         _tracker.Updated += (_, position) => OnPosition(position);
         _player.Changed += (_, _) => ShowPlayer();
+        _player.Changed += (_, _) => MarkStopVisited();
+        _tours.Changed += (_, _) => OnTourChanged();
     }
 
     protected override async void OnAppearing()
@@ -55,6 +62,7 @@ public partial class MapPage : ContentPage
         Window.Stopped += (_, _) => _tracker.Stop();
         KeepScreenOn();
 
+        await _tours.LoadSavedAsync();
         ShowPlaces(await _store.LoadSavedAsync());
         if (_items.Count > 0)
         {
@@ -77,6 +85,7 @@ public partial class MapPage : ContentPage
         var pois = await _store.DownloadAsync();
         if (pois is not null)
         {
+            await _tours.DownloadAsync();
             ShowPlaces(pois);
             await _logs.SendPendingAsync();
         }
@@ -86,9 +95,19 @@ public partial class MapPage : ContentPage
 
     private void ShowPlaces(IReadOnlyList<PoiDto> pois)
     {
-        _items = pois.Select(poi => new PoiListItem(poi)).ToList();
+        _pois = pois;
+        _tours.UsePlaces(pois);
+
+        // On a tour, only its stops are shown and read aloud.
+        var walk = _tours.Walk;
+        _shownTourId = walk?.Tour.Id;
+        _items = walk is null
+            ? pois.Select(poi => new PoiListItem(poi)).ToList()
+            : walk.Stops.Select((stop, i) => new PoiListItem(stop, i + 1)).ToList();
+
         RefreshPlaces();
-        _map.ShowPlaces(pois, _player.Current?.Id);
+        _map.ShowPlaces(_items.Select(item => item.Poi), _player.Current?.Id);
+        _map.ShowRoute(walk?.Stops ?? []);
     }
 
     private void RefreshPlaces()
@@ -99,13 +118,15 @@ public partial class MapPage : ContentPage
                 ? null
                 : GeoDistance.Meters(_position.Latitude, _position.Longitude, item.Poi.Latitude, item.Poi.Longitude);
             item.IsPlaying = item.Poi.Id == _player.Current?.Id;
+            item.IsVisited = item.StopNumber is not null && _tours.Walk?.Done.Contains(item.Poi.Id) == true;
         }
 
         var search = SearchEntry.Text?.Trim() ?? string.Empty;
         var visible = _items
             .Where(item => item.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)
                 || item.Poi.CategoryLabel.Contains(search, StringComparison.CurrentCultureIgnoreCase))
-            .OrderBy(item => item.DistanceMeters ?? 0)
+            .OrderBy(item => item.StopNumber ?? 0)
+            .ThenBy(item => item.DistanceMeters ?? 0)
             .ThenBy(item => item.Poi.Priority)
             .ToList();
 
@@ -114,6 +135,8 @@ public partial class MapPage : ContentPage
         {
             PlaceList.ItemsSource = visible;
         }
+
+        TourBar.Show(_tours, _position);
     }
 
     private async Task ShowPlaceAsync(PoiDto poi)
@@ -122,6 +145,34 @@ public partial class MapPage : ContentPage
         if (await DisplayAlertAsync(poi.Name, narration.Text, AppText.Listen, AppText.Close))
         {
             await PlayAsync(poi);
+        }
+    }
+
+    // ----- Tour -----
+
+    private void OnTourChanged()
+    {
+        if (_tours.Walk?.Tour.Id == _shownTourId)
+        {
+            RefreshPlaces();
+            return;
+        }
+
+        // A stop that was being read starts again as part of the tour.
+        _player.Stop();
+        AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
+        ShowPlaces(_pois);
+        if (_tours.Walk is not null)
+        {
+            _map.ZoomTo(_tours.Walk.Stops);
+        }
+    }
+
+    private void MarkStopVisited()
+    {
+        if (_player.Current is { } poi)
+        {
+            _tours.MarkDone(poi.Id);
         }
     }
 

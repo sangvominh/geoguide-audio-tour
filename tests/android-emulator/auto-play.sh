@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself.
+# Then follows a tour from the first stop to the last.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -110,4 +111,37 @@ adb shell am force-stop $APP
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
 screenshot 4-online-again
+
+# A tour leads from stop to stop, and goes on where it was after the app was closed.
+curl -sf "$SERVER/api/v1/tours" > result/tours.json
+COUNT=$(jq '.[0].poiIds | length' result/tours.json)
+stand_at_stop() {
+  local id
+  id=$(jq -r ".[0].poiIds[$1 - 1]" result/tours.json)
+  stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
+}
+
+stand_at 106.6000 10.9000 # away from every place
+wait_for "the list of tours opened" tap "Walking tours"
+screenshot 5-tours
+wait_for "the first tour was started" tap "Start"
+wait_for "the tour asks for stop 1" shows "Next stop 1/$COUNT"
+screenshot 6-tour-started
+stand_at_stop 1
+wait_for "stop 1 was read and the tour asks for stop 2" shows "Next stop 2/$COUNT"
+screenshot 7-tour-stop-1
+adb shell am force-stop $APP
+stand_at 106.6000 10.9000
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the tour goes on after the app was closed" shows "Next stop 2/$COUNT"
+for ((stop = 2; stop <= COUNT; stop++)); do
+  stand_at_stop $stop
+  if [ $stop -lt "$COUNT" ]; then
+    wait_for "stop $stop was read" shows "Next stop $((stop + 1))/$COUNT"
+  fi
+done
+wait_for "the tour is finished" shows "You have finished the tour."
+screenshot 8-tour-finished
+wait_for "the tour was ended" tap "End"
+wait_for "all places are back" shows "Walking tours"
 echo "All checks passed."

@@ -215,7 +215,7 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
     }
 
     private static readonly string[] AdminPages =
-        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin"];
+        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin", "/ToursAdmin/Create"];
 
     private async Task<List<PoiDto>> GetPoisAsync() =>
         await server.CreateClient().GetFromJsonAsync<List<PoiDto>>(ApiRoutes.Pois) ?? [];

@@ -1,26 +1,25 @@
-@model GeoGuide.Cms.Models.Tour
+@model TourFormViewModel
 
 @{
-    ViewData["Title"] = "Sua Tour";
+    ViewData["Title"] = "Sửa tour";
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Sua Tour</h1>
-    <div class="d-flex gap-2">
-        <a class="btn btn-outline-secondary" asp-controller="TourPoiMappingsAdmin" asp-action="Index" asp-route-tourId="@Model.Id">Gan POI</a>
-        <a class="btn btn-outline-secondary" asp-action="Index">Quay lai</a>
-    </div>
+    <h1 class="h3 mb-0">Sửa tour</h1>
+    <a class="btn btn-outline-secondary" asp-action="Index">Quay lại</a>
 </div>
 
 <form asp-action="Edit" method="post" class="card shadow-sm p-4">
-    <input asp-for="Id" type="hidden" />
     <partial name="_Form" model="Model" />
     <div class="mt-4 d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Cap nhat</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Huy</a>
+        <button type="submit" class="btn btn-primary">Lưu tour</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Hủy</a>
     </div>
 </form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <link rel="stylesheet" href="~/lib/leaflet/dist/leaflet.css" />
+    <script src="~/lib/leaflet/dist/leaflet.js"></script>
+    <script src="~/js/tour-stops.js" asp-append-version="true"></script>
 }
