@@ -43,6 +43,7 @@ public sealed class PhoneVoice
         {
             _synthesizer.SpeakUtterance(utterance);
             await started.Task.WaitAsync(SpeechStartTimeout, cancellationToken);
+            Console.WriteLine("GeoGuide started reading");
             await finished.Task.WaitAsync(cancellationToken);
         }
         finally

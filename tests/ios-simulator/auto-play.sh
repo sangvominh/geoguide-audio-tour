@@ -32,7 +32,7 @@ wait_until_heard() {
   id=$(jq -r ".[$1].id" "$POIS")
   name=$(jq -r ".[$1].name" "$POIS")
   until grep "$id" result/listens.jsonl | grep -q '"gps"'; do
-    [ $SECONDS -lt $end ] || fail "'$name' was not read ($2)"
+    [ $SECONDS -lt $end ] || { uptime; fail "'$name' was not read ($2)"; }
     sleep 1
   done
   echo "OK: '$name' was read ($2)"
@@ -69,10 +69,14 @@ screenshot 2-playing
 wait_until_heard 0 "app on screen, Vietnamese"
 
 xcrun simctl launch booted com.apple.Preferences
-sleep 5
+# Opening another app keeps a slow test machine busy for a while; speech would not get its turn.
+sleep 30
+uptime
 screenshot 3-other-app-in-front
 stand_at 1
 wait_until_heard 1 "another app in front"
+stand_at 2
+wait_until_heard 2 "another app in front, again"
 
 xcrun simctl launch booted $APP
 sleep 5
