@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.RegularExpressions;
+using GeoGuide.Cms.Controllers.Seller;
 using GeoGuide.Shared;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,6 +19,22 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         {
             Assert.Contains(poi.Contents, c => c.LanguageCode == Languages.Vietnamese && c.Script is not null);
             Assert.Contains(poi.Contents, c => c.LanguageCode == Languages.English && c.Script is not null);
+        });
+    }
+
+    [Fact]
+    public async Task Standing_at_a_place_starts_that_place()
+    {
+        var pois = await GetPoisAsync();
+
+        Assert.All(pois, poi =>
+        {
+            var rule = new AutoPlayRule();
+            var now = DateTimeOffset.UnixEpoch;
+            rule.Update(pois, poi.Latitude, poi.Longitude, 10, now);
+            var played = rule.Update(pois, poi.Latitude, poi.Longitude, 10, now + AutoPlayRule.MinimumStay);
+
+            Assert.Equal((poi.Latitude, poi.Longitude), (played?.Latitude, played?.Longitude));
         });
     }
 
@@ -58,7 +76,7 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
 
         var id = await FindIdAsync(name);
         var admin = await server.SignInAsync(ServerFixture.AdminEmail);
-        await ApproveAsync(admin, id);
+        await DecideAsync(admin, id, await FindVersionAsync(id));
         Assert.Contains(await GetPoisAsync(), p => p.Name == name);
 
         // A change is reviewed again before visitors can hear it.
@@ -78,7 +96,7 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
 
         var admin = await server.SignInAsync(ServerFixture.AdminEmail);
         await ServerFixture.SubmitAsync(
-            admin, "/AdminReview", new() { ["id"] = id.ToString(), ["note"] = "Sai dia chi" }, "/AdminReview/Reject");
+            admin, "/AdminReview", new() { ["id"] = id.ToString(), ["version"] = await FindVersionAsync(id), ["note"] = "Sai dia chi" }, "/AdminReview/Reject");
 
         Assert.Contains("Sai dia chi", await seller.GetStringAsync("/OwnerPortal"));
         Assert.DoesNotContain(await GetPoisAsync(), p => p.Name == name);
@@ -214,8 +232,203 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         }
     }
 
+    [Fact]
+    public async Task A_place_changed_during_the_review_is_not_approved()
+    {
+        var seller = await RegisterSellerAsync();
+        var name = $"Quán {Guid.NewGuid():N}";
+        await SubmitPlaceAsync(seller, name);
+        var id = await FindIdAsync(name);
+        var versionTheAdminRead = await FindVersionAsync(id);
+
+        await ServerFixture.SubmitAsync(seller, $"/OwnerPortal/Pois/Edit/{id}", PlaceFields(name));
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        await DecideAsync(admin, id, versionTheAdminRead);
+
+        Assert.DoesNotContain(await GetPoisAsync(), p => p.Name == name);
+    }
+
+    [Fact]
+    public async Task The_same_listen_arriving_many_times_at_once_is_counted_once()
+    {
+        var client = server.CreateClient();
+        var log = await NewLogAsync();
+
+        var responses = await Task.WhenAll(Enumerable.Range(0, 20)
+            .Select(_ => client.PostAsJsonAsync(ApiRoutes.PlaybackLogs, log)));
+
+        Assert.All(responses, response => Assert.Equal(HttpStatusCode.NoContent, response.StatusCode));
+        Assert.Equal(1, await server.QueryAsync(db => db.PlaybackLogs.CountAsync(l => l.Id == log.Id)));
+    }
+
+    [Fact]
+    public async Task A_listen_that_cannot_be_true_or_stored_is_refused()
+    {
+        var client = server.CreateClient();
+        var log = await NewLogAsync();
+
+        var future = await client.PostAsJsonAsync(ApiRoutes.PlaybackLogs, log with { PlayedAt = DateTimeOffset.UtcNow.AddDays(2) });
+        var badText = await client.PostAsJsonAsync(ApiRoutes.PlaybackLogs, log with { DeviceId = "a\0b" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, future.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, badText.StatusCode);
+    }
+
+    [Fact]
+    public async Task Too_many_listens_from_one_address_do_not_stop_other_visitors()
+    {
+        var flood = server.CreateClient();
+        var log = await NewLogAsync();
+        var last = HttpStatusCode.OK;
+        for (var i = 0; i < 200 && last != HttpStatusCode.TooManyRequests; i++)
+        {
+            last = (await flood.PostAsJsonAsync(ApiRoutes.PlaybackLogs, log)).StatusCode;
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, last);
+        Assert.Equal(HttpStatusCode.NoContent, (await server.CreateClient().PostAsJsonAsync(ApiRoutes.PlaybackLogs, log)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Guessing_passwords_is_stopped_without_locking_the_admin_out()
+    {
+        var guesser = server.CreateClient(new() { AllowAutoRedirect = false });
+        var last = HttpStatusCode.OK;
+        for (var i = 0; i < 30 && last == HttpStatusCode.OK; i++)
+        {
+            var response = await ServerFixture.SubmitAsync(guesser, "/Account/Login",
+                new() { ["Email"] = ServerFixture.AdminEmail, ["Password"] = "Wrong_Password1" });
+            last = response.StatusCode;
+        }
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, last);
+        await server.SignInAsync(ServerFixture.AdminEmail);
+    }
+
+    [Fact]
+    public async Task A_seller_changes_the_password()
+    {
+        var seller = await RegisterSellerAsync();
+        Dictionary<string, string> fields = new()
+        {
+            ["CurrentPassword"] = "Wrong_Password1",
+            ["NewPassword"] = "Another_Password456",
+            ["ConfirmPassword"] = "Another_Password456"
+        };
+
+        var wrong = await ServerFixture.SubmitAsync(seller, "/Account/ChangePassword", fields);
+        fields["CurrentPassword"] = ServerFixture.Password;
+        var right = await ServerFixture.SubmitAsync(seller, "/Account/ChangePassword", fields);
+
+        Assert.Equal(HttpStatusCode.OK, wrong.StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, right.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await seller.GetAsync("/OwnerPortal/Pois/Create")).StatusCode);
+    }
+
+    [Fact]
+    public async Task A_seller_cannot_fill_the_review_list_or_send_a_huge_text()
+    {
+        var seller = await RegisterSellerAsync();
+        var huge = PlaceFields("Quán");
+        huge["Description"] = new string('a', 3001);
+        Assert.Equal(HttpStatusCode.OK, (await ServerFixture.SubmitAsync(seller, "/OwnerPortal/Pois/Create", huge)).StatusCode);
+
+        for (var i = 0; i < OwnerPortalController.MaxPendingPois; i++)
+        {
+            await SubmitPlaceAsync(seller, $"Quán {Guid.NewGuid():N}");
+        }
+
+        var oneMore = await ServerFixture.SubmitAsync(seller, "/OwnerPortal/Pois/Create", PlaceFields("Quán"));
+        Assert.Equal(HttpStatusCode.OK, oneMore.StatusCode);
+    }
+
+    [Fact]
+    public async Task Registering_twice_at_once_creates_one_account()
+    {
+        var fields = SellerFields();
+
+        var responses = await Task.WhenAll(Enumerable.Range(0, 4).Select(_ => ServerFixture.SubmitAsync(
+            server.CreateClient(new() { AllowAutoRedirect = false }), "/OwnerPortal/Register", new(fields))));
+
+        Assert.Single(responses, response => response.StatusCode == HttpStatusCode.Redirect);
+        Assert.Equal(3, responses.Count(response => response.StatusCode == HttpStatusCode.OK));
+    }
+
+    [Theory]
+    [InlineData("0001-01-01", "9999-12-31")]
+    [InlineData("9999-12-31", "9999-12-31")]
+    public async Task Statistics_open_for_any_dates(string start, string end)
+    {
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var response = await admin.GetAsync($"/AnalyticsAdmin?startDate={start}&endDate={end}");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Only_the_server_can_read_the_tables()
+    {
+        var open = await server.QueryAsync(db => db.Database
+            .SqlQuery<string>($"SELECT relname::text AS \"Value\" FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'r' AND NOT relrowsecurity")
+            .ToListAsync());
+        Assert.Empty(open);
+    }
+
+    [Fact]
+    public async Task A_locked_seller_cannot_sign_in_and_the_places_are_hidden()
+    {
+        var (seller, email) = await RegisterSellerWithEmailAsync();
+        var name = $"Quán {Guid.NewGuid():N}";
+        await SubmitPlaceAsync(seller, name);
+        var id = await FindIdAsync(name);
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        await DecideAsync(admin, id, await FindVersionAsync(id));
+        Assert.Contains(await GetPoisAsync(), p => p.Name == name);
+
+        var userId = await FindUserIdAsync(email);
+        await ServerFixture.SubmitAsync(admin, "/SellersAdmin", new() { ["id"] = userId, ["hidePlaces"] = "true" }, "/SellersAdmin/Lock");
+        Assert.DoesNotContain(await GetPoisAsync(), p => p.Name == name);
+        Assert.Contains(name, WebUtility.HtmlDecode(await admin.GetStringAsync("/AdminReview")));
+        Assert.Equal(HttpStatusCode.OK, (await TrySignInAsync(email, ServerFixture.Password)).StatusCode);
+
+        await ServerFixture.SubmitAsync(admin, "/SellersAdmin", new() { ["id"] = userId }, "/SellersAdmin/Unlock");
+        await server.SignInAsync(email);
+    }
+
+    [Fact]
+    public async Task A_seller_signs_in_with_the_password_the_admin_created()
+    {
+        var (_, email) = await RegisterSellerWithEmailAsync();
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+
+        await ServerFixture.SubmitAsync(
+            admin, "/SellersAdmin", new() { ["id"] = await FindUserIdAsync(email) }, "/SellersAdmin/ResetPassword");
+        var page = WebUtility.HtmlDecode(await admin.GetStringAsync("/SellersAdmin"));
+        var password = Regex.Match(page, $"Mật khẩu mới của {Regex.Escape(email)}: (\\S+)").Groups[1].Value;
+
+        Assert.Equal(HttpStatusCode.OK, (await TrySignInAsync(email, ServerFixture.Password)).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, (await TrySignInAsync(email, password)).StatusCode);
+    }
+
+    [Fact]
+    public async Task The_admin_account_cannot_be_locked()
+    {
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var response = await ServerFixture.SubmitAsync(admin, "/Account/ChangePassword",
+            new() { ["id"] = await FindUserIdAsync(ServerFixture.AdminEmail) }, "/SellersAdmin/Lock");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        await server.SignInAsync(ServerFixture.AdminEmail);
+    }
+
+    private Task<string> FindUserIdAsync(string email) =>
+        server.QueryAsync(db => db.Users.Where(u => u.Email == email).Select(u => u.Id).SingleAsync());
+
+    private Task<HttpResponseMessage> TrySignInAsync(string email, string password) => ServerFixture.SubmitAsync(
+        server.CreateClient(new() { AllowAutoRedirect = false }),
+        "/Account/Login", new() { ["Email"] = email, ["Password"] = password });
+
     private static readonly string[] AdminPages =
-        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin"];
+        ["/PoisAdmin", "/PoisAdmin/Create", "/AdminReview", "/AnalyticsAdmin", "/ToursAdmin", "/SellersAdmin"];
 
     private async Task<List<PoiDto>> GetPoisAsync() =>
         await server.CreateClient().GetFromJsonAsync<List<PoiDto>>(ApiRoutes.Pois) ?? [];
@@ -230,13 +443,15 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         DeviceId = "test"
     };
 
-    private async Task<HttpClient> RegisterSellerAsync()
+    private async Task<HttpClient> RegisterSellerAsync() => (await RegisterSellerWithEmailAsync()).Client;
+
+    private async Task<(HttpClient Client, string Email)> RegisterSellerWithEmailAsync()
     {
         var fields = SellerFields();
         var response = await ServerFixture.SubmitAsync(
             server.CreateClient(new() { AllowAutoRedirect = false }), "/OwnerPortal/Register", fields);
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-        return await server.SignInAsync(fields["Email"]);
+        return (await server.SignInAsync(fields["Email"]), fields["Email"]);
     }
 
     private static Dictionary<string, string> SellerFields()
@@ -270,10 +485,13 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
     private Task<Guid> FindIdAsync(string name) =>
         server.QueryAsync(db => db.Pois.Where(p => p.Name == name).Select(p => p.Id).SingleAsync());
 
-    private static async Task ApproveAsync(HttpClient admin, Guid id)
+    private Task<string> FindVersionAsync(Guid id) =>
+        server.QueryAsync(async db => (await db.Pois.SingleAsync(p => p.Id == id)).UpdatedAt.UtcTicks.ToString());
+
+    private static async Task DecideAsync(HttpClient admin, Guid id, string version)
     {
         var response = await ServerFixture.SubmitAsync(
-            admin, "/AdminReview", new() { ["id"] = id.ToString() }, "/AdminReview/Approve");
+            admin, "/AdminReview", new() { ["id"] = id.ToString(), ["version"] = version }, "/AdminReview/Approve");
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
     }
 }

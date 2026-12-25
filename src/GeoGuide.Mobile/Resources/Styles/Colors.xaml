@@ -17,6 +17,7 @@
     <Color x:Key="Accent">#C2410C</Color>
     <Color x:Key="OnAccent">#FFFFFF</Color>
     <Color x:Key="AccentSoft">#FFEFE5</Color>
+    <Color x:Key="AccentTrack">#F5B595</Color>
 
     <!-- Every other button and link -->
     <Color x:Key="Primary">#0B57B0</Color>

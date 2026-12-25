@@ -88,6 +88,21 @@ public class AutoPlayRuleTests
     }
 
     [Fact]
+    public void A_place_that_cannot_be_read_does_not_hold_back_the_others()
+    {
+        var near = PoiAt(meters: 20);
+        var far = PoiAt(meters: 0);
+        PoiDto? UpdateAt(int seconds, Func<PoiDto, bool> canPlay) =>
+            _rule.Update([near, far], near.Latitude, Longitude, 10, Start.AddSeconds(seconds), canPlay);
+
+        UpdateAt(0, poi => poi != near);
+        Assert.Same(far, UpdateAt(10, poi => poi != near));
+
+        // Once its voice is installed, the visitor hears it without leaving first.
+        Assert.Same(near, UpdateAt(20, _ => true));
+    }
+
+    [Fact]
     public void Ignores_an_inaccurate_reading()
     {
         var poi = PoiAt(meters: 0);
@@ -114,7 +129,7 @@ public class AutoPlayRuleTests
     }
 
     private PoiDto? Update(PoiDto[] pois, double meters, int seconds, double accuracy = 10, bool canPlay = true) =>
-        _rule.Update(pois, Latitude + meters / MetersPerDegree, Longitude, accuracy, Start.AddSeconds(seconds), canPlay);
+        _rule.Update(pois, Latitude + meters / MetersPerDegree, Longitude, accuracy, Start.AddSeconds(seconds), _ => canPlay);
 
     private static PoiDto PoiAt(double meters) => new()
     {

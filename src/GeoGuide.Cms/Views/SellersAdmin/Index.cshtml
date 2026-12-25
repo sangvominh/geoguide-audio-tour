@@ -1,0 +1,86 @@
+@model List<SellerAccountRow>
+
+@{
+    ViewData["Title"] = "Chủ quán";
+}
+
+<h1 class="h3 mb-1">Chủ quán</h1>
+<p class="text-muted">Đặt lại mật khẩu khi chủ quán quên, hoặc khóa tài khoản gửi nội dung không phù hợp.</p>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Quán</th>
+                    <th>Tài khoản</th>
+                    <th>Địa điểm</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">Chưa có chủ quán nào đăng ký.</td>
+                    </tr>
+                }
+                @foreach (var seller in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@(seller.ShopName ?? "Không có")</td>
+                        <td>
+                            <div>@seller.OwnerName</div>
+                            <div class="small text-muted">@seller.Email</div>
+                        </td>
+                        <td>@seller.PlaceCount (@seller.ShownPlaceCount đang hiện)</td>
+                        <td>
+                            @if (seller.IsLocked)
+                            {
+                                <span class="badge text-bg-danger">Đã khóa</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-success">Hoạt động</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2 justify-content-end">
+                                <details>
+                                    <summary class="btn btn-sm btn-outline-primary">Đặt lại mật khẩu…</summary>
+                                    <form asp-action="ResetPassword" method="post" class="mt-2">
+                                        <input type="hidden" name="id" value="@seller.Id" />
+                                        <p class="small mb-2">Mật khẩu cũ sẽ không dùng được nữa.</p>
+                                        <button type="submit" class="btn btn-sm btn-primary">Tạo mật khẩu mới</button>
+                                    </form>
+                                </details>
+                                @if (seller.IsLocked)
+                                {
+                                    <form asp-action="Unlock" method="post">
+                                        <input type="hidden" name="id" value="@seller.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Mở khóa</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <details>
+                                        <summary class="btn btn-sm btn-outline-danger">Khóa…</summary>
+                                        <form asp-action="Lock" method="post" class="mt-2">
+                                            <input type="hidden" name="id" value="@seller.Id" />
+                                            <div class="form-check small mb-2">
+                                                <input type="checkbox" class="form-check-input" id="hide-@seller.Id" name="hidePlaces" value="true" />
+                                                <label class="form-check-label" for="hide-@seller.Id">Ẩn các địa điểm khỏi app và đưa về mục Chờ duyệt</label>
+                                            </div>
+                                            <button type="submit" class="btn btn-sm btn-danger">Khóa tài khoản</button>
+                                        </form>
+                                    </details>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

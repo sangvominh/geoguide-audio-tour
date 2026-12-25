@@ -14,5 +14,6 @@ public static class Icons
     public const string Search = "\ue8b6";
     public const string Speaking = "\ue050";
     public const string Stop = "\ue047";
+    public const string VoiceMissing = "\ue04f";
     public const string Warning = "\ue000";
 }

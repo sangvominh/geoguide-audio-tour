@@ -4,17 +4,55 @@ using GeoGuide.Shared;
 namespace GeoGuide.Mobile.Features.Narration;
 
 /// <summary>Plays one narration at a time: the recording if there is one, otherwise the phone reads the script.</summary>
-public sealed class NarrationPlayer(PlaybackLogQueue logs)
+public sealed class NarrationPlayer(PlaybackLogQueue logs, PhoneVoice voice)
 {
     private CancellationTokenSource? _cancellation;
     private Task _playback = Task.CompletedTask;
+    private IReadOnlyList<string> _missingVoices = [];
 
-    /// <summary>Raised on the main thread when Current or Error changes.</summary>
+    /// <summary>Raised on the main thread when Current, Error or MissingVoice changes.</summary>
     public event EventHandler? Changed;
 
     public PoiDto? Current { get; private set; }
 
     public string? Error { get; private set; }
+
+    /// <summary>A language some places need but the phone cannot read; null when there is none.</summary>
+    public string? MissingVoice => _missingVoices.FirstOrDefault();
+
+    /// <summary>Looks for the voices these places need. The visitor may install one at any time.</summary>
+    public async Task CheckVoicesAsync(IEnumerable<PoiDto> pois)
+    {
+        var languages = pois
+            .Select(NarrationFor)
+            .Where(NeedsVoice)
+            .GroupBy(narration => narration.LanguageCode)
+            .OrderByDescending(group => group.Key == AppSettings.Language)
+            .Select(group => group.Key)
+            .ToList();
+
+        var missing = new List<string>();
+        foreach (var language in languages)
+        {
+            if (!await voice.CanReadAsync(language))
+            {
+                missing.Add(language);
+            }
+        }
+
+        if (!missing.SequenceEqual(_missingVoices))
+        {
+            _missingVoices = missing;
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// <summary>False while the phone lacks the voice this place needs.</summary>
+    public bool CanPlay(PoiDto poi)
+    {
+        var narration = NarrationFor(poi);
+        return !NeedsVoice(narration) || !_missingVoices.Contains(narration.LanguageCode);
+    }
 
     /// <summary>Stops what is playing and starts this place. Call from the main thread.</summary>
     public async Task PlayAsync(PoiDto poi, string triggerType)
@@ -40,7 +78,7 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs)
         try
         {
             var startedAt = DateTimeOffset.UtcNow;
-            error = await ReadAloudAsync(Shared.Narration.For(poi, AppSettings.Language ?? Languages.Vietnamese), cancellationToken);
+            error = await ReadAloudAsync(NarrationFor(poi), cancellationToken);
             if (error is null && !cancellationToken.IsCancellationRequested)
             {
                 await logs.AddAsync(poi.Id, triggerType, startedAt);
@@ -61,7 +99,7 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs)
     }
 
     /// <returns>A message for the visitor when the phone has no voice for the language.</returns>
-    private static async Task<string?> ReadAloudAsync(Shared.Narration narration, CancellationToken cancellationToken)
+    private async Task<string?> ReadAloudAsync(Shared.Narration narration, CancellationToken cancellationToken)
     {
         if (!string.IsNullOrWhiteSpace(narration.AudioUrl))
         {
@@ -77,16 +115,15 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs)
             }
         }
 
-        var voices = await TextToSpeech.Default.GetLocalesAsync();
-        var voice = voices.FirstOrDefault(v => Languages.Normalize(v.Language) == narration.LanguageCode);
-        if (voice is null)
-        {
-            return AppText.NoVoice(narration.LanguageCode);
-        }
-
-        await TextToSpeech.Default.SpeakAsync(narration.Text, new SpeechOptions { Locale = voice }, cancellationToken);
-        return null;
+        return await voice.ReadAsync(narration.Text, narration.LanguageCode, cancellationToken)
+            ? null
+            : AppText.NoVoice(narration.LanguageCode);
     }
+
+    private static Shared.Narration NarrationFor(PoiDto poi) =>
+        Shared.Narration.For(poi, AppSettings.Language ?? Languages.Vietnamese);
+
+    private static bool NeedsVoice(Shared.Narration narration) => string.IsNullOrWhiteSpace(narration.AudioUrl);
 
     private void SetState(PoiDto? current, string? error)
     {

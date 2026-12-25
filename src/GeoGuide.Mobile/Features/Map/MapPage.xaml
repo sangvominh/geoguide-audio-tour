@@ -22,6 +22,7 @@
         <!-- What keeps the app from working well, and how to fix it -->
         <VerticalStackLayout Grid.Row="1" Spacing="1">
             <controls:NoticeView x:Name="LocationNotice" Icon="{x:Static controls:Icons.LocationOff}" ActionClicked="OnLocationClicked" />
+            <controls:NoticeView x:Name="VoiceNotice" Icon="{x:Static controls:Icons.VoiceMissing}" ActionClicked="OnVoiceClicked" />
             <controls:NoticeView x:Name="OfflineNotice" Icon="{x:Static controls:Icons.Offline}" ActionClicked="OnRetryClicked" />
             <controls:NoticeView x:Name="PlayerNotice" Icon="{x:Static controls:Icons.Warning}" />
         </VerticalStackLayout>

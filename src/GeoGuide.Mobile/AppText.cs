@@ -19,20 +19,31 @@ public static class AppText
     public static string UnknownLocation => Pick("Chưa biết vị trí của bạn", "Your location is unknown");
     public static string YouAreHere => Pick("Bạn đang ở đây", "You are here");
     public static string WeakGps => Pick("Tín hiệu GPS yếu, chưa thể tự đọc.", "Weak GPS signal, cannot play by itself yet.");
-    public static string AutoPlayOn => Pick("Cứ đi, không cần bấm gì. Màn hình sẽ luôn sáng.", "Just walk, no need to tap. The screen stays on.");
+    public static string AutoPlayOn => Pick("Cứ đi, không cần bấm gì.", "Just walk, no need to tap.");
     public static string AutoPlayOff => Pick("Đang tắt. Bấm nút cam ở từng địa điểm để nghe.", "Off. Tap the orange button of a place to listen.");
     public static string Playing => Pick("Đang đọc", "Now playing");
     public static string ReadError => Pick("Không đọc được địa điểm này. Hãy thử lại.", "This place could not be read aloud. Please try again.");
     public static string ChooseLanguage => Pick("Ngôn ngữ", "Language");
     public static string Cancel => Pick("Hủy", "Cancel");
     public static string Listen => Pick("Nghe", "Listen");
+    public static string Close => Pick("Đóng", "Close");
     public static string Stop => Pick("Dừng", "Stop");
     public static string Back => Pick("Quay lại", "Back");
     public static string MyLocation => Pick("Về vị trí của tôi", "Go to my location");
 
     public static string NoVoice(string languageCode) => languageCode == Languages.English
-        ? Pick("Điện thoại chưa có giọng đọc tiếng Anh. Hãy tải giọng đọc trong Cài đặt.", "This phone has no English voice. Install one in Settings.")
-        : Pick("Điện thoại chưa có giọng đọc tiếng Việt. Hãy tải giọng đọc trong Cài đặt.", "This phone has no Vietnamese voice. Install one in Settings.");
+        ? Pick("Điện thoại chưa có giọng đọc tiếng Anh.", "This phone has no English voice.")
+        : Pick("Điện thoại chưa có giọng đọc tiếng Việt.", "This phone has no Vietnamese voice.");
+
+    public static string HowToDownloadVoice(string languageCode) => languageCode == Languages.English
+        ? Pick(
+            "Khi có mạng, chọn English trong màn hình sắp mở, chạm biểu tượng tải về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
+            "While online, choose English on the next screen, tap the download icon, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.")
+        : Pick(
+            "Khi có mạng, chọn Tiếng Việt (Vietnamese) trong màn hình sắp mở, chạm biểu tượng tải về rồi quay lại GeoGuide. Trong lúc chờ, bạn vẫn có thể chạm vào từng địa điểm để đọc bằng chữ.",
+            "While online, choose Vietnamese (Tiếng Việt) on the next screen, tap the download icon, then come back to GeoGuide. Meanwhile you can tap a place to read its introduction.");
+
+    public static string Download => Pick("Tải giọng", "Download");
 
     public static string Nearest(string name, string distance) =>
         Pick($"Gần nhất: {name} ({distance})", $"Nearest: {name} ({distance})");

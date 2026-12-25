@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself.
+# Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
+# in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -30,7 +31,7 @@ fail() {
   echo "On screen:"
   screen_text | grep -oP 'text="\K[^"]+' || true
   echo "App and speech log:"
-  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | tail -40 || true
+  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
   adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
   exit 1
 }
@@ -56,13 +57,26 @@ stand_at() {
   GPS_PID=$!
 }
 
+# Taps the element with this text or description (a regular expression).
 tap() {
   local bounds
-  bounds=$(screen_text | grep -oP "text=\"$1\"[^>]*bounds=\"\K[^\"]+" | head -1)
+  bounds=$(screen_text | grep -oP "(text|content-desc)=\"$1\"[^>]*bounds=\"\K[^\"]+" | head -1)
   [ -n "$bounds" ] || return 1
   read -r x1 y1 x2 y2 <<< "$(tr -c '0-9\n' ' ' <<< "$bounds")"
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
+
+# Scrolls down until the text is on screen.
+scroll_to() {
+  for _ in $(seq 15); do
+    ! shows "$1" || return 0
+    adb shell input swipe 500 1700 500 700 400
+    sleep 1
+  done
+  return 1
+}
+
+read_with_vietnamese_voice() { adb logcat -d | grep -q "GeoGuide reads vi with .*voice vi"; }
 
 heard() {
   [ "$(psql -h localhost -U postgres -d geoguide -Atc \
@@ -82,16 +96,38 @@ curl -sf "$SERVER/api/v1/pois" > result/pois.json
 IFS='|' read -r FIRST FIRST_LNG FIRST_LAT <<< "$(place 0)"
 IFS='|' read -r SECOND SECOND_LNG SECOND_LAT <<< "$(place 1)"
 
+# A slow emulator may say that its own home screen "isn't responding", on top of the app.
+adb shell settings put global hide_error_dialogs 1
 adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the first screen asks for a language" shows "English"
 screenshot 1-language
-wait_for "English was chosen" tap "English"
-wait_for "the map opened" shows "Play when I am near"
+wait_for "Vietnamese was chosen" tap "Tiếng Việt"
+wait_for "the map opened" shows "Tự đọc khi đến gần"
 
+# No Vietnamese voice yet: the app says so and does not pretend to read.
+NO_VOICE="Điện thoại chưa có giọng đọc tiếng Việt."
+wait_for "the app says that the voice is missing" shows "$NO_VOICE"
 stand_at "$FIRST_LNG" "$FIRST_LAT"
-wait_for "'$FIRST' started by itself" shows "Now playing"
-screenshot 2-playing
+wait_for "the phone is at '$FIRST'" shows "Gần nhất: $FIRST"
+sleep 15
+! shows "Đang đọc" || fail "the app claims to read without a voice"
+screenshot 2-no-voice
+
+wait_for "the visitor taps the button next to it" tap "Tải giọng"
+wait_for "the app explains what to do" shows "Khi có mạng"
+wait_for "the visitor goes on" tap "Tải giọng"
+wait_for "the phone's voice list opened" shows "Google TTS voice data"
+scroll_to "Vietnamese (Vietnam)" || fail "Vietnamese is in the voice list"
+screenshot 3-voice-list
+wait_for "Vietnamese was chosen in the list" tap "Vietnamese \(Vietnam\)"
+wait_for "the voice is being downloaded" tap "Download voice pack"
+
+# With the voice, the place the visitor is standing at starts without leaving it first.
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "'$FIRST' started by itself" shows "Đang đọc"
+wait_for "a Vietnamese voice reads it" read_with_vietnamese_voice
+screenshot 4-playing
 wait_for "the server counted the listen" heard "$FIRST"
 
 # Without the server, the app must still open, show the saved places and read the next one.
@@ -99,9 +135,9 @@ kill "$SERVER_PID"
 adb shell am force-stop $APP
 stand_at "$SECOND_LNG" "$SECOND_LAT"
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
-wait_for "'$SECOND' started by itself without the server" shows "Now playing"
-screenshot 3-offline
-wait_for "the narration finished" bash -c "! adb shell uiautomator dump /dev/tty | grep -qF 'Now playing'"
+wait_for "'$SECOND' started by itself without the server" shows "Đang đọc"
+screenshot 5-offline
+wait_for "the narration finished" bash -c "! adb shell uiautomator dump /dev/tty | grep -qF 'Đang đọc'"
 heard "$SECOND" && fail "the listen reached a stopped server"
 
 # Back online, the saved listen is sent.
@@ -109,40 +145,35 @@ start_server
 adb shell am force-stop $APP
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
-screenshot 4-online-again
+screenshot 6-online-again
 
-# The rest of the interface, in Vietnamese.
-open_app() { adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null; }
-hides() { ! shows "$1"; }
+# The page of a place, and what the app says when something is missing.
+hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }
 
-wait_for "the language menu opened" tap "EN"
-wait_for "Vietnamese was chosen" tap "Tiếng Việt"
-wait_for "the interface is in Vietnamese" shows "Tự đọc khi đến gần"
-screenshot 5-vietnamese
 wait_for "a place was chosen in the list" tap "$SECOND"
 wait_for "its page opened" shows "Quay lại"
-screenshot 6-place
+screenshot 7-place
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back" shows "Tự đọc khi đến gần"
 
 NO_INTERNET="Không có mạng."
 adb shell cmd connectivity airplane-mode enable
 wait_for "the app says that there is no internet" shows "$NO_INTERNET"
-screenshot 7-no-internet
+screenshot 8-no-internet
 adb shell cmd connectivity airplane-mode disable
 wait_for "the message went away with internet" hides "$NO_INTERNET"
 
 GPS_OFF="Vị trí trên điện thoại đang tắt."
 adb shell settings put secure location_mode 0
 wait_for "the app says that location is off" shows "$GPS_OFF"
-screenshot 8-location-off
+screenshot 9-location-off
 adb shell settings put secure location_mode 3
 wait_for "the message went away with location" hides "$GPS_OFF"
 
 # Taking the permission away closes the app.
 adb shell pm revoke $APP android.permission.ACCESS_FINE_LOCATION
 adb shell pm revoke $APP android.permission.ACCESS_COARSE_LOCATION
-open_app
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the app asks for location access" shows "App chưa được phép dùng vị trí"
-screenshot 9-no-permission
+screenshot 10-no-permission
 echo "All checks passed."

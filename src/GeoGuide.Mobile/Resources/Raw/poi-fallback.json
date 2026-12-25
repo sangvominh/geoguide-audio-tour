@@ -23,47 +23,24 @@
     ]
   },
   {
-    "id": "347dca58-717a-44cc-a470-0d12d2f039d1",
-    "name": "Ốc Vĩnh Khánh 198",
-    "description": "Quán ốc mở cửa buổi tối, phục vụ các món ốc nướng, hấp và xào.",
-    "latitude": 10.7599,
-    "longitude": 106.6813,
-    "triggerRadiusMeters": 45,
+    "id": "91f6b815-2206-532a-8ccf-09a5bbc21843",
+    "name": "Phố ẩm thực Vĩnh Khánh",
+    "description": "Con phố dài khoảng một cây số với nhiều quán ốc và hải sản, đông nhất vào buổi tối.",
+    "latitude": 10.764192,
+    "longitude": 106.701314,
+    "triggerRadiusMeters": 40,
     "cooldownMinutes": 15,
     "priority": 1,
     "categoryLabel": "Ẩm thực",
     "contents": [
       {
         "languageCode": "en",
-        "script": "You are near Oc Vinh Khanh 198, an evening restaurant serving grilled, steamed and stir-fried snails. It is the first stop of the food walk, known for affordable seafood and a lively night-time atmosphere.",
+        "script": "You are at the start of Vinh Khanh Food Street, on the Ben Van Don side. The street runs for about one kilometre to Ton Dan Street, and the city made it a food street in 2018. It is best known for snails and seafood. In 2025, Time Out magazine ranked it tenth among the coolest streets in the world. It is busiest in the evening.",
         "audioUrl": null
       },
       {
         "languageCode": "vi",
-        "script": "Bạn đang ở gần quán Ốc Vĩnh Khánh 198. Quán mở cửa buổi tối, phục vụ các món ốc nướng, hấp và xào. Đây là điểm dừng chân đầu tiên của tuyến ẩm thực, với hải sản bình dân và không khí nhộn nhịp về đêm.",
-        "audioUrl": null
-      }
-    ]
-  },
-  {
-    "id": "15fc7351-ee99-461d-8c56-8f7e181b5ee1",
-    "name": "Bò Lá Lốt Cô Lan",
-    "description": "Quán bò lá lốt và đồ nướng vỉ than, thích hợp cho nhóm bạn đi ăn tối.",
-    "latitude": 10.7604,
-    "longitude": 106.6818,
-    "triggerRadiusMeters": 40,
-    "cooldownMinutes": 15,
-    "priority": 2,
-    "categoryLabel": "Ẩm thực",
-    "contents": [
-      {
-        "languageCode": "en",
-        "script": "Nearby is Bo La Lot Co Lan. Minced beef is wrapped in betel leaves and grilled over charcoal, then eaten with rice paper, fresh herbs and fermented fish sauce. It is a good choice for dinner with friends.",
-        "audioUrl": null
-      },
-      {
-        "languageCode": "vi",
-        "script": "Gần bạn là quán Bò Lá Lốt Cô Lan. Thịt bò được cuốn trong lá lốt rồi nướng trên than hồng, ăn kèm bánh tráng, rau sống và mắm nêm. Quán thích hợp cho nhóm bạn đi ăn tối.",
+        "script": "Bạn đang ở đầu phố ẩm thực Vĩnh Khánh, phía đường Bến Vân Đồn. Con phố dài khoảng một cây số, chạy đến đường Tôn Đản, và được thành phố quy hoạch thành phố ẩm thực vào năm 2018. Nơi đây nổi tiếng nhất với ốc và hải sản. Năm 2025, tạp chí Time Out xếp Vĩnh Khánh thứ mười trong danh sách những con đường thú vị nhất thế giới. Phố đông nhất vào buổi tối.",
         "audioUrl": null
       }
     ]
@@ -92,12 +69,35 @@
     ]
   },
   {
+    "id": "dacaea97-3acd-599f-8913-193a2acf6f30",
+    "name": "Ốc Phát",
+    "description": "Quán ốc và hải sản bình dân ở số 361 Vĩnh Khánh.",
+    "latitude": 10.761912,
+    "longitude": 106.702156,
+    "triggerRadiusMeters": 25,
+    "cooldownMinutes": 15,
+    "priority": 2,
+    "categoryLabel": "Ốc và hải sản",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "Close to you is Oc Phat, at 361 Vinh Khanh Street. It serves many kinds of snails and shellfish, such as razor clams and sweet snails. Besides seafood, you can order salted fish fried rice, chicken feet or a Thai hot pot to share.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Gần bạn là quán Ốc Phát, ở số 361 Vĩnh Khánh. Quán bán nhiều loại ốc như ốc móng tay, ốc hương và ốc mỡ. Ngoài hải sản, bạn có thể gọi cơm chiên cá mặn, chân gà hoặc lẩu Thái để ăn cùng nhóm bạn.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
     "id": "5807657e-240d-42cb-b6e8-b46fd35652ce",
     "name": "Công viên Tao Đàn",
     "description": "Công viên xanh phù hợp cho đi bộ và thư giãn.",
-    "latitude": 10.7778,
-    "longitude": 106.6927,
-    "triggerRadiusMeters": 100,
+    "latitude": 10.774522,
+    "longitude": 106.692805,
+    "triggerRadiusMeters": 150,
     "cooldownMinutes": 15,
     "priority": 3,
     "categoryLabel": "Công viên",
@@ -115,24 +115,24 @@
     ]
   },
   {
-    "id": "f2ff8acf-f2ab-43b5-b967-1ac32b8c9a13",
-    "name": "Trà Chanh Sinh Viên 99",
-    "description": "Quán nước và đồ ăn vặt được các bạn trẻ quanh khu vực yêu thích.",
-    "latitude": 10.7608,
-    "longitude": 106.6808,
-    "triggerRadiusMeters": 35,
+    "id": "0cea2ae7-5258-579d-9000-04d0e5ac4468",
+    "name": "Ốc Thảo",
+    "description": "Quán ốc ở số 383 Vĩnh Khánh, khởi đầu từ một xe ốc nhỏ.",
+    "latitude": 10.761685,
+    "longitude": 106.702364,
+    "triggerRadiusMeters": 25,
     "cooldownMinutes": 15,
     "priority": 3,
-    "categoryLabel": "Ăn vặt",
+    "categoryLabel": "Ốc và hải sản",
     "contents": [
       {
         "languageCode": "en",
-        "script": "You are near Tra Chanh Sinh Vien 99, a drinks and snacks shop popular with young people. A cold lemon tea is a good way to rest before you walk on.",
+        "script": "Close to you is Oc Thao, at 383 Vinh Khanh Street. It began as a small snail cart and is now one of the familiar snail restaurants on the street. Try the oysters fried with garlic butter, or the snails grilled with chilli salt or spring onion oil.",
         "audioUrl": null
       },
       {
         "languageCode": "vi",
-        "script": "Bạn đang ở gần Trà Chanh Sinh Viên 99, quán nước và đồ ăn vặt được các bạn trẻ yêu thích. Một ly trà chanh mát lạnh là lựa chọn hợp lý để nghỉ chân trước khi đi tiếp.",
+        "script": "Gần bạn là quán Ốc Thảo, ở số 383 Vĩnh Khánh. Quán khởi đầu từ một xe ốc nhỏ, nay là một trong những quán ốc quen thuộc của phố. Bạn có thể thử hàu xào bơ tỏi, ốc gai nướng muối ớt hoặc ốc tỏi nướng mỡ hành.",
         "audioUrl": null
       }
     ]
@@ -141,8 +141,8 @@
     "id": "a76542f8-e34f-45ee-96c9-0e3961c4ca30",
     "name": "Bảo tàng Thành phố Hồ Chí Minh",
     "description": "Bảo tàng giới thiệu lịch sử và văn hóa thành phố.",
-    "latitude": 10.7765,
-    "longitude": 106.701,
+    "latitude": 10.775911,
+    "longitude": 106.699621,
     "triggerRadiusMeters": 75,
     "cooldownMinutes": 15,
     "priority": 4,
@@ -161,162 +161,93 @@
     ]
   },
   {
-    "id": "ba80c3f5-fbbf-4586-b70c-55f70b2787de",
-    "name": "Nướng Dạ Tối 24h",
-    "description": "Xe đồ nướng ban đêm với thịt xiên, bạch tuộc và rau củ.",
-    "latitude": 10.7595,
-    "longitude": 106.6804,
+    "id": "0d0c5121-1a7a-57cd-8e72-03dcb0350d64",
+    "name": "Ốc Vũ",
+    "description": "Quán ốc và hải sản ở số 37 Vĩnh Khánh.",
+    "latitude": 10.761393,
+    "longitude": 106.702695,
     "triggerRadiusMeters": 30,
     "cooldownMinutes": 15,
     "priority": 4,
-    "categoryLabel": "Đồ nướng",
+    "categoryLabel": "Ốc và hải sản",
     "contents": [
       {
         "languageCode": "en",
-        "script": "Close to you is Nuong Da Toi 24h, a night-time grill cart. Try the meat skewers, octopus and grilled vegetables with green chilli salt.",
+        "script": "You are near Oc Vu, at 37 Vinh Khanh Street. It serves many dishes of snails, clams, scallops and crab. Popular choices are mud creeper snails in coconut milk, scallops grilled with spring onion oil, and salt-roasted crab claws.",
         "audioUrl": null
       },
       {
         "languageCode": "vi",
-        "script": "Gần bạn là xe đồ nướng Nướng Dạ Tối 24h. Bạn có thể thử thịt xiên, bạch tuộc và rau củ nướng, chấm cùng muối ớt xanh.",
+        "script": "Bạn đang ở gần quán Ốc Vũ, số 37 Vĩnh Khánh. Quán có nhiều món ốc, nghêu, sò và cua. Những món hay được nhắc đến là ốc len xào dừa, sò điệp nướng mỡ hành và càng ghẹ rang muối.",
         "audioUrl": null
       }
     ]
   },
   {
-    "id": "a4134f4e-0e41-447d-b791-403743213e0d",
-    "name": "Cháo Sườn Đêm Phú Định",
-    "description": "Quán cháo sườn mở từ sớm và bán đến khuya.",
-    "latitude": 10.7613,
-    "longitude": 106.6812,
+    "id": "79a73bbb-3938-56cf-b796-d9be2a121cc4",
+    "name": "Ốc Oanh",
+    "description": "Quán ốc hơn hai mươi năm tuổi ở số 534 Vĩnh Khánh, có tên trong cẩm nang Michelin.",
+    "latitude": 10.760994,
+    "longitude": 106.703174,
     "triggerRadiusMeters": 35,
     "cooldownMinutes": 15,
     "priority": 5,
-    "categoryLabel": "Món nước",
+    "categoryLabel": "Ốc và hải sản",
     "contents": [
       {
         "languageCode": "en",
-        "script": "You are near Chao Suon Dem Phu Dinh. The rice porridge is smooth and served with tender pork ribs and crispy dough sticks. It opens early, closes late, and is well known to people in the area.",
+        "script": "You are near Oc Oanh, at 534 Vinh Khanh Street. It has been open for more than twenty years and is listed in the Michelin Guide. Many guests order crab claws with chilli salt, scallops grilled with spring onion oil, and sweet snails. It opens from early afternoon until late, and is usually busiest after seven in the evening.",
         "audioUrl": null
       },
       {
         "languageCode": "vi",
-        "script": "Bạn đang ở gần quán Cháo Sườn Đêm Phú Định. Cháo được nấu mịn, ăn cùng sườn non và quẩy giòn. Quán mở từ sớm và bán đến khuya, quen thuộc với người dân trong khu vực.",
+        "script": "Bạn đang ở gần Ốc Oanh, số 534 Vĩnh Khánh. Quán đã mở hơn hai mươi năm và có tên trong cẩm nang Michelin. Món được nhiều khách gọi là càng ghẹ rang muối ớt, sò điệp nướng mỡ hành và ốc hương. Quán mở từ đầu giờ chiều đến khuya và thường đông nhất sau bảy giờ tối.",
         "audioUrl": null
       }
     ]
   },
   {
-    "id": "daeb6942-24d9-4d7e-89ec-b4836afefdae",
-    "name": "Bánh Tráng Nướng KTX",
-    "description": "Xe bánh tráng nướng phong cách Đà Lạt.",
-    "latitude": 10.7601,
-    "longitude": 106.6799,
-    "triggerRadiusMeters": 25,
-    "cooldownMinutes": 15,
-    "priority": 6,
-    "categoryLabel": "Ăn vặt",
-    "contents": [
-      {
-        "languageCode": "en",
-        "script": "Nearby is Banh Trang Nuong KTX, a cart selling grilled rice paper in the style of Da Lat, topped with egg, spring onion and dried shrimp.",
-        "audioUrl": null
-      },
-      {
-        "languageCode": "vi",
-        "script": "Gần bạn là xe Bánh Tráng Nướng KTX. Bánh tráng được nướng giòn trên bếp than với trứng, hành lá và tôm khô, theo phong cách Đà Lạt.",
-        "audioUrl": null
-      }
-    ]
-  },
-  {
-    "id": "c2bfa8d1-331d-4a6d-809f-01c1b248699c",
-    "name": "Bún Thái Hải Sản Cô Mây",
-    "description": "Quán bún Thái hải sản vị chua cay.",
-    "latitude": 10.761,
-    "longitude": 106.6822,
-    "triggerRadiusMeters": 45,
-    "cooldownMinutes": 15,
-    "priority": 7,
-    "categoryLabel": "Món nước",
-    "contents": [
-      {
-        "languageCode": "en",
-        "script": "You are near Bun Thai Hai San Co May. Its noodle soup has a hot and sour broth with shrimp, squid and fresh vegetables. If you do not eat spicy food, ask for less chilli.",
-        "audioUrl": null
-      },
-      {
-        "languageCode": "vi",
-        "script": "Bạn đang ở gần quán Bún Thái Hải Sản Cô Mây. Tô bún có nước dùng chua cay, ăn cùng tôm, mực và rau tươi. Nếu không quen ăn cay, bạn nhớ dặn quán giảm ớt nhé.",
-        "audioUrl": null
-      }
-    ]
-  },
-  {
-    "id": "31ab5dfa-4db0-4f37-b280-d82d01f5c34c",
-    "name": "Kem Cuộn Đêm Sài Gòn",
-    "description": "Quầy kem cuộn và món tráng miệng cho khách sau bữa tối.",
-    "latitude": 10.7592,
-    "longitude": 106.6819,
+    "id": "7cd3c30a-7e36-53a2-a3e3-12cc042264e3",
+    "name": "Lãng Quán",
+    "description": "Quán nhậu và lẩu nướng mở khuya ở số 531 Vĩnh Khánh.",
+    "latitude": 10.761118,
+    "longitude": 106.705416,
     "triggerRadiusMeters": 30,
     "cooldownMinutes": 15,
-    "priority": 8,
-    "categoryLabel": "Tráng miệng",
+    "priority": 6,
+    "categoryLabel": "Quán nhậu",
     "contents": [
       {
         "languageCode": "en",
-        "script": "Nearby is Kem Cuon Dem Sai Gon. The ice cream is spread thin on a frozen plate and rolled up in front of you, a sweet way to end the evening.",
+        "script": "Close to you is Lang Quan, at 531 Vinh Khanh Street. It is a casual late-night restaurant with grilled dishes, hot pots, beef, pork and seafood. It is a good place to sit for a while with friends.",
         "audioUrl": null
       },
       {
         "languageCode": "vi",
-        "script": "Gần bạn là quầy Kem Cuộn Đêm Sài Gòn. Kem được cán mỏng trên mặt đá lạnh rồi cuộn lại ngay trước mắt bạn, rất hợp để kết thúc buổi tối.",
+        "script": "Gần bạn là Lãng Quán, ở số 531 Vĩnh Khánh. Đây là quán nhậu bình dân mở đến khuya, bán các món nướng, lẩu, bò, heo và hải sản. Quán hợp để ngồi lâu cùng nhóm bạn.",
         "audioUrl": null
       }
     ]
   },
   {
-    "id": "99d5b24a-8ef9-48cf-ad63-c4b5107f8b25",
-    "name": "Phá Lấu Hẻm 99",
-    "description": "Hàng phá lấu mang phong vị đường phố.",
-    "latitude": 10.7615,
-    "longitude": 106.6803,
-    "triggerRadiusMeters": 40,
+    "id": "c1f7f987-719a-5000-8cd0-2b2f991378ff",
+    "name": "Bún thịt nướng Cô Nga",
+    "description": "Quán bún thịt nướng ở số 14 Vĩnh Khánh.",
+    "latitude": 10.760789,
+    "longitude": 106.706806,
+    "triggerRadiusMeters": 30,
     "cooldownMinutes": 15,
-    "priority": 9,
-    "categoryLabel": "Đặc sản",
+    "priority": 7,
+    "categoryLabel": "Món bún",
     "contents": [
       {
         "languageCode": "en",
-        "script": "You are near Pha Lau Hem 99. Pha lau is offal stewed in coconut water and spices, usually eaten with bread or instant noodles. It is a classic Saigon street dish.",
+        "script": "You are near Bun Thit Nuong Co Nga, at 14 Vinh Khanh Street. A bowl of rice noodles comes with grilled pork, fried spring rolls, fresh herbs and pickles. To try a bit of everything, ask for the special bowl.",
         "audioUrl": null
       },
       {
         "languageCode": "vi",
-        "script": "Bạn đang ở gần hàng Phá Lấu Hẻm 99. Phá lấu là món lòng được hầm với nước dừa và gia vị, thường ăn cùng bánh mì hoặc mì gói. Đây là món ăn đường phố quen thuộc của người Sài Gòn.",
-        "audioUrl": null
-      }
-    ]
-  },
-  {
-    "id": "6aa7b67f-5bf0-4efd-8d20-c4c2648c63d8",
-    "name": "Mì Trộn Phố Đêm",
-    "description": "Quán mì trộn và hoành thánh.",
-    "latitude": 10.7606,
-    "longitude": 106.6828,
-    "triggerRadiusMeters": 35,
-    "cooldownMinutes": 15,
-    "priority": 10,
-    "categoryLabel": "Đặc sản",
-    "contents": [
-      {
-        "languageCode": "en",
-        "script": "Nearby is Mi Tron Pho Dem, serving mixed noodles and wontons. The chewy noodles are tossed in a rich sauce with minced pork and greens.",
-        "audioUrl": null
-      },
-      {
-        "languageCode": "vi",
-        "script": "Gần bạn là quán Mì Trộn Phố Đêm, bán mì trộn và hoành thánh. Sợi mì dai được trộn với nước sốt đậm đà, ăn kèm thịt băm và rau xanh.",
+        "script": "Bạn đang ở gần quán Bún thịt nướng Cô Nga, số 14 Vĩnh Khánh. Tô bún có thịt nướng, chả giò, rau thơm và đồ chua. Nếu muốn ăn mỗi thứ một ít, bạn hãy gọi tô đặc biệt.",
         "audioUrl": null
       }
     ]

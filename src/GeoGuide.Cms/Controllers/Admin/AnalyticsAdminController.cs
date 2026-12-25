@@ -21,6 +21,10 @@ public class AnalyticsAdminController(ApplicationDbContext dbContext) : Controll
             (firstDay, lastDay) = (lastDay, firstDay);
         }
 
+        // Dates outside this range cannot be converted between time zones.
+        firstDay = Clamp(firstDay);
+        lastDay = Clamp(lastDay);
+
         var start = VietnamTime.StartOfDay(firstDay);
         var end = VietnamTime.StartOfDay(lastDay.AddDays(1));
 
@@ -83,5 +87,11 @@ public class AnalyticsAdminController(ApplicationDbContext dbContext) : Controll
         };
 
         return View(vm);
+    }
+
+    private static DateOnly Clamp(DateOnly day)
+    {
+        DateOnly first = new(2000, 1, 1), last = new(2100, 1, 1);
+        return day < first ? first : day > last ? last : day;
     }
 }

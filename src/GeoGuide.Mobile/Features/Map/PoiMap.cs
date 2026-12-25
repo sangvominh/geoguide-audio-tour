@@ -22,6 +22,7 @@ public sealed class PoiMap
 
     private readonly MapControl _control;
     private readonly MemoryLayer _places = new() { Name = "Places", Style = null };
+    private readonly MemoryLayer _playing = new() { Name = "Playing", Style = null };
     private readonly MemoryLayer _visitor = new() { Name = "Visitor", Style = VisitorDot() };
 
     public event EventHandler<PoiDto>? PlaceTapped;
@@ -34,9 +35,10 @@ public sealed class PoiMap
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
         _control.Map.Layers.Add(_visitor);
         _control.Map.Layers.Add(_places);
+        _control.Map.Layers.Add(_playing);
         _control.Info += (_, e) =>
         {
-            if (e.GetMapInfo([_places]).Feature?.Data is PoiDto poi)
+            if (e.GetMapInfo([_playing, _places]).Feature?.Data is PoiDto poi)
             {
                 e.Handled = true;
                 PlaceTapped?.Invoke(this, poi);
@@ -46,27 +48,22 @@ public sealed class PoiMap
 
     public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId)
     {
-        _places.Features = pois.Select(poi =>
-        {
-            var isPlaying = poi.Id == playingId;
-            var feature = new PointFeature(ToMap(poi.Latitude, poi.Longitude)) { Data = poi };
-            feature.Styles.Add(isPlaying ? Pin(PlayingColor, 1.3) : Pin(PlaceColor, 0.9));
-            if (isPlaying)
-            {
-                feature.Styles.Add(NameBelowPin(poi.Name));
-            }
-
-            return (feature, isPlaying);
-        })
-        .OrderBy(place => place.isPlaying) // Drawn last, so on top.
-        .Select(place => (IFeature)place.feature)
-        .ToList();
+        var places = pois.ToLookup(poi => poi.Id == playingId);
+        _places.Features = places[false].Select(poi => Place(poi, Pin(PlaceColor, 0.9))).ToList();
+        _playing.Features = places[true].Select(poi => Place(poi, Pin(PlayingColor, 1.3), NameBelowPin(poi.Name))).ToList();
         _places.DataHasChanged();
+        _playing.DataHasChanged();
     }
 
     public void ShowVisitor(double latitude, double longitude)
     {
         _visitor.Features = [new PointFeature(ToMap(latitude, longitude))];
+        _visitor.DataHasChanged();
+    }
+
+    public void HideVisitor()
+    {
+        _visitor.Features = [];
         _visitor.DataHasChanged();
     }
 
@@ -78,6 +75,17 @@ public sealed class PoiMap
 
     private static MPoint ToMap(double latitude, double longitude) =>
         SphericalMercator.FromLonLat(longitude, latitude).ToMPoint();
+
+    private static IFeature Place(PoiDto poi, params IStyle[] styles)
+    {
+        var feature = new PointFeature(ToMap(poi.Latitude, poi.Longitude)) { Data = poi };
+        foreach (var style in styles)
+        {
+            feature.Styles.Add(style);
+        }
+
+        return feature;
+    }
 
     /// <summary>A map pin whose tip is at the place.</summary>
     private static ImageStyle Pin(string color, double scale) => new()
