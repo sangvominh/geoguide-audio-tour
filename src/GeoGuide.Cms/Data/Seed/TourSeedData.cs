@@ -53,14 +53,44 @@ public static class TourSeedData
         new()
         {
             TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
-            PoiId = Guid.Parse("347dca58-717a-44cc-a470-0d12d2f039d1"),
+            PoiId = Guid.Parse("91f6b815-2206-532a-8ccf-09a5bbc21843"),
             OrderIndex = 1
         },
         new()
         {
             TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
-            PoiId = Guid.Parse("15fc7351-ee99-461d-8c56-8f7e181b5ee1"),
+            PoiId = Guid.Parse("dacaea97-3acd-599f-8913-193a2acf6f30"),
             OrderIndex = 2
+        },
+        new()
+        {
+            TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+            PoiId = Guid.Parse("0cea2ae7-5258-579d-9000-04d0e5ac4468"),
+            OrderIndex = 3
+        },
+        new()
+        {
+            TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+            PoiId = Guid.Parse("0d0c5121-1a7a-57cd-8e72-03dcb0350d64"),
+            OrderIndex = 4
+        },
+        new()
+        {
+            TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+            PoiId = Guid.Parse("79a73bbb-3938-56cf-b796-d9be2a121cc4"),
+            OrderIndex = 5
+        },
+        new()
+        {
+            TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+            PoiId = Guid.Parse("7cd3c30a-7e36-53a2-a3e3-12cc042264e3"),
+            OrderIndex = 6
+        },
+        new()
+        {
+            TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+            PoiId = Guid.Parse("c1f7f987-719a-5000-8cd0-2b2f991378ff"),
+            OrderIndex = 7
         }
     ];
 }
