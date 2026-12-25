@@ -158,14 +158,18 @@ screenshot 6-online-again
 # The web page behind a QR code opens the app with this link, here while the app is closed.
 IFS='|' read -r THIRD _ <<< "$(place 2)"
 adb shell am force-stop $APP
+stand_at 106.6000 10.9000 # away from every place, so only the code can start a narration
 adb shell am start -W -a android.intent.action.VIEW -d "geoguide://p/$(jq -r '.[2].id' result/pois.json)" > /dev/null
 wait_for "the link of '$THIRD' was read aloud" heard "$THIRD" qr
 screenshot 7-qr-link
 
 # The emulator shows a room with the poster from .github/workflows/android.yml on the wall.
 POSTER=$(jq -r --arg id "$POSTER_PLACE_ID" '.[] | select(.id == $id) | .name' result/pois.json)
-wait_for "the scanner opened" tap "Quét QR"
-wait_for "the scanner asks for a code" shows "Đưa mã QR"
+# The button moves when the player opens or closes, so a tap can miss it.
+open_scanner() {
+  shows "Đưa mã QR" || { tap "Quét QR" && sleep 2 && shows "Đưa mã QR"; }
+}
+wait_for "the scanner opened and asks for a code" open_scanner
 adb emu automation play "$ANDROID_HOME/emulator/resources/macros/Walk_to_image_room"
 (for second in 05 10 15 20; do sleep 5; screenshot "8-scanner-$second"; done) &
 wait_for "the scanned code of '$POSTER' was read aloud" heard "$POSTER" qr
@@ -180,7 +184,7 @@ stand_at_stop() {
   stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
 }
 
-stand_at 106.6000 10.9000 # away from every place
+stand_at 106.6000 10.9000
 wait_for "the list of tours opened" tap "Tour đi bộ"
 wait_for "the first tour is shown" shows "Bắt đầu"
 screenshot 10-tours
