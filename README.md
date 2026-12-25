@@ -6,9 +6,9 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, đi theo một tour, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
-| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, xem thống kê lượt nghe |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, xem thống kê lượt nghe |
 
 ## Mã nguồn
 
@@ -29,6 +29,7 @@ Muốn sửa phần nào thì mở:
 | Chọn ngôn ngữ, chọn lời đọc | `src/GeoGuide.Shared/Narration.cs` |
 | Dữ liệu app nhận và gửi | `src/GeoGuide.Shared/ApiContracts.cs` |
 | Màn hình bản đồ | `src/GeoGuide.Mobile/Features/Map` |
+| Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Mobile/Features/Tours` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
 | Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
@@ -43,6 +44,13 @@ Muốn sửa phần nào thì mở:
 5. App báo lượt nghe về server. Lượt nghe lúc mất mạng được gửi sau.
 
 Giới hạn hiện tại: app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
+
+## Tour hoạt động thế nào
+
+1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
+2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
+3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
+4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
 
 ## Chạy trên máy
 

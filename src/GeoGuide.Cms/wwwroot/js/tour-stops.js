@@ -73,7 +73,7 @@
 
         const meters = points.slice(1).reduce((sum, point, i) => sum + point.distanceTo(points[i]), 0);
         length.textContent = points.length < 2 ? '' : `Dài khoảng ${(meters / 1000).toFixed(1).replace('.', ',')} km theo đường thẳng.`;
-        if (points.length > 0) map.fitBounds(L.latLngBounds(points), { padding: [40, 40], maxZoom: 17 });
+        if (points.length > 0) map.fitBounds(L.latLngBounds(points), { padding: [40, 40], maxZoom: 17, animate: false });
     }
 
     picker.addEventListener('change', () => {
