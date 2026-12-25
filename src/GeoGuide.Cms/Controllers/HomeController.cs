@@ -39,6 +39,7 @@ public class HomeController(ApplicationDbContext dbContext) : Controller
         {
             404 => new ErrorViewModel("Không tìm thấy trang", "Trang hoặc địa điểm này không còn nữa."),
             400 => new ErrorViewModel("Chưa lưu được", "Trang đã mở quá lâu hoặc dữ liệu không hợp lệ. Hãy mở lại trang rồi thử lần nữa."),
+            429 => new ErrorViewModel("Bạn thử quá nhiều lần", "Hãy đợi 5 phút rồi thử lại."),
             _ => new ErrorViewModel("Có lỗi xảy ra", "Hãy thử lại sau ít phút.")
         });
     }

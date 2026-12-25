@@ -1,9 +1,11 @@
 using GeoGuide.Cms.Data;
 using GeoGuide.Cms.Models;
+using GeoGuide.Cms.Security;
 using GeoGuide.Cms.Web;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,8 +13,18 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
     ?? builder.Configuration["POSTGRES_CONNECTION"]
     ?? "Host=localhost;Port=5432;Database=geoguide_cms;Username=postgres;Password=1234";
 
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(connectionString));
+var database = new NpgsqlConnectionStringBuilder(connectionString);
+// Supabase's free plan lets about 15 connections in, and a deploy runs the old and the new server together.
+// More requests than this wait for a free connection instead of being refused.
+database.MaxPoolSize = Math.Min(database.MaxPoolSize, 7);
+
+builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = RequestLimits.MaxBodyBytes);
+builder.Services.AddRateLimiter(RequestLimits.Configure);
+builder.Services.AddOutputCache(AppContentCache.Configure);
+builder.Services.AddSingleton<AppContentCache>();
+builder.Services.AddDbContext<ApplicationDbContext>((services, options) => options
+    .UseNpgsql(database.ConnectionString, postgres => postgres.EnableRetryOnFailure(3))
+    .AddInterceptors(services.GetRequiredService<AppContentCache>()));
 builder.Services.Configure<CmsBootstrapOptions>(
     builder.Configuration.GetSection(CmsBootstrapOptions.SectionName));
 builder.Services
@@ -25,6 +37,7 @@ builder.Services
         options.Password.RequiredLength = 10;
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddClaimsPrincipalFactory<DisplayNameClaims>()
     .AddErrorDescriber<VietnameseIdentityErrors>()
     .AddDefaultTokenProviders();
 // Keep login cookies valid when the server restarts on a host without a persistent disk.
@@ -36,6 +49,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/Login";
 });
+builder.Services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
 builder.Services.AddControllersWithViews(VietnameseValidationMessages.Configure);
 
 var app = builder.Build();
@@ -48,6 +62,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.Use((context, next) =>
+{
+    var headers = context.Response.Headers;
+    headers.XContentTypeOptions = "nosniff";
+    // Another site must not show the admin pages in a frame and trick the admin into clicking.
+    headers.ContentSecurityPolicy = "frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
+    return next(context);
+});
+
 // Pages explain an error such as 404. The app only needs the status code.
 app.UseWhen(
     context => !context.Request.Path.StartsWithSegments("/api"),
@@ -57,6 +80,8 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
+app.UseOutputCache();
 
 app.UseStaticFiles();
 app.MapStaticAssets();
