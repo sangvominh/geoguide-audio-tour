@@ -6,7 +6,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android, iPhone | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
 | Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, xem thống kê lượt nghe |
 
@@ -15,10 +15,12 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 ```
 src/GeoGuide.Shared   Phần app và server dùng chung: dữ liệu trao đổi và luật tự đọc
 src/GeoGuide.Cms      Server: trang web quản trị, trang chủ quán, API cho app (ASP.NET Core, PostgreSQL)
-src/GeoGuide.Mobile   App Android (.NET MAUI)
+src/GeoGuide.Mobile   App Android và iPhone (.NET MAUI); phần riêng từng máy ở `Platforms`
 tests/GeoGuide.Tests      Test cho luật tự đọc và server
-tests/android-emulator    Kiểm tra app thật trên điện thoại ảo
+tests/android-emulator    Kiểm tra app thật trên điện thoại Android ảo
+tests/ios-simulator       Kiểm tra app thật trên iPhone ảo
 docs/trien-khai.md    Cách đưa server lên mạng và tạo file cài đặt cho điện thoại
+docs/cai-iphone.md    Cách cài app lên iPhone từ máy Windows
 ```
 
 Muốn sửa phần nào thì mở:
@@ -42,7 +44,7 @@ Muốn sửa phần nào thì mở:
 4. App không ngắt lời đang đọc. Mỗi nơi chỉ đọc lại sau khi khách đã rời đi và hết thời gian chờ.
 5. App báo lượt nghe về server. Lượt nghe lúc mất mạng được gửi sau.
 
-Giới hạn hiện tại: app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
+Giới hạn hiện tại: trên Android, app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Trên iPhone, app vẫn tự đọc khi khóa màn hình, miễn là chưa vuốt tắt app. Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
 
 ## Chạy trên máy
 

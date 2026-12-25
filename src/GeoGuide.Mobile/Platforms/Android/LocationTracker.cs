@@ -5,16 +5,6 @@ using AndroidLocation = Android.Locations.Location;
 
 namespace GeoGuide.Mobile.Features.Location;
 
-public enum TrackingState
-{
-    Stopped,
-    Running,
-    NeedsPermission,
-    NeedsGps
-}
-
-public sealed record Position(double Latitude, double Longitude, double? AccuracyMeters);
-
 /// <summary>
 /// Follows the visitor's position while the app is on screen.
 /// Uses Android directly: MAUI's Geolocation only reports after 50 m of movement, so it cannot tell that
@@ -26,6 +16,9 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
 
     /// <summary>How long a satellite position is preferred over a less precise one from Wi-Fi and cell towers.</summary>
     private static readonly TimeSpan GpsLifetime = TimeSpan.FromSeconds(15);
+
+    /// <summary>Whether positions keep coming after the visitor locks the phone.</summary>
+    public static bool WorksWhenHidden => false;
 
     private readonly LocationManager _manager =
         (LocationManager)Android.App.Application.Context.GetSystemService(Context.LocationService)!;

@@ -1,8 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0-android</TargetFramework>
-		<SupportedOSPlatformVersion>21.0</SupportedOSPlatformVersion>
+		<!-- Android unless MobilePlatform=ios is given; the iPhone version can only be built on a Mac. -->
+		<TargetFramework Condition="'$(MobilePlatform)' != 'ios'">net10.0-android</TargetFramework>
+		<TargetFramework Condition="'$(MobilePlatform)' == 'ios'">net10.0-ios</TargetFramework>
+		<SupportedOSPlatformVersion Condition="'$(MobilePlatform)' != 'ios'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="'$(MobilePlatform)' == 'ios'">15.0</SupportedOSPlatformVersion>
+		<!-- iPhones forbid generating code at run time; this lets libraries that try to do so still work. -->
+		<MtouchInterpreter Condition="'$(MobilePlatform)' == 'ios'">-all</MtouchInterpreter>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>GeoGuide.Mobile</RootNamespace>
 		<UseMaui>true</UseMaui>

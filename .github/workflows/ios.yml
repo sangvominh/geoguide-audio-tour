@@ -1,0 +1,64 @@
+name: iPhone app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/GeoGuide.Mobile/**'
+      - 'src/GeoGuide.Shared/**'
+      - 'tests/ios-simulator/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+env:
+  MobilePlatform: ios
+
+jobs:
+  # The file is not signed: Apple's signature belongs to whoever installs it. See docs/cai-iphone.md.
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install MAUI iOS workload
+        run: |
+          ls -d /Applications/Xcode*
+          xcodebuild -version
+          dotnet workload install maui-ios
+          dotnet workload list
+      - name: Build for the virtual iPhone
+        run: |
+          dotnet build src/GeoGuide.Mobile -c Release -r iossimulator-arm64 -p:ServerUrl=http://localhost:5005/
+          mkdir app
+          cp -R src/GeoGuide.Mobile/bin/Release/net10.0-ios/iossimulator-arm64/*.app app/
+      - name: Check on the virtual iPhone
+        timeout-minutes: 20
+        run: bash tests/ios-simulator/auto-play.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-simulator-screenshots
+          path: result/
+          if-no-files-found: ignore
+      - name: Build for real iPhones
+        if: always()
+        env:
+          # Set the SERVER_URL repository variable to build for another server.
+          ServerUrl: ${{ vars.SERVER_URL || 'https://geoguide-cms.onrender.com' }}
+        run: |
+          dotnet build src/GeoGuide.Mobile -c Release -r ios-arm64 -p:EnableCodeSigning=false
+          mkdir Payload
+          cp -R src/GeoGuide.Mobile/bin/Release/net10.0-ios/ios-arm64/*.app Payload/
+          zip -qry GeoGuide.ipa Payload
+          ls -lh GeoGuide.ipa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geoguide-iphone-ipa
+          path: GeoGuide.ipa
+          if-no-files-found: error
