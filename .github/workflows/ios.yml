@@ -17,7 +17,7 @@ env:
   # These three only work together: each iOS workload accepts exactly one Xcode version.
   DOTNET_SDK: 10.0.303
   WORKLOAD: 10.0.303.1
-  DEVELOPER_DIR: /Applications/Xcode_26.5.app
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app
 
 jobs:
   # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
