@@ -18,6 +18,9 @@ public partial class MapPage : ContentPage
     /// <summary>A voice keeps downloading after the visitor has come back to the app.</summary>
     private static readonly TimeSpan VoiceCheckInterval = TimeSpan.FromSeconds(10);
 
+    /// <summary>Nobody walks this far between two positions, which are about 3 seconds apart.</summary>
+    private const double JumpMeters = 500;
+
     private readonly PoiStore _store;
     private readonly PlaybackLogQueue _logs;
     private readonly LocationTracker _tracker;
@@ -242,11 +245,13 @@ public partial class MapPage : ContentPage
 
     private void OnPosition(Position position)
     {
-        var isFirst = _position is null;
+        // The first position can be an old one from another part of the city; the map follows when it is corrected.
+        var isNewArea = _position is null
+            || GeoDistance.Meters(_position.Latitude, _position.Longitude, position.Latitude, position.Longitude) > JumpMeters;
         _position = position;
         RecenterButton.IsVisible = true;
         _map.ShowVisitor(position.Latitude, position.Longitude);
-        if (isFirst)
+        if (isNewArea)
         {
             _map.CenterOn(position.Latitude, position.Longitude);
         }
