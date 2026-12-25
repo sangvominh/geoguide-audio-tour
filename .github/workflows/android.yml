@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+# One run at a time per branch, so an older build never replaces a newer release.
+concurrency:
+  group: android-${{ github.ref }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,7 +39,7 @@ jobs:
       - name: Build APK for phones
         env:
           ServerUrl: ${{ env.PHONE_SERVER_URL }}
-        run: dotnet publish src/GeoGuide.Mobile -c Release -p:AndroidPackageFormat=apk -o phone
+        run: dotnet publish src/GeoGuide.Mobile -c Release -p:AndroidPackageFormat=apk -p:ApplicationVersion=${{ github.run_number }} -o phone
       - uses: actions/upload-artifact@v4
         with:
           name: emulator-apk
@@ -96,3 +100,31 @@ jobs:
         with:
           name: emulator-screenshots
           path: result/
+
+  # Puts the tested APK behind a fixed link that needs no GitHub account:
+  # https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk
+  release:
+    needs: emulator
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: geoguide-android-apk
+          path: phone
+      - name: Publish the APK
+        run: |
+          mv phone/*-Signed.apk geoguide.apk
+          cat > notes.md <<EOF
+          Mở trang này trên điện thoại Android, chạm vào **geoguide.apk** để tải rồi mở file để cài. Nếu đã cài bản cũ thì gỡ bản cũ trước.
+
+          Bản dựng số ${{ github.run_number }}, từ mã ${{ github.sha }}, đã qua bài thử trên điện thoại ảo.
+          EOF
+          gh release view android > /dev/null 2>&1 || gh release create android --target "$GITHUB_SHA" --title "GeoGuide cho Android" --notes-file notes.md
+          gh release upload android geoguide.apk --clobber
+          gh release edit android --notes-file notes.md
