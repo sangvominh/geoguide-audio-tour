@@ -124,8 +124,8 @@ screenshot 5-link
 POSTER=$(jq -r --arg id "$POSTER_PLACE_ID" '.[] | select(.id == $id) | .name' result/pois.json)
 wait_for "the scanner opened" tap "Scan QR"
 wait_for "the scanner asks for a code" shows "Point the camera"
-adb emu automation play Walk_to_image_room || true
-(sleep 5; screenshot 6-scanner) &
+adb emu automation play "$ANDROID_HOME/emulator/resources/macros/Walk_to_image_room"
+(for second in 05 10 15 20; do sleep 5; screenshot "6-scanner-$second"; done) &
 wait_for "the scanned code of '$POSTER' was read aloud" heard "$POSTER" qr
 screenshot 7-scanned
 echo "All checks passed."
