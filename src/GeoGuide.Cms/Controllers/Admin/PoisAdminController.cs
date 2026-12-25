@@ -2,6 +2,7 @@ using GeoGuide.Cms.Data;
 using GeoGuide.Cms.Models;
 using GeoGuide.Cms.Security;
 using GeoGuide.Cms.ViewModels;
+using GeoGuide.Cms.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -38,6 +39,7 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Poi input)
     {
+        ModelState.RequirePosition(input.Latitude, input.Longitude);
         if (!ModelState.IsValid)
         {
             ViewBag.TenantOptions = await GetTenantOptionsAsync(input.TenantId);
@@ -69,6 +71,7 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(Guid id, Poi input)
     {
+        ModelState.RequirePosition(input.Latitude, input.Longitude);
         if (!ModelState.IsValid)
         {
             ViewBag.TenantOptions = await GetTenantOptionsAsync(input.TenantId);
@@ -86,9 +89,11 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
         {
             // Showing a place in the app is the same decision as approving it.
             poi.ApprovalStatus = PoiApprovalStatus.Approved;
+            poi.ReviewNote = null;
         }
 
         await dbContext.SaveChangesAsync();
+        TempData["Notice"] = $"Đã lưu {poi.Name}.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -112,6 +117,7 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
         poi.IsActive = false;
         poi.UpdatedAt = DateTimeOffset.UtcNow;
         await dbContext.SaveChangesAsync();
+        TempData["Notice"] = $"Đã xóa {poi.Name}.";
 
         return RedirectToAction(nameof(Index));
     }
@@ -126,9 +132,7 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
         poi.TriggerRadiusMeters = input.TriggerRadiusMeters;
         poi.CooldownMinutes = input.CooldownMinutes;
         poi.Priority = input.Priority;
-        poi.CategoryKey = input.CategoryKey;
-        poi.CategoryLabel = input.CategoryLabel;
-        poi.ImageUrl = input.ImageUrl;
+        poi.SetCategory(input.CategoryLabel);
         poi.IsActive = input.IsActive;
         poi.UpdatedAt = DateTimeOffset.UtcNow;
     }

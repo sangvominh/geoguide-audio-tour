@@ -52,7 +52,7 @@
                             <div class="fw-semibold">@poi.Name</div>
                             <div class="small text-muted">Thứ tự @poi.Priority</div>
                         </td>
-                        <td>@(poi.Tenant?.Name ?? "Hệ thống")</td>
+                        <td>@(poi.Tenant?.Name ?? "Không có")</td>
                         <td>
                             @if (poi.ApprovalStatus == GeoGuide.Cms.Models.PoiApprovalStatus.Approved)
                             {
@@ -80,7 +80,7 @@
                                 <span class="badge text-bg-secondary">Đang ẩn</span>
                             }
                         </td>
-                        <td>@poi.UpdatedAt.ToUniversalTime().ToString("u")</td>
+                        <td>@poi.UpdatedAt.ToVietnamText()</td>
                         <td class="text-end">
                             <a class="btn btn-sm btn-outline-secondary" asp-controller="PoiContentsAdmin" asp-action="Index" asp-route-poiId="@poi.Id">Lời thuyết minh</a>
                             <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@poi.Id">Sửa</a>

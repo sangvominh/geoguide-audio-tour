@@ -38,11 +38,11 @@ public class AccountController(SignInManager<ApplicationUser> signInManager) : C
 
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, "Thông tin đăng nhập không hợp lệ.");
+            ModelState.AddModelError(string.Empty, "Email hoặc mật khẩu không đúng.");
             return View(model);
         }
 
-        return LocalRedirect(model.ReturnUrl ?? Url.Action("Index", "Home")!);
+        return LocalRedirect(Url.IsLocalUrl(model.ReturnUrl) ? model.ReturnUrl : "/");
     }
 
     [Authorize]

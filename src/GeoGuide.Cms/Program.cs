@@ -1,5 +1,6 @@
 using GeoGuide.Cms.Data;
 using GeoGuide.Cms.Models;
+using GeoGuide.Cms.Web;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,7 @@ builder.Services
         options.Password.RequiredLength = 10;
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<VietnameseIdentityErrors>()
     .AddDefaultTokenProviders();
 // Keep login cookies valid when the server restarts on a host without a persistent disk.
 builder.Services.AddDataProtection()
@@ -34,7 +36,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/Login";
 });
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(VietnameseValidationMessages.Configure);
 
 var app = builder.Build();
 
@@ -45,6 +47,11 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+// Pages explain an error such as 404. The app only needs the status code.
+app.UseWhen(
+    context => !context.Request.Path.StartsWithSegments("/api"),
+    pages => pages.UseStatusCodePagesWithReExecute("/Home/Error", "?code={0}"));
 
 app.UseRouting();
 

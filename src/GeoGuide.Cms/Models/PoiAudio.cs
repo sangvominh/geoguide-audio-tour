@@ -17,7 +17,7 @@ public class PoiAudio
     [Display(Name = "Loại nội dung phát")]
     public PoiContentType ContentType { get; set; } = PoiContentType.TtsScript;
 
-    [Display(Name = "Đường dẫn file audio")]
+    [Display(Name = "Đường dẫn file ghi âm (không bắt buộc)")]
     [Url]
     public string? AudioUrl { get; set; }
 

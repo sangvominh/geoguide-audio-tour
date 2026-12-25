@@ -7,7 +7,7 @@
 <div class="card shadow-sm">
     <div class="card-body">
         <h1 class="h4 mb-3">Xóa lời thuyết minh</h1>
-        <p>Bạn có chắc chắn muốn xóa nội dung <strong>@Model.LanguageCode - @Model.ContentType</strong> không?</p>
+        <p>Bạn có chắc chắn muốn xóa lời thuyết minh <strong>@(Model.LanguageCode == "en" ? "tiếng Anh" : "tiếng Việt")</strong> của <strong>@Model.Poi?.Name</strong> không?</p>
         <form asp-action="Delete" method="post" class="d-flex gap-2">
             <input asp-for="Id" type="hidden" />
             <button type="submit" class="btn btn-danger">Xóa</button>
