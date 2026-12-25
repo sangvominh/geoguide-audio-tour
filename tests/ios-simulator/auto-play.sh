@@ -19,10 +19,11 @@ fail() {
 
 # A virtual iPhone that just started, or just opened an app, keeps the Mac so busy that speech does not get its turn.
 wait_until_calm() {
-  local end=$((SECONDS + 480)) load
-  while load=$(sysctl -n vm.loadavg | awk '{ print int($2) }'); [ "$load" -ge 12 ] && [ $SECONDS -lt $end ]; do sleep 5; done
-  echo "Load $load after ${SECONDS}s ($1)"
-  ps -Aro %cpu,comm | head -8
+  local end=$((SECONDS + 300)) idle
+  while idle=$(top -l 2 -n 0 -s 3 | awk '/^CPU usage/ { idle = int($7) } END { print idle }')
+    [ "$idle" -lt 40 ] && [ $SECONDS -lt $end ]; do sleep 2; done
+  echo "Processor $idle% idle after ${SECONDS}s ($1)"
+  ps -Aro %cpu,comm | sed -n 1,6p
 }
 
 # Stands at a place: sends its position again and again, as a real GPS does.
@@ -56,7 +57,7 @@ trap cleanup EXIT
 python3 tests/ios-simulator/server.py > result/server.log 2>&1 &
 SERVER_PID=$!
 
-DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
+DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
 xcrun simctl bootstatus "$DEVICE" -b
 xcrun simctl list devices booted
 wait_until_calm "phone started"
