@@ -1,6 +1,5 @@
 using GeoGuide.Cms.Data;
 using GeoGuide.Cms.Models;
-using GeoGuide.Cms.Services;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -35,12 +34,6 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/Login";
 });
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<CmsAccessService>();
-builder.Services.AddSingleton<LocalizationTaskStore>();
-builder.Services.AddScoped<AudioLocalizationService>();
-builder.Services.AddMemoryCache();
-builder.Services.AddHttpClient<IAiAdvisorService, AiAdvisorService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

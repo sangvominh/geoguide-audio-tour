@@ -1,17 +1,24 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using GeoGuide.Mobile.Features.Map;
+using GeoGuide.Mobile.Features.Startup;
 
-namespace MauiApp1
+namespace GeoGuide.Mobile;
+
+public partial class App : Application
 {
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+    private readonly IServiceProvider _services;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+    public App(IServiceProvider services)
+    {
+        InitializeComponent();
+        _services = services;
     }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(AppSettings.Language is null
+            ? _services.GetRequiredService<StartupPage>()
+            : _services.GetRequiredService<MapPage>());
+    }
+
+    public void ShowMap() => Windows[0].Page = _services.GetRequiredService<MapPage>();
 }

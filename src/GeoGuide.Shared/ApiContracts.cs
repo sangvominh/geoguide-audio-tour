@@ -1,0 +1,48 @@
+namespace GeoGuide.Shared;
+
+/// <summary>Paths of the API that the app calls. The server uses the same constants for its routes.</summary>
+public static class ApiRoutes
+{
+    public const string Pois = "api/v1/pois";
+    public const string PlaybackLogs = "api/v1/playback-logs";
+}
+
+/// <summary>A place on the map, with everything the app needs to narrate it offline.</summary>
+public sealed record PoiDto
+{
+    public Guid Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+    public string Description { get; init; } = string.Empty;
+    public double Latitude { get; init; }
+    public double Longitude { get; init; }
+    public int TriggerRadiusMeters { get; init; }
+    public int CooldownMinutes { get; init; }
+    public int Priority { get; init; }
+    public string CategoryLabel { get; init; } = string.Empty;
+    public IReadOnlyList<PoiContentDto> Contents { get; init; } = [];
+}
+
+/// <summary>Narration in one language: a script for the phone to read, a recording, or both.</summary>
+public sealed record PoiContentDto
+{
+    public string LanguageCode { get; init; } = string.Empty;
+    public string? Script { get; init; }
+    public string? AudioUrl { get; init; }
+}
+
+public sealed record PlaybackLogDto
+{
+    /// <summary>Created by the app, so that sending the same log again does not count it twice.</summary>
+    public Guid Id { get; init; }
+    public Guid PoiId { get; init; }
+    public DateTimeOffset PlayedAt { get; init; }
+    public string TriggerType { get; init; } = TriggerTypes.Manual;
+    public int DurationSeconds { get; init; }
+    public string DeviceId { get; init; } = string.Empty;
+}
+
+public static class TriggerTypes
+{
+    public const string Gps = "gps";
+    public const string Manual = "manual";
+}

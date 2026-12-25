@@ -1,22 +1,36 @@
 using System.Diagnostics;
+using GeoGuide.Cms.Data;
 using GeoGuide.Cms.Models;
 using GeoGuide.Cms.Security;
+using GeoGuide.Cms.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GeoGuide.Cms.Controllers;
 
-[Authorize]
-public class HomeController : Controller
+public class HomeController(ApplicationDbContext dbContext) : Controller
 {
-    public IActionResult Index()
+    [Authorize]
+    public async Task<IActionResult> Index()
     {
-        if (User.IsInRole(CmsRoles.PoiTenant) && !User.IsInRole(CmsRoles.SystemAdmin))
+        if (!User.IsInRole(CmsRoles.SystemAdmin))
         {
             return RedirectToAction("Index", "OwnerPortal");
         }
 
-        return View();
+        var weekAgo = DateTimeOffset.UtcNow.AddDays(-7);
+
+        return View(new DashboardViewModel
+        {
+            PublishedPois = await dbContext.Pois.CountAsync(p => p.IsActive),
+            PendingPois = await dbContext.Pois.CountAsync(p => p.ApprovalStatus == PoiApprovalStatus.PendingApproval),
+            ListensThisWeek = await dbContext.PlaybackLogs.CountAsync(l => l.PlayedAt >= weekAgo),
+            PoisWithoutContent = await dbContext.Pois
+                .Where(p => p.IsActive && !p.Audios.Any())
+                .OrderBy(p => p.Name)
+                .ToListAsync()
+        });
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

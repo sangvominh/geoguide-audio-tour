@@ -1,56 +1,324 @@
 [
   {
-    "id": "1cdbb0dc-d28d-48ae-aa6b-668e16e6ee01",
-    "name": "Ben Thanh Market",
-    "description": "Cho Ben Thanh la diem tham quan trung tam quen thuoc cua Thanh pho Ho Chi Minh.",
-    "latitude": 10.772518,
-    "longitude": 106.698036,
-    "triggerRadiusMeters": 120,
-    "priority": 3,
-    "categoryKey": "attraction",
-    "categoryLabel": "Tham quan",
-    "imageUrl": "",
-    "mapUrl": "https://maps.google.com/?q=10.772518,106.698036",
-    "audioUrl": "",
-    "ttsScript": "Ban dang den Cho Ben Thanh, mot bieu tuong lau doi cua Sai Gon.",
-    "languageCode": "vi-VN",
-    "isActive": true,
-    "updatedAt": "2026-04-09T10:00:00Z"
-  },
-  {
-    "id": "c239eef7-444d-41da-a98a-bf510f688cf7",
-    "name": "Saigon Opera House",
-    "description": "Nha hat Thanh pho la cong trinh kien truc Phap noi bat va thuong duoc dung lam diem hen du lich.",
-    "latitude": 10.776593,
-    "longitude": 106.703072,
-    "triggerRadiusMeters": 100,
-    "priority": 2,
-    "categoryKey": "theatre",
-    "categoryLabel": "Nha hat",
-    "imageUrl": "",
-    "mapUrl": "https://maps.google.com/?q=10.776593,106.703072",
-    "audioUrl": "",
-    "ttsScript": "Day la Nha hat Thanh pho, mot cong trinh kien truc co dien noi bat giua trung tam quan 1.",
-    "languageCode": "vi-VN",
-    "isActive": true,
-    "updatedAt": "2026-04-09T10:00:00Z"
-  },
-  {
-    "id": "16fc855e-7348-4b24-a0f4-3346075ec5ae",
-    "name": "Tao Dan Park",
-    "description": "Cong vien Tao Dan la khong gian xanh lon phu hop cho di bo, nghi ngoi va nghe thuyet minh theo dia diem.",
-    "latitude": 10.777846,
-    "longitude": 106.691638,
-    "triggerRadiusMeters": 150,
+    "id": "9f0bbf75-a9fc-4a94-93a1-7c5ef0fc6a01",
+    "name": "Chợ Bến Thành",
+    "description": "Khu chợ nổi tiếng ở trung tâm Thành phố Hồ Chí Minh.",
+    "latitude": 10.772,
+    "longitude": 106.6983,
+    "triggerRadiusMeters": 80,
+    "cooldownMinutes": 15,
     "priority": 1,
-    "categoryKey": "park",
-    "categoryLabel": "Cong vien",
-    "imageUrl": "",
-    "mapUrl": "https://maps.google.com/?q=10.777846,106.691638",
-    "audioUrl": "",
-    "ttsScript": "Ban dang o Cong vien Tao Dan, mot khoang xanh yen tinh giua khu vuc trung tam.",
-    "languageCode": "vi-VN",
-    "isActive": true,
-    "updatedAt": "2026-04-09T10:00:00Z"
+    "categoryLabel": "Tham quan",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "You are near Ben Thanh Market, one of the best-known symbols of Ho Chi Minh City. The present building opened in 1914, and the clock tower above its south gate is a familiar landmark. Inside, hundreds of stalls sell fabric, souvenirs, fruit and local food.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Bạn đang ở gần Chợ Bến Thành, một trong những biểu tượng của Thành phố Hồ Chí Minh. Ngôi chợ hiện nay được khánh thành năm 1914, với tháp đồng hồ ở cửa Nam quen thuộc với nhiều thế hệ người Sài Gòn. Bên trong có hàng trăm gian hàng bán vải, đồ lưu niệm, trái cây và các món ăn địa phương.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "347dca58-717a-44cc-a470-0d12d2f039d1",
+    "name": "Ốc Vĩnh Khánh 198",
+    "description": "Quán ốc mở cửa buổi tối, phục vụ các món ốc nướng, hấp và xào.",
+    "latitude": 10.7599,
+    "longitude": 106.6813,
+    "triggerRadiusMeters": 45,
+    "cooldownMinutes": 15,
+    "priority": 1,
+    "categoryLabel": "Ẩm thực",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "You are near Oc Vinh Khanh 198, an evening restaurant serving grilled, steamed and stir-fried snails. It is the first stop of the food walk, known for affordable seafood and a lively night-time atmosphere.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Bạn đang ở gần quán Ốc Vĩnh Khánh 198. Quán mở cửa buổi tối, phục vụ các món ốc nướng, hấp và xào. Đây là điểm dừng chân đầu tiên của tuyến ẩm thực, với hải sản bình dân và không khí nhộn nhịp về đêm.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "15fc7351-ee99-461d-8c56-8f7e181b5ee1",
+    "name": "Bò Lá Lốt Cô Lan",
+    "description": "Quán bò lá lốt và đồ nướng vỉ than, thích hợp cho nhóm bạn đi ăn tối.",
+    "latitude": 10.7604,
+    "longitude": 106.6818,
+    "triggerRadiusMeters": 40,
+    "cooldownMinutes": 15,
+    "priority": 2,
+    "categoryLabel": "Ẩm thực",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "Nearby is Bo La Lot Co Lan. Minced beef is wrapped in betel leaves and grilled over charcoal, then eaten with rice paper, fresh herbs and fermented fish sauce. It is a good choice for dinner with friends.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Gần bạn là quán Bò Lá Lốt Cô Lan. Thịt bò được cuốn trong lá lốt rồi nướng trên than hồng, ăn kèm bánh tráng, rau sống và mắm nêm. Quán thích hợp cho nhóm bạn đi ăn tối.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "458a1a0e-b524-4e95-92f4-684e80ea7b97",
+    "name": "Nhà thờ Đức Bà",
+    "description": "Nhà thờ Đức Bà Sài Gòn với kiến trúc Pháp tiêu biểu.",
+    "latitude": 10.7798,
+    "longitude": 106.699,
+    "triggerRadiusMeters": 90,
+    "cooldownMinutes": 15,
+    "priority": 2,
+    "categoryLabel": "Tham quan",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "In front of you is the Notre-Dame Cathedral of Saigon, built between 1877 and 1880. The red bricks of its facade were brought from France. The two bell towers were added in 1895, giving the cathedral the shape you see today.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Trước mặt bạn là Nhà thờ Đức Bà Sài Gòn, được xây dựng từ năm 1877 đến năm 1880. Gạch đỏ ở mặt ngoài được đưa từ Pháp sang. Hai tháp chuông được xây thêm vào năm 1895, tạo nên dáng vẻ của nhà thờ như ngày nay.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "5807657e-240d-42cb-b6e8-b46fd35652ce",
+    "name": "Công viên Tao Đàn",
+    "description": "Công viên xanh phù hợp cho đi bộ và thư giãn.",
+    "latitude": 10.7778,
+    "longitude": 106.6927,
+    "triggerRadiusMeters": 100,
+    "cooldownMinutes": 15,
+    "priority": 3,
+    "categoryLabel": "Công viên",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "You are at Tao Dan Park, one of the largest green spaces in the city centre. In the morning, many locals come here to walk, exercise and drink coffee under the tall old trees.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Bạn đang ở Công viên Tao Đàn, một trong những khoảng xanh lớn ở trung tâm thành phố. Buổi sáng, nhiều người dân đến đây đi bộ, tập thể dục và uống cà phê dưới những hàng cây cổ thụ.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "f2ff8acf-f2ab-43b5-b967-1ac32b8c9a13",
+    "name": "Trà Chanh Sinh Viên 99",
+    "description": "Quán nước và đồ ăn vặt được các bạn trẻ quanh khu vực yêu thích.",
+    "latitude": 10.7608,
+    "longitude": 106.6808,
+    "triggerRadiusMeters": 35,
+    "cooldownMinutes": 15,
+    "priority": 3,
+    "categoryLabel": "Ăn vặt",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "You are near Tra Chanh Sinh Vien 99, a drinks and snacks shop popular with young people. A cold lemon tea is a good way to rest before you walk on.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Bạn đang ở gần Trà Chanh Sinh Viên 99, quán nước và đồ ăn vặt được các bạn trẻ yêu thích. Một ly trà chanh mát lạnh là lựa chọn hợp lý để nghỉ chân trước khi đi tiếp.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "a76542f8-e34f-45ee-96c9-0e3961c4ca30",
+    "name": "Bảo tàng Thành phố Hồ Chí Minh",
+    "description": "Bảo tàng giới thiệu lịch sử và văn hóa thành phố.",
+    "latitude": 10.7765,
+    "longitude": 106.701,
+    "triggerRadiusMeters": 75,
+    "cooldownMinutes": 15,
+    "priority": 4,
+    "categoryLabel": "Bảo tàng",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "This is the Ho Chi Minh City Museum. The building dates from the late nineteenth century and was once known as Gia Long Palace. Today the museum presents the history, culture and growth of the city.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Đây là Bảo tàng Thành phố Hồ Chí Minh. Tòa nhà được xây vào cuối thế kỷ mười chín và từng được gọi là Dinh Gia Long. Ngày nay, bảo tàng giới thiệu lịch sử, văn hóa và quá trình phát triển của thành phố.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "ba80c3f5-fbbf-4586-b70c-55f70b2787de",
+    "name": "Nướng Dạ Tối 24h",
+    "description": "Xe đồ nướng ban đêm với thịt xiên, bạch tuộc và rau củ.",
+    "latitude": 10.7595,
+    "longitude": 106.6804,
+    "triggerRadiusMeters": 30,
+    "cooldownMinutes": 15,
+    "priority": 4,
+    "categoryLabel": "Đồ nướng",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "Close to you is Nuong Da Toi 24h, a night-time grill cart. Try the meat skewers, octopus and grilled vegetables with green chilli salt.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Gần bạn là xe đồ nướng Nướng Dạ Tối 24h. Bạn có thể thử thịt xiên, bạch tuộc và rau củ nướng, chấm cùng muối ớt xanh.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "a4134f4e-0e41-447d-b791-403743213e0d",
+    "name": "Cháo Sườn Đêm Phú Định",
+    "description": "Quán cháo sườn mở từ sớm và bán đến khuya.",
+    "latitude": 10.7613,
+    "longitude": 106.6812,
+    "triggerRadiusMeters": 35,
+    "cooldownMinutes": 15,
+    "priority": 5,
+    "categoryLabel": "Món nước",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "You are near Chao Suon Dem Phu Dinh. The rice porridge is smooth and served with tender pork ribs and crispy dough sticks. It opens early, closes late, and is well known to people in the area.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Bạn đang ở gần quán Cháo Sườn Đêm Phú Định. Cháo được nấu mịn, ăn cùng sườn non và quẩy giòn. Quán mở từ sớm và bán đến khuya, quen thuộc với người dân trong khu vực.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "daeb6942-24d9-4d7e-89ec-b4836afefdae",
+    "name": "Bánh Tráng Nướng KTX",
+    "description": "Xe bánh tráng nướng phong cách Đà Lạt.",
+    "latitude": 10.7601,
+    "longitude": 106.6799,
+    "triggerRadiusMeters": 25,
+    "cooldownMinutes": 15,
+    "priority": 6,
+    "categoryLabel": "Ăn vặt",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "Nearby is Banh Trang Nuong KTX, a cart selling grilled rice paper in the style of Da Lat, topped with egg, spring onion and dried shrimp.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Gần bạn là xe Bánh Tráng Nướng KTX. Bánh tráng được nướng giòn trên bếp than với trứng, hành lá và tôm khô, theo phong cách Đà Lạt.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "c2bfa8d1-331d-4a6d-809f-01c1b248699c",
+    "name": "Bún Thái Hải Sản Cô Mây",
+    "description": "Quán bún Thái hải sản vị chua cay.",
+    "latitude": 10.761,
+    "longitude": 106.6822,
+    "triggerRadiusMeters": 45,
+    "cooldownMinutes": 15,
+    "priority": 7,
+    "categoryLabel": "Món nước",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "You are near Bun Thai Hai San Co May. Its noodle soup has a hot and sour broth with shrimp, squid and fresh vegetables. If you do not eat spicy food, ask for less chilli.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Bạn đang ở gần quán Bún Thái Hải Sản Cô Mây. Tô bún có nước dùng chua cay, ăn cùng tôm, mực và rau tươi. Nếu không quen ăn cay, bạn nhớ dặn quán giảm ớt nhé.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "31ab5dfa-4db0-4f37-b280-d82d01f5c34c",
+    "name": "Kem Cuộn Đêm Sài Gòn",
+    "description": "Quầy kem cuộn và món tráng miệng cho khách sau bữa tối.",
+    "latitude": 10.7592,
+    "longitude": 106.6819,
+    "triggerRadiusMeters": 30,
+    "cooldownMinutes": 15,
+    "priority": 8,
+    "categoryLabel": "Tráng miệng",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "Nearby is Kem Cuon Dem Sai Gon. The ice cream is spread thin on a frozen plate and rolled up in front of you, a sweet way to end the evening.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Gần bạn là quầy Kem Cuộn Đêm Sài Gòn. Kem được cán mỏng trên mặt đá lạnh rồi cuộn lại ngay trước mắt bạn, rất hợp để kết thúc buổi tối.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "99d5b24a-8ef9-48cf-ad63-c4b5107f8b25",
+    "name": "Phá Lấu Hẻm 99",
+    "description": "Hàng phá lấu mang phong vị đường phố.",
+    "latitude": 10.7615,
+    "longitude": 106.6803,
+    "triggerRadiusMeters": 40,
+    "cooldownMinutes": 15,
+    "priority": 9,
+    "categoryLabel": "Đặc sản",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "You are near Pha Lau Hem 99. Pha lau is offal stewed in coconut water and spices, usually eaten with bread or instant noodles. It is a classic Saigon street dish.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Bạn đang ở gần hàng Phá Lấu Hẻm 99. Phá lấu là món lòng được hầm với nước dừa và gia vị, thường ăn cùng bánh mì hoặc mì gói. Đây là món ăn đường phố quen thuộc của người Sài Gòn.",
+        "audioUrl": null
+      }
+    ]
+  },
+  {
+    "id": "6aa7b67f-5bf0-4efd-8d20-c4c2648c63d8",
+    "name": "Mì Trộn Phố Đêm",
+    "description": "Quán mì trộn và hoành thánh.",
+    "latitude": 10.7606,
+    "longitude": 106.6828,
+    "triggerRadiusMeters": 35,
+    "cooldownMinutes": 15,
+    "priority": 10,
+    "categoryLabel": "Đặc sản",
+    "contents": [
+      {
+        "languageCode": "en",
+        "script": "Nearby is Mi Tron Pho Dem, serving mixed noodles and wontons. The chewy noodles are tossed in a rich sauce with minced pork and greens.",
+        "audioUrl": null
+      },
+      {
+        "languageCode": "vi",
+        "script": "Gần bạn là quán Mì Trộn Phố Đêm, bán mì trộn và hoành thánh. Sợi mì dai được trộn với nước sốt đậm đà, ăn kèm thịt băm và rau xanh.",
+        "audioUrl": null
+      }
+    ]
   }
 ]

@@ -5,7 +5,10 @@
 <div class="row g-3">
     <div class="col-md-4">
         <label asp-for="LanguageCode" class="form-label"></label>
-        <input asp-for="LanguageCode" class="form-control" />
+        <select asp-for="LanguageCode" class="form-select">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">Tiếng Anh</option>
+        </select>
         <span asp-validation-for="LanguageCode" class="text-danger"></span>
     </div>
     <div class="col-md-4">
@@ -25,15 +28,10 @@
         }
         <span asp-validation-for="AudioUrl" class="text-danger"></span>
     </div>
-    <div class="col-md-8">
-        <label asp-for="UploadFile" class="form-label"></label>
-        <input asp-for="UploadFile" class="form-control" type="file" accept="audio/*" />
-        <div class="form-text">Dùng để tải file audio lên CMS, hoặc để trống nếu bạn muốn giữ đường dẫn audio bên ngoài.</div>
-        <span asp-validation-for="UploadFile" class="text-danger"></span>
-    </div>
     <div class="col-12">
         <label asp-for="TtsContent" class="form-label"></label>
         <textarea asp-for="TtsContent" class="form-control" rows="5"></textarea>
+        <div class="form-text">Điện thoại sẽ đọc đoạn này. Tiếng Việt phải viết có dấu thì giọng đọc mới đúng.</div>
         <span asp-validation-for="TtsContent" class="text-danger"></span>
     </div>
 </div>

@@ -1,0 +1,272 @@
+using GeoGuide.Mobile.Features.Location;
+using GeoGuide.Mobile.Features.Narration;
+using GeoGuide.Mobile.Features.Sync;
+using GeoGuide.Shared;
+
+namespace GeoGuide.Mobile.Features.Map;
+
+/// <summary>
+/// The main screen: the map, the list of places and the player.
+/// Every new position goes through <see cref="OnMoved"/>, which decides whether to start a narration.
+/// </summary>
+public partial class MapPage : ContentPage
+{
+    private static readonly TimeSpan DownloadInterval = TimeSpan.FromMinutes(5);
+
+    private readonly PoiStore _store;
+    private readonly PlaybackLogQueue _logs;
+    private readonly LocationTracker _tracker;
+    private readonly AutoPlayRule _autoPlay;
+    private readonly NarrationPlayer _player;
+    private readonly PoiMap _map;
+
+    private IReadOnlyList<PoiListItem> _items = [];
+    private Microsoft.Maui.Devices.Sensors.Location? _location;
+    private bool _isStarted;
+
+    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player)
+    {
+        InitializeComponent();
+        _store = store;
+        _logs = logs;
+        _tracker = tracker;
+        _autoPlay = autoPlay;
+        _player = player;
+        _map = new PoiMap(MapView);
+
+        AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
+        ApplyLanguage();
+
+        _map.PlaceTapped += async (_, poi) => await ShowPlaceAsync(poi);
+        _tracker.Moved += (_, location) => MainThread.BeginInvokeOnMainThread(() => OnMoved(location));
+        _player.Changed += (_, _) => ShowPlayer();
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (_isStarted)
+        {
+            return;
+        }
+
+        _isStarted = true;
+        Window.Resumed += async (_, _) => await StartTrackingAsync();
+        Window.Stopped += (_, _) => _tracker.Stop();
+        KeepScreenOn();
+
+        ShowPlaces(await _store.LoadSavedAsync());
+        if (_items.Count > 0)
+        {
+            _map.CenterOn(_items[0].Poi.Latitude, _items[0].Poi.Longitude);
+        }
+
+        await StartTrackingAsync();
+        await DownloadAsync();
+        Dispatcher.StartTimer(DownloadInterval, () =>
+        {
+            _ = DownloadAsync();
+            return true;
+        });
+    }
+
+    // ----- Places -----
+
+    private async Task DownloadAsync()
+    {
+        var pois = await _store.DownloadAsync();
+        if (pois is not null)
+        {
+            ShowPlaces(pois);
+            await _logs.SendPendingAsync();
+        }
+
+        ShowPlayer(pois is null ? AppText.Offline : null);
+    }
+
+    private void ShowPlaces(IReadOnlyList<PoiDto> pois)
+    {
+        _items = pois.Select(poi => new PoiListItem(poi)).ToList();
+        RefreshPlaces();
+        _map.ShowPlaces(pois, _player.Current?.Id);
+    }
+
+    private void RefreshPlaces()
+    {
+        foreach (var item in _items)
+        {
+            item.DistanceMeters = _location is null
+                ? null
+                : GeoDistance.Meters(_location.Latitude, _location.Longitude, item.Poi.Latitude, item.Poi.Longitude);
+            item.IsPlaying = item.Poi.Id == _player.Current?.Id;
+        }
+
+        var search = SearchEntry.Text?.Trim() ?? string.Empty;
+        var visible = _items
+            .Where(item => item.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)
+                || item.Poi.CategoryLabel.Contains(search, StringComparison.CurrentCultureIgnoreCase))
+            .OrderBy(item => item.DistanceMeters ?? 0)
+            .ThenBy(item => item.Poi.Priority)
+            .ToList();
+
+        // Replacing the list resets its scroll position, so only do it when the order changes.
+        if (PlaceList.ItemsSource is not List<PoiListItem> shown || !shown.SequenceEqual(visible))
+        {
+            PlaceList.ItemsSource = visible;
+        }
+    }
+
+    private async Task ShowPlaceAsync(PoiDto poi)
+    {
+        var narration = Shared.Narration.For(poi, AppSettings.Language ?? Languages.Vietnamese);
+        if (await DisplayAlertAsync(poi.Name, narration.Text, AppText.Listen, AppText.Close))
+        {
+            await PlayAsync(poi);
+        }
+    }
+
+    // ----- Position and automatic narration -----
+
+    private async Task StartTrackingAsync()
+    {
+        await _tracker.StartAsync();
+        ShowLocation();
+    }
+
+    private void OnMoved(Microsoft.Maui.Devices.Sensors.Location location)
+    {
+        var isFirst = _location is null;
+        _location = location;
+        _map.ShowVisitor(location.Latitude, location.Longitude);
+        if (isFirst)
+        {
+            _map.CenterOn(location.Latitude, location.Longitude);
+        }
+
+        RefreshPlaces();
+        ShowLocation();
+
+        // A narration in progress is never interrupted by another place; the visitor hears that one afterwards.
+        var next = _autoPlay.Update(
+            _items.Select(item => item.Poi),
+            location.Latitude,
+            location.Longitude,
+            location.Accuracy,
+            DateTimeOffset.UtcNow,
+            canPlay: AppSettings.AutoPlay && _player.Current is null);
+
+        if (next is not null)
+        {
+            _ = _player.PlayAsync(next, TriggerTypes.Gps);
+        }
+    }
+
+    private void ShowLocation()
+    {
+        var nearest = _items.MinBy(item => item.DistanceMeters ?? double.MaxValue);
+
+        LocationLabel.Text = _tracker.State switch
+        {
+            TrackingState.NeedsPermission => AppText.NeedPermission,
+            TrackingState.NeedsGps => AppText.TurnOnGps,
+            _ when _location is null => AppText.FindingLocation,
+            _ when _location.Accuracy > AutoPlayRule.WorstUsableAccuracyMeters => AppText.WeakGps,
+            _ when nearest?.DistanceMeters is { } meters => AppText.Nearest(nearest.Name, PoiListItem.FormatDistance(meters)),
+            _ => string.Empty
+        };
+    }
+
+    private async void OnLocationTapped(object? sender, TappedEventArgs e)
+    {
+        if (_tracker.State == TrackingState.NeedsPermission && !await LocationTracker.RequestPermissionAsync())
+        {
+            // Android no longer shows the question after two refusals; only its settings can change that.
+            AppInfo.ShowSettingsUI();
+            return;
+        }
+
+        await StartTrackingAsync();
+    }
+
+    private void OnRecenterClicked(object? sender, EventArgs e)
+    {
+        if (_location is not null)
+        {
+            _map.CenterOn(_location.Latitude, _location.Longitude);
+        }
+    }
+
+    private void OnAutoPlayToggled(object? sender, ToggledEventArgs e)
+    {
+        AppSettings.AutoPlay = e.Value;
+        KeepScreenOn();
+    }
+
+    /// <summary>Android only reports the position while the app is on screen, so the screen must not turn off.</summary>
+    private static void KeepScreenOn() => DeviceDisplay.Current.KeepScreenOn = AppSettings.AutoPlay;
+
+    // ----- Player -----
+
+    private async Task PlayAsync(PoiDto poi)
+    {
+        _autoPlay.MarkPlayed(poi.Id, DateTimeOffset.UtcNow);
+        await _player.PlayAsync(poi, TriggerTypes.Manual);
+    }
+
+    private void ShowPlayer(string? idleMessage = null)
+    {
+        var current = _player.Current;
+        PlayerTitle.IsVisible = StopButton.IsVisible = current is not null;
+        PlayerTitle.Text = current?.Name;
+        PlayerStatus.Text = current is not null ? AppText.Playing : _player.Error ?? idleMessage ?? AppText.Ready;
+
+        RefreshPlaces();
+        _map.ShowPlaces(_items.Select(item => item.Poi), current?.Id);
+    }
+
+    private async void OnPlayClicked(object? sender, EventArgs e)
+    {
+        var item = (PoiListItem)((Button)sender!).BindingContext;
+        if (item.IsPlaying)
+        {
+            _player.Stop();
+        }
+        else
+        {
+            await PlayAsync(item.Poi);
+        }
+    }
+
+    private void OnStopClicked(object? sender, EventArgs e) => _player.Stop();
+
+    private async void OnPlaceTapped(object? sender, TappedEventArgs e)
+    {
+        var poi = ((PoiListItem)((Grid)sender!).BindingContext).Poi;
+        _map.CenterOn(poi.Latitude, poi.Longitude);
+        await ShowPlaceAsync(poi);
+    }
+
+    private void OnSearchChanged(object? sender, TextChangedEventArgs e) => RefreshPlaces();
+
+    // ----- Language -----
+
+    private async void OnLanguageClicked(object? sender, EventArgs e)
+    {
+        var choice = await DisplayActionSheetAsync(AppText.ChooseLanguage, AppText.Cancel, null, "Tiếng Việt", "English");
+        if (choice is "Tiếng Việt" or "English")
+        {
+            AppSettings.Language = choice == "English" ? Languages.English : Languages.Vietnamese;
+            ApplyLanguage();
+        }
+    }
+
+    private void ApplyLanguage()
+    {
+        LanguageButton.Text = AppSettings.Language == Languages.English ? "EN" : "VI";
+        AutoPlayLabel.Text = AppText.AutoPlay;
+        SearchEntry.Placeholder = AppText.Search;
+        EmptyLabel.Text = AppText.NoPlaces;
+        ShowLocation();
+        ShowPlayer(_isStarted ? null : AppText.Loading);
+    }
+}

@@ -22,38 +22,49 @@ public class Poi
 
     public PoiApprovalStatus ApprovalStatus { get; set; } = PoiApprovalStatus.PendingApproval;
 
+    [Display(Name = "Tên địa điểm")]
     [Required, StringLength(200)]
     public string Name { get; set; } = string.Empty;
 
+    [Display(Name = "Mô tả")]
     [Required]
     public string Description { get; set; } = string.Empty;
 
+    [Display(Name = "Vĩ độ")]
     [Range(-90, 90)]
     public double Latitude { get; set; }
 
+    [Display(Name = "Kinh độ")]
     [Range(-180, 180)]
     public double Longitude { get; set; }
 
+    [Display(Name = "Bán kính tự đọc (mét)")]
     [Range(1, 10000)]
     public int TriggerRadiusMeters { get; set; } = 80;
 
+    [Display(Name = "Chờ trước khi đọc lại (phút)")]
     [Range(0, 1440)]
     public int CooldownMinutes { get; set; } = 15;
 
+    [Display(Name = "Thứ tự ưu tiên (nhỏ hơn đứng trước)")]
     [Range(0, 1000)]
     public int Priority { get; set; } = 1;
 
+    [Display(Name = "Mã danh mục")]
     [Required, StringLength(100)]
     public string CategoryKey { get; set; } = "attraction";
 
+    [Display(Name = "Danh mục")]
     [Required, StringLength(200)]
     public string CategoryLabel { get; set; } = "Tham quan";
 
+    [Display(Name = "Đường dẫn ảnh (không bắt buộc)")]
     [Url]
-    public string ImageUrl { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; }
 
     [Url]
-    public string MapUrl { get; set; } = string.Empty;
+    public string? MapUrl { get; set; }
 
+    [Display(Name = "Hiện trên app")]
     public bool IsActive { get; set; } = true;
 }

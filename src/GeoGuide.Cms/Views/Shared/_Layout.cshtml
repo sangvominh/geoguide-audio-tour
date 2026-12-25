@@ -5,7 +5,7 @@
 @inject UserManager<ApplicationUser> UserManager
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,66 +25,31 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        @if (SignInManager.IsSignedIn(User))
+                        @if (User.IsInRole(CmsRoles.SystemAdmin))
                         {
-                            var isAdmin = User.IsInRole(CmsRoles.SystemAdmin);
-                            var isSeller = User.IsInRole(CmsRoles.PoiTenant);
-
-                            @if (isAdmin)
-                            {
-                                <li class="nav-item">
-                                    <span class="nav-link disabled text-uppercase small text-white-50">Admin</span>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="Home" asp-action="Index">Dashboard</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="PoisAdmin" asp-action="Index">POIs</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="AdminReview" asp-action="Index">Review</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="ToursAdmin" asp-action="Index">Tours</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="AnalyticsAdmin" asp-action="Index">Analytics</a>
-                                </li>
-                            }
-
-                            @if (isSeller && !isAdmin)
-                            {
-                                <li class="nav-item">
-                                    <span class="nav-link disabled text-uppercase small text-white-50">Seller</span>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="OwnerPortal" asp-action="Index">My Portal</a>
-                                </li>
-                            }
-                            else if (isAdmin)
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="OwnerPortal" asp-action="Index">Seller Portal</a>
-                                </li>
-                            }
-
-                            @if (isAdmin)
-                            {
-                                <li class="nav-item">
-                                    <span class="nav-link disabled text-uppercase small text-white-50">Tools</span>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="ReferenceConsole" asp-action="Index">Workflow</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-white" asp-controller="AiAdvisor" asp-action="Index">AI Advisor</a>
-                                </li>
-                            }
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="Home" asp-action="Index">Tổng quan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="PoisAdmin" asp-action="Index">Địa điểm</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="AdminReview" asp-action="Index">Chờ duyệt</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="AnalyticsAdmin" asp-action="Index">Thống kê</a>
+                            </li>
+                        }
+                        else if (User.IsInRole(CmsRoles.PoiTenant))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="OwnerPortal" asp-action="Index">Địa điểm của tôi</a>
+                            </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-white" asp-controller="OwnerPortal" asp-action="Register">Register Seller</a>
+                                <a class="nav-link text-white" asp-controller="OwnerPortal" asp-action="Register">Đăng ký chủ quán</a>
                             </li>
                         }
                     </ul>
@@ -117,7 +82,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - GeoGuide CMS MVP
+            &copy; 2026 - GeoGuide
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

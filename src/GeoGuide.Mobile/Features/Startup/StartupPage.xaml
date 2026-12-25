@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GeoGuide.Mobile.Features.Startup.StartupPage"
+             BackgroundColor="#0D2340">
+
+    <VerticalStackLayout Padding="32" Spacing="16" VerticalOptions="Center" MaximumWidthRequest="420">
+        <Label Text="&#xe55f;" FontFamily="MaterialIcons" FontSize="72" TextColor="#FF9B5E" HorizontalOptions="Center" />
+        <Label Text="GeoGuide" FontSize="38" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+        <Label Text="Đi tới đâu, nghe chuyện ở đó.&#10;Walk around and hear the story of each place."
+               FontSize="16" TextColor="#CCE1FF" HorizontalTextAlignment="Center" Margin="0,0,0,24" />
+
+        <Button Text="Tiếng Việt" CommandParameter="vi" Clicked="OnLanguageClicked"
+                FontSize="17" BackgroundColor="#F78A44" TextColor="White" CornerRadius="14" HeightRequest="54" />
+        <Button Text="English" CommandParameter="en" Clicked="OnLanguageClicked"
+                FontSize="17" BackgroundColor="#F78A44" TextColor="White" CornerRadius="14" HeightRequest="54" />
+
+        <Label Text="App cần quyền vị trí để biết bạn đang ở gần đâu.&#10;The app needs your location to know which place is near."
+               FontSize="13" TextColor="#A6C3E7" HorizontalTextAlignment="Center" Margin="0,16,0,0" />
+    </VerticalStackLayout>
+
+</ContentPage>

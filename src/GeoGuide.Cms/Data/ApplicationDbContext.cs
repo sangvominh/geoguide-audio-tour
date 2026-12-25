@@ -1,3 +1,4 @@
+using GeoGuide.Cms.Data.Seed;
 using GeoGuide.Cms.Models;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -182,8 +183,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<PoiTenant>().HasData(PoiSeedData.Tenants);
         modelBuilder.Entity<Poi>().HasData(PoiSeedData.All);
-        modelBuilder.Entity<PoiAudio>().HasData(PhaseOneSeedData.PoiAudios);
-        modelBuilder.Entity<Tour>().HasData(PhaseOneSeedData.Tours);
-        modelBuilder.Entity<TourPoiMapping>().HasData(PhaseOneSeedData.TourPoiMappings);
+        modelBuilder.Entity<PoiAudio>().HasData(PoiContentSeedData.All);
+        modelBuilder.Entity<Tour>().HasData(TourSeedData.Tours);
+        modelBuilder.Entity<TourPoiMapping>().HasData(TourSeedData.TourPoiMappings);
     }
 }
