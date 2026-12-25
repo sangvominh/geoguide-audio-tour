@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Globalization;
+using GeoGuide.Mobile.Controls;
 using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Map;
@@ -24,6 +25,7 @@ public sealed class PoiListItem(PoiDto poi, int? stopNumber = null) : INotifyPro
         {
             _distanceMeters = value;
             Notify(nameof(Details));
+            Notify(nameof(IsHere));
         }
     }
 
@@ -33,7 +35,9 @@ public sealed class PoiListItem(PoiDto poi, int? stopNumber = null) : INotifyPro
         set
         {
             _isPlaying = value;
+            Notify(nameof(IsPlaying));
             Notify(nameof(Icon));
+            Notify(nameof(ListenDescription));
         }
     }
 
@@ -48,17 +52,22 @@ public sealed class PoiListItem(PoiDto poi, int? stopNumber = null) : INotifyPro
         }
     }
 
+    /// <summary>The visitor is close enough for the place to play by itself.</summary>
+    public bool IsHere => DistanceMeters <= Poi.TriggerRadiusMeters;
+
     public string Name => StopNumber is { } number ? $"{number}. {Poi.Name}" : Poi.Name;
 
     public string Details => string.Join(" • ", new[]
     {
         IsVisited ? AppText.Visited : null,
-        Poi.CategoryLabel,
-        DistanceMeters is { } meters ? FormatDistance(meters) : null
+        IsHere ? AppText.YouAreHere : DistanceMeters is { } meters ? FormatDistance(meters) : null,
+        Poi.CategoryLabel
     }.Where(part => part is not null));
 
-    /// <summary>Material icon: stop or play.</summary>
-    public string Icon => IsPlaying ? "\ue047" : "\ue037";
+    public string Icon => IsPlaying ? Icons.Stop : Icons.Play;
+
+    /// <summary>What a screen reader says for the icon.</summary>
+    public string ListenDescription => $"{(IsPlaying ? AppText.Stop : AppText.Listen)}: {Name}";
 
     public static string FormatDistance(double meters) => meters < 1000
         ? $"{Math.Round(meters)} m"

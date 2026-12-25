@@ -17,15 +17,17 @@ public sealed class PoiMap
 {
     private const int StreetZoom = 16;
 
-    private static readonly Color PlaceColor = Color.FromString("#D64545");
-    private static readonly Color PlayingColor = Color.FromString("#F78A44");
-    private static readonly Color VisitorColor = Color.FromString("#1A73E8");
+    // Brand and Accent of Resources/Styles/Colors.xaml, and the usual blue dot for the visitor.
+    private const string PlaceColor = "#0D2340";
+    private const string PlayingColor = "#C2410C";
+    private const string VisitorColor = "#1A73E8";
 
     private readonly MapControl _control;
     private readonly MemoryLayer _places = new() { Name = "Places", Style = null };
-    private readonly MemoryLayer _route = new() { Name = "Route", Style = new VectorStyle { Line = new Pen(VisitorColor, 4) } };
-    private readonly MemoryLayer _stopNumbers = new() { Name = "Stop numbers", Style = null };
-    private readonly MemoryLayer _visitor = new() { Name = "Visitor", Style = Dot(VisitorColor, 0.7) };
+    private readonly MemoryLayer _playing = new() { Name = "Playing", Style = null };
+    private readonly MemoryLayer _visitor = new() { Name = "Visitor", Style = VisitorDot() };
+    private readonly MemoryLayer _route = new() { Name = "Route", Style = new VectorStyle { Line = new Pen(Color.FromString(VisitorColor), 4) } };
+    private List<Guid> _stops = [];
 
     public event EventHandler<PoiDto>? PlaceTapped;
 
@@ -36,12 +38,12 @@ public sealed class PoiMap
         _control = control;
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
         _control.Map.Layers.Add(_route);
-        _control.Map.Layers.Add(_places);
-        _control.Map.Layers.Add(_stopNumbers);
         _control.Map.Layers.Add(_visitor);
+        _control.Map.Layers.Add(_places);
+        _control.Map.Layers.Add(_playing);
         _control.Info += (_, e) =>
         {
-            if (e.GetMapInfo([_places]).Feature?.Data is PoiDto poi)
+            if (e.GetMapInfo([_playing, _places]).Feature?.Data is PoiDto poi)
             {
                 e.Handled = true;
                 PlaceTapped?.Invoke(this, poi);
@@ -51,17 +53,14 @@ public sealed class PoiMap
 
     public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId)
     {
-        _places.Features = pois.Select(poi =>
-        {
-            var isPlaying = poi.Id == playingId;
-            var feature = new PointFeature(ToMap(poi.Latitude, poi.Longitude)) { Data = poi };
-            feature.Styles.Add(Dot(isPlaying ? PlayingColor : PlaceColor, isPlaying ? 1.0 : 0.7));
-            return (IFeature)feature;
-        }).ToList();
+        var places = pois.ToLookup(poi => poi.Id == playingId);
+        _places.Features = places[false].Select(poi => Place(poi, Pin(PlaceColor, 0.9), NumberInPin(poi, PlaceColor, 0.9))).ToList();
+        _playing.Features = places[true].Select(poi => Place(poi, Pin(PlayingColor, 1.3), NumberInPin(poi, PlayingColor, 1.3), NameBelowPin(poi.Name))).ToList();
         _places.DataHasChanged();
+        _playing.DataHasChanged();
     }
 
-    /// <summary>Numbers the stops of a tour and joins them with a line. An empty list removes both.</summary>
+    /// <summary>Joins the stops of a tour with a line; ShowPlaces then puts their numbers in the pins. An empty list removes both.</summary>
     public void ShowRoute(IReadOnlyList<PoiDto> stops)
     {
         var points = stops.Select(stop => ToMap(stop.Latitude, stop.Longitude)).ToList();
@@ -70,20 +69,7 @@ public sealed class PoiMap
             ? []
             : [new GeometryFeature(new LineString(points.Select(point => new Coordinate(point.X, point.Y)).ToArray()))];
         _route.DataHasChanged();
-
-        _stopNumbers.Features = points.Select((point, i) =>
-        {
-            var feature = new PointFeature(point);
-            feature.Styles.Add(new LabelStyle
-            {
-                Text = $"{i + 1}",
-                ForeColor = Color.White,
-                BackColor = null,
-                Font = new Mapsui.Styles.Font { Size = 13, Bold = true }
-            });
-            return (IFeature)feature;
-        }).ToList();
-        _stopNumbers.DataHasChanged();
+        _stops = stops.Select(stop => stop.Id).ToList();
     }
 
     /// <summary>Shows all these places at once.</summary>
@@ -91,12 +77,21 @@ public sealed class PoiMap
     {
         var points = pois.Select(poi => ToMap(poi.Latitude, poi.Longitude)).ToList();
         var box = new MRect(points.Min(p => p.X), points.Min(p => p.Y), points.Max(p => p.X), points.Max(p => p.Y));
-        _control.Map.Navigator.ZoomToBox(box.Grow(Math.Max(box.Width, box.Height) * 0.3 + 100));
+        box = box.Grow(Math.Max(box.Width, box.Height) * 0.3 + 100);
+
+        // The panel of the tour covers the top third of the map.
+        _control.Map.Navigator.ZoomToBox(new MRect(box.MinX, box.MinY, box.MaxX, box.MaxY + box.Height * 0.5));
     }
 
     public void ShowVisitor(double latitude, double longitude)
     {
         _visitor.Features = [new PointFeature(ToMap(latitude, longitude))];
+        _visitor.DataHasChanged();
+    }
+
+    public void HideVisitor()
+    {
+        _visitor.Features = [];
         _visitor.DataHasChanged();
     }
 
@@ -109,11 +104,66 @@ public sealed class PoiMap
     private static MPoint ToMap(double latitude, double longitude) =>
         SphericalMercator.FromLonLat(longitude, latitude).ToMPoint();
 
-    private static SymbolStyle Dot(Color color, double scale) => new()
+    private static IFeature Place(PoiDto poi, params IStyle[] styles)
     {
-        SymbolType = SymbolType.Ellipse,
-        Fill = new Brush(color),
-        Outline = new Pen(Color.White, 3),
-        SymbolScale = scale
+        var feature = new PointFeature(ToMap(poi.Latitude, poi.Longitude)) { Data = poi };
+        foreach (var style in styles)
+        {
+            feature.Styles.Add(style);
+        }
+
+        return feature;
+    }
+
+    /// <summary>A map pin whose tip is at the place.</summary>
+    private static ImageStyle Pin(string color, double scale) => new()
+    {
+        Image = new Mapsui.Styles.Image
+        {
+            Source = "svg-content://<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"36\" height=\"46\" viewBox=\"0 0 36 46\">"
+                + $"<path d=\"M18 2C9 2 2 9 2 18c0 11 16 26 16 26s16-15 16-26C34 9 27 2 18 2z\" fill=\"{color}\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>"
+                + "<circle cx=\"18\" cy=\"18\" r=\"9\" fill=\"#FFFFFF\"/></svg>"
+        },
+        SymbolScale = scale,
+        RelativeOffset = new RelativeOffset(0, 0.5)
     };
+
+    /// <summary>The number of a stop in the white circle of its pin; empty when the place is not on the tour.</summary>
+    private LabelStyle NumberInPin(PoiDto poi, string color, double pinScale)
+    {
+        var index = _stops.IndexOf(poi.Id);
+        return new LabelStyle
+        {
+            Text = $"{index + 1}",
+            Enabled = index >= 0,
+            Font = new Mapsui.Styles.Font { Size = 13 * pinScale, Bold = true },
+            ForeColor = Color.FromString(color),
+            BackColor = null,
+            Offset = new Offset(0, -28 * pinScale)
+        };
+    }
+
+    private static LabelStyle NameBelowPin(string name) => new()
+    {
+        Text = name,
+        Font = new Mapsui.Styles.Font { Size = 14, Bold = true },
+        ForeColor = Color.White,
+        BackColor = new Brush(Color.FromString(PlayingColor)),
+        CornerRounding = 8,
+        VerticalAlignment = LabelStyle.VerticalAlignmentEnum.Top,
+        Offset = new Offset(0, 6)
+    };
+
+    private static StyleCollection VisitorDot()
+    {
+        var blue = Color.FromString(VisitorColor);
+        return new StyleCollection
+        {
+            Styles =
+            {
+                new SymbolStyle { SymbolType = SymbolType.Ellipse, Fill = new Brush(new Color(blue.R, blue.G, blue.B, 50)), Outline = null, SymbolScale = 1.8 },
+                new SymbolStyle { SymbolType = SymbolType.Ellipse, Fill = new Brush(blue), Outline = new Pen(Color.White, 3), SymbolScale = 0.7 }
+            }
+        };
+    }
 }

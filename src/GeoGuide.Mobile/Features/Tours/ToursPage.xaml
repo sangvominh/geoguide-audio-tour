@@ -1,31 +1,29 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
              xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
              x:Class="GeoGuide.Mobile.Features.Tours.ToursPage"
              SafeAreaEdges="Container"
-             BackgroundColor="White">
+             BackgroundColor="{StaticResource Brand}">
 
-    <Grid RowDefinitions="Auto,*">
-        <Grid ColumnDefinitions="*,Auto" Padding="16,10">
-            <Label x:Name="TitleLabel" FontSize="20" FontAttributes="Bold" TextColor="#1A1B1F" VerticalOptions="Center" />
-            <Button x:Name="CloseButton" Grid.Column="1" Clicked="OnCloseClicked"
-                    FontSize="14" Padding="14,0" HeightRequest="44" CornerRadius="22"
-                    BackgroundColor="#EAF1FF" TextColor="#0058BC" />
+    <Grid RowDefinitions="Auto,*" BackgroundColor="{StaticResource SurfaceMuted}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" Padding="4,8,16,8" BackgroundColor="{StaticResource Brand}">
+            <Button x:Name="CloseButton" Text="{x:Static controls:Icons.Back}" Style="{StaticResource IconButton}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource OnBrand}" Clicked="OnCloseClicked" />
+            <Label x:Name="TitleLabel" Grid.Column="1" Style="{StaticResource TitleText}" TextColor="{StaticResource OnBrand}" VerticalOptions="Center" />
         </Grid>
 
         <CollectionView x:Name="TourList" Grid.Row="1">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="tours:TourListItem">
-                    <Border Stroke="#D5DCE6" StrokeShape="RoundRectangle 14" Padding="16" Margin="16,6">
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="{Binding Name}" FontSize="17" FontAttributes="Bold" TextColor="#1A1B1F" />
-                            <Label Text="{Binding Details}" FontSize="13" TextColor="#5A6170" />
-                            <Label Text="{Binding Description}" IsVisible="{Binding HasDescription}" FontSize="14" TextColor="#1A1B1F" />
-                            <Label Text="{Binding StopNames}" FontSize="14" TextColor="#1A1B1F" />
-                            <Button Text="{Binding StartText}" Clicked="OnStartClicked" HorizontalOptions="Start"
-                                    FontSize="15" Padding="24,0" HeightRequest="48" CornerRadius="24"
-                                    BackgroundColor="#F78A44" TextColor="White" />
+                    <Border Style="{StaticResource Card}" Padding="16" Margin="16,8">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Name}" Style="{StaticResource HeadingText}" FontSize="18" />
+                            <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" />
+                            <Label Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+                            <Label Text="{Binding StopNames}" LineHeight="1.2" />
+                            <Button Text="{Binding StartText}" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>

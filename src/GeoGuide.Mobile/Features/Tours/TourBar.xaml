@@ -6,19 +6,16 @@
     <Grid>
         <!-- Not on a tour -->
         <Button x:Name="ChooseButton" Clicked="OnChooseClicked" HorizontalOptions="Start"
-                FontSize="15" Padding="18,0" HeightRequest="48" CornerRadius="24"
-                BackgroundColor="White" TextColor="#0058BC" BorderColor="#D5DCE6" BorderWidth="1" />
+                BackgroundColor="{StaticResource Surface}" BorderColor="{StaticResource Line}" BorderWidth="1" />
 
         <!-- On a tour -->
-        <Border x:Name="WalkPanel" BackgroundColor="White" Stroke="#D5DCE6" StrokeShape="RoundRectangle 14" Padding="14,10,14,4">
+        <Border x:Name="WalkPanel" Style="{StaticResource Card}" Padding="16,10,16,4">
             <VerticalStackLayout>
-                <Label x:Name="TourLabel" FontSize="13" TextColor="#5A6170" LineBreakMode="TailTruncation" />
-                <Label x:Name="NextLabel" FontSize="16" FontAttributes="Bold" TextColor="#1A1B1F" />
-                <HorizontalStackLayout Spacing="20">
-                    <Button x:Name="SkipButton" Clicked="OnSkipClicked" FontSize="14" Padding="0" HeightRequest="44"
-                            BackgroundColor="Transparent" TextColor="#0058BC" />
-                    <Button x:Name="EndButton" Clicked="OnEndClicked" FontSize="14" Padding="0" HeightRequest="44"
-                            BackgroundColor="Transparent" TextColor="#0058BC" />
+                <Label x:Name="TourLabel" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
+                <Label x:Name="NextLabel" Style="{StaticResource HeadingText}" />
+                <HorizontalStackLayout Spacing="24">
+                    <Button x:Name="SkipButton" Clicked="OnSkipClicked" Padding="0" BackgroundColor="Transparent" />
+                    <Button x:Name="EndButton" Clicked="OnEndClicked" Padding="0" BackgroundColor="Transparent" />
                 </HorizontalStackLayout>
             </VerticalStackLayout>
         </Border>

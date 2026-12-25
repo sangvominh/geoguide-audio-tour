@@ -38,6 +38,8 @@ Muốn sửa phần nào thì mở:
 | Chọn ngôn ngữ, chọn lời đọc | `src/GeoGuide.Shared/Narration.cs` |
 | Dữ liệu app nhận và gửi | `src/GeoGuide.Shared/ApiContracts.cs` |
 | Màn hình bản đồ | `src/GeoGuide.Mobile/Features/Map` |
+| Trang của một địa điểm | `src/GeoGuide.Mobile/Features/Places` |
+| Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
 | Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Mobile/Features/Tours` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |

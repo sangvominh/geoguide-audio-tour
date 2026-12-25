@@ -113,15 +113,16 @@ wait_for "the map opened" shows "Tự đọc khi đến gần"
 
 # No Vietnamese voice yet: the app says so and does not pretend to read.
 NO_VOICE="Điện thoại chưa có giọng đọc tiếng Việt."
-wait_for "the app says that the voice is missing" shows "$NO_VOICE Chạm để tải giọng."
+wait_for "the app says that the voice is missing" shows "$NO_VOICE"
 stand_at "$FIRST_LNG" "$FIRST_LAT"
 wait_for "the phone is at '$FIRST'" shows "Gần nhất: $FIRST"
 sleep 15
 ! shows "Đang đọc" || fail "the app claims to read without a voice"
 screenshot 2-no-voice
 
-wait_for "the visitor taps the message" tap "$NO_VOICE Chạm để tải giọng."
-wait_for "the app explains the download" tap "Tải giọng"
+wait_for "the visitor taps the button next to it" tap "Tải giọng"
+wait_for "the app explains what to do" shows "Khi có mạng"
+wait_for "the visitor goes on" tap "Tải giọng"
 wait_for "the phone's voice list opened" shows "Google TTS voice data"
 scroll_to "Vietnamese (Vietnam)" || fail "Vietnamese is in the voice list"
 screenshot 3-voice-list
@@ -163,6 +164,7 @@ stand_at_stop() {
 
 stand_at 106.6000 10.9000 # away from every place
 wait_for "the list of tours opened" tap "Tour đi bộ"
+wait_for "the first tour is shown" shows "Bắt đầu"
 screenshot 7-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
@@ -184,4 +186,36 @@ wait_for "the tour is finished" shows "Bạn đã đi hết tour."
 screenshot 10-tour-finished
 wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
+
+# The page of a place, and what the app says when something is missing.
+hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }
+
+stand_at "$SECOND_LNG" "$SECOND_LAT"
+wait_for "the visitor is back at '$SECOND'" shows "Gần nhất: $SECOND"
+wait_for "a place was chosen in the list" tap "$SECOND"
+wait_for "its page opened" shows "Quay lại"
+screenshot 11-place
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back" shows "Tự đọc khi đến gần"
+
+NO_INTERNET="Không có mạng."
+adb shell cmd connectivity airplane-mode enable
+wait_for "the app says that there is no internet" shows "$NO_INTERNET"
+screenshot 12-no-internet
+adb shell cmd connectivity airplane-mode disable
+wait_for "the message went away with internet" hides "$NO_INTERNET"
+
+GPS_OFF="Vị trí trên điện thoại đang tắt."
+adb shell settings put secure location_mode 0
+wait_for "the app says that location is off" shows "$GPS_OFF"
+screenshot 13-location-off
+adb shell settings put secure location_mode 3
+wait_for "the message went away with location" hides "$GPS_OFF"
+
+# Taking the permission away closes the app.
+adb shell pm revoke $APP android.permission.ACCESS_FINE_LOCATION
+adb shell pm revoke $APP android.permission.ACCESS_COARSE_LOCATION
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the app asks for location access" shows "App chưa được phép dùng vị trí"
+screenshot 14-no-permission
 echo "All checks passed."

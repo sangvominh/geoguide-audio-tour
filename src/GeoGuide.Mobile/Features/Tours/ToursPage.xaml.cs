@@ -13,7 +13,7 @@ public partial class ToursPage : ContentPage
         InitializeComponent();
         _guide = guide;
         TitleLabel.Text = AppText.Tours;
-        CloseButton.Text = AppText.Close;
+        SemanticProperties.SetDescription(CloseButton, AppText.Back);
         TourList.ItemsSource = guide.Available.Select(item => new TourListItem(item.Tour, item.Stops)).ToList();
     }
 
