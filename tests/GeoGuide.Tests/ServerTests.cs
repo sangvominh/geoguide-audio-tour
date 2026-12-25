@@ -31,8 +31,8 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
         {
             var rule = new AutoPlayRule();
             var now = DateTimeOffset.UnixEpoch;
-            rule.Update(pois, poi.Latitude, poi.Longitude, 10, now);
-            var played = rule.Update(pois, poi.Latitude, poi.Longitude, 10, now + AutoPlayRule.MinimumStay);
+            rule.Update(pois, poi.Latitude, poi.Longitude, 10, now, _ => true);
+            var played = rule.Update(pois, poi.Latitude, poi.Longitude, 10, now + AutoPlayRule.MinimumStay, _ => true);
 
             Assert.Equal((poi.Latitude, poi.Longitude), (played?.Latitude, played?.Longitude));
         });
