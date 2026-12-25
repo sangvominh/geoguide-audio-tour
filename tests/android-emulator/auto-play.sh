@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself.
+# Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
+# in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -64,6 +65,18 @@ tap() {
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
+# Scrolls down until the text is on screen.
+scroll_to() {
+  for _ in $(seq 15); do
+    ! shows "$1" || return 0
+    adb shell input swipe 500 1700 500 700 400
+    sleep 1
+  done
+  return 1
+}
+
+read_with_vietnamese_voice() { adb logcat -d | grep -q "GeoGuide reads vi with .*voice vi"; }
+
 heard() {
   [ "$(psql -h localhost -U postgres -d geoguide -Atc \
     "select count(*) from playback_logs l join pois p on p.id = l.poi_id where p.name = '$1' and l.trigger_type = 'gps'")" -ge 1 ]
@@ -86,30 +99,33 @@ adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the first screen asks for a language" shows "English"
 screenshot 1-language
-screen_text | grep -oP 'text="\K[^"]+' || true
 wait_for "Vietnamese was chosen" tap "Tiếng Việt"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
-probe() { screenshot "probe-$1"; echo "--- $1"; screen_text | grep -oP '(text|content-desc)="\K[^"]+' | sort -u | head -40 || true; }
-adb shell dumpsys package com.google.android.tts | grep -E 'versionName' || true
-sleep 12; probe start
-adb logcat -d | grep PROBE | sort -u -k7 | head -40 || true
-if tap "Điện thoại chưa có giọng đọc tiếng Việt. Chạm để tải giọng."; then
-  sleep 3; probe dialog; tap "Tải giọng" || tap "TẢI GIỌNG" || true
-  sleep 8; probe install
-  tap "Vietnamese (Vietnam)" || tap "Vietnamese" || adb shell input swipe 500 1800 500 300
-  sleep 5; probe install2
-  tap "Vietnamese (Vietnam)" || tap "Vietnamese" || true
-  sleep 45; probe install3
-  adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
-  sleep 15; probe back
-fi
-adb logcat -d | grep PROBE | tail -20 || true
-adb shell svc wifi disable; adb shell svc data disable; sleep 15; probe no-internet
-adb shell svc wifi enable; adb shell svc data enable; sleep 15; probe internet
 
+# No Vietnamese voice yet: the app says so and does not pretend to read.
+NO_VOICE="Điện thoại chưa có giọng đọc tiếng Việt."
+wait_for "the app says that the voice is missing" shows "$NO_VOICE Chạm để tải giọng."
 stand_at "$FIRST_LNG" "$FIRST_LAT"
+wait_for "the phone is at '$FIRST'" shows "Gần nhất: $FIRST"
+sleep 15
+! shows "Đang đọc" || fail "the app claims to read without a voice"
+screenshot 2-no-voice
+
+wait_for "the visitor taps the message" tap "$NO_VOICE Chạm để tải giọng."
+wait_for "the app explains the download" tap "Tải giọng"
+wait_for "the phone's voice list opened" shows "Google TTS voice data"
+scroll_to "Vietnamese (Vietnam)" || fail "Vietnamese is in the voice list"
+screenshot 3-voice-list
+wait_for "Vietnamese was chosen in the list" tap "Vietnamese \(Vietnam\)"
+sleep 5
+echo PROBE; screen_text | sed 's/<node/\n<node/g' | grep -oP '(text|content-desc|resource-id|bounds)="[^"]+"' | tr '\n' ' ' | head -c 6000; echo
+echo SHOT; adb exec-out screencap -p | python3 -c "import sys,base64;print(base64.b64encode(sys.stdin.buffer.read()).decode())" | fold -w 4000 | sed 's/^/B64 /'
+
+# With the voice, the place the visitor is standing at starts without leaving it first.
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "'$FIRST' started by itself" shows "Đang đọc"
-screenshot 2-playing
+wait_for "a Vietnamese voice reads it" read_with_vietnamese_voice
+screenshot 4-playing
 wait_for "the server counted the listen" heard "$FIRST"
 
 # Without the server, the app must still open, show the saved places and read the next one.
@@ -118,7 +134,7 @@ adb shell am force-stop $APP
 stand_at "$SECOND_LNG" "$SECOND_LAT"
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "'$SECOND' started by itself without the server" shows "Đang đọc"
-screenshot 3-offline
+screenshot 5-offline
 wait_for "the narration finished" bash -c "! adb shell uiautomator dump /dev/tty | grep -qF 'Đang đọc'"
 heard "$SECOND" && fail "the listen reached a stopped server"
 
@@ -127,5 +143,5 @@ start_server
 adb shell am force-stop $APP
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
-screenshot 4-online-again
+screenshot 6-online-again
 echo "All checks passed."

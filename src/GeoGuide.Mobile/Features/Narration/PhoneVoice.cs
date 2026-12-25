@@ -122,7 +122,6 @@ public sealed class PhoneVoice
         {
             // Some speech apps write Vietnamese as "vie" instead of "vi"; the three-letter code matches both.
             var language = new Java.Util.Locale(languageCode).ISO3Language;
-            foreach (var v in (engine.Speech.Voices ?? []).Where(v => ThreeLetterCode(v.Locale) == language)) Console.WriteLine($"PROBE {engine.Name} {v.Name} {v.Locale} net={v.IsNetworkConnectionRequired} q={v.Quality} f={string.Join(",", v.Features ?? [])}");
             return (engine.Speech.Voices ?? []).Where(voice => ThreeLetterCode(voice.Locale) == language).ToList();
         }
         catch (Java.Lang.Exception ex)
