@@ -7,7 +7,7 @@ namespace GeoGuide.Mobile.Features.Map;
 
 /// <summary>
 /// The main screen: the map, the list of places and the player.
-/// Every new position goes through <see cref="OnMoved"/>, which decides whether to start a narration.
+/// Every new position goes through <see cref="OnPosition"/>, which decides whether to start a narration.
 /// </summary>
 public partial class MapPage : ContentPage
 {
@@ -21,7 +21,7 @@ public partial class MapPage : ContentPage
     private readonly PoiMap _map;
 
     private IReadOnlyList<PoiListItem> _items = [];
-    private Microsoft.Maui.Devices.Sensors.Location? _location;
+    private Position? _position;
     private bool _isStarted;
 
     public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player)
@@ -38,7 +38,7 @@ public partial class MapPage : ContentPage
         ApplyLanguage();
 
         _map.PlaceTapped += async (_, poi) => await ShowPlaceAsync(poi);
-        _tracker.Moved += (_, location) => MainThread.BeginInvokeOnMainThread(() => OnMoved(location));
+        _tracker.Updated += (_, position) => OnPosition(position);
         _player.Changed += (_, _) => ShowPlayer();
     }
 
@@ -95,9 +95,9 @@ public partial class MapPage : ContentPage
     {
         foreach (var item in _items)
         {
-            item.DistanceMeters = _location is null
+            item.DistanceMeters = _position is null
                 ? null
-                : GeoDistance.Meters(_location.Latitude, _location.Longitude, item.Poi.Latitude, item.Poi.Longitude);
+                : GeoDistance.Meters(_position.Latitude, _position.Longitude, item.Poi.Latitude, item.Poi.Longitude);
             item.IsPlaying = item.Poi.Id == _player.Current?.Id;
         }
 
@@ -133,14 +133,14 @@ public partial class MapPage : ContentPage
         ShowLocation();
     }
 
-    private void OnMoved(Microsoft.Maui.Devices.Sensors.Location location)
+    private void OnPosition(Position position)
     {
-        var isFirst = _location is null;
-        _location = location;
-        _map.ShowVisitor(location.Latitude, location.Longitude);
+        var isFirst = _position is null;
+        _position = position;
+        _map.ShowVisitor(position.Latitude, position.Longitude);
         if (isFirst)
         {
-            _map.CenterOn(location.Latitude, location.Longitude);
+            _map.CenterOn(position.Latitude, position.Longitude);
         }
 
         RefreshPlaces();
@@ -149,9 +149,9 @@ public partial class MapPage : ContentPage
         // A narration in progress is never interrupted by another place; the visitor hears that one afterwards.
         var next = _autoPlay.Update(
             _items.Select(item => item.Poi),
-            location.Latitude,
-            location.Longitude,
-            location.Accuracy,
+            position.Latitude,
+            position.Longitude,
+            position.AccuracyMeters,
             DateTimeOffset.UtcNow,
             canPlay: AppSettings.AutoPlay && _player.Current is null);
 
@@ -169,8 +169,8 @@ public partial class MapPage : ContentPage
         {
             TrackingState.NeedsPermission => AppText.NeedPermission,
             TrackingState.NeedsGps => AppText.TurnOnGps,
-            _ when _location is null => AppText.FindingLocation,
-            _ when _location.Accuracy > AutoPlayRule.WorstUsableAccuracyMeters => AppText.WeakGps,
+            _ when _position is null => AppText.FindingLocation,
+            _ when _position.AccuracyMeters > AutoPlayRule.WorstUsableAccuracyMeters => AppText.WeakGps,
             _ when nearest?.DistanceMeters is { } meters => AppText.Nearest(nearest.Name, PoiListItem.FormatDistance(meters)),
             _ => string.Empty
         };
@@ -190,9 +190,9 @@ public partial class MapPage : ContentPage
 
     private void OnRecenterClicked(object? sender, EventArgs e)
     {
-        if (_location is not null)
+        if (_position is not null)
         {
-            _map.CenterOn(_location.Latitude, _location.Longitude);
+            _map.CenterOn(_position.Latitude, _position.Longitude);
         }
     }
 

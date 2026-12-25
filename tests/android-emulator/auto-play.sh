@@ -30,7 +30,7 @@ fail() {
   echo "On screen:"
   screen_text | grep -oP 'text="\K[^"]+' || true
   echo "App and speech log:"
-  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime|TextToSpeech|TTS' | tail -40 || true
+  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | tail -40 || true
   adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
   exit 1
 }
