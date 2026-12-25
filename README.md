@@ -5,7 +5,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 ## Dùng ngay
 
 - **Trang web** cho quản trị viên và chủ quán: https://geoguide-cms.onrender.com. Khi lâu không có ai dùng, lần mở đầu có thể mất khoảng một phút.
-- **App Android** (từ Android 5.0): đăng nhập GitHub, mở [lần tạo app thành công mới nhất](https://github.com/sangvominh/geoguide-audio-tour/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess), tải `geoguide-android-apk` ở cuối trang, giải nén rồi chép file APK vào điện thoại để cài.
+- **App Android** (từ Android 5.0): [tải geoguide.apk](https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk) ngay trên điện thoại rồi mở file để cài, không cần đăng nhập. Link này luôn là bản mới nhất đã đạt bài thử trên điện thoại ảo. Nếu máy đã có bản cũ, hãy gỡ ra trước khi cài.
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
@@ -87,7 +87,7 @@ dotnet test tests/GeoGuide.Tests
 
 Lệnh đầu mở trang web ở http://localhost:5005, tự tạo bảng và các địa điểm ban đầu. Đăng nhập bằng `admin@geoguide.local`, mật khẩu nằm trong `src/GeoGuide.Cms/appsettings.Development.json`.
 
-Không cần cài công cụ Android: mỗi khi mã của app thay đổi, GitHub Actions tạo file APK và chạy thử trên điện thoại ảo.
+Không cần cài công cụ Android: mỗi khi mã của app thay đổi, GitHub Actions tạo file APK và chạy thử trên điện thoại ảo. Bản trên `develop` đạt bài thử thì thay cho file ở link tải.
 
 ## Đưa bản mới lên mạng
 
