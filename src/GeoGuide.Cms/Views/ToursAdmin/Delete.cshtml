@@ -1,17 +1,16 @@
 @model GeoGuide.Cms.Models.Tour
 
 @{
-    ViewData["Title"] = "Xoa Tour";
+    ViewData["Title"] = "Xóa tour";
 }
 
 <div class="card shadow-sm">
-    <div class="card-body">
-        <h1 class="h4 mb-3">Xoa Tour</h1>
-        <p>Ban co chac chan muon xoa tour <strong>@Model.Name</strong> khong?</p>
-        <form asp-action="Delete" method="post" class="d-flex gap-2">
-            <input asp-for="Id" type="hidden" />
-            <button type="submit" class="btn btn-danger">Xoa</button>
-            <a class="btn btn-outline-secondary" asp-action="Index">Huy</a>
+    <div class="card-body p-4">
+        <h1 class="h3">Xóa tour</h1>
+        <p class="mb-4">Xóa tour <strong>@Model.Name</strong>? Các địa điểm trong tour vẫn được giữ lại.</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Hủy</a>
         </form>
     </div>
 </div>

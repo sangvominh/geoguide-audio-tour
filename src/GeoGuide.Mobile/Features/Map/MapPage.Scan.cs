@@ -23,16 +23,25 @@ public partial class MapPage
 
     private async Task PlayScannedAsync(Guid poiId)
     {
+        // A link can arrive while the page of another place or the list of tours is open.
+        while (Navigation.ModalStack.Count > 0)
+        {
+            await Navigation.PopModalAsync(false);
+        }
+
         var poi = FindPlace(poiId);
         if (poi is null)
         {
             // The place may be newer than the ones saved on this phone.
-            ShowPlayer(AppText.Loading);
-            var isOnline = await DownloadAsync();
+            PlayerNotice.Show(AppText.FindingPlace);
+            await DownloadAsync();
+            PlayerNotice.Show(null);
+
             poi = FindPlace(poiId);
             if (poi is null)
             {
-                await DisplayAlertAsync(AppText.Scan, isOnline ? AppText.UnknownPlace : AppText.PlaceNotSaved, AppText.Close);
+                var reason = _downloadFailed ? AppText.PlaceNotSaved : AppText.UnknownPlace;
+                await DisplayAlertAsync(AppText.Scan, reason, AppText.Close);
                 return;
             }
         }
@@ -41,5 +50,6 @@ public partial class MapPage
         await PlayAsync(poi, TriggerTypes.Qr);
     }
 
-    private PoiDto? FindPlace(Guid poiId) => _items.FirstOrDefault(item => item.Poi.Id == poiId)?.Poi;
+    /// <summary>Also finds places that are not a stop of the current tour.</summary>
+    private PoiDto? FindPlace(Guid poiId) => _pois.FirstOrDefault(poi => poi.Id == poiId);
 }

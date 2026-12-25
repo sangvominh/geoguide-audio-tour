@@ -15,9 +15,9 @@ Dữ liệu ban đầu có 11 địa điểm ở TP.HCM, gồm phố ẩm thực
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, đi theo một tour, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
-| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, in mã QR, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, in mã QR, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
 
 ## Mã nguồn
 
@@ -38,6 +38,9 @@ Muốn sửa phần nào thì mở:
 | Chọn ngôn ngữ, chọn lời đọc | `src/GeoGuide.Shared/Narration.cs` |
 | Dữ liệu app nhận và gửi | `src/GeoGuide.Shared/ApiContracts.cs` |
 | Màn hình bản đồ | `src/GeoGuide.Mobile/Features/Map` |
+| Trang của một địa điểm | `src/GeoGuide.Mobile/Features/Places` |
+| Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
+| Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Mobile/Features/Tours` |
 | Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
 | Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
@@ -65,6 +68,13 @@ Mã đã in vẫn dùng được trong app khi đổi server, nhưng trang web t
 ## Giới hạn hiện tại
 
 App phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
+
+## Tour hoạt động thế nào
+
+1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
+2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
+3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
+4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
 
 ## Chạy trên máy
 

@@ -1,18 +1,22 @@
 using System.ComponentModel;
 using System.Globalization;
+using GeoGuide.Mobile.Controls;
 using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Map;
 
-/// <summary>One row in the list of places.</summary>
-public sealed class PoiListItem(PoiDto poi) : INotifyPropertyChanged
+/// <summary>One row in the list of places. On a tour the row has the number of the stop.</summary>
+public sealed class PoiListItem(PoiDto poi, int? stopNumber = null) : INotifyPropertyChanged
 {
     private double? _distanceMeters;
     private bool _isPlaying;
+    private bool _isVisited;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public PoiDto Poi { get; } = poi;
+
+    public int? StopNumber { get; } = stopNumber;
 
     public double? DistanceMeters
     {
@@ -21,6 +25,7 @@ public sealed class PoiListItem(PoiDto poi) : INotifyPropertyChanged
         {
             _distanceMeters = value;
             Notify(nameof(Details));
+            Notify(nameof(IsHere));
         }
     }
 
@@ -30,18 +35,39 @@ public sealed class PoiListItem(PoiDto poi) : INotifyPropertyChanged
         set
         {
             _isPlaying = value;
+            Notify(nameof(IsPlaying));
             Notify(nameof(Icon));
+            Notify(nameof(ListenDescription));
         }
     }
 
-    public string Name => Poi.Name;
+    /// <summary>The visitor has heard or skipped this stop of the tour.</summary>
+    public bool IsVisited
+    {
+        get => _isVisited;
+        set
+        {
+            _isVisited = value;
+            Notify(nameof(Details));
+        }
+    }
 
-    public string Details => DistanceMeters is { } meters
-        ? $"{Poi.CategoryLabel} • {FormatDistance(meters)}"
-        : Poi.CategoryLabel;
+    /// <summary>The visitor is close enough for the place to play by itself.</summary>
+    public bool IsHere => DistanceMeters <= Poi.TriggerRadiusMeters;
 
-    /// <summary>Material icon: stop or play.</summary>
-    public string Icon => IsPlaying ? "\ue047" : "\ue037";
+    public string Name => StopNumber is { } number ? $"{number}. {Poi.Name}" : Poi.Name;
+
+    public string Details => string.Join(" • ", new[]
+    {
+        IsVisited ? AppText.Visited : null,
+        IsHere ? AppText.YouAreHere : DistanceMeters is { } meters ? FormatDistance(meters) : null,
+        Poi.CategoryLabel
+    }.Where(part => part is not null));
+
+    public string Icon => IsPlaying ? Icons.Stop : Icons.Play;
+
+    /// <summary>What a screen reader says for the icon.</summary>
+    public string ListenDescription => $"{(IsPlaying ? AppText.Stop : AppText.Listen)}: {Name}";
 
     public static string FormatDistance(double meters) => meters < 1000
         ? $"{Math.Round(meters)} m"

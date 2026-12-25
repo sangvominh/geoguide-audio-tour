@@ -35,6 +35,9 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
     /// <summary>Raised on the main thread about every 3 seconds, also when the visitor stands still.</summary>
     public event EventHandler<Position>? Updated;
 
+    /// <summary>Raised on the main thread when the visitor turns the phone's location on or off.</summary>
+    public event EventHandler? StateChanged;
+
     public TrackingState State { get; private set; } = TrackingState.Stopped;
 
     /// <summary>Safe to call again, for example after the visitor changed a setting. Call from the main thread.</summary>
@@ -47,17 +50,21 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
         }
 
         _manager.RemoveUpdates(this);
-        State = TrackingState.NeedsGps;
 
-        foreach (var provider in (string[])[LocationManager.GpsProvider, LocationManager.NetworkProvider])
+        // Also asks a source that is turned off, so that Android tells when the visitor turns it on.
+        foreach (var provider in Providers)
         {
-            if (_manager.IsProviderEnabled(provider))
-            {
-                _manager.RequestLocationUpdates(provider, IntervalMilliseconds, 0, this, Looper.MainLooper);
-                State = TrackingState.Running;
-            }
+            _manager.RequestLocationUpdates(provider, IntervalMilliseconds, 0, this, Looper.MainLooper);
         }
+
+        State = CheckProviders();
     }
+
+    private IEnumerable<string> Providers =>
+        ((string[])[LocationManager.GpsProvider, LocationManager.NetworkProvider]).Intersect(_manager.AllProviders);
+
+    private TrackingState CheckProviders() =>
+        Providers.Any(_manager.IsProviderEnabled) ? TrackingState.Running : TrackingState.NeedsGps;
 
     public void Stop()
     {
@@ -67,6 +74,10 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
 
     public static async Task<bool> RequestPermissionAsync() =>
         await Permissions.RequestAsync<Permissions.LocationWhenInUse>() == PermissionStatus.Granted;
+
+    /// <summary>Opens the phone's screen with the switch for location.</summary>
+    public static void OpenGpsSettings() => Android.App.Application.Context.StartActivity(
+        new Intent(Android.Provider.Settings.ActionLocationSourceSettings).AddFlags(ActivityFlags.NewTask));
 
     public void OnLocationChanged(AndroidLocation location)
     {
@@ -86,15 +97,21 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
             location.HasAccuracy ? location.Accuracy : null));
     }
 
-    // Older Android versions call these; the state is checked again whenever the app comes back on screen.
-    public void OnProviderDisabled(string provider)
+    public void OnProviderDisabled(string provider) => OnProvidersChanged();
+
+    public void OnProviderEnabled(string provider) => OnProvidersChanged();
+
+    private void OnProvidersChanged()
     {
+        // Stopped and NeedsPermission stay as they are.
+        if (State is TrackingState.Running or TrackingState.NeedsGps)
+        {
+            State = CheckProviders();
+            StateChanged?.Invoke(this, EventArgs.Empty);
+        }
     }
 
-    public void OnProviderEnabled(string provider)
-    {
-    }
-
+    // Older Android versions call this.
     public void OnStatusChanged(string? provider, Availability status, Bundle? extras)
     {
     }

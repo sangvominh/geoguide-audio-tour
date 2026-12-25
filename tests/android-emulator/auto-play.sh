@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
 # in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
-# Then checks that the QR code of a place does the same, from a link and through the camera.
+# Then it follows a tour from the first stop to the last.
+# It also checks that the QR code of a place starts its introduction, from a link and through the camera.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -99,28 +100,31 @@ IFS='|' read -r FIRST FIRST_LNG FIRST_LAT <<< "$(place 0)"
 IFS='|' read -r SECOND SECOND_LNG SECOND_LAT <<< "$(place 1)"
 
 # A slow emulator may say that its own home screen "isn't responding", on top of the app.
+# The setting stops new messages; one that came up while the emulator started must be closed.
 adb shell settings put global hide_error_dialogs 1
-# The home screen may have stopped responding before that, so close a message that is already there.
-adb shell am force-stop com.google.android.apps.nexuslauncher
-if shows "isn't responding" || shows "isn&apos;t responding"; then tap "Wait" || true; fi
 adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
-wait_for "the first screen asks for a language" shows "English"
+first_screen() {
+  ! shows "isn't responding" || tap "Wait" || true
+  shows "English"
+}
+wait_for "the first screen asks for a language" first_screen
 screenshot 1-language
 wait_for "Vietnamese was chosen" tap "Tiếng Việt"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
 
 # No Vietnamese voice yet: the app says so and does not pretend to read.
 NO_VOICE="Điện thoại chưa có giọng đọc tiếng Việt."
-wait_for "the app says that the voice is missing" shows "$NO_VOICE Chạm để tải giọng."
+wait_for "the app says that the voice is missing" shows "$NO_VOICE"
 stand_at "$FIRST_LNG" "$FIRST_LAT"
 wait_for "the phone is at '$FIRST'" shows "Gần nhất: $FIRST"
 sleep 15
 ! shows "Đang đọc" || fail "the app claims to read without a voice"
 screenshot 2-no-voice
 
-wait_for "the visitor taps the message" tap "$NO_VOICE Chạm để tải giọng."
-wait_for "the app explains the download" tap "Tải giọng"
+wait_for "the visitor taps the button next to it" tap "Tải giọng"
+wait_for "the app explains what to do" shows "Khi có mạng"
+wait_for "the visitor goes on" tap "Tải giọng"
 wait_for "the phone's voice list opened" shows "Google TTS voice data"
 scroll_to "Vietnamese (Vietnam)" || fail "Vietnamese is in the voice list"
 screenshot 3-voice-list
@@ -156,7 +160,7 @@ IFS='|' read -r THIRD _ <<< "$(place 2)"
 adb shell am force-stop $APP
 adb shell am start -W -a android.intent.action.VIEW -d "geoguide://p/$(jq -r '.[2].id' result/pois.json)" > /dev/null
 wait_for "the link of '$THIRD' was read aloud" heard "$THIRD" qr
-screenshot 7-link
+screenshot 7-qr-link
 
 # The emulator shows a room with the poster from .github/workflows/android.yml on the wall.
 POSTER=$(jq -r --arg id "$POSTER_PLACE_ID" '.[] | select(.id == $id) | .name' result/pois.json)
@@ -165,5 +169,71 @@ wait_for "the scanner asks for a code" shows "Đưa mã QR"
 adb emu automation play "$ANDROID_HOME/emulator/resources/macros/Walk_to_image_room"
 (for second in 05 10 15 20; do sleep 5; screenshot "8-scanner-$second"; done) &
 wait_for "the scanned code of '$POSTER' was read aloud" heard "$POSTER" qr
-screenshot 9-scanned
+screenshot 9-qr-scanned
+
+# A tour leads from stop to stop, and goes on where it was after the app was closed.
+curl -sf "$SERVER/api/v1/tours" > result/tours.json
+COUNT=$(jq '.[0].poiIds | length' result/tours.json)
+stand_at_stop() {
+  local id
+  id=$(jq -r ".[0].poiIds[$1 - 1]" result/tours.json)
+  stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
+}
+
+stand_at 106.6000 10.9000 # away from every place
+wait_for "the list of tours opened" tap "Tour đi bộ"
+wait_for "the first tour is shown" shows "Bắt đầu"
+screenshot 10-tours
+wait_for "the first tour was started" tap "Bắt đầu"
+wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
+screenshot 11-tour-started
+stand_at_stop 1
+wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
+screenshot 12-tour-stop-1
+adb shell am force-stop $APP
+stand_at 106.6000 10.9000
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the tour goes on after the app was closed" shows "Điểm tiếp theo 2/$COUNT"
+for ((stop = 2; stop <= COUNT; stop++)); do
+  stand_at_stop $stop
+  if [ $stop -lt "$COUNT" ]; then
+    wait_for "stop $stop was read" shows "Điểm tiếp theo $((stop + 1))/$COUNT"
+  fi
+done
+wait_for "the tour is finished" shows "Bạn đã đi hết tour."
+screenshot 13-tour-finished
+wait_for "the tour was ended" tap "Kết thúc"
+wait_for "all places are back" shows "Tour đi bộ"
+
+# The page of a place, and what the app says when something is missing.
+hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }
+
+stand_at "$SECOND_LNG" "$SECOND_LAT"
+wait_for "the visitor is back at '$SECOND'" shows "Gần nhất: $SECOND"
+wait_for "a place was chosen in the list" tap "$SECOND"
+wait_for "its page opened" shows "Quay lại"
+screenshot 14-place
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back" shows "Tự đọc khi đến gần"
+
+NO_INTERNET="Không có mạng."
+adb shell cmd connectivity airplane-mode enable
+wait_for "the app says that there is no internet" shows "$NO_INTERNET"
+screenshot 15-no-internet
+adb shell cmd connectivity airplane-mode disable
+wait_for "the message went away with internet" hides "$NO_INTERNET"
+
+GPS_OFF="Vị trí trên điện thoại đang tắt."
+adb shell settings put secure location_mode 0
+wait_for "the app says that location is off" shows "$GPS_OFF"
+screenshot 16-location-off
+adb shell settings put secure location_mode 3
+wait_for "the message went away with location" hides "$GPS_OFF"
+
+# Taking the permission away closes the app.
+adb shell pm revoke $APP android.permission.ACCESS_FINE_LOCATION
+adb shell pm revoke $APP android.permission.ACCESS_COARSE_LOCATION
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the app asks for location access" shows "App chưa được phép dùng vị trí"
+screenshot 17-no-permission
 echo "All checks passed."

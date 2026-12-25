@@ -15,7 +15,8 @@ public partial class ScanPage : ContentPage
         _links = links;
         Camera.Options = new BarcodeReaderOptions { Formats = BarcodeFormat.QrCode, AutoRotate = true, TryHarder = true };
         HintLabel.Text = AppText.ScanHint;
-        CloseButton.Text = AppText.Close;
+        TitleLabel.Text = AppText.Scan;
+        SemanticProperties.SetDescription(BackButton, AppText.Back);
     }
 
     protected override void OnDisappearing()
@@ -46,7 +47,7 @@ public partial class ScanPage : ContentPage
         });
     }
 
-    private async void OnCloseClicked(object? sender, EventArgs e) => await CloseAsync();
+    private async void OnBackClicked(object? sender, EventArgs e) => await CloseAsync();
 
     private async Task CloseAsync()
     {
