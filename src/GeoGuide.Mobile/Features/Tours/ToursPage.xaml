@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
              x:Class="GeoGuide.Mobile.Features.Tours.ToursPage"
+             SafeAreaEdges="Container"
              BackgroundColor="White">
 
     <Grid RowDefinitions="Auto,*">
