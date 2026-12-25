@@ -12,7 +12,7 @@ public class SellerRegisterViewModel
     [Required, StringLength(200)]
     public string OwnerDisplayName { get; set; } = string.Empty;
 
-    [Required, EmailAddress]
+    [Required, EmailAddress, StringLength(256)]
     public string Email { get; set; } = string.Empty;
 
     [Display(Name = "Mật khẩu")]
