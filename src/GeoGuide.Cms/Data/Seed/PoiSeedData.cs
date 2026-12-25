@@ -71,9 +71,10 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Công viên Tao Đàn",
             Description = "Công viên xanh phù hợp cho đi bộ và thư giãn.",
-            Latitude = 10.7778,
-            Longitude = 106.6927,
-            TriggerRadiusMeters = 100,
+            // OpenStreetMap way 500888743. The park is about 400 m wide.
+            Latitude = 10.774522,
+            Longitude = 106.692805,
+            TriggerRadiusMeters = 150,
             Priority = 3,
             CategoryKey = "park",
             CategoryLabel = "Công viên",
@@ -88,8 +89,9 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Bảo tàng Thành phố Hồ Chí Minh",
             Description = "Bảo tàng giới thiệu lịch sử và văn hóa thành phố.",
-            Latitude = 10.7765,
-            Longitude = 106.7010,
+            // OpenStreetMap way 802105071.
+            Latitude = 10.775911,
+            Longitude = 106.699621,
             TriggerRadiusMeters = 75,
             Priority = 4,
             CategoryKey = "museum",
@@ -100,163 +102,122 @@ public static class PoiSeedData
         },
         new()
         {
-            Id = Guid.Parse("347dca58-717a-44cc-a470-0d12d2f039d1"),
+            Id = Guid.Parse("91f6b815-2206-532a-8ccf-09a5bbc21843"),
             TenantId = PoiTenant.VinhKhanhTenantId,
             ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Ốc Vĩnh Khánh 198",
-            Description = "Quán ốc mở cửa buổi tối, phục vụ các món ốc nướng, hấp và xào.",
-            Latitude = 10.7599,
-            Longitude = 106.6813,
-            TriggerRadiusMeters = 45,
+            Name = "Phố ẩm thực Vĩnh Khánh",
+            Description = "Con phố dài khoảng một cây số với nhiều quán ốc và hải sản, đông nhất vào buổi tối.",
+            // OpenStreetMap way 32587472: the end of the street near Bến Vân Đồn.
+            Latitude = 10.764192,
+            Longitude = 106.701314,
+            TriggerRadiusMeters = 40,
             Priority = 1,
             CategoryKey = "food-street",
             CategoryLabel = "Ẩm thực",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
         },
         new()
         {
-            Id = Guid.Parse("15fc7351-ee99-461d-8c56-8f7e181b5ee1"),
+            Id = Guid.Parse("dacaea97-3acd-599f-8913-193a2acf6f30"),
             TenantId = PoiTenant.VinhKhanhTenantId,
             ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Bò Lá Lốt Cô Lan",
-            Description = "Quán bò lá lốt và đồ nướng vỉ than, thích hợp cho nhóm bạn đi ăn tối.",
-            Latitude = 10.7604,
-            Longitude = 106.6818,
-            TriggerRadiusMeters = 40,
+            Name = "Ốc Phát",
+            Description = "Quán ốc và hải sản bình dân ở số 361 Vĩnh Khánh.",
+            // OpenStreetMap node 2954494133; 8 m from the Google Maps position.
+            Latitude = 10.761912,
+            Longitude = 106.702156,
+            TriggerRadiusMeters = 25,
             Priority = 2,
             CategoryKey = "food-street",
-            CategoryLabel = "Ẩm thực",
+            CategoryLabel = "Ốc và hải sản",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
         },
         new()
         {
-            Id = Guid.Parse("f2ff8acf-f2ab-43b5-b967-1ac32b8c9a13"),
+            Id = Guid.Parse("0cea2ae7-5258-579d-9000-04d0e5ac4468"),
             TenantId = PoiTenant.VinhKhanhTenantId,
             ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Trà Chanh Sinh Viên 99",
-            Description = "Quán nước và đồ ăn vặt được các bạn trẻ quanh khu vực yêu thích.",
-            Latitude = 10.7608,
-            Longitude = 106.6808,
-            TriggerRadiusMeters = 35,
+            Name = "Ốc Thảo",
+            Description = "Quán ốc ở số 383 Vĩnh Khánh, khởi đầu từ một xe ốc nhỏ.",
+            // Google Maps position, worked out from the map embedded at ghiensaigon.com/oc-thao-quan-4.
+            Latitude = 10.761685,
+            Longitude = 106.702364,
+            TriggerRadiusMeters = 25,
             Priority = 3,
             CategoryKey = "food-street",
-            CategoryLabel = "Ăn vặt",
+            CategoryLabel = "Ốc và hải sản",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
         },
         new()
         {
-            Id = Guid.Parse("ba80c3f5-fbbf-4586-b70c-55f70b2787de"),
+            Id = Guid.Parse("0d0c5121-1a7a-57cd-8e72-03dcb0350d64"),
             TenantId = PoiTenant.VinhKhanhTenantId,
             ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Nướng Dạ Tối 24h",
-            Description = "Xe đồ nướng ban đêm với thịt xiên, bạch tuộc và rau củ.",
-            Latitude = 10.7595,
-            Longitude = 106.6804,
+            Name = "Ốc Vũ",
+            Description = "Quán ốc và hải sản ở số 37 Vĩnh Khánh.",
+            // Google Maps position from wanderlog.com/place/details/1082842; 5 m from OpenStreetMap node 9584833474.
+            Latitude = 10.761393,
+            Longitude = 106.702695,
             TriggerRadiusMeters = 30,
             Priority = 4,
             CategoryKey = "food-street",
-            CategoryLabel = "Đồ nướng",
+            CategoryLabel = "Ốc và hải sản",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
         },
         new()
         {
-            Id = Guid.Parse("a4134f4e-0e41-447d-b791-403743213e0d"),
+            Id = Guid.Parse("79a73bbb-3938-56cf-b796-d9be2a121cc4"),
             TenantId = PoiTenant.VinhKhanhTenantId,
             ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Cháo Sườn Đêm Phú Định",
-            Description = "Quán cháo sườn mở từ sớm và bán đến khuya.",
-            Latitude = 10.7613,
-            Longitude = 106.6812,
+            Name = "Ốc Oanh",
+            Description = "Quán ốc hơn hai mươi năm tuổi ở số 534 Vĩnh Khánh, có tên trong cẩm nang Michelin.",
+            // Google Maps position from wanderlog.com/place/details/400429 and restaurantguru.com; the Michelin Guide puts it 34 m away.
+            Latitude = 10.760994,
+            Longitude = 106.703174,
             TriggerRadiusMeters = 35,
             Priority = 5,
             CategoryKey = "food-street",
-            CategoryLabel = "Món nước",
+            CategoryLabel = "Ốc và hải sản",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
         },
         new()
         {
-            Id = Guid.Parse("daeb6942-24d9-4d7e-89ec-b4836afefdae"),
+            Id = Guid.Parse("7cd3c30a-7e36-53a2-a3e3-12cc042264e3"),
             TenantId = PoiTenant.VinhKhanhTenantId,
             ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Bánh Tráng Nướng KTX",
-            Description = "Xe bánh tráng nướng phong cách Đà Lạt.",
-            Latitude = 10.7601,
-            Longitude = 106.6799,
-            TriggerRadiusMeters = 25,
+            Name = "Lãng Quán",
+            Description = "Quán nhậu và lẩu nướng mở khuya ở số 531 Vĩnh Khánh.",
+            // Google Maps position, worked out from the map embedded at ghiensaigon.com/lang-quan.
+            Latitude = 10.761118,
+            Longitude = 106.705416,
+            TriggerRadiusMeters = 30,
             Priority = 6,
             CategoryKey = "food-street",
-            CategoryLabel = "Ăn vặt",
+            CategoryLabel = "Quán nhậu",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
         },
         new()
         {
-            Id = Guid.Parse("c2bfa8d1-331d-4a6d-809f-01c1b248699c"),
+            Id = Guid.Parse("c1f7f987-719a-5000-8cd0-2b2f991378ff"),
             TenantId = PoiTenant.VinhKhanhTenantId,
             ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Bún Thái Hải Sản Cô Mây",
-            Description = "Quán bún Thái hải sản vị chua cay.",
-            Latitude = 10.7610,
-            Longitude = 106.6822,
-            TriggerRadiusMeters = 45,
+            Name = "Bún thịt nướng Cô Nga",
+            Description = "Quán bún thịt nướng ở số 14 Vĩnh Khánh.",
+            // Google Maps position from wanderlog.com/place/details/6344354; 9 m from OpenStreetMap node 13555998781.
+            Latitude = 10.760789,
+            Longitude = 106.706806,
+            TriggerRadiusMeters = 30,
             Priority = 7,
             CategoryKey = "food-street",
-            CategoryLabel = "Món nước",
+            CategoryLabel = "Món bún",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
-        },
-        new()
-        {
-            Id = Guid.Parse("31ab5dfa-4db0-4f37-b280-d82d01f5c34c"),
-            TenantId = PoiTenant.VinhKhanhTenantId,
-            ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Kem Cuộn Đêm Sài Gòn",
-            Description = "Quầy kem cuộn và món tráng miệng cho khách sau bữa tối.",
-            Latitude = 10.7592,
-            Longitude = 106.6819,
-            TriggerRadiusMeters = 30,
-            Priority = 8,
-            CategoryKey = "food-street",
-            CategoryLabel = "Tráng miệng",
-            IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
-        },
-        new()
-        {
-            Id = Guid.Parse("99d5b24a-8ef9-48cf-ad63-c4b5107f8b25"),
-            TenantId = PoiTenant.VinhKhanhTenantId,
-            ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Phá Lấu Hẻm 99",
-            Description = "Hàng phá lấu mang phong vị đường phố.",
-            Latitude = 10.7615,
-            Longitude = 106.6803,
-            TriggerRadiusMeters = 40,
-            Priority = 9,
-            CategoryKey = "food-street",
-            CategoryLabel = "Đặc sản",
-            IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
-        },
-        new()
-        {
-            Id = Guid.Parse("6aa7b67f-5bf0-4efd-8d20-c4c2648c63d8"),
-            TenantId = PoiTenant.VinhKhanhTenantId,
-            ApprovalStatus = PoiApprovalStatus.Approved,
-            Name = "Mì Trộn Phố Đêm",
-            Description = "Quán mì trộn và hoành thánh.",
-            Latitude = 10.7606,
-            Longitude = 106.6828,
-            TriggerRadiusMeters = 35,
-            Priority = 10,
-            CategoryKey = "food-street",
-            CategoryLabel = "Đặc sản",
-            IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
         }
         ];
 

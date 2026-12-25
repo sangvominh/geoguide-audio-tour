@@ -284,12 +284,12 @@ namespace GeoGuide.Cms.Migrations
                             ImageUrl = "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.777799999999999,
-                            Longitude = 106.6927,
+                            Latitude = 10.774521999999999,
+                            Longitude = 106.69280500000001,
                             Name = "Công viên Tao Đàn",
                             Priority = 3,
                             TenantId = new Guid("6eb3f509-c1a5-4d8d-9bb4-e307db6d0a75"),
-                            TriggerRadiusMeters = 100,
+                            TriggerRadiusMeters = 150,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -304,8 +304,8 @@ namespace GeoGuide.Cms.Migrations
                             ImageUrl = "https://images.unsplash.com/photo-1518998053901-5348d3961a04",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.7765,
-                            Longitude = 106.70099999999999,
+                            Latitude = 10.775911000000001,
+                            Longitude = 106.69962099999999,
                             Name = "Bảo tàng Thành phố Hồ Chí Minh",
                             Priority = 4,
                             TenantId = new Guid("6eb3f509-c1a5-4d8d-9bb4-e307db6d0a75"),
@@ -314,193 +314,136 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
-                            Id = new Guid("347dca58-717a-44cc-a470-0d12d2f039d1"),
+                            Id = new Guid("91f6b815-2206-532a-8ccf-09a5bbc21843"),
                             ApprovalStatus = 1,
                             CategoryKey = "food-street",
                             CategoryLabel = "Ẩm thực",
                             CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Quán ốc mở cửa buổi tối, phục vụ các món ốc nướng, hấp và xào.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Con phố dài khoảng một cây số với nhiều quán ốc và hải sản, đông nhất vào buổi tối.",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.7599,
-                            Longitude = 106.68129999999999,
-                            Name = "Ốc Vĩnh Khánh 198",
+                            Latitude = 10.764192,
+                            Longitude = 106.701314,
+                            Name = "Phố ẩm thực Vĩnh Khánh",
                             Priority = 1,
                             TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            TriggerRadiusMeters = 45,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            TriggerRadiusMeters = 40,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("15fc7351-ee99-461d-8c56-8f7e181b5ee1"),
+                            Id = new Guid("dacaea97-3acd-599f-8913-193a2acf6f30"),
                             ApprovalStatus = 1,
                             CategoryKey = "food-street",
-                            CategoryLabel = "Ẩm thực",
+                            CategoryLabel = "Ốc và hải sản",
                             CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Quán bò lá lốt và đồ nướng vỉ than, thích hợp cho nhóm bạn đi ăn tối.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Quán ốc và hải sản bình dân ở số 361 Vĩnh Khánh.",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.760400000000001,
-                            Longitude = 106.6818,
-                            Name = "Bò Lá Lốt Cô Lan",
+                            Latitude = 10.761912000000001,
+                            Longitude = 106.702156,
+                            Name = "Ốc Phát",
                             Priority = 2,
                             TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            TriggerRadiusMeters = 40,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            TriggerRadiusMeters = 25,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("f2ff8acf-f2ab-43b5-b967-1ac32b8c9a13"),
+                            Id = new Guid("0cea2ae7-5258-579d-9000-04d0e5ac4468"),
                             ApprovalStatus = 1,
                             CategoryKey = "food-street",
-                            CategoryLabel = "Ăn vặt",
+                            CategoryLabel = "Ốc và hải sản",
                             CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Quán nước và đồ ăn vặt được các bạn trẻ quanh khu vực yêu thích.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Quán ốc ở số 383 Vĩnh Khánh, khởi đầu từ một xe ốc nhỏ.",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.7608,
-                            Longitude = 106.6808,
-                            Name = "Trà Chanh Sinh Viên 99",
+                            Latitude = 10.761685,
+                            Longitude = 106.702364,
+                            Name = "Ốc Thảo",
                             Priority = 3,
                             TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            TriggerRadiusMeters = 35,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            TriggerRadiusMeters = 25,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("ba80c3f5-fbbf-4586-b70c-55f70b2787de"),
+                            Id = new Guid("0d0c5121-1a7a-57cd-8e72-03dcb0350d64"),
                             ApprovalStatus = 1,
                             CategoryKey = "food-street",
-                            CategoryLabel = "Đồ nướng",
+                            CategoryLabel = "Ốc và hải sản",
                             CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Xe đồ nướng ban đêm với thịt xiên, bạch tuộc và rau củ.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Quán ốc và hải sản ở số 37 Vĩnh Khánh.",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.759499999999999,
-                            Longitude = 106.68040000000001,
-                            Name = "Nướng Dạ Tối 24h",
+                            Latitude = 10.761393,
+                            Longitude = 106.70269500000001,
+                            Name = "Ốc Vũ",
                             Priority = 4,
                             TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 30,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("a4134f4e-0e41-447d-b791-403743213e0d"),
+                            Id = new Guid("79a73bbb-3938-56cf-b796-d9be2a121cc4"),
                             ApprovalStatus = 1,
                             CategoryKey = "food-street",
-                            CategoryLabel = "Món nước",
+                            CategoryLabel = "Ốc và hải sản",
                             CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Quán cháo sườn mở từ sớm và bán đến khuya.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Quán ốc hơn hai mươi năm tuổi ở số 534 Vĩnh Khánh, có tên trong cẩm nang Michelin.",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.7613,
-                            Longitude = 106.6812,
-                            Name = "Cháo Sườn Đêm Phú Định",
+                            Latitude = 10.760994,
+                            Longitude = 106.703174,
+                            Name = "Ốc Oanh",
                             Priority = 5,
                             TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 35,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("daeb6942-24d9-4d7e-89ec-b4836afefdae"),
+                            Id = new Guid("7cd3c30a-7e36-53a2-a3e3-12cc042264e3"),
                             ApprovalStatus = 1,
                             CategoryKey = "food-street",
-                            CategoryLabel = "Ăn vặt",
+                            CategoryLabel = "Quán nhậu",
                             CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Xe bánh tráng nướng phong cách Đà Lạt.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Quán nhậu và lẩu nướng mở khuya ở số 531 Vĩnh Khánh.",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.7601,
-                            Longitude = 106.6799,
-                            Name = "Bánh Tráng Nướng KTX",
+                            Latitude = 10.761118,
+                            Longitude = 106.705416,
+                            Name = "Lãng Quán",
                             Priority = 6,
                             TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            TriggerRadiusMeters = 25,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            TriggerRadiusMeters = 30,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("c2bfa8d1-331d-4a6d-809f-01c1b248699c"),
+                            Id = new Guid("c1f7f987-719a-5000-8cd0-2b2f991378ff"),
                             ApprovalStatus = 1,
                             CategoryKey = "food-street",
-                            CategoryLabel = "Món nước",
+                            CategoryLabel = "Món bún",
                             CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Quán bún Thái hải sản vị chua cay.",
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Quán bún thịt nướng ở số 14 Vĩnh Khánh.",
                             IsActive = true,
                             IsDeleted = false,
-                            Latitude = 10.760999999999999,
-                            Longitude = 106.68219999999999,
-                            Name = "Bún Thái Hải Sản Cô Mây",
+                            Latitude = 10.760789000000001,
+                            Longitude = 106.706806,
+                            Name = "Bún thịt nướng Cô Nga",
                             Priority = 7,
                             TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            TriggerRadiusMeters = 45,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("31ab5dfa-4db0-4f37-b280-d82d01f5c34c"),
-                            ApprovalStatus = 1,
-                            CategoryKey = "food-street",
-                            CategoryLabel = "Tráng miệng",
-                            CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Quầy kem cuộn và món tráng miệng cho khách sau bữa tối.",
-                            IsActive = true,
-                            IsDeleted = false,
-                            Latitude = 10.7592,
-                            Longitude = 106.6819,
-                            Name = "Kem Cuộn Đêm Sài Gòn",
-                            Priority = 8,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
                             TriggerRadiusMeters = 30,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("99d5b24a-8ef9-48cf-ad63-c4b5107f8b25"),
-                            ApprovalStatus = 1,
-                            CategoryKey = "food-street",
-                            CategoryLabel = "Đặc sản",
-                            CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Hàng phá lấu mang phong vị đường phố.",
-                            IsActive = true,
-                            IsDeleted = false,
-                            Latitude = 10.7615,
-                            Longitude = 106.6803,
-                            Name = "Phá Lấu Hẻm 99",
-                            Priority = 9,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            TriggerRadiusMeters = 40,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("6aa7b67f-5bf0-4efd-8d20-c4c2648c63d8"),
-                            ApprovalStatus = 1,
-                            CategoryKey = "food-street",
-                            CategoryLabel = "Đặc sản",
-                            CooldownMinutes = 15,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Description = "Quán mì trộn và hoành thánh.",
-                            IsActive = true,
-                            IsDeleted = false,
-                            Latitude = 10.7606,
-                            Longitude = 106.6828,
-                            Name = "Mì Trộn Phố Đêm",
-                            Priority = 10,
-                            TenantId = new Guid("f57c20b5-e865-40fb-bdbe-6fbf1a6fe6d0"),
-                            TriggerRadiusMeters = 35,
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 16, 3, 30, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
                 });
 
@@ -642,222 +585,156 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
-                            Id = new Guid("04fb45c2-dc26-476c-bcb9-b9695f0271da"),
+                            Id = new Guid("0516cb1c-dceb-5559-8a0c-41ca31bf858a"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "vi",
-                            PoiId = new Guid("347dca58-717a-44cc-a470-0d12d2f039d1"),
-                            TtsContent = "Bạn đang ở gần quán Ốc Vĩnh Khánh 198. Quán mở cửa buổi tối, phục vụ các món ốc nướng, hấp và xào. Đây là điểm dừng chân đầu tiên của tuyến ẩm thực, với hải sản bình dân và không khí nhộn nhịp về đêm.",
+                            PoiId = new Guid("91f6b815-2206-532a-8ccf-09a5bbc21843"),
+                            TtsContent = "Bạn đang ở đầu phố ẩm thực Vĩnh Khánh, phía đường Bến Vân Đồn. Con phố dài khoảng một cây số, chạy đến đường Tôn Đản, và được thành phố quy hoạch thành phố ẩm thực vào năm 2018. Nơi đây nổi tiếng nhất với ốc và hải sản. Năm 2025, tạp chí Time Out xếp Vĩnh Khánh thứ mười trong danh sách những con đường thú vị nhất thế giới. Phố đông nhất vào buổi tối.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("d88b8c85-0005-5a80-8578-c39efe5e06fd"),
+                            Id = new Guid("89e2df85-41df-549b-8b9f-c97a8f3d9d12"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "en",
-                            PoiId = new Guid("347dca58-717a-44cc-a470-0d12d2f039d1"),
-                            TtsContent = "You are near Oc Vinh Khanh 198, an evening restaurant serving grilled, steamed and stir-fried snails. It is the first stop of the food walk, known for affordable seafood and a lively night-time atmosphere.",
+                            PoiId = new Guid("91f6b815-2206-532a-8ccf-09a5bbc21843"),
+                            TtsContent = "You are at the start of Vinh Khanh Food Street, on the Ben Van Don side. The street runs for about one kilometre to Ton Dan Street, and the city made it a food street in 2018. It is best known for snails and seafood. In 2025, Time Out magazine ranked it tenth among the coolest streets in the world. It is busiest in the evening.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("a2bf9d8c-75cb-54a6-a951-5dba67aaaea1"),
+                            Id = new Guid("e2e0d4be-991d-54f9-8964-239dc3c18408"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "vi",
-                            PoiId = new Guid("15fc7351-ee99-461d-8c56-8f7e181b5ee1"),
-                            TtsContent = "Gần bạn là quán Bò Lá Lốt Cô Lan. Thịt bò được cuốn trong lá lốt rồi nướng trên than hồng, ăn kèm bánh tráng, rau sống và mắm nêm. Quán thích hợp cho nhóm bạn đi ăn tối.",
+                            PoiId = new Guid("dacaea97-3acd-599f-8913-193a2acf6f30"),
+                            TtsContent = "Gần bạn là quán Ốc Phát, ở số 361 Vĩnh Khánh. Quán bán nhiều loại ốc như ốc móng tay, ốc hương và ốc mỡ. Ngoài hải sản, bạn có thể gọi cơm chiên cá mặn, chân gà hoặc lẩu Thái để ăn cùng nhóm bạn.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("33902141-f3f8-5eb8-9b97-81cdf2e0e34e"),
+                            Id = new Guid("f4a952f7-42d4-5e71-ad88-1e1794311eca"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "en",
-                            PoiId = new Guid("15fc7351-ee99-461d-8c56-8f7e181b5ee1"),
-                            TtsContent = "Nearby is Bo La Lot Co Lan. Minced beef is wrapped in betel leaves and grilled over charcoal, then eaten with rice paper, fresh herbs and fermented fish sauce. It is a good choice for dinner with friends.",
+                            PoiId = new Guid("dacaea97-3acd-599f-8913-193a2acf6f30"),
+                            TtsContent = "Close to you is Oc Phat, at 361 Vinh Khanh Street. It serves many kinds of snails and shellfish, such as razor clams and sweet snails. Besides seafood, you can order salted fish fried rice, chicken feet or a Thai hot pot to share.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("6e11295d-94e7-516a-a5c2-d446bfb4937b"),
+                            Id = new Guid("6c9bfd83-c01e-5181-8b6d-f5555073f758"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "vi",
-                            PoiId = new Guid("f2ff8acf-f2ab-43b5-b967-1ac32b8c9a13"),
-                            TtsContent = "Bạn đang ở gần Trà Chanh Sinh Viên 99, quán nước và đồ ăn vặt được các bạn trẻ yêu thích. Một ly trà chanh mát lạnh là lựa chọn hợp lý để nghỉ chân trước khi đi tiếp.",
+                            PoiId = new Guid("0cea2ae7-5258-579d-9000-04d0e5ac4468"),
+                            TtsContent = "Gần bạn là quán Ốc Thảo, ở số 383 Vĩnh Khánh. Quán khởi đầu từ một xe ốc nhỏ, nay là một trong những quán ốc quen thuộc của phố. Bạn có thể thử hàu xào bơ tỏi, ốc gai nướng muối ớt hoặc ốc tỏi nướng mỡ hành.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("c9d395df-f76d-59ef-b2a8-1d5faebc6cd8"),
+                            Id = new Guid("2c2d6b0e-23cb-53c0-bfcf-7e13aa9b38ee"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "en",
-                            PoiId = new Guid("f2ff8acf-f2ab-43b5-b967-1ac32b8c9a13"),
-                            TtsContent = "You are near Tra Chanh Sinh Vien 99, a drinks and snacks shop popular with young people. A cold lemon tea is a good way to rest before you walk on.",
+                            PoiId = new Guid("0cea2ae7-5258-579d-9000-04d0e5ac4468"),
+                            TtsContent = "Close to you is Oc Thao, at 383 Vinh Khanh Street. It began as a small snail cart and is now one of the familiar snail restaurants on the street. Try the oysters fried with garlic butter, or the snails grilled with chilli salt or spring onion oil.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("8a88b73b-908f-516b-ab60-fe80223f1e15"),
+                            Id = new Guid("826e21d1-7812-54d1-a5c0-dd33d1bb41a5"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "vi",
-                            PoiId = new Guid("ba80c3f5-fbbf-4586-b70c-55f70b2787de"),
-                            TtsContent = "Gần bạn là xe đồ nướng Nướng Dạ Tối 24h. Bạn có thể thử thịt xiên, bạch tuộc và rau củ nướng, chấm cùng muối ớt xanh.",
+                            PoiId = new Guid("0d0c5121-1a7a-57cd-8e72-03dcb0350d64"),
+                            TtsContent = "Bạn đang ở gần quán Ốc Vũ, số 37 Vĩnh Khánh. Quán có nhiều món ốc, nghêu, sò và cua. Những món hay được nhắc đến là ốc len xào dừa, sò điệp nướng mỡ hành và càng ghẹ rang muối.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("83db5f26-e51a-5dc7-b289-e177badb9785"),
+                            Id = new Guid("73bee01c-ea97-5b88-b4d8-678e95a8e48f"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "en",
-                            PoiId = new Guid("ba80c3f5-fbbf-4586-b70c-55f70b2787de"),
-                            TtsContent = "Close to you is Nuong Da Toi 24h, a night-time grill cart. Try the meat skewers, octopus and grilled vegetables with green chilli salt.",
+                            PoiId = new Guid("0d0c5121-1a7a-57cd-8e72-03dcb0350d64"),
+                            TtsContent = "You are near Oc Vu, at 37 Vinh Khanh Street. It serves many dishes of snails, clams, scallops and crab. Popular choices are mud creeper snails in coconut milk, scallops grilled with spring onion oil, and salt-roasted crab claws.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("9afaf766-4152-552c-86cc-1abb6ed67bd3"),
+                            Id = new Guid("23fc3a3b-8670-5405-b913-dd0bbee54a30"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "vi",
-                            PoiId = new Guid("a4134f4e-0e41-447d-b791-403743213e0d"),
-                            TtsContent = "Bạn đang ở gần quán Cháo Sườn Đêm Phú Định. Cháo được nấu mịn, ăn cùng sườn non và quẩy giòn. Quán mở từ sớm và bán đến khuya, quen thuộc với người dân trong khu vực.",
+                            PoiId = new Guid("79a73bbb-3938-56cf-b796-d9be2a121cc4"),
+                            TtsContent = "Bạn đang ở gần Ốc Oanh, số 534 Vĩnh Khánh. Quán đã mở hơn hai mươi năm và có tên trong cẩm nang Michelin. Món được nhiều khách gọi là càng ghẹ rang muối ớt, sò điệp nướng mỡ hành và ốc hương. Quán mở từ đầu giờ chiều đến khuya và thường đông nhất sau bảy giờ tối.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("d645a2ca-cb62-5c9c-b4c1-af250b6b1586"),
+                            Id = new Guid("606e6b10-ea57-5f32-920c-308cafe29bef"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "en",
-                            PoiId = new Guid("a4134f4e-0e41-447d-b791-403743213e0d"),
-                            TtsContent = "You are near Chao Suon Dem Phu Dinh. The rice porridge is smooth and served with tender pork ribs and crispy dough sticks. It opens early, closes late, and is well known to people in the area.",
+                            PoiId = new Guid("79a73bbb-3938-56cf-b796-d9be2a121cc4"),
+                            TtsContent = "You are near Oc Oanh, at 534 Vinh Khanh Street. It has been open for more than twenty years and is listed in the Michelin Guide. Many guests order crab claws with chilli salt, scallops grilled with spring onion oil, and sweet snails. It opens from early afternoon until late, and is usually busiest after seven in the evening.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("26946e03-63ac-5ae2-b62c-d17d6d0c6ddc"),
+                            Id = new Guid("928eddcb-97d7-5188-9fb4-99e2f6a72c50"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "vi",
-                            PoiId = new Guid("daeb6942-24d9-4d7e-89ec-b4836afefdae"),
-                            TtsContent = "Gần bạn là xe Bánh Tráng Nướng KTX. Bánh tráng được nướng giòn trên bếp than với trứng, hành lá và tôm khô, theo phong cách Đà Lạt.",
+                            PoiId = new Guid("7cd3c30a-7e36-53a2-a3e3-12cc042264e3"),
+                            TtsContent = "Gần bạn là Lãng Quán, ở số 531 Vĩnh Khánh. Đây là quán nhậu bình dân mở đến khuya, bán các món nướng, lẩu, bò, heo và hải sản. Quán hợp để ngồi lâu cùng nhóm bạn.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("9934b416-bd00-5240-91c7-a81ec925462c"),
+                            Id = new Guid("500ae527-0a19-5772-8602-43da9696135c"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "en",
-                            PoiId = new Guid("daeb6942-24d9-4d7e-89ec-b4836afefdae"),
-                            TtsContent = "Nearby is Banh Trang Nuong KTX, a cart selling grilled rice paper in the style of Da Lat, topped with egg, spring onion and dried shrimp.",
+                            PoiId = new Guid("7cd3c30a-7e36-53a2-a3e3-12cc042264e3"),
+                            TtsContent = "Close to you is Lang Quan, at 531 Vinh Khanh Street. It is a casual late-night restaurant with grilled dishes, hot pots, beef, pork and seafood. It is a good place to sit for a while with friends.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("cbb640de-0ae4-5a30-8484-6cc0f6ca320d"),
+                            Id = new Guid("70252850-740d-5b59-9dc4-f8af43fc1fc0"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "vi",
-                            PoiId = new Guid("c2bfa8d1-331d-4a6d-809f-01c1b248699c"),
-                            TtsContent = "Bạn đang ở gần quán Bún Thái Hải Sản Cô Mây. Tô bún có nước dùng chua cay, ăn cùng tôm, mực và rau tươi. Nếu không quen ăn cay, bạn nhớ dặn quán giảm ớt nhé.",
+                            PoiId = new Guid("c1f7f987-719a-5000-8cd0-2b2f991378ff"),
+                            TtsContent = "Bạn đang ở gần quán Bún thịt nướng Cô Nga, số 14 Vĩnh Khánh. Tô bún có thịt nướng, chả giò, rau thơm và đồ chua. Nếu muốn ăn mỗi thứ một ít, bạn hãy gọi tô đặc biệt.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
                         {
-                            Id = new Guid("4375e917-21b4-5094-9c40-19f41989572a"),
+                            Id = new Guid("29809e23-b23e-5f8a-96eb-d5c22d7a0535"),
                             ContentType = 2,
                             CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             IsDeleted = false,
                             LanguageCode = "en",
-                            PoiId = new Guid("c2bfa8d1-331d-4a6d-809f-01c1b248699c"),
-                            TtsContent = "You are near Bun Thai Hai San Co May. Its noodle soup has a hot and sour broth with shrimp, squid and fresh vegetables. If you do not eat spicy food, ask for less chilli.",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("5b003e53-609b-5391-85ea-09e5c1357893"),
-                            ContentType = 2,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsDeleted = false,
-                            LanguageCode = "vi",
-                            PoiId = new Guid("31ab5dfa-4db0-4f37-b280-d82d01f5c34c"),
-                            TtsContent = "Gần bạn là quầy Kem Cuộn Đêm Sài Gòn. Kem được cán mỏng trên mặt đá lạnh rồi cuộn lại ngay trước mắt bạn, rất hợp để kết thúc buổi tối.",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("eecec807-e0bd-55bc-8dde-30420cba6080"),
-                            ContentType = 2,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsDeleted = false,
-                            LanguageCode = "en",
-                            PoiId = new Guid("31ab5dfa-4db0-4f37-b280-d82d01f5c34c"),
-                            TtsContent = "Nearby is Kem Cuon Dem Sai Gon. The ice cream is spread thin on a frozen plate and rolled up in front of you, a sweet way to end the evening.",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("0dd0dbd8-6e37-589d-8de8-ff44b21b5c78"),
-                            ContentType = 2,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsDeleted = false,
-                            LanguageCode = "vi",
-                            PoiId = new Guid("99d5b24a-8ef9-48cf-ad63-c4b5107f8b25"),
-                            TtsContent = "Bạn đang ở gần hàng Phá Lấu Hẻm 99. Phá lấu là món lòng được hầm với nước dừa và gia vị, thường ăn cùng bánh mì hoặc mì gói. Đây là món ăn đường phố quen thuộc của người Sài Gòn.",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("2973c7e0-b4c0-5afd-bd43-03b557731fd1"),
-                            ContentType = 2,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsDeleted = false,
-                            LanguageCode = "en",
-                            PoiId = new Guid("99d5b24a-8ef9-48cf-ad63-c4b5107f8b25"),
-                            TtsContent = "You are near Pha Lau Hem 99. Pha lau is offal stewed in coconut water and spices, usually eaten with bread or instant noodles. It is a classic Saigon street dish.",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("dbdb5535-cb17-537d-9d03-defd02768310"),
-                            ContentType = 2,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsDeleted = false,
-                            LanguageCode = "vi",
-                            PoiId = new Guid("6aa7b67f-5bf0-4efd-8d20-c4c2648c63d8"),
-                            TtsContent = "Gần bạn là quán Mì Trộn Phố Đêm, bán mì trộn và hoành thánh. Sợi mì dai được trộn với nước sốt đậm đà, ăn kèm thịt băm và rau xanh.",
-                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        },
-                        new
-                        {
-                            Id = new Guid("2fbabf3d-f712-539d-85cd-ffdc1d48ee35"),
-                            ContentType = 2,
-                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            IsDeleted = false,
-                            LanguageCode = "en",
-                            PoiId = new Guid("6aa7b67f-5bf0-4efd-8d20-c4c2648c63d8"),
-                            TtsContent = "Nearby is Mi Tron Pho Dem, serving mixed noodles and wontons. The chewy noodles are tossed in a rich sauce with minced pork and greens.",
+                            PoiId = new Guid("c1f7f987-719a-5000-8cd0-2b2f991378ff"),
+                            TtsContent = "You are near Bun Thit Nuong Co Nga, at 14 Vinh Khanh Street. A bowl of rice noodles comes with grilled pork, fried spring rolls, fresh herbs and pickles. To try a bit of everything, ask for the special bowl.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
                 });
@@ -1025,14 +902,44 @@ namespace GeoGuide.Cms.Migrations
                         new
                         {
                             TourId = new Guid("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
-                            PoiId = new Guid("347dca58-717a-44cc-a470-0d12d2f039d1"),
+                            PoiId = new Guid("91f6b815-2206-532a-8ccf-09a5bbc21843"),
                             OrderIndex = 1
                         },
                         new
                         {
                             TourId = new Guid("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
-                            PoiId = new Guid("15fc7351-ee99-461d-8c56-8f7e181b5ee1"),
+                            PoiId = new Guid("dacaea97-3acd-599f-8913-193a2acf6f30"),
                             OrderIndex = 2
+                        },
+                        new
+                        {
+                            TourId = new Guid("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+                            PoiId = new Guid("0cea2ae7-5258-579d-9000-04d0e5ac4468"),
+                            OrderIndex = 3
+                        },
+                        new
+                        {
+                            TourId = new Guid("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+                            PoiId = new Guid("0d0c5121-1a7a-57cd-8e72-03dcb0350d64"),
+                            OrderIndex = 4
+                        },
+                        new
+                        {
+                            TourId = new Guid("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+                            PoiId = new Guid("79a73bbb-3938-56cf-b796-d9be2a121cc4"),
+                            OrderIndex = 5
+                        },
+                        new
+                        {
+                            TourId = new Guid("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+                            PoiId = new Guid("7cd3c30a-7e36-53a2-a3e3-12cc042264e3"),
+                            OrderIndex = 6
+                        },
+                        new
+                        {
+                            TourId = new Guid("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
+                            PoiId = new Guid("c1f7f987-719a-5000-8cd0-2b2f991378ff"),
+                            OrderIndex = 7
                         });
                 });
 

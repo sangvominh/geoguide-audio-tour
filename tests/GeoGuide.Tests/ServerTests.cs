@@ -22,6 +22,22 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
     }
 
     [Fact]
+    public async Task Standing_at_a_place_starts_that_place()
+    {
+        var pois = await GetPoisAsync();
+
+        Assert.All(pois, poi =>
+        {
+            var rule = new AutoPlayRule();
+            var now = DateTimeOffset.UnixEpoch;
+            rule.Update(pois, poi.Latitude, poi.Longitude, 10, now);
+            var played = rule.Update(pois, poi.Latitude, poi.Longitude, 10, now + AutoPlayRule.MinimumStay);
+
+            Assert.Equal((poi.Latitude, poi.Longitude), (played?.Latitude, played?.Longitude));
+        });
+    }
+
+    [Fact]
     public async Task A_listen_sent_twice_is_counted_once()
     {
         var client = server.CreateClient();

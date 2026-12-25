@@ -43,4 +43,4 @@ App và server phải cùng phiên bản: khi đổi `ApiContracts.cs`, hãy tri
 3. Bật Vị trí và âm lượng media, đứng yên khoảng 10 giây. Điện thoại phải tự đọc.
 4. Tắt mạng, đóng app, mở lại rồi thử nghe một địa điểm khác.
 
-Các quán Vĩnh Khánh có sẵn chỉ là dữ liệu mẫu. Hãy thay bằng quán và tọa độ thật trước khi cho khách dùng.
+Các quán Vĩnh Khánh có sẵn là quán thật, vị trí tra từ Google Maps và OpenStreetMap (nguồn ghi cạnh từng tọa độ trong `PoiSeedData.cs`). Chưa ai kiểm tra tại chỗ, nên hãy đi thử một vòng trước khi cho khách dùng. Nếu app đọc sai chỗ, sửa vĩ độ, kinh độ hoặc bán kính tự đọc trong trang quản trị.
