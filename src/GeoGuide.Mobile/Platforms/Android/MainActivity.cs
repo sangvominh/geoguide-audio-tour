@@ -18,6 +18,6 @@ public class MainActivity : MauiAppCompatActivity
         base.OnCreate(savedInstanceState);
 
         // Every screen has the dark Brand color behind the clock and battery, so those must be white.
-        WindowCompat.GetInsetsController(Window!, Window!.DecorView).AppearanceLightStatusBars = false;
+        WindowCompat.GetInsetsController(Window!, Window!.DecorView)!.AppearanceLightStatusBars = false;
     }
 }
