@@ -98,10 +98,15 @@ IFS='|' read -r FIRST FIRST_LNG FIRST_LAT <<< "$(place 0)"
 IFS='|' read -r SECOND SECOND_LNG SECOND_LAT <<< "$(place 1)"
 
 # A slow emulator may say that its own home screen "isn't responding", on top of the app.
+# The setting stops new messages; one that came up while the emulator started must be closed.
 adb shell settings put global hide_error_dialogs 1
 adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
-wait_for "the first screen asks for a language" shows "English"
+first_screen() {
+  ! shows "isn't responding" || tap "Wait" || true
+  shows "English"
+}
+wait_for "the first screen asks for a language" first_screen
 screenshot 1-language
 wait_for "Vietnamese was chosen" tap "Tiếng Việt"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
