@@ -74,7 +74,13 @@ public partial class MapPage : ContentPage
 
         _isStarted = true;
         Window.Resumed += async (_, _) => await StartTrackingAsync();
-        Window.Stopped += (_, _) => _tracker.Stop();
+        Window.Stopped += (_, _) =>
+        {
+            if (!LocationTracker.WorksWhenHidden || !AppSettings.AutoPlay)
+            {
+                _tracker.Stop();
+            }
+        };
         Connectivity.ConnectivityChanged += (_, _) => Dispatcher.Dispatch(OnConnectivityChanged);
         KeepScreenOn();
 
@@ -325,7 +331,7 @@ public partial class MapPage : ContentPage
 
         if (!await LocationTracker.RequestPermissionAsync())
         {
-            // Android no longer shows the question after two refusals; only its settings can change that.
+            // The phone stops showing the question after a refusal or two; only its settings can change that.
             AppInfo.ShowSettingsUI();
             return;
         }
@@ -350,8 +356,9 @@ public partial class MapPage : ContentPage
 
     private void ShowAutoPlay() => AutoPlayHint.Text = AppSettings.AutoPlay ? AppText.AutoPlayOn : AppText.AutoPlayOff;
 
-    /// <summary>Android only reports the position while the app is on screen, so the screen must not turn off.</summary>
-    private static void KeepScreenOn() => DeviceDisplay.Current.KeepScreenOn = AppSettings.AutoPlay;
+    /// <summary>Where the position is only reported while the app is on screen, the screen must not turn off.</summary>
+    private static void KeepScreenOn() =>
+        DeviceDisplay.Current.KeepScreenOn = AppSettings.AutoPlay && !LocationTracker.WorksWhenHidden;
 
     // ----- Voice -----
 

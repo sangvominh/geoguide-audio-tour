@@ -29,9 +29,13 @@ public static class MauiProgram
                 fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialIcons");
             });
 
-        // Entries sit in a rounded InputBox, so Android's own underline would be a second frame.
-        EntryHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>
+        // Entries sit in a rounded InputBox, so the phone's own underline or border would be a second frame.
+        EntryHandler.Mapper.AppendToMapping("NoFrame", (handler, _) =>
+#if IOS
+            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None);
+#else
             handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent));
+#endif
 
         builder.Services.AddSingleton(new HttpClient
         {

@@ -1,4 +1,4 @@
-// The app only exists for Android. Without it, Chrome comes back to this page and says so.
+// Without the app, Chrome comes back to this page and says so. Safari on iPhone would show an error, so there is no button there.
 const openApp = document.getElementById("open-app");
 if (openApp && /android/i.test(navigator.userAgent)) {
   const fallback = new URL(location.href);

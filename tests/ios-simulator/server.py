@@ -1,0 +1,34 @@
+"""Stands in for the GeoGuide server: serves the sample places and writes down every listen it is told about."""
+import pathlib
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+POIS = pathlib.Path("src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json").read_bytes()
+LISTENS = pathlib.Path("result/listens.jsonl")
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.reply(POIS if self.path == "/api/v1/pois" else b"[]")
+
+    def do_POST(self):
+        if self.headers.get("Transfer-Encoding") == "chunked":
+            body = b""
+            while size := int(self.rfile.readline(), 16):
+                body += self.rfile.read(size)
+                self.rfile.readline()
+            self.rfile.readline()
+        else:
+            body = self.rfile.read(int(self.headers["Content-Length"]))
+        with LISTENS.open("ab") as file:
+            file.write(body + b"\n")
+        self.reply(b"{}")
+
+    def reply(self, body):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+HTTPServer(("127.0.0.1", 5005), Handler).serve_forever()

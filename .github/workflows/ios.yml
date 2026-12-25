@@ -1,0 +1,118 @@
+name: iPhone app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/GeoGuide.Mobile/**'
+      - 'src/GeoGuide.Shared/**'
+      - 'tests/ios-simulator/**'
+      - '.github/workflows/ios.yml'
+
+# A Mac can take long to become free, so do not use one for code that has been replaced.
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  MobilePlatform: ios
+  # These three only work together: each iOS workload accepts exactly one Xcode version.
+  DOTNET_SDK: 10.0.303
+  WORKLOAD: 10.0.303.1
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app
+
+jobs:
+  # GitHub often runs out of Macs with Apple chips ("macos-26"); the older Intel ones build the same files.
+
+  # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
+  simulator:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK }}
+      - name: Install MAUI iOS workload
+        run: |
+          xcodebuild -version
+          # The Mac comes with newer .NET versions, which would otherwise be used.
+          echo "{\"sdk\":{\"version\":\"$DOTNET_SDK\",\"rollForward\":\"disable\"}}" > global.json
+          dotnet workload install maui-ios --version "$WORKLOAD"
+          dotnet workload list
+      - name: Build for the virtual iPhone
+        run: |
+          rid=iossimulator-$([ "$(uname -m)" = arm64 ] && echo arm64 || echo x64)
+          dotnet build src/GeoGuide.Mobile -c Debug -r $rid -p:ServerUrl=http://localhost:5005/
+          mkdir app
+          cp -R src/GeoGuide.Mobile/bin/Debug/net10.0-ios/$rid/*.app app/
+      - name: Check on the virtual iPhone
+        timeout-minutes: 20
+        run: bash tests/ios-simulator/auto-play.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-simulator-screenshots
+          path: result/
+          if-no-files-found: ignore
+
+  # The file is not signed: Apple's signature belongs to whoever installs it. See docs/cai-iphone.md.
+  phone:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK }}
+      - name: Install MAUI iOS workload
+        run: |
+          xcodebuild -version
+          # The Mac comes with newer .NET versions, which would otherwise be used.
+          echo "{\"sdk\":{\"version\":\"$DOTNET_SDK\",\"rollForward\":\"disable\"}}" > global.json
+          dotnet workload install maui-ios --version "$WORKLOAD"
+          dotnet workload list
+      - name: Build for real iPhones
+        env:
+          # Set the SERVER_URL repository variable to build for another server.
+          ServerUrl: ${{ vars.SERVER_URL || 'https://geoguide-cms.onrender.com' }}
+        run: |
+          dotnet build src/GeoGuide.Mobile -c Release -r ios-arm64 -p:EnableCodeSigning=false -p:ApplicationVersion=${{ github.run_number }}
+          mkdir Payload
+          cp -R src/GeoGuide.Mobile/bin/Release/net10.0-ios/ios-arm64/*.app Payload/
+          zip -qry GeoGuide.ipa Payload
+          ls -lh GeoGuide.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geoguide-iphone-ipa
+          path: GeoGuide.ipa
+          if-no-files-found: error
+
+  # Puts the tested file behind a fixed link that needs no GitHub account:
+  # https://github.com/sangvominh/geoguide-audio-tour/releases/download/iphone/GeoGuide.ipa
+  release:
+    needs: [simulator, phone]
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: geoguide-iphone-ipa
+      - name: Publish the file
+        run: |
+          cat > notes.md <<EOF
+          Tải **GeoGuide.ipa** về máy tính rồi làm theo [hướng dẫn cài lên iPhone](https://github.com/${{ github.repository }}/blob/develop/docs/cai-iphone.md).
+
+          Bản dựng số ${{ github.run_number }}, từ mã ${{ github.sha }}, đã qua bài thử trên iPhone ảo.
+          EOF
+          gh release view iphone > /dev/null 2>&1 || gh release create iphone --target "$GITHUB_SHA" --latest=false --title "GeoGuide cho iPhone" --notes-file notes.md
+          gh release upload iphone GeoGuide.ipa --clobber
+          gh release edit iphone --notes-file notes.md
