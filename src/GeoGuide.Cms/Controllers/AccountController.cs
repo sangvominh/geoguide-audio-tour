@@ -45,7 +45,9 @@ public class AccountController(
 
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(string.Empty, "Email hoặc mật khẩu không đúng.");
+            ModelState.AddModelError(string.Empty, result.IsLockedOut
+                ? "Tài khoản này đang bị khóa. Hãy liên hệ quản trị viên."
+                : "Email hoặc mật khẩu không đúng.");
             return View(model);
         }
 
@@ -76,7 +78,7 @@ public class AccountController(
             return Challenge();
         }
 
-        // Other devices are signed out within half an hour, when their cookie is checked again.
+        // Other devices are signed out within a minute, when their cookie is checked again.
         var result = await userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
         if (!result.Succeeded)
         {
