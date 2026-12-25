@@ -31,6 +31,7 @@ public sealed class LocationTracker
         _manager.LocationsUpdated += (_, e) => _latest = e.Locations.LastOrDefault();
         // Without a handler iOS reports nothing; a temporary failure is followed by new positions.
         _manager.Failed += (_, e) => Console.WriteLine($"GeoGuide location failed: {e.Error?.LocalizedDescription}");
+        _manager.DidChangeAuthorization += async (_, _) => await OnSettingsChangedAsync();
     }
 
     /// <summary>Whether positions keep coming after the visitor locks the phone.</summary>
@@ -38,6 +39,9 @@ public sealed class LocationTracker
 
     /// <summary>Raised on the main thread about every 3 seconds, also when the visitor stands still.</summary>
     public event EventHandler<Position>? Updated;
+
+    /// <summary>Raised on the main thread when the visitor turns the phone's location on or off, or changes the permission.</summary>
+    public event EventHandler? StateChanged;
 
     public TrackingState State { get; private set; } = TrackingState.Stopped;
 
@@ -75,6 +79,19 @@ public sealed class LocationTracker
 
     public static async Task<bool> RequestPermissionAsync() =>
         await Permissions.RequestAsync<Permissions.LocationWhenInUse>() == PermissionStatus.Granted;
+
+    /// <summary>Opens the Settings app; iOS does not let an app open the page with the switch for location itself.</summary>
+    public static void OpenGpsSettings() => AppInfo.ShowSettingsUI();
+
+    private async Task OnSettingsChangedAsync()
+    {
+        // iOS also reports the settings once at the start, before the map wants positions.
+        if (State != TrackingState.Stopped)
+        {
+            await StartAsync();
+            StateChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
 
     private void Report()
     {

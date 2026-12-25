@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
+             x:Class="GeoGuide.Mobile.Features.Tours.ToursPage"
+             SafeAreaEdges="Container"
+             BackgroundColor="{StaticResource Brand}">
+
+    <Grid RowDefinitions="Auto,*" BackgroundColor="{StaticResource SurfaceMuted}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" Padding="4,8,16,8" BackgroundColor="{StaticResource Brand}">
+            <Button x:Name="CloseButton" Text="{x:Static controls:Icons.Back}" Style="{StaticResource IconButton}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource OnBrand}" Clicked="OnCloseClicked" />
+            <Label x:Name="TitleLabel" Grid.Column="1" Style="{StaticResource TitleText}" TextColor="{StaticResource OnBrand}" VerticalOptions="Center" />
+        </Grid>
+
+        <CollectionView x:Name="TourList" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="tours:TourListItem">
+                    <Border Style="{StaticResource Card}" Padding="16" Margin="16,8">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Name}" Style="{StaticResource HeadingText}" FontSize="18" />
+                            <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" />
+                            <Label Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
+                            <Label Text="{Binding StopNames}" LineHeight="1.2" />
+                            <Button Text="{Binding StartText}" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

@@ -4,7 +4,9 @@ using GeoGuide.Mobile.Features.Map;
 using GeoGuide.Mobile.Features.Narration;
 using GeoGuide.Mobile.Features.Startup;
 using GeoGuide.Mobile.Features.Sync;
+using GeoGuide.Mobile.Features.Tours;
 using GeoGuide.Shared;
+using Microsoft.Maui.Handlers;
 using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace GeoGuide.Mobile;
@@ -24,6 +26,14 @@ public static class MauiProgram
                 fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialIcons");
             });
 
+        // Entries sit in a rounded InputBox, so the phone's own underline or border would be a second frame.
+        EntryHandler.Mapper.AppendToMapping("NoFrame", (handler, _) =>
+#if IOS
+            handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None);
+#else
+            handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent));
+#endif
+
         builder.Services.AddSingleton(new HttpClient
         {
             BaseAddress = new Uri(ServerUrl),
@@ -32,10 +42,12 @@ public static class MauiProgram
         });
         builder.Services.AddSingleton<LocalDatabase>();
         builder.Services.AddSingleton<PoiStore>();
+        builder.Services.AddSingleton<TourStore>();
         builder.Services.AddSingleton<PlaybackLogQueue>();
         builder.Services.AddSingleton<LocationTracker>();
         builder.Services.AddSingleton<AutoPlayRule>();
         builder.Services.AddSingleton<PhoneVoice>();
+        builder.Services.AddSingleton<TourGuide>();
         builder.Services.AddSingleton<NarrationPlayer>();
         builder.Services.AddTransient<StartupPage>();
         builder.Services.AddTransient<MapPage>();

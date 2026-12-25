@@ -8,6 +8,8 @@
 		<SupportedOSPlatformVersion Condition="'$(MobilePlatform)' == 'ios'">15.0</SupportedOSPlatformVersion>
 		<!-- iPhones forbid generating code at run time; this lets libraries that try to do so still work. -->
 		<MtouchInterpreter Condition="'$(MobilePlatform)' == 'ios'">-all</MtouchInterpreter>
+		<!-- LLVM makes the build take over half an hour for speed that this app does not need. -->
+		<MtouchUseLlvm Condition="'$(MobilePlatform)' == 'ios'">false</MtouchUseLlvm>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>GeoGuide.Mobile</RootNamespace>
 		<UseMaui>true</UseMaui>
@@ -30,8 +32,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0D2340" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0D2340" BaseSize="128,128" />
 		<MauiFont Include="Resources\Fonts\*" />
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>

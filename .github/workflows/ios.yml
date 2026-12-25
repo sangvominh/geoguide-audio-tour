@@ -9,6 +9,11 @@ on:
       - 'tests/ios-simulator/**'
       - '.github/workflows/ios.yml'
 
+# A Mac can take long to become free, so do not use one for code that has been replaced.
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -38,9 +43,9 @@ jobs:
           dotnet workload list
       - name: Build for the virtual iPhone
         run: |
-          dotnet build src/GeoGuide.Mobile -c Release -r iossimulator-arm64 -p:ServerUrl=http://localhost:5005/
+          dotnet build src/GeoGuide.Mobile -c Debug -r iossimulator-arm64 -p:ServerUrl=http://localhost:5005/
           mkdir app
-          cp -R src/GeoGuide.Mobile/bin/Release/net10.0-ios/iossimulator-arm64/*.app app/
+          cp -R src/GeoGuide.Mobile/bin/Debug/net10.0-ios/iossimulator-arm64/*.app app/
       - name: Check on the virtual iPhone
         timeout-minutes: 20
         run: bash tests/ios-simulator/auto-play.sh

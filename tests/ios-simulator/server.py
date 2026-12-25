@@ -8,7 +8,7 @@ LISTENS = pathlib.Path("result/listens.jsonl")
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        self.reply(POIS if self.path == "/api/v1/pois" else b"{}")
+        self.reply(POIS if self.path == "/api/v1/pois" else b"[]")
 
     def do_POST(self):
         if self.headers.get("Transfer-Encoding") == "chunked":
