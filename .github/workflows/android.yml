@@ -49,10 +49,13 @@ jobs:
           if-no-files-found: error
 
   # Walks a virtual phone to a place and checks that the introduction starts by itself, online and offline.
+  # Then opens a place from its QR code, by link and with the virtual camera.
   emulator:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      POSTER_PLACE_ID: 9f0bbf75-a9fc-4a94-93a1-7c5ef0fc6a01
     services:
       postgres:
         image: postgres:17
@@ -76,13 +79,17 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Print the QR code that the virtual camera will see
+        run: |
+          sudo apt-get install -y qrencode
+          qrencode -s 20 -m 4 -l M -o poster.png "https://geoguide-cms.onrender.com/p/$POSTER_PLACE_ID"
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -virtualscene-poster wall=${{ github.workspace }}/poster.png -virtualscene-poster table=${{ github.workspace }}/poster.png
           script: bash tests/android-emulator/auto-play.sh
       - uses: actions/upload-artifact@v4
         if: always()

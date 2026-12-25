@@ -1,0 +1,114 @@
+/* Cards to cut out: four on an A4 sheet, or one large card for a single place. */
+.qr-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.qr-sheet-single {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+}
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  border: 1px dashed #999;
+  background: #fff;
+  color: #000;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.qr-card h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.qr-card a {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+}
+
+.qr-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qr-card p {
+  margin: 0;
+}
+
+.qr-card .qr-call {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.qr-card .qr-brand {
+  margin-top: .5rem;
+  font-size: .9rem;
+  color: #555;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  header, footer {
+    display: none;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .qr-sheet {
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+
+  .qr-card {
+    height: 132mm;
+  }
+
+  .qr-card a {
+    max-width: 70mm;
+  }
+
+  .qr-sheet-single {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-sheet-single .qr-card {
+    height: 200mm;
+  }
+
+  .qr-sheet-single .qr-card h2 {
+    font-size: 2.2rem;
+  }
+
+  .qr-sheet-single .qr-card .qr-call {
+    font-size: 1.6rem;
+  }
+
+  .qr-sheet-single .qr-card a {
+    max-width: 120mm;
+  }
+}

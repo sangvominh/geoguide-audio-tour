@@ -1,6 +1,7 @@
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Narration;
 using GeoGuide.Mobile.Features.Places;
+using GeoGuide.Mobile.Features.Scan;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Mobile.Features.Tours;
 using GeoGuide.Shared;
@@ -28,17 +29,18 @@ public partial class MapPage : ContentPage
     private readonly NarrationPlayer _player;
     private readonly PhoneVoice _voice;
     private readonly TourGuide _tours;
+    private readonly PlaceLinkInbox _links;
     private readonly PoiMap _map;
 
     private IReadOnlyList<PoiDto> _pois = [];
     private IReadOnlyList<PoiListItem> _items = [];
     private Position? _position;
-    private bool _isDownloading;
+    private Task _download = Task.CompletedTask;
     private bool _downloadFailed;
     private Guid? _shownTourId;
     private bool _isStarted;
 
-    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PhoneVoice voice, TourGuide tours)
+    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PhoneVoice voice, TourGuide tours, PlaceLinkInbox links)
     {
         InitializeComponent();
         _store = store;
@@ -48,6 +50,7 @@ public partial class MapPage : ContentPage
         _player = player;
         _voice = voice;
         _tours = tours;
+        _links = links;
         _map = new PoiMap(MapView);
 
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
@@ -89,6 +92,7 @@ public partial class MapPage : ContentPage
             return true;
         });
 
+        _links.Listen(poiId => _ = PlayScannedAsync(poiId));
         await StartTrackingAsync();
         await DownloadAsync();
         Dispatcher.StartTimer(DownloadInterval, () =>
@@ -100,16 +104,12 @@ public partial class MapPage : ContentPage
 
     // ----- Places -----
 
-    private async Task DownloadAsync()
-    {
-        if (_isDownloading)
-        {
-            return;
-        }
+    /// <summary>Waits for the download in progress instead of starting a second one.</summary>
+    private Task DownloadAsync() => _download.IsCompleted ? _download = DownloadNowAsync() : _download;
 
-        _isDownloading = true;
+    private async Task DownloadNowAsync()
+    {
         var pois = await _store.DownloadAsync();
-        _isDownloading = false;
         _downloadFailed = pois is null;
         ShowConnection();
 
@@ -368,10 +368,12 @@ public partial class MapPage : ContentPage
 
     // ----- Player -----
 
-    private async Task PlayAsync(PoiDto poi)
+    private Task PlayAsync(PoiDto poi) => PlayAsync(poi, TriggerTypes.Manual);
+
+    private async Task PlayAsync(PoiDto poi, string triggerType)
     {
         _autoPlay.MarkPlayed(poi.Id, DateTimeOffset.UtcNow);
-        await _player.PlayAsync(poi, TriggerTypes.Manual);
+        await _player.PlayAsync(poi, triggerType);
     }
 
     private void ShowPlayer()
@@ -436,6 +438,7 @@ public partial class MapPage : ContentPage
     private void ApplyLanguage()
     {
         LanguageButton.Text = AppSettings.Language == Languages.English ? "EN" : "VI";
+        ScanButton.Text = AppText.Scan;
         AutoPlayLabel.Text = AppText.AutoPlay;
         PlayerStatus.Text = AppText.Playing;
         StopButton.Text = AppText.Stop;

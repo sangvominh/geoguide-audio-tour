@@ -20,28 +20,7 @@ public class PoisApiController(ApplicationDbContext dbContext) : ControllerBase
             .Where(p => p.IsActive)
             .OrderBy(p => p.Priority)
             .ThenBy(p => p.Name)
-            .Select(p => new PoiDto
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                Latitude = p.Latitude,
-                Longitude = p.Longitude,
-                TriggerRadiusMeters = p.TriggerRadiusMeters,
-                CooldownMinutes = p.CooldownMinutes,
-                Priority = p.Priority,
-                CategoryLabel = p.CategoryLabel,
-                Contents = p.Audios
-                    .OrderBy(a => a.LanguageCode)
-                    .ThenByDescending(a => a.UpdatedAt)
-                    .Select(a => new PoiContentDto
-                    {
-                        LanguageCode = a.LanguageCode,
-                        Script = a.TtsContent,
-                        AudioUrl = a.AudioUrl
-                    })
-                    .ToList()
-            })
+            .SelectDto()
             .ToListAsync(cancellationToken);
     }
 }

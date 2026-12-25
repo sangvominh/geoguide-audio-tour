@@ -1,0 +1,51 @@
+@using GeoGuide.Shared
+@model GeoGuide.Cms.ViewModels.PlacePageViewModel
+
+@{
+    Layout = null;
+    var narration = Model.Narration;
+    var otherLanguage = Model.Language == Languages.English ? Languages.Vietnamese : Languages.English;
+}
+<!DOCTYPE html>
+<html lang="@Model.Language">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.Poi.Name - GeoGuide</title>
+    <link rel="stylesheet" href="~/css/place.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <strong>GeoGuide</strong>
+        <a asp-action="Index" asp-route-id="@Model.Poi.Id" asp-route-lang="@otherLanguage" asp-route-noApp="@(Model.AppIsMissing ? "true" : null)" lang="@otherLanguage">@Model.Text("English", "Tiếng Việt")</a>
+    </header>
+    <main>
+        <p class="category">@Model.Poi.CategoryLabel</p>
+        <h1>@Model.Poi.Name</h1>
+
+        @if (Model.AppIsMissing)
+        {
+            <p class="note">@Model.Text("Máy này chưa cài app GeoGuide. Bạn vẫn nghe được ngay tại đây.", "The GeoGuide app is not installed on this phone. You can still listen right here.")</p>
+        }
+        else
+        {
+            <a id="open-app" class="button" hidden data-link="@($"{PlaceLink.WebPath}/{Model.Poi.Id:N}")" data-scheme="@PlaceLink.AppScheme">@Model.Text("Nghe trong app GeoGuide", "Listen in the GeoGuide app")</a>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(narration.AudioUrl))
+        {
+            <audio controls preload="none" src="@narration.AudioUrl"></audio>
+        }
+        else
+        {
+            <button id="listen" class="button secondary" type="button" hidden
+                    data-listen="@Model.Text("Nghe tại đây", "Listen here")"
+                    data-stop="@Model.Text("Dừng", "Stop")">@Model.Text("Nghe tại đây", "Listen here")</button>
+            <p id="no-voice" class="note" role="status" hidden>@Model.Text("Điện thoại chưa có giọng đọc cho ngôn ngữ này. Bạn có thể đọc lời giới thiệu bên dưới.", "This phone has no voice for this language. You can read the introduction below.")</p>
+        }
+
+        <p id="narration" class="narration" lang="@narration.LanguageCode">@narration.Text</p>
+    </main>
+    <script src="~/js/place.js" asp-append-version="true"></script>
+</body>
+</html>

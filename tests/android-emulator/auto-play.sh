@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
 # in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
-# At the end it follows a tour from the first stop to the last.
+# Then it follows a tour from the first stop to the last.
+# It also checks that the QR code of a place starts its introduction, from a link and through the camera.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
 
@@ -79,9 +80,10 @@ scroll_to() {
 
 read_with_vietnamese_voice() { adb logcat -d | grep -q "GeoGuide reads vi with .*voice vi"; }
 
+# heard <place> [gps|qr]
 heard() {
   [ "$(psql -h localhost -U postgres -d geoguide -Atc \
-    "select count(*) from playback_logs l join pois p on p.id = l.poi_id where p.name = '$1' and l.trigger_type = 'gps'")" -ge 1 ]
+    "select count(*) from playback_logs l join pois p on p.id = l.poi_id where p.name = '$1' and l.trigger_type = '${2:-gps}'")" -ge 1 ]
 }
 
 place() { jq -r ".[$1] | \"\(.name)|\(.longitude)|\(.latitude)\"" result/pois.json; }
@@ -153,6 +155,26 @@ adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the listen made offline reached the server" heard "$SECOND"
 screenshot 6-online-again
 
+# The web page behind a QR code opens the app with this link, here while the app is closed.
+IFS='|' read -r THIRD _ <<< "$(place 2)"
+adb shell am force-stop $APP
+stand_at 106.6000 10.9000 # away from every place, so only the code can start a narration
+adb shell am start -W -a android.intent.action.VIEW -d "geoguide://p/$(jq -r '.[2].id' result/pois.json)" > /dev/null
+wait_for "the link of '$THIRD' was read aloud" heard "$THIRD" qr
+screenshot 7-qr-link
+
+# The emulator shows a room with the poster from .github/workflows/android.yml on the wall.
+POSTER=$(jq -r --arg id "$POSTER_PLACE_ID" '.[] | select(.id == $id) | .name' result/pois.json)
+# The button moves when the player opens or closes, so a tap can miss it.
+open_scanner() {
+  shows "Đưa mã QR" || { tap "Quét QR" && sleep 2 && shows "Đưa mã QR"; }
+}
+wait_for "the scanner opened and asks for a code" open_scanner
+adb emu automation play "$ANDROID_HOME/emulator/resources/macros/Walk_to_image_room"
+(for second in 05 10 15 20; do sleep 5; screenshot "8-scanner-$second"; done) &
+wait_for "the scanned code of '$POSTER' was read aloud" heard "$POSTER" qr
+screenshot 9-qr-scanned
+
 # A tour leads from stop to stop, and goes on where it was after the app was closed.
 curl -sf "$SERVER/api/v1/tours" > result/tours.json
 COUNT=$(jq '.[0].poiIds | length' result/tours.json)
@@ -162,16 +184,16 @@ stand_at_stop() {
   stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
 }
 
-stand_at 106.6000 10.9000 # away from every place
+stand_at 106.6000 10.9000
 wait_for "the list of tours opened" tap "Tour đi bộ"
 wait_for "the first tour is shown" shows "Bắt đầu"
-screenshot 7-tours
+screenshot 10-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
-screenshot 8-tour-started
+screenshot 11-tour-started
 stand_at_stop 1
 wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
-screenshot 9-tour-stop-1
+screenshot 12-tour-stop-1
 adb shell am force-stop $APP
 stand_at 106.6000 10.9000
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
@@ -183,7 +205,7 @@ for ((stop = 2; stop <= COUNT; stop++)); do
   fi
 done
 wait_for "the tour is finished" shows "Bạn đã đi hết tour."
-screenshot 10-tour-finished
+screenshot 13-tour-finished
 wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
 
@@ -194,21 +216,21 @@ stand_at "$SECOND_LNG" "$SECOND_LAT"
 wait_for "the visitor is back at '$SECOND'" shows "Gần nhất: $SECOND"
 wait_for "a place was chosen in the list" tap "$SECOND"
 wait_for "its page opened" shows "Quay lại"
-screenshot 11-place
+screenshot 14-place
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back" shows "Tự đọc khi đến gần"
 
 NO_INTERNET="Không có mạng."
 adb shell cmd connectivity airplane-mode enable
 wait_for "the app says that there is no internet" shows "$NO_INTERNET"
-screenshot 12-no-internet
+screenshot 15-no-internet
 adb shell cmd connectivity airplane-mode disable
 wait_for "the message went away with internet" hides "$NO_INTERNET"
 
 GPS_OFF="Vị trí trên điện thoại đang tắt."
 adb shell settings put secure location_mode 0
 wait_for "the app says that location is off" shows "$GPS_OFF"
-screenshot 13-location-off
+screenshot 16-location-off
 adb shell settings put secure location_mode 3
 wait_for "the message went away with location" hides "$GPS_OFF"
 
@@ -217,5 +239,5 @@ adb shell pm revoke $APP android.permission.ACCESS_FINE_LOCATION
 adb shell pm revoke $APP android.permission.ACCESS_COARSE_LOCATION
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the app asks for location access" shows "App chưa được phép dùng vị trí"
-screenshot 14-no-permission
+screenshot 17-no-permission
 echo "All checks passed."
