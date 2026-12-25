@@ -1,0 +1,42 @@
+name: Server
+
+on:
+  push:
+    paths: &paths
+      - 'src/GeoGuide.Cms/**'
+      - 'src/GeoGuide.Shared/**'
+      - 'tests/GeoGuide.Tests/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/server.yml'
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: 1234
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/GeoGuide.Tests
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build .

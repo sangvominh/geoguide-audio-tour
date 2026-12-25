@@ -1,21 +1,21 @@
 @model GeoGuide.Cms.Models.Poi
 
 @{
-    ViewData["Title"] = "Xóa POI";
+    ViewData["Title"] = "Xóa địa điểm";
 }
 
 <div class="card shadow-sm">
     <div class="card-body p-4">
-        <h1 class="h3">Xóa POI</h1>
-        <p class="mb-4">Xóa <strong>@Model.Name</strong> khỏi danh sách demo?</p>
+        <h1 class="h3">Xóa địa điểm</h1>
+        <p class="mb-4">Xóa <strong>@Model.Name</strong>? App sẽ không còn hiện địa điểm này.</p>
 
         <dl class="row">
-            <dt class="col-sm-3">Category</dt>
+            <dt class="col-sm-3">Danh mục</dt>
             <dd class="col-sm-9">@Model.CategoryLabel</dd>
             <dt class="col-sm-3">Tọa độ</dt>
             <dd class="col-sm-9">@Model.Latitude, @Model.Longitude</dd>
-            <dt class="col-sm-3">Kích hoạt</dt>
-            <dd class="col-sm-9">@Model.IsActive</dd>
+            <dt class="col-sm-3">Hiện trên app</dt>
+            <dd class="col-sm-9">@(Model.IsActive ? "Có" : "Không")</dd>
         </dl>
 
         <form asp-action="Delete" method="post" class="d-flex gap-2">

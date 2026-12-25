@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GeoGuide.Cms/GeoGuide.Cms.csproj" />
+    <Project Path="src/GeoGuide.Mobile/GeoGuide.Mobile.csproj" />
+    <Project Path="src/GeoGuide.Shared/GeoGuide.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GeoGuide.Tests/GeoGuide.Tests.csproj" />
+  </Folder>
+</Solution>

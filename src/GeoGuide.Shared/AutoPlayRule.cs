@@ -1,0 +1,76 @@
+namespace GeoGuide.Shared;
+
+/// <summary>
+/// Decides when to start a narration by itself: the visitor has stayed inside a place's radius for a moment.
+/// The place plays again only after the visitor has left it and its cooldown has passed.
+/// </summary>
+public sealed class AutoPlayRule
+{
+    /// <summary>Filters out someone passing by, and a single wrong GPS reading.</summary>
+    public static readonly TimeSpan MinimumStay = TimeSpan.FromSeconds(8);
+
+    /// <summary>A reading less accurate than this cannot tell which place the visitor is at.</summary>
+    public const double WorstUsableAccuracyMeters = 100;
+
+    private readonly Dictionary<Guid, DateTimeOffset> _enteredAt = [];
+    private readonly Dictionary<Guid, DateTimeOffset> _playedAt = [];
+    private readonly HashSet<Guid> _playedThisVisit = [];
+
+    /// <summary>
+    /// Call with every location reading. Returns the place to play now, or null.
+    /// While <paramref name="canPlay"/> is false, visits are still tracked but nothing is chosen.
+    /// </summary>
+    public PoiDto? Update(
+        IEnumerable<PoiDto> pois,
+        double latitude,
+        double longitude,
+        double? accuracyMeters,
+        DateTimeOffset now,
+        bool canPlay = true)
+    {
+        if (accuracyMeters > WorstUsableAccuracyMeters)
+        {
+            return null;
+        }
+
+        var ready = new List<(PoiDto Poi, double Distance)>();
+
+        foreach (var poi in pois)
+        {
+            var distance = GeoDistance.Meters(latitude, longitude, poi.Latitude, poi.Longitude);
+            if (distance > poi.TriggerRadiusMeters)
+            {
+                _enteredAt.Remove(poi.Id);
+                _playedThisVisit.Remove(poi.Id);
+                continue;
+            }
+
+            _enteredAt.TryAdd(poi.Id, now);
+
+            var stayedLongEnough = now - _enteredAt[poi.Id] >= MinimumStay;
+            var coolingDown = _playedAt.TryGetValue(poi.Id, out var playedAt)
+                && now - playedAt < TimeSpan.FromMinutes(poi.CooldownMinutes);
+
+            if (stayedLongEnough && !coolingDown && !_playedThisVisit.Contains(poi.Id))
+            {
+                ready.Add((poi, distance));
+            }
+        }
+
+        if (!canPlay || ready.Count == 0)
+        {
+            return null;
+        }
+
+        var chosen = ready.OrderBy(r => r.Distance).ThenBy(r => r.Poi.Priority).First().Poi;
+        MarkPlayed(chosen.Id, now);
+        return chosen;
+    }
+
+    /// <summary>Also call this for a narration the visitor started, so it does not repeat by itself.</summary>
+    public void MarkPlayed(Guid poiId, DateTimeOffset now)
+    {
+        _playedAt[poiId] = now;
+        _playedThisVisit.Add(poiId);
+    }
+}

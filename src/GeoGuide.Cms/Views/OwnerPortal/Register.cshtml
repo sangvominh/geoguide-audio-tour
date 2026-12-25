@@ -1,7 +1,7 @@
-@model GeoGuide.Cms.Models.SellerRegisterViewModel
+@model GeoGuide.Cms.ViewModels.SellerRegisterViewModel
 
 @{
-    ViewData["Title"] = "Register as Seller";
+    ViewData["Title"] = "Đăng ký chủ quán";
 }
 
 <div class="container mt-5">
@@ -9,54 +9,54 @@
         <div class="col-md-8 col-lg-6">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
-                    <h3 class="card-title mb-0">Register as Seller</h3>
+                    <h3 class="card-title mb-0">Đăng ký chủ quán</h3>
                 </div>
                 <div class="card-body p-4">
                     <form asp-action="Register" method="post">
                         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-                        <h5 class="mb-3">Tenant Information</h5>
+                        <h5 class="mb-3">Thông tin quán</h5>
                         <div class="mb-3">
-                            <label asp-for="TenantName" class="form-label">Tenant Name</label>
+                            <label asp-for="TenantName" class="form-label">Tên quán</label>
                             <input asp-for="TenantName" class="form-control" />
                             <span asp-validation-for="TenantName" class="text-danger"></span>
                         </div>
 
                         <div class="mb-4">
-                            <label asp-for="TenantSlug" class="form-label">Tenant Slug</label>
+                            <label asp-for="TenantSlug" class="form-label">Tên viết liền</label>
                             <input asp-for="TenantSlug" class="form-control" />
                             <span asp-validation-for="TenantSlug" class="text-danger"></span>
-                            <div class="form-text">Used for your unique URL. Only lowercase letters, numbers, and hyphens.</div>
+                            <div class="form-text">Chỉ gồm chữ thường không dấu, số và dấu gạch ngang, ví dụ: oc-vinh-khanh.</div>
                         </div>
 
-                        <h5 class="mb-3">Owner Account</h5>
+                        <h5 class="mb-3">Tài khoản</h5>
                         <div class="mb-3">
-                            <label asp-for="OwnerDisplayName" class="form-label">Your Name</label>
+                            <label asp-for="OwnerDisplayName" class="form-label">Tên của bạn</label>
                             <input asp-for="OwnerDisplayName" class="form-control" />
                             <span asp-validation-for="OwnerDisplayName" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Email" class="form-label">Email address</label>
+                            <label asp-for="Email" class="form-label">Email</label>
                             <input asp-for="Email" class="form-control" />
                             <span asp-validation-for="Email" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Password" class="form-label">Password</label>
+                            <label asp-for="Password" class="form-label">Mật khẩu</label>
                             <input asp-for="Password" class="form-control" />
                             <span asp-validation-for="Password" class="text-danger"></span>
                         </div>
 
                         <div class="mb-4">
-                            <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                            <label asp-for="ConfirmPassword" class="form-label">Nhập lại mật khẩu</label>
                             <input asp-for="ConfirmPassword" class="form-control" />
                             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                         </div>
 
                         <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary btn-lg">Register</button>
-                            <a href="/OwnerPortal" class="btn btn-light">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-lg">Đăng ký</button>
+                            <a href="/OwnerPortal" class="btn btn-light">Hủy</a>
                         </div>
                     </form>
                 </div>

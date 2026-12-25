@@ -1,17 +1,17 @@
-@model GeoGuide.Cms.Models.PoiContentsAdminIndexViewModel
+@model GeoGuide.Cms.ViewModels.PoiContentsAdminIndexViewModel
 
 @{
-    ViewData["Title"] = "Nội dung phát của POI";
+    ViewData["Title"] = "Lời thuyết minh";
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h1 class="h3 mb-1">Nội dung phát của POI</h1>
-        <p class="text-muted mb-0">Quản lý file audio và nội dung TTS đa ngôn ngữ cho <strong>@Model.Poi.Name</strong>.</p>
+        <h1 class="h3 mb-1">Lời thuyết minh</h1>
+        <p class="text-muted mb-0">Lời giới thiệu điện thoại sẽ đọc khi khách đến gần <strong>@Model.Poi.Name</strong>.</p>
     </div>
     <div class="d-flex gap-2">
-        <a class="btn btn-outline-secondary" asp-controller="PoisAdmin" asp-action="Edit" asp-route-id="@Model.Poi.Id">Quay lại POI</a>
-        <a class="btn btn-primary" asp-action="Create" asp-route-poiId="@Model.Poi.Id">Thêm nội dung phát</a>
+        <a class="btn btn-outline-secondary" asp-controller="PoisAdmin" asp-action="Edit" asp-route-id="@Model.Poi.Id">Quay lại địa điểm</a>
+        <a class="btn btn-primary" asp-action="Create" asp-route-poiId="@Model.Poi.Id">Thêm lời thuyết minh</a>
     </div>
 </div>
 
@@ -21,9 +21,8 @@
             <thead>
                 <tr>
                     <th>Ngôn ngữ</th>
-                    <th>Loại nội dung</th>
                     <th>File audio</th>
-                    <th>TTS</th>
+                    <th>Lời đọc</th>
                     <th>Cập nhật lúc</th>
                     <th></th>
                 </tr>
@@ -32,8 +31,7 @@
                 @foreach (var content in Model.Contents)
                 {
                     <tr>
-                        <td>@content.LanguageCode</td>
-                        <td>@content.ContentType</td>
+                        <td>@(content.LanguageCode == "vi" ? "Tiếng Việt" : content.LanguageCode == "en" ? "Tiếng Anh" : content.LanguageCode)</td>
                         <td class="small">
                             @if (!string.IsNullOrWhiteSpace(content.AudioUrl))
                             {
