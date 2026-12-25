@@ -1,6 +1,8 @@
 using GeoGuide.Cms.Data;
+using GeoGuide.Cms.Web;
 using GeoGuide.Shared;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.EntityFrameworkCore;
 
 namespace GeoGuide.Cms.Controllers.Api;
@@ -11,6 +13,7 @@ namespace GeoGuide.Cms.Controllers.Api;
 public class PoisApiController(ApplicationDbContext dbContext) : ControllerBase
 {
     [HttpGet]
+    [OutputCache(PolicyName = AppContentCache.Policy)]
     public async Task<IReadOnlyList<PoiDto>> GetAll(CancellationToken cancellationToken)
     {
         return await dbContext.Pois

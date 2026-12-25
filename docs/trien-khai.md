@@ -21,7 +21,9 @@ Chọn **New > Blueprint** rồi chọn kho mã này. Render đọc `render.yaml
 
 Server tự tạo bảng và địa điểm mẫu trong lần chạy đầu. Đăng nhập bằng `admin@geoguide.local` và mật khẩu vừa đặt.
 
-Muốn có sẵn tài khoản chủ quán để demo thì đặt thêm `CmsBootstrap__Tenant__Password` hoặc `CmsBootstrap__VinhKhanhTenant__Password`.
+Giá trị trên Render chỉ dùng để tạo tài khoản quản trị lần đầu. Sau đó, muốn đổi mật khẩu thì đăng nhập rồi bấm vào tên của bạn ở góc trên bên phải.
+
+Muốn có sẵn tài khoản chủ quán để demo thì đặt thêm `CmsBootstrap__Tenant__Password` hoặc `CmsBootstrap__VinhKhanhTenant__Password`. Đừng dùng mật khẩu mẫu trong mã nguồn: ai cũng xem được, nên server trên mạng sẽ không nhận.
 
 Gói miễn phí của Render tắt server khi không có ai dùng, nên lần mở đầu tiên có thể mất khoảng một phút. App vẫn dùng dữ liệu đã lưu trong lúc chờ.
 

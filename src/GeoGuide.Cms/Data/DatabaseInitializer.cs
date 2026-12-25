@@ -13,15 +13,37 @@ public static class DatabaseInitializer
         await using var scope = services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         await dbContext.Database.MigrateAsync();
+        await CloseSupabaseDataApiAsync(dbContext);
 
         await SeedIdentityAsync(scope.ServiceProvider);
     }
+
+    /// <summary>
+    /// Supabase can publish every table through its own web API unless row level security is on.
+    /// With it on and no policy, only this server, which owns the tables, can read them.
+    /// </summary>
+    private static Task CloseSupabaseDataApiAsync(ApplicationDbContext dbContext) =>
+        dbContext.Database.ExecuteSqlRawAsync("""
+            DO $$
+            DECLARE name text;
+            BEGIN
+                FOR name IN
+                    SELECT oid::regclass::text FROM pg_class
+                    WHERE relnamespace = current_schema()::regnamespace
+                        AND relkind = 'r' AND NOT relrowsecurity
+                        AND pg_get_userbyid(relowner) = current_user
+                LOOP
+                    EXECUTE 'ALTER TABLE ' || name || ' ENABLE ROW LEVEL SECURITY';
+                END LOOP;
+            END $$;
+            """);
 
     private static async Task SeedIdentityAsync(IServiceProvider services)
     {
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         var options = services.GetRequiredService<IOptions<CmsBootstrapOptions>>().Value;
+        var isDevelopment = services.GetRequiredService<IHostEnvironment>().IsDevelopment();
 
         foreach (var roleName in CmsRoles.All)
         {
@@ -31,12 +53,12 @@ public static class DatabaseInitializer
             }
         }
 
-        await EnsureTenantUserAsync(userManager, options.Tenant);
-        await EnsureTenantUserAsync(userManager, options.VinhKhanhTenant);
-        await EnsureAdminUserAsync(userManager, options);
+        await EnsureTenantUserAsync(userManager, options.Tenant, isDevelopment);
+        await EnsureTenantUserAsync(userManager, options.VinhKhanhTenant, isDevelopment);
+        await EnsureAdminUserAsync(userManager, options, isDevelopment);
     }
 
-    private static async Task EnsureAdminUserAsync(UserManager<ApplicationUser> userManager, CmsBootstrapOptions options)
+    private static async Task EnsureAdminUserAsync(UserManager<ApplicationUser> userManager, CmsBootstrapOptions options, bool isDevelopment)
     {
         var admin = await userManager.FindByEmailAsync(options.Admin.Email);
         if (admin is null)
@@ -46,6 +68,7 @@ public static class DatabaseInitializer
                 throw new InvalidOperationException("Set CmsBootstrap__Admin__Password to create the first admin account.");
             }
 
+            RefusePublishedPassword(options.Admin, isDevelopment);
             admin = new ApplicationUser
             {
                 UserName = options.Admin.Email,
@@ -67,7 +90,16 @@ public static class DatabaseInitializer
         }
     }
 
-    private static async Task EnsureTenantUserAsync(UserManager<ApplicationUser> userManager, BootstrapTenantOptions tenantOptions)
+    /// <summary>The sample passwords are in the public repository, so they only protect a developer's own computer.</summary>
+    private static void RefusePublishedPassword(BootstrapUserOptions user, bool isDevelopment)
+    {
+        if (!isDevelopment && user.Password.StartsWith("ChangeThis_", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException($"Choose another password for {user.Email}: this one is public.");
+        }
+    }
+
+    private static async Task EnsureTenantUserAsync(UserManager<ApplicationUser> userManager, BootstrapTenantOptions tenantOptions, bool isDevelopment)
     {
         var tenantUser = await userManager.FindByEmailAsync(tenantOptions.Email);
         if (tenantUser is null)
@@ -78,6 +110,7 @@ public static class DatabaseInitializer
                 return;
             }
 
+            RefusePublishedPassword(tenantOptions, isDevelopment);
             tenantUser = new ApplicationUser
             {
                 UserName = tenantOptions.Email,
