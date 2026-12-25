@@ -6,6 +6,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 - **Trang web** cho quản trị viên và chủ quán: https://geoguide-cms.onrender.com. Khi lâu không có ai dùng, lần mở đầu có thể mất khoảng một phút.
 - **App Android** (từ Android 5.0): đăng nhập GitHub, mở [lần tạo app thành công mới nhất](https://github.com/sangvominh/geoguide-audio-tour/actions/workflows/android.yml?query=branch%3Adevelop+is%3Asuccess), tải `geoguide-android-apk` ở cuối trang, giải nén rồi chép file APK vào điện thoại để cài.
+- **App iPhone** (từ iOS 15): Apple bắt buộc ký app trước khi cài, làm được trên máy Windows với Apple ID miễn phí. Xem [docs/cai-iphone.md](docs/cai-iphone.md).
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, chạm vào thông báo đó để tải giọng.
 
@@ -15,9 +16,9 @@ Dữ liệu ban đầu có 11 địa điểm ở TP.HCM, gồm phố ẩm thực
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android, iPhone | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần hoặc bấm để nghe, đi theo một tour, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android, iPhone | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, đi theo một tour, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
-| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
+| Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, in mã QR, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
 
 ## Mã nguồn
 
@@ -43,6 +44,8 @@ Muốn sửa phần nào thì mở:
 | Trang của một địa điểm | `src/GeoGuide.Mobile/Features/Places` |
 | Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
 | Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Mobile/Features/Tours` |
+| Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
+| Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
 | Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
@@ -56,7 +59,18 @@ Muốn sửa phần nào thì mở:
 4. App không ngắt lời đang đọc. Mỗi nơi chỉ đọc lại sau khi khách đã rời đi và hết thời gian chờ.
 5. App báo lượt nghe về server. Lượt nghe lúc mất mạng được gửi sau.
 
-Giới hạn hiện tại: trên Android, app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Trên iPhone, app vẫn tự đọc khi khóa màn hình, miễn là chưa vuốt tắt app. Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
+## Mã QR
+
+Quản trị viên in mã ở **Địa điểm > In mã QR** rồi đặt tại địa điểm. Mã chứa địa chỉ `https://<server>/p/<mã địa điểm>`.
+
+- Quét bằng nút **Quét QR** trong app: app đọc ngay, không cần GPS. Nếu máy đã lưu địa điểm thì cũng không cần mạng.
+- Quét bằng máy ảnh của điện thoại: trang web của địa điểm mở ra, có nút nghe ngay trên web, và trên Android có thêm nút mở app.
+
+Mã đã in vẫn dùng được trong app khi đổi server, nhưng trang web thì không, vì địa chỉ trong mã là của server cũ.
+
+## Giới hạn hiện tại
+
+Trên Android, app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Trên iPhone, app vẫn tự đọc khi khóa màn hình, miễn là chưa vuốt tắt app. Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
 
 ## Tour hoạt động thế nào
 

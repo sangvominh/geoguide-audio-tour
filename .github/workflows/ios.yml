@@ -25,9 +25,11 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_26.6.app
 
 jobs:
+  # GitHub often runs out of Macs with Apple chips ("macos-26"); the older Intel ones build the same files.
+
   # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
   simulator:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -43,9 +45,10 @@ jobs:
           dotnet workload list
       - name: Build for the virtual iPhone
         run: |
-          dotnet build src/GeoGuide.Mobile -c Debug -r iossimulator-arm64 -p:ServerUrl=http://localhost:5005/
+          rid=iossimulator-$([ "$(uname -m)" = arm64 ] && echo arm64 || echo x64)
+          dotnet build src/GeoGuide.Mobile -c Debug -r $rid -p:ServerUrl=http://localhost:5005/
           mkdir app
-          cp -R src/GeoGuide.Mobile/bin/Debug/net10.0-ios/iossimulator-arm64/*.app app/
+          cp -R src/GeoGuide.Mobile/bin/Debug/net10.0-ios/$rid/*.app app/
       - name: Check on the virtual iPhone
         timeout-minutes: 20
         run: bash tests/ios-simulator/auto-play.sh
@@ -58,7 +61,7 @@ jobs:
 
   # The file is not signed: Apple's signature belongs to whoever installs it. See docs/cai-iphone.md.
   phone:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

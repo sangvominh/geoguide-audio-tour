@@ -57,4 +57,5 @@ public static class TriggerTypes
 {
     public const string Gps = "gps";
     public const string Manual = "manual";
+    public const string Qr = "qr";
 }
