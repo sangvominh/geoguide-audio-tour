@@ -86,11 +86,29 @@ adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the first screen asks for a language" shows "English"
 screenshot 1-language
-wait_for "English was chosen" tap "English"
-wait_for "the map opened" shows "Play when I am near"
+screen_text | grep -oP 'text="\K[^"]+' || true
+wait_for "Vietnamese was chosen" tap "Tiếng Việt"
+wait_for "the map opened" shows "Tự đọc khi đến gần"
+probe() { screenshot "probe-$1"; echo "--- $1"; screen_text | grep -oP '(text|content-desc)="\K[^"]+' | sort -u | head -40 || true; }
+adb shell dumpsys package com.google.android.tts | grep -E 'versionName' || true
+sleep 12; probe start
+adb logcat -d | grep PROBE | sort -u -k7 | head -40 || true
+if tap "Điện thoại chưa có giọng đọc tiếng Việt. Chạm để tải giọng."; then
+  sleep 3; probe dialog; tap "Tải giọng" || tap "TẢI GIỌNG" || true
+  sleep 8; probe install
+  tap "Vietnamese (Vietnam)" || tap "Vietnamese" || adb shell input swipe 500 1800 500 300
+  sleep 5; probe install2
+  tap "Vietnamese (Vietnam)" || tap "Vietnamese" || true
+  sleep 45; probe install3
+  adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+  sleep 15; probe back
+fi
+adb logcat -d | grep PROBE | tail -20 || true
+adb shell svc wifi disable; adb shell svc data disable; sleep 15; probe no-internet
+adb shell svc wifi enable; adb shell svc data enable; sleep 15; probe internet
 
 stand_at "$FIRST_LNG" "$FIRST_LAT"
-wait_for "'$FIRST' started by itself" shows "Now playing"
+wait_for "'$FIRST' started by itself" shows "Đang đọc"
 screenshot 2-playing
 wait_for "the server counted the listen" heard "$FIRST"
 
@@ -99,9 +117,9 @@ kill "$SERVER_PID"
 adb shell am force-stop $APP
 stand_at "$SECOND_LNG" "$SECOND_LAT"
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
-wait_for "'$SECOND' started by itself without the server" shows "Now playing"
+wait_for "'$SECOND' started by itself without the server" shows "Đang đọc"
 screenshot 3-offline
-wait_for "the narration finished" bash -c "! adb shell uiautomator dump /dev/tty | grep -qF 'Now playing'"
+wait_for "the narration finished" bash -c "! adb shell uiautomator dump /dev/tty | grep -qF 'Đang đọc'"
 heard "$SECOND" && fail "the listen reached a stopped server"
 
 # Back online, the saved listen is sent.

@@ -18,7 +18,7 @@ public sealed class AutoPlayRule
 
     /// <summary>
     /// Call with every location reading. Returns the place to play now, or null.
-    /// While <paramref name="canPlay"/> is false, visits are still tracked but nothing is chosen.
+    /// Visits to a place for which <paramref name="canPlay"/> is false are still tracked, but it is not chosen.
     /// </summary>
     public PoiDto? Update(
         IEnumerable<PoiDto> pois,
@@ -26,7 +26,7 @@ public sealed class AutoPlayRule
         double longitude,
         double? accuracyMeters,
         DateTimeOffset now,
-        bool canPlay = true)
+        Func<PoiDto, bool> canPlay)
     {
         if (accuracyMeters > WorstUsableAccuracyMeters)
         {
@@ -51,13 +51,13 @@ public sealed class AutoPlayRule
             var coolingDown = _playedAt.TryGetValue(poi.Id, out var playedAt)
                 && now - playedAt < TimeSpan.FromMinutes(poi.CooldownMinutes);
 
-            if (stayedLongEnough && !coolingDown && !_playedThisVisit.Contains(poi.Id))
+            if (stayedLongEnough && !coolingDown && !_playedThisVisit.Contains(poi.Id) && canPlay(poi))
             {
                 ready.Add((poi, distance));
             }
         }
 
-        if (!canPlay || ready.Count == 0)
+        if (ready.Count == 0)
         {
             return null;
         }
