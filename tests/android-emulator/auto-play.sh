@@ -100,6 +100,9 @@ IFS='|' read -r SECOND SECOND_LNG SECOND_LAT <<< "$(place 1)"
 
 # A slow emulator may say that its own home screen "isn't responding", on top of the app.
 adb shell settings put global hide_error_dialogs 1
+# The home screen may have stopped responding before that, so close a message that is already there.
+adb shell am force-stop com.google.android.apps.nexuslauncher
+if shows "isn't responding" || shows "isn&apos;t responding"; then tap "Wait" || true; fi
 adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the first screen asks for a language" shows "English"
