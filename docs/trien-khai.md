@@ -27,11 +27,10 @@ Gói miễn phí của Render tắt server khi không có ai dùng, nên lần m
 
 ## 3. Tạo file APK
 
-1. Trên GitHub, vào **Settings > Secrets and variables > Actions > Variables**, thêm biến `SERVER_URL` là địa chỉ Render, ví dụ `https://geoguide-cms.onrender.com`.
-2. Vào **Actions > Android app > Run workflow**.
-3. Khi chạy xong, tải `geoguide-android-apk`, chép file APK vào điện thoại và cài.
+1. Mỗi khi mã của app thay đổi, GitHub tự tạo APK mới. Trên GitHub, vào **Actions > Android app** và mở lần chạy mới nhất.
+2. Tải `geoguide-android-apk`, chép file APK vào điện thoại và cài.
 
-Khi chưa có `SERVER_URL`, app chỉ dùng được địa điểm có sẵn trong máy và không gửi được lượt nghe.
+APK kết nối tới `https://geoguide-cms.onrender.com`. Nếu đổi server, vào **Settings > Secrets and variables > Actions > Variables**, đặt biến `SERVER_URL` là địa chỉ mới rồi chạy lại.
 
 App và server phải cùng phiên bản: khi đổi `ApiContracts.cs`, hãy triển khai lại server và cài lại app.
 
