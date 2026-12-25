@@ -95,6 +95,8 @@ curl -sf "$SERVER/api/v1/pois" > result/pois.json
 IFS='|' read -r FIRST FIRST_LNG FIRST_LAT <<< "$(place 0)"
 IFS='|' read -r SECOND SECOND_LNG SECOND_LAT <<< "$(place 1)"
 
+# A slow emulator may say that its own home screen "isn't responding", on top of the app.
+adb shell settings put global hide_error_dialogs 1
 adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the first screen asks for a language" shows "English"
