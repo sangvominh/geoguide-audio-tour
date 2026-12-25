@@ -5,7 +5,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 ## Dùng ngay
 
 - **Trang web** cho quản trị viên và chủ quán: https://geoguide-cms.onrender.com. Khi lâu không có ai dùng, lần mở đầu có thể mất khoảng một phút.
-- **App Android** (từ Android 5.0): [tải geoguide.apk](https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk) ngay trên điện thoại rồi mở file để cài, không cần đăng nhập. Link này luôn là bản mới nhất đã đạt bài thử trên điện thoại ảo. Nếu máy đã có bản cũ, hãy gỡ ra trước khi cài.
+- **App Android** (Android 5.0 trở lên, máy 64-bit): [tải geoguide.apk](https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk) ngay trên điện thoại rồi mở file để cài, không cần đăng nhập. Link này luôn là bản mới nhất đã đạt bài thử trên điện thoại ảo. Nếu máy đã có bản cũ, hãy gỡ ra trước khi cài.
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
