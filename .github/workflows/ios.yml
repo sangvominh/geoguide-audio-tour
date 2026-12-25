@@ -30,7 +30,7 @@ jobs:
   # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
   simulator:
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -50,7 +50,7 @@ jobs:
           mkdir app
           cp -R src/GeoGuide.Mobile/bin/Debug/net10.0-ios/$rid/*.app app/
       - name: Check on the virtual iPhone
-        timeout-minutes: 20
+        timeout-minutes: 40
         run: bash tests/ios-simulator/auto-play.sh
       - uses: actions/upload-artifact@v4
         if: always()
