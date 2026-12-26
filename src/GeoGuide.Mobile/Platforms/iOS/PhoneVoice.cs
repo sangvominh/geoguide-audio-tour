@@ -11,9 +11,7 @@ namespace GeoGuide.Mobile.Features.Narration;
 /// </summary>
 public sealed class PhoneVoice
 {
-    private static readonly TimeSpan SpeechStartTimeout = TimeSpan.FromSeconds(45);
-
-    private readonly AVSpeechSynthesizer _synthesizer = new();
+    private static readonly TimeSpan SpeechStartTimeout = TimeSpan.FromSeconds(20);
 
     /// <summary>Whether the phone can read this language right now.</summary>
     public Task<bool> CanReadAsync(string languageCode) => Task.FromResult(Find(languageCode) is not null);
@@ -27,9 +25,25 @@ public sealed class PhoneVoice
             return false;
         }
 
-        cancellationToken.ThrowIfCancellationRequested();
-        Console.WriteLine($"GeoGuide reads {languageCode} with voice {voice.Identifier}");
+        try
+        {
+            await SpeakAsync(text, voice, cancellationToken);
+        }
+        catch (TimeoutException)
+        {
+            // iOS reads in a separate process, which can get stuck while the app is hidden. Asking again starts it afresh.
+            await SpeakAsync(text, voice, cancellationToken);
+        }
 
+        return true;
+    }
+
+    private static async Task SpeakAsync(string text, AVSpeechSynthesisVoice voice, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Console.WriteLine($"GeoGuide reads {voice.Language} with voice {voice.Identifier}");
+
+        using var synthesizer = new AVSpeechSynthesizer();
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var finished = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         using var utterance = new AVSpeechUtterance(text) { Voice = voice };
@@ -37,23 +51,21 @@ public sealed class PhoneVoice
         void OnStarted(object? sender, AVSpeechSynthesizerUteranceEventArgs e) => started.TrySetResult();
         void OnFinished(object? sender, AVSpeechSynthesizerUteranceEventArgs e) => finished.TrySetResult();
 
-        _synthesizer.DidStartSpeechUtterance += OnStarted;
-        _synthesizer.DidFinishSpeechUtterance += OnFinished;
+        synthesizer.DidStartSpeechUtterance += OnStarted;
+        synthesizer.DidFinishSpeechUtterance += OnFinished;
         try
         {
-            _synthesizer.SpeakUtterance(utterance);
+            synthesizer.SpeakUtterance(utterance);
             await started.Task.WaitAsync(SpeechStartTimeout, cancellationToken);
             Console.WriteLine("GeoGuide started reading");
             await finished.Task.WaitAsync(cancellationToken);
         }
         finally
         {
-            _synthesizer.DidStartSpeechUtterance -= OnStarted;
-            _synthesizer.DidFinishSpeechUtterance -= OnFinished;
-            _synthesizer.StopSpeaking(AVSpeechBoundary.Immediate);
+            synthesizer.DidStartSpeechUtterance -= OnStarted;
+            synthesizer.DidFinishSpeechUtterance -= OnFinished;
+            synthesizer.StopSpeaking(AVSpeechBoundary.Immediate);
         }
-
-        return true;
     }
 
     /// <summary>Opens the Settings app; iOS does not let an app open the page with voices itself.</summary>

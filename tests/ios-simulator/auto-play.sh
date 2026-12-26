@@ -17,6 +17,15 @@ fail() {
   exit 1
 }
 
+# A virtual iPhone that just started, or just opened an app, keeps the Mac so busy that speech does not get its turn.
+wait_until_calm() {
+  local end=$((SECONDS + 300)) idle
+  while idle=$(top -l 2 -n 0 -s 3 | awk '/^CPU usage/ { idle = int($7) } END { print idle }')
+    [ "$idle" -lt 40 ] && [ $SECONDS -lt $end ]; do sleep 2; done
+  echo "Processor $idle% idle after ${SECONDS}s ($1)"
+  ps -Aro %cpu,comm | sed -n 1,6p
+}
+
 # Stands at a place: sends its position again and again, as a real GPS does.
 stand_at() {
   [ -z "${GPS_PID:-}" ] || kill "$GPS_PID" 2> /dev/null || true
@@ -41,16 +50,17 @@ wait_until_heard() {
 
 cleanup() {
   kill "${GPS_PID:-}" "${SERVER_PID:-}" 2> /dev/null || true
-  xcrun simctl spawn booted log show --last 10m --predicate 'process == "GeoGuide.Mobile"' > result/system.log 2>&1 || true
+  xcrun simctl spawn booted log show --last 10m --predicate 'process == "GeoGuide.Mobile" OR ((process CONTAINS "runningboard" OR process CONTAINS[c] "speech" OR process CONTAINS[c] "tts") AND eventMessage CONTAINS[c] "speech")' > result/system.log 2>&1 || true
 }
 trap cleanup EXIT
 
 python3 tests/ios-simulator/server.py > result/server.log 2>&1 &
 SERVER_PID=$!
 
-DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
+DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
 xcrun simctl bootstatus "$DEVICE" -b
 xcrun simctl list devices booted
+wait_until_calm "phone started"
 xcrun simctl install booted app/*.app
 
 xcrun simctl launch booted $APP
@@ -69,14 +79,13 @@ screenshot 2-playing
 wait_until_heard 0 "app on screen, Vietnamese"
 
 xcrun simctl launch booted com.apple.Preferences
-# Opening another app keeps a slow test machine busy for a while; speech would not get its turn.
-sleep 30
-uptime
+sleep 5
+wait_until_calm "other app opened"
 screenshot 3-other-app-in-front
-stand_at 1
-wait_until_heard 1 "another app in front"
-stand_at 2
-wait_until_heard 2 "another app in front, again"
+for place in 1 2 4 6; do
+  stand_at $place
+  wait_until_heard $place "another app in front"
+done
 
 xcrun simctl launch booted $APP
 sleep 5
