@@ -82,10 +82,10 @@ xcrun simctl launch booted com.apple.Preferences
 sleep 5
 wait_until_calm "other app opened"
 screenshot 3-other-app-in-front
-stand_at 1
-wait_until_heard 1 "another app in front"
-stand_at 2
-wait_until_heard 2 "another app in front, again"
+for place in 1 2 4 6; do
+  stand_at $place
+  wait_until_heard $place "another app in front"
+done
 
 xcrun simctl launch booted $APP
 sleep 5

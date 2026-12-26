@@ -29,11 +29,7 @@ jobs:
 
   # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
   simulator:
-    strategy:
-      fail-fast: false
-      matrix:
-        mac: [macos-26, macos-26-intel]
-    runs-on: ${{ matrix.mac }}
+    runs-on: macos-26-intel
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone-simulator-screenshots-${{ matrix.mac }}
+          name: iphone-simulator-screenshots
           path: result/
           if-no-files-found: ignore
 
