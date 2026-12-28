@@ -9,9 +9,13 @@ public enum TourCueKind
     Near,
 
     /// <summary>The visitor is walking away from the stop.</summary>
-    Away
+    Away,
+
+    /// <summary>There is no next stop.</summary>
+    Finished
 }
 
+/// <param name="Stop">For Finished, the last stop the visitor was sent to.</param>
 /// <param name="Meters">Distance to the stop in a straight line.</param>
 public sealed record TourCue(TourCueKind Kind, PoiDto Stop, double Meters, CompassDirection Direction);
 
@@ -28,7 +32,7 @@ public sealed class TourDirections
 
     private static readonly TimeSpan MinimumPause = TimeSpan.FromSeconds(60);
 
-    private Guid? _stopId;
+    private PoiDto? _stop;
     private double _closest;
     private bool _saidNear;
     private DateTimeOffset _saidAt;
@@ -36,13 +40,14 @@ public sealed class TourDirections
     /// <summary>
     /// Call with every location reading while nothing is being read aloud. Returns what to say now, or null.
     /// </summary>
-    /// <param name="next">The next stop; null when there is none.</param>
+    /// <param name="next">The next stop; null when the tour is finished.</param>
     public TourCue? Update(PoiDto? next, double latitude, double longitude, double? accuracyMeters, DateTimeOffset now)
     {
         if (next is null)
         {
-            _stopId = null;
-            return null;
+            var last = _stop;
+            _stop = null;
+            return last is null ? null : new TourCue(TourCueKind.Finished, last, 0, CompassDirection.North);
         }
 
         var meters = GeoDistance.Meters(latitude, longitude, next.Latitude, next.Longitude);
@@ -55,9 +60,9 @@ public sealed class TourDirections
 
         var isNear = meters <= next.TriggerRadiusMeters + NearMeters;
 
-        if (_stopId != next.Id)
+        if (_stop?.Id != next.Id)
         {
-            _stopId = next.Id;
+            _stop = next;
             _saidNear = isNear;
             return Say(TourCueKind.Next);
         }
@@ -79,6 +84,6 @@ public sealed class TourDirections
         }
     }
 
-    /// <summary>Says again where the next stop is, for example when the visitor starts the same tour again.</summary>
-    public void Reset() => _stopId = null;
+    /// <summary>Call when the visitor starts or ends a tour.</summary>
+    public void Reset() => _stop = null;
 }

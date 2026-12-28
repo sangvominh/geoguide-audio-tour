@@ -95,6 +95,9 @@ listens() {
 
 listened_again() { [ "$(listens "$1")" -gt "$2" ]; }
 
+# What the app said between two stops of a tour.
+said() { adb logcat -d | grep -qF "GeoGuide said: $1"; }
+
 asleep() { adb shell dumpsys power | grep -q "mWakefulness=Asleep"; }
 
 auto_play_runs() { adb shell dumpsys activity services $APP | grep -q "isForeground=true"; }
@@ -218,12 +221,17 @@ stand_at_stop() {
   stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
 }
 
+stop_name() {
+  jq -r --slurpfile pois result/pois.json ".[0].poiIds[$1 - 1] as \$id | \$pois[0][] | select(.id == \$id) | .name" result/tours.json
+}
+
 stand_at 106.6000 10.9000
 wait_for "the list of tours opened" tap "Tour đi bộ"
 wait_for "the first tour is shown" shows "Bắt đầu"
 screenshot 10-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
+wait_for "the app said the way to stop 1" said "Điểm tiếp theo là $(stop_name 1), ở phía đông nam, cách khoảng"
 screenshot 11-tour-started
 stand_at_stop 1
 wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
@@ -241,6 +249,11 @@ for ((stop = 2; stop <= COUNT; stop++)); do
   BEFORE=$(listens "$STOP_ID")
   stand_at_stop $stop
   wait_for "stop $stop was read with the screen off" listened_again "$STOP_ID" "$BEFORE"
+  if [ $stop -lt "$COUNT" ]; then
+    wait_for "the app said the way to stop $((stop + 1))" said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
+  else
+    wait_for "the app said that the tour is finished" said "Bạn đã đi hết tour."
+  fi
   asleep || fail "the screen went on by itself"
 done
 adb shell input keyevent KEYCODE_WAKEUP

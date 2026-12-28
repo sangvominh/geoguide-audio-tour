@@ -33,6 +33,7 @@ public partial class MapPage : ContentPage
     private readonly TourGuide _tours;
     private readonly PlaceLinkInbox _links;
     private readonly StampBook _stamps;
+    private readonly TourDirections _directions = new();
     private readonly PoiMap _map;
 
     private IReadOnlyList<PoiDto> _pois = [];
@@ -270,6 +271,8 @@ public partial class MapPage : ContentPage
             return;
         }
 
+        _directions.Reset();
+
         // A stop that was being read starts again as part of the tour.
         _player.Stop();
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
@@ -337,6 +340,11 @@ public partial class MapPage : ContentPage
         if (next is not null)
         {
             _ = _player.PlayAsync(next, TriggerTypes.Gps);
+        }
+        else if (_tours.Walk is { } walk && AppSettings.AutoPlay && _player.Current is null
+            && _directions.Update(walk.Next, position.Latitude, position.Longitude, position.AccuracyMeters, DateTimeOffset.UtcNow) is { } cue)
+        {
+            _ = _player.SayAsync(AppText.Spoken(cue), AppSettings.Language ?? Languages.Vietnamese);
         }
     }
 
