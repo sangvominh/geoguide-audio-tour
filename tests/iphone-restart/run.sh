@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Finds out whether a black screen after a quick restart comes from GeoGuide or from the virtual iPhone.
-# First Xcode restarts the apps, as in the test that failed, then simctl does it without Xcode.
+# Xcode restarts the apps, as in the test that failed, and the home screen does it, as a person would.
 # Expects the simulator build in app/ and xcodegen. Runs on a Mac.
 set -euo pipefail
 
@@ -14,7 +14,7 @@ DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries 
 xcode() {
   xcodebuild "$1" \
     -project tests/iphone-restart/Restart.xcodeproj -scheme Restart \
-    -destination "id=$DEVICE" -derivedDataPath restart-build 2>&1 | tee "result/$1.log" | grep --line-buffered -E '^(OK|RESTART)|error:|\*\* '
+    -destination "id=$DEVICE" -derivedDataPath restart-build 2>&1 | tee "result/$1.log" | grep --line-buffered -E '^(OK|RESTART|LOOK|BAD)|error:|\*\* '
 }
 
 # Prints what is really drawn. A black screen has only the clock; then also what the system said about the app.
@@ -23,7 +23,7 @@ look() {
   xcrun simctl io booted screenshot "result/$1.png" > /dev/null 2>&1 || { echo "SCREEN $1 no picture"; return 0; }
   line=$(./read-screens "result/$1.png")
   echo "$line"
-  if [[ "$line" =~ texts=[01]: ]]; then
+  if [ "$2" = BAD ] || [[ "$line" =~ texts=[01]: ]]; then
     echo "BLACK $1"
     # In the background: reading the log takes long, and the next picture must not come late.
     (xcrun simctl spawn booted log show --last 90s --info > "result/$1.log" 2>&1 || true) < /dev/null &
@@ -48,25 +48,10 @@ xcrun simctl terminate booted $APP
 
 { xcode test-without-building || true; } | while IFS= read -r line; do
   echo "$line"
-  if [[ "$line" == RESTART\ *window=* ]]; then
-    name=${line#RESTART }
-    look "${name%% *}" < /dev/null
+  if [[ "$line" == LOOK\ * ]]; then
+    read -r _ kind name <<< "$line"
+    look "$name" "$kind" < /dev/null
   fi
-done
-
-echo "Without Xcode"
-xcrun simctl location booted set 10.7725,106.6980
-END=$((SECONDS + 1500))
-for round in $(seq 25); do
-  for id in $APP com.apple.Preferences $APP com.apple.Maps; do
-    [ $SECONDS -lt $END ] || break 2
-    xcrun simctl launch booted $id > /dev/null || true
-    sleep 6
-    xcrun simctl terminate booted $id || true
-    xcrun simctl launch booted $id > /dev/null || echo "Not started: $id"
-    sleep 12
-    look "simctl-${id##*.}-$round-$SECONDS"
-  done
 done
 
 wait

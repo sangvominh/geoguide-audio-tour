@@ -23,59 +23,69 @@ final class RestartTests: VisitorTestCase {
 
         // From here on every restart is only written down, so that one bad restart does not hide the next.
         continueAfterFailure = true
-        note("GeoGuide", "before", 0, app, Date())
-
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        let maps = XCUIApplication(bundleIdentifier: "com.apple.Maps")
         settings.launch()
-        maps.launch()
-        app.launch()
+        let width = home.frame.width
 
-        let end = Date(timeIntervalSinceNow: 30 * 60)
+        let end = Date(timeIntervalSinceNow: 75 * 60)
         var round = 1
-        while Date() < end && round <= 25 {
-            restart("GeoGuide", "xcode", round, app) { self.app.launch() }
-            restart("Settings", "xcode", round, settings) { settings.launch() }
-            restart("GeoGuide", "icon", round, app) { self.tapIcon() }
-            restart("Maps", "xcode", round, maps) { maps.launch() }
+        while Date() < end {
+            restart("GeoGuide", "xcode", round, app, width) { self.app.launch() }
+            restart("Settings", "xcode", round, settings, width) { settings.launch() }
+            restart("GeoGuide", "icon", round, app, width) { self.tapIcon() }
             round += 1
         }
         print("RESTART finished after \(round - 1) rounds")
     }
 
-    private func restart(_ name: String, _ way: String, _ round: Int, _ target: XCUIApplication, _ open: () -> Void) {
+    private func restart(
+        _ name: String, _ way: String, _ round: Int, _ target: XCUIApplication, _ width: CGFloat, _ open: () -> Void) {
         // The app must be in front and busy before it gets closed.
         target.activate()
         sendPosition()
-        Thread.sleep(forTimeInterval: 5)
+        Thread.sleep(forTimeInterval: 4)
         sendPosition()
 
         target.terminate()
         let start = Date()
         open()
-        _ = target.wait(for: .runningForeground, timeout: 60)
-        note(name, way, round, target, start)
+        _ = target.wait(for: .runningForeground, timeout: 40)
+        _ = target.windows.firstMatch.waitForExistence(timeout: 30)
+        Thread.sleep(forTimeInterval: 3)
+        let good = write("RESTART \(name)-\(way)-\(round)", target, width, start)
+        if good && round % 8 != 1 { return }
+
+        // run.sh takes a picture and, for a bad start, saves what the system said about it.
+        print("LOOK \(good ? "good" : "BAD") \(name)-\(way)-\(round)")
+        Thread.sleep(forTimeInterval: good ? 5 : 45)
+        if good { return }
+        _ = write("BAD later", target, width, start)
+
+        // What a visitor would do: go to the home screen and come back.
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 4)
+        target.activate()
+        Thread.sleep(forTimeInterval: 6)
+        _ = write("BAD after coming back", target, width, start)
+        print("LOOK BAD \(name)-\(way)-\(round)-back")
+        Thread.sleep(forTimeInterval: 20)
+    }
+
+    private func write(_ title: String, _ target: XCUIApplication, _ width: CGFloat, _ start: Date) -> Bool {
+        let window = target.windows.firstMatch
+        let size = window.exists ? "\(window.frame.width)x\(window.frame.height)" : "none"
+        let good = window.exists && window.frame.width == width
+        print("\(title) window=\(size) state=\(target.state.rawValue) good=\(good)"
+            + " after=\(String(format: "%.1f", Date().timeIntervalSince(start)))s")
+        return good
     }
 
     /// Opens GeoGuide as a person does, without Xcode.
     private func tapIcon() {
         let icon = home.icons["GeoGuide"].firstMatch
-        _ = icon.waitForExistence(timeout: 20)
-        for _ in 0..<3 where !icon.isHittable { home.swipeLeft() }
+        _ = icon.waitForExistence(timeout: 15)
+        for _ in 0..<2 where !icon.isHittable { home.swipeLeft() }
         if icon.isHittable { icon.tap() } else { print("RESTART icon not found") }
-    }
-
-    /// The line tells run.sh to take a picture from outside: taking one in here timed out on a slow Mac.
-    private func note(_ name: String, _ way: String, _ round: Int, _ target: XCUIApplication, _ start: Date) {
-        _ = target.windows.firstMatch.waitForExistence(timeout: 30)
-        Thread.sleep(forTimeInterval: 8)
-        sendPosition()
-        let window = target.windows.firstMatch
-        let size = window.exists ? "\(window.frame.width)x\(window.frame.height)" : "none"
-        let button = target.buttons.firstMatch
-        print("RESTART \(name)-\(way)-\(round) window=\(size) state=\(target.state.rawValue)"
-            + " tappable=\(button.exists && button.isHittable) after=\(String(format: "%.1f", Date().timeIntervalSince(start)))s")
-        Thread.sleep(forTimeInterval: 6)
     }
 
     private func sendPosition() {
