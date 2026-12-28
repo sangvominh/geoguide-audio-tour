@@ -45,6 +45,7 @@
         }
 
         <p id="narration" class="narration" lang="@narration.LanguageCode">@narration.Text</p>
+        <partial name="_Sources" model="Model.Poi.Sources" view-data="@(new ViewDataDictionary(ViewData) { ["Language"] = Model.Language })" />
     </main>
     <script src="~/js/place.js" asp-append-version="true"></script>
 </body>

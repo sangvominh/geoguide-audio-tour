@@ -20,6 +20,7 @@ public static partial class AppText
     public static string YouAreHere => Pick("Bạn đang ở đây", "You are here");
     public static string WeakGps => Pick("Tín hiệu GPS yếu, chưa thể tự đọc.", "Weak GPS signal, cannot play by itself yet.");
     public static string AutoPlayOn => Pick("Cứ đi, không cần bấm gì.", "Just walk, no need to tap.");
+    public static string ScreenCanBeOff => Pick("Bạn có thể tắt màn hình và cất điện thoại.", "You can turn off the screen and put the phone away.");
     public static string AutoPlayOff => Pick("Đang tắt. Bấm nút cam ở từng địa điểm để nghe.", "Off. Tap the orange button of a place to listen.");
     public static string Playing => Pick("Đang đọc", "Now playing");
     public static string ReadError => Pick("Không đọc được địa điểm này. Hãy thử lại.", "This place could not be read aloud. Please try again.");
@@ -30,6 +31,17 @@ public static partial class AppText
     public static string Stop => Pick("Dừng", "Stop");
     public static string Back => Pick("Quay lại", "Back");
     public static string MyLocation => Pick("Về vị trí của tôi", "Go to my location");
+
+    public static string Sources => Pick("Nguồn", "Sources");
+    public static string OpensInBrowser => Pick("Mở trang nguồn trong trình duyệt", "Opens the source in the browser");
+
+    public static string SourceDetails(SourceDto source)
+    {
+        var day = source.AccessedOn.ToString("dd'/'MM'/'yyyy");
+        return source.Use == SourceUses.Location
+            ? Pick($"Vị trí, xem ngày {day}", $"Position, read on {day}")
+            : Pick($"Nội dung, xem ngày {day}", $"Text, read on {day}");
+    }
 
     public static string NoVoice(string languageCode) => languageCode == Languages.English
         ? Pick("Điện thoại chưa có giọng đọc tiếng Anh.", "This phone has no English voice.")

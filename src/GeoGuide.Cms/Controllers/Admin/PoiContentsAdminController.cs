@@ -28,7 +28,8 @@ public class PoiContentsAdminController(ApplicationDbContext dbContext) : Contro
         return View(new PoiContentsAdminIndexViewModel
         {
             Poi = poi,
-            Contents = contents
+            Contents = contents,
+            Stories = await dbContext.PoiStories.Where(s => s.PoiId == poiId).OrderBy(s => s.OrderIndex).ToListAsync()
         });
     }
 

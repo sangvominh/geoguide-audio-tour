@@ -39,6 +39,7 @@ public partial class MapPage : ContentPage
     private bool _downloadFailed;
     private Guid? _shownTourId;
     private bool _isStarted;
+    private bool _isHidden;
 
     public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PhoneVoice voice, TourGuide tours, PlaceLinkInbox links)
     {
@@ -73,16 +74,20 @@ public partial class MapPage : ContentPage
         }
 
         _isStarted = true;
-        Window.Resumed += async (_, _) => await StartTrackingAsync();
-        Window.Stopped += (_, _) =>
+        Window.Resumed += async (_, _) =>
         {
-            if (!LocationTracker.WorksWhenHidden || !AppSettings.AutoPlay)
+            _isHidden = false;
+            await FollowVisitorAsync();
+        };
+        Window.Stopped += async (_, _) =>
+        {
+            _isHidden = true;
+            if (!AppSettings.AutoPlay)
             {
-                _tracker.Stop();
+                await FollowVisitorAsync();
             }
         };
         Connectivity.ConnectivityChanged += (_, _) => Dispatcher.Dispatch(OnConnectivityChanged);
-        KeepScreenOn();
 
         await _tours.LoadSavedAsync();
         ShowPlaces(await _store.LoadSavedAsync());
@@ -249,6 +254,19 @@ public partial class MapPage : ContentPage
         ShowLocation();
     }
 
+    /// <summary>With the app hidden, the position is only of use for reading aloud.</summary>
+    private async Task FollowVisitorAsync()
+    {
+        if (_isHidden && !AppSettings.AutoPlay)
+        {
+            _tracker.Stop();
+        }
+        else
+        {
+            await StartTrackingAsync();
+        }
+    }
+
     private void OnPosition(Position position)
     {
         // The first position can be an old one from another part of the city; the map follows when it is corrected.
@@ -292,6 +310,13 @@ public partial class MapPage : ContentPage
         }
 
         ShowLocation();
+
+        if (AutoPlaySwitch.IsToggled && !AppSettings.AutoPlay)
+        {
+            // Stopped from the notification.
+            _player.Stop();
+            AutoPlaySwitch.IsToggled = false;
+        }
     }
 
     private void ShowLocation()
@@ -347,18 +372,19 @@ public partial class MapPage : ContentPage
         }
     }
 
-    private void OnAutoPlayToggled(object? sender, ToggledEventArgs e)
+    private async void OnAutoPlayToggled(object? sender, ToggledEventArgs e)
     {
         AppSettings.AutoPlay = e.Value;
         ShowAutoPlay();
-        KeepScreenOn();
+
+        // The switch is also set while the page is being built, before it wants positions.
+        if (_isStarted)
+        {
+            await FollowVisitorAsync();
+        }
     }
 
     private void ShowAutoPlay() => AutoPlayHint.Text = AppSettings.AutoPlay ? AppText.AutoPlayOn : AppText.AutoPlayOff;
-
-    /// <summary>Where the position is only reported while the app is on screen, the screen must not turn off.</summary>
-    private static void KeepScreenOn() =>
-        DeviceDisplay.Current.KeepScreenOn = AppSettings.AutoPlay && !LocationTracker.WorksWhenHidden;
 
     // ----- Voice -----
 

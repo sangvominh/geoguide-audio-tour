@@ -25,7 +25,7 @@ public sealed class AppContentCache(IOutputCacheStore store) : SaveChangesInterc
         SaveChangesCompletedEventData eventData, int result, CancellationToken cancellationToken = default)
     {
         if (eventData.Context!.ChangeTracker.Entries()
-            .Any(entry => entry.Entity is Poi or PoiAudio or Tour or TourPoiMapping))
+            .Any(entry => entry.Entity is Poi or PoiAudio or PoiStory or Tour or TourPoiMapping))
         {
             // The change is saved, so clear the old answer even if the browser has gone.
             await store.EvictByTagAsync(Policy, CancellationToken.None);

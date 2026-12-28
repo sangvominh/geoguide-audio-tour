@@ -10,6 +10,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 {
     public DbSet<Poi> Pois => Set<Poi>();
     public DbSet<PoiAudio> PoiAudios => Set<PoiAudio>();
+    public DbSet<PoiStory> PoiStories => Set<PoiStory>();
     public DbSet<PlaybackLog> PlaybackLogs => Set<PlaybackLog>();
     public DbSet<PoiTenant> PoiTenants => Set<PoiTenant>();
     public DbSet<Tour> Tours => Set<Tour>();
@@ -96,6 +97,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(p => p.ImageUrl).HasColumnName("image_url");
             entity.Property(p => p.MapUrl).HasColumnName("map_url");
             entity.Property(p => p.IsActive).HasColumnName("is_active");
+            entity.Property(p => p.Sources).HasColumnName("sources").IsJsonList();
 
             entity.HasIndex(p => new { p.Latitude, p.Longitude });
 
@@ -124,6 +126,24 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.HasOne(p => p.Poi)
                 .WithMany(p => p.Audios)
                 .HasForeignKey(p => p.PoiId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<PoiStory>(entity =>
+        {
+            entity.ToTable("poi_stories");
+            entity.HasKey(s => s.Id);
+            entity.HasQueryFilter(s => !s.Poi!.IsDeleted);
+
+            entity.Property(s => s.Id).HasColumnName("id");
+            entity.Property(s => s.PoiId).HasColumnName("poi_id");
+            entity.Property(s => s.OrderIndex).HasColumnName("order_index");
+            entity.Property(s => s.Texts).HasColumnName("texts").IsJsonList();
+            entity.Property(s => s.Sources).HasColumnName("sources").IsJsonList();
+
+            entity.HasOne(s => s.Poi)
+                .WithMany(p => p.Stories)
+                .HasForeignKey(s => s.PoiId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
@@ -184,6 +204,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<Poi>().HasData(PoiSeedData.All);
         modelBuilder.Entity<PoiAudio>().HasData(PoiContentSeedData.All);
+        modelBuilder.Entity<PoiStory>().HasData(PoiStorySeedData.All);
         modelBuilder.Entity<Tour>().HasData(TourSeedData.Tours);
         modelBuilder.Entity<TourPoiMapping>().HasData(TourSeedData.TourPoiMappings);
     }
