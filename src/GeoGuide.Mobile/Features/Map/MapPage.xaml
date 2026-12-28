@@ -88,7 +88,7 @@
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,12,16,16" VerticalOptions="End" RowDefinitions="Auto,Auto" RowSpacing="12">
                                     <VerticalStackLayout VerticalOptions="End" Spacing="2">
                                         <Label Text="{Binding Name}" Style="{StaticResource DisplayText}" FontSize="28" LineHeight="0.95" MaxLines="2" LineBreakMode="TailTruncation" />
-                                        <Label Text="{Binding StoryTitle}" IsVisible="{Binding HasStories}" Style="{StaticResource HeadingText}" TextColor="{StaticResource OnBrand}" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding StoryTitle}" IsVisible="{Binding HasStories}" Style="{StaticResource HeadingText}" TextColor="{StaticResource OnBrand}" MaxLines="2" LineBreakMode="TailTruncation" />
                                         <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrand}" LineBreakMode="TailTruncation" />
                                     </VerticalStackLayout>
                                     <Button Grid.Column="1" Text="{Binding Icon}" Style="{StaticResource ListenButton}" Clicked="OnPlayClicked" VerticalOptions="End"

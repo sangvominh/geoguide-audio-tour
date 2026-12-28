@@ -34,8 +34,9 @@ fail() {
   echo "On screen:"
   screen_text | grep -oP 'text="\K[^"]+' || true
   echo "App and speech log:"
-  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
-  adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
+  # Ends by itself when the virtual phone is gone.
+  timeout 30 adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
+  timeout 30 adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
   exit 1
 }
 
