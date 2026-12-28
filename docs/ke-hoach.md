@@ -27,7 +27,7 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | 31/12 | Thử tổng lần cuối trên bản sẽ phát hành | Tất cả |
 | | Trước 18:00: file cài Android và iPhone ở link cố định, kèm lộ trình ngắn để trải nghiệm từng tính năng | Tất cả |
 
-**iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Còn mở: trên iPhone ảo, tắt rồi mở lại app ngay đôi khi ra màn hình đen, chưa rõ nguyên nhân. Bài thử đang chờ một lúc trước khi mở lại. Tour bảy điểm đi hết khi khóa máy mới được thử trên Android ảo; iPhone ảo thử với hai điểm.
+**iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Màn hình đen chỉ gặp trên iPhone ảo khi Xcode tắt rồi mở lại app ngay (4 trong 95 lần; 0 trong 25 lần mở bằng biểu tượng): lệnh mở đến khi app cũ chưa thoát hẳn. Về màn hình chính rồi mở lại là hết. Bài thử chờ một lúc trước khi mở lại. Chưa thử trên iPhone thật. Tour bảy điểm đi hết khi khóa máy mới được thử trên Android ảo; iPhone ảo thử với hai điểm.
 
 ## Nền tảng: cài đè bản mới
 
