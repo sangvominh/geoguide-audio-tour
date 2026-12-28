@@ -74,7 +74,9 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
     /// A place that starts by itself tells one story and offers the next; a visitor who asked for it hears them all.
     /// </summary>
     /// <param name="storyIndex">Null for the first story the visitor has not heard yet.</param>
-    public async Task PlayAsync(PoiDto poi, string triggerType, int? storyIndex = null)
+    /// <param name="onlyOne">Tell one story, also to a visitor who asked for it.</param>
+    /// <returns>True when what was asked for was told to the end.</returns>
+    public async Task<bool> PlayAsync(PoiDto poi, string triggerType, int? storyIndex = null, bool onlyOne = false)
     {
         autoPlay.MarkPlayed(poi.Id, DateTimeOffset.UtcNow);
         _cancellation?.Cancel();
@@ -82,10 +84,14 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
 
         // Wait for the previous narration to go silent; a newer call may take over meanwhile.
         await _playback;
-        if (!cancellation.IsCancellationRequested)
+        if (cancellation.IsCancellationRequested)
         {
-            await (_playback = RunAsync(poi, triggerType, storyIndex, cancellation.Token));
+            return false;
         }
+
+        var narration = RunAsync(poi, triggerType, storyIndex, onlyOne, cancellation.Token);
+        _playback = narration;
+        return await narration;
     }
 
     /// <summary>
@@ -149,10 +155,11 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
         }
     }
 
-    private async Task RunAsync(PoiDto poi, string triggerType, int? storyIndex, CancellationToken cancellationToken)
+    private async Task<bool> RunAsync(PoiDto poi, string triggerType, int? storyIndex, bool onlyOne, CancellationToken cancellationToken)
     {
         var stories = StoriesOf(poi);
         string? error = null;
+        var wasTold = false;
         (PoiDto, int)? next = null;
         SetState(poi, Math.Clamp(storyIndex ?? 0, 0, stories.Count - 1), null, null);
 
@@ -186,7 +193,14 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
                     next = index + 1 < stories.Count ? (poi, index + 1) : null;
                     break;
                 }
+
+                if (onlyOne)
+                {
+                    break;
+                }
             }
+
+            wasTold = error is null && !cancellationToken.IsCancellationRequested;
         }
         catch (System.OperationCanceledException)
         {
@@ -199,6 +213,7 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
         }
 
         SetState(null, 0, next, error);
+        return wasTold;
     }
 
     private async Task<int> FirstUnheardAsync(IReadOnlyList<Story> stories)

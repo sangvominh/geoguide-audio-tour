@@ -18,6 +18,10 @@ public partial class MapPage : ContentPage
 {
     private static readonly TimeSpan DownloadInterval = TimeSpan.FromMinutes(5);
 
+    /// <summary>The server sleeps when nobody uses it and needs up to a minute to wake up. Only then is it worth a notice.</summary>
+    private const int QuietDownloadFailures = 3;
+    private static readonly TimeSpan DownloadRetryDelay = TimeSpan.FromSeconds(15);
+
     /// <summary>A voice keeps downloading after the visitor has come back to the app.</summary>
     private static readonly TimeSpan VoiceCheckInterval = TimeSpan.FromSeconds(10);
 
@@ -43,7 +47,7 @@ public partial class MapPage : ContentPage
     private IReadOnlyList<PoiListItem> _items = [];
     private Position? _position;
     private Task _download = Task.CompletedTask;
-    private bool _downloadFailed;
+    private int _failedDownloads;
     private Guid? _shownTourId;
     private int _shownCard;
     private bool _isStarted;
@@ -72,6 +76,7 @@ public partial class MapPage : ContentPage
         _player.Changed += (_, _) => ShowPlayer();
         _player.Changed += (_, _) => MarkStopVisited();
         _tours.Changed += (_, _) => OnTourChanged();
+        TourBar.ListenRequested += async (_, _) => await ListenToTourAsync();
         _stamps.Earned += (_, stamp) => OnStampEarned(stamp);
     }
 
@@ -133,8 +138,12 @@ public partial class MapPage : ContentPage
     private async Task DownloadNowAsync()
     {
         var pois = await _store.DownloadAsync();
-        _downloadFailed = pois is null;
+        _failedDownloads = pois is null ? _failedDownloads + 1 : 0;
         ShowConnection();
+        if (_failedDownloads is > 0 and <= QuietDownloadFailures)
+        {
+            Dispatcher.DispatchDelayed(DownloadRetryDelay, () => _ = DownloadAsync());
+        }
 
         if (pois is not null)
         {
@@ -148,7 +157,7 @@ public partial class MapPage : ContentPage
     private void OnConnectivityChanged()
     {
         ShowConnection();
-        if (_downloadFailed && IsOnline)
+        if (_failedDownloads > 0 && IsOnline)
         {
             _ = DownloadAsync();
         }
@@ -162,7 +171,7 @@ public partial class MapPage : ContentPage
         }
         else
         {
-            OfflineNotice.Show(_downloadFailed ? AppText.ServerUnreachable : null, AppText.Retry);
+            OfflineNotice.Show(_failedDownloads > QuietDownloadFailures ? AppText.ServerUnreachable : null, AppText.Retry);
         }
     }
 
@@ -214,7 +223,7 @@ public partial class MapPage : ContentPage
             ShowPins();
         }
 
-        TourBar.Show(_tours, _position);
+        TourBar.Show(_tours, _position, CanListenFromHere);
     }
 
     /// <summary>Nearest first; on a tour, the stops still to visit in walking order.</summary>
@@ -357,7 +366,7 @@ public partial class MapPage : ContentPage
         {
             _ = PlayNearbyAsync(next);
         }
-        else if (_tours.Walk is { } walk && AppSettings.AutoPlay && _player.Current is null
+        else if (_tours.Walk is { } walk && AppSettings.AutoPlay && _player.Current is null && !_isListeningToTour
             && _directions.Update(walk.Next, position.Latitude, position.Longitude, position.AccuracyMeters, DateTimeOffset.UtcNow) is { } cue)
         {
             _ = _player.SayAsync(AppText.Spoken(cue), AppSettings.Language ?? Languages.Vietnamese);

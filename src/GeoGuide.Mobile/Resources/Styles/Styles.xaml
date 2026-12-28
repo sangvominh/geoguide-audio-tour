@@ -151,14 +151,15 @@
     </Style>
 
     <Style TargetType="Switch">
-        <Setter Property="OnColor" Value="{StaticResource AccentTrack}" />
+        <!-- The thumb of an iPhone is always white, so there the track must show that the switch is on. -->
+        <Setter Property="OnColor" Value="{OnPlatform Android={StaticResource AccentTrack}, iOS={StaticResource Accent}}" />
         <Setter Property="OffColor" Value="{StaticResource Line}" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
                     <VisualState x:Name="On">
                         <VisualState.Setters>
-                            <Setter Property="ThumbColor" Value="{StaticResource Accent}" />
+                            <Setter Property="ThumbColor" Value="{OnPlatform Android={StaticResource Accent}, iOS={StaticResource OnAccent}}" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Off">

@@ -18,15 +18,16 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | | Ảnh xưa và nay (xong) | Sài Gòn xưa và nay |
 | | Chuyện ngắn có nhãn nguồn, màn hình nghe chuyện (xong) | Chuyện thật |
 | 29/12 | Tour trung tâm bảy điểm; bài thử đi bộ liên tục hết cả tour với màn hình tắt, có đoạn mất mạng (xong trên Android ảo) | Tour bỏ túi |
-| | Một lượt iPhone ảo trên `develop` đạt đủ mọi bài cùng lúc | Tất cả |
-| | Chuyện mở đầu bằng "Đây là…" thay cho "Bạn đang ở…", để nghe ở nhà cũng đúng | Chuyện thật |
-| 30/12 | Chuyện đầu tiên đọc ngay lúc mở app; ảnh thật trên thẻ địa điểm | Giao diện |
+| | Một lượt iPhone ảo trên `develop` đạt đủ mọi bài cùng lúc (xong) | Tất cả |
+| | Chuyện mở đầu bằng "Đây là…" thay cho "Bạn đang ở…", để nghe ở nhà cũng đúng (xong) | Chuyện thật |
+| 30/12 | Chuyện đầu tiên đọc ngay lúc mở app; ảnh thật trên thẻ địa điểm (xong) | Giao diện |
 | | Đi qua app như người mới trên cả hai điện thoại ảo, sửa chỗ khó hiểu hoặc giật | Giao diện |
+| | Nghe cả tour ngay tại nhà: ở xa, chuyện của từng điểm tự nối nhau | Chuyện thật |
 | | Cuối ngày: mọi thứ đã gộp vào `develop`, sau đó chỉ sửa lỗi | Tất cả |
 | 31/12 | Thử tổng lần cuối trên bản sẽ phát hành | Tất cả |
 | | Trước 18:00: file cài Android và iPhone ở link cố định, kèm lộ trình ngắn để trải nghiệm từng tính năng | Tất cả |
 
-**Còn thiếu trên iPhone (28/12):** nghe chuyện, so ảnh, tour 45 phút, khóa máy và chỉ đường đều đã đạt trên iPhone ảo nhưng ở các lượt khác nhau. File iPhone mới chỉ được phát hành khi một lượt trên `develop` đạt đủ cùng lúc. Cũng cần xem màn hình đen lúc mở app có lặp lại không.
+**iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Còn mở: trên iPhone ảo, tắt rồi mở lại app ngay đôi khi ra màn hình đen, chưa rõ nguyên nhân. Bài thử đang chờ một lúc trước khi mở lại. Tour bảy điểm đi hết khi khóa máy mới được thử trên Android ảo; iPhone ảo thử với hai điểm.
 
 ## Nền tảng: cài đè bản mới
 

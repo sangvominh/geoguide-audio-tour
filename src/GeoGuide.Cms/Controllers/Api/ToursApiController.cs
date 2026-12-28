@@ -19,7 +19,9 @@ public class ToursApiController(ApplicationDbContext dbContext) : ControllerBase
     {
         return await dbContext.Tours
             .Where(t => t.IsActive && t.PoiMappings.Count(m => m.Poi!.IsActive) >= TourFormViewModel.MinimumStops)
-            .OrderBy(t => t.Name)
+            // Oldest first: the names sort differently from one database to the next.
+            .OrderBy(t => t.CreatedAt)
+            .ThenBy(t => t.Name)
             .Select(t => new TourDto
             {
                 Id = t.Id,

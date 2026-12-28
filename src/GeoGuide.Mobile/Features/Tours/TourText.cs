@@ -9,6 +9,7 @@ public static partial class AppText
     public static string Tours => Pick("Tour đi bộ", "Walking tours");
     public static string StartTour => Pick("Bắt đầu", "Start");
     public static string EndTour => Pick("Kết thúc", "End");
+    public static string ListenFromHere => Pick("Nghe cả tour từ đây", "Hear the whole tour from here");
     public static string SkipStop => Pick("Bỏ qua", "Skip");
     public static string Visited => Pick("Đã qua", "Visited");
     public static string EndTourQuestion => Pick("Kết thúc tour khi chưa đi hết?", "End the tour before the last stop?");
@@ -34,8 +35,8 @@ public static partial class AppText
         $"{minutes} minutes is not enough to reach two places from here. Choose {enough} minutes.");
 
     public static string TooFarForTour(string nearest, string distance) => Pick(
-        $"Chỗ này quá xa hoặc bị sông chắn, không đi bộ kịp tới hai địa điểm. Nơi gần nhất là {nearest}, cách {distance} theo đường thẳng. Hãy tới gần hơn rồi chọn lại.",
-        $"This is too far away, or across the river, to walk to two places in time. The nearest place is {nearest}, {distance} away in a straight line. Come closer and choose again.");
+        $"Chỗ này quá xa hoặc bị sông chắn, không đi bộ kịp tới hai địa điểm. Nơi gần nhất là {nearest}, cách {distance} theo đường thẳng. Hãy tới gần hơn rồi chọn lại, hoặc bắt đầu một tour bên dưới và nghe ngay từ đây.",
+        $"This is too far away, or across the river, to walk to two places in time. The nearest place is {nearest}, {distance} away in a straight line. Come closer and choose again, or start a tour below and hear it from here.");
 
     public static string NextStop(int number, int count, string name) =>
         Pick($"Điểm tiếp theo {number}/{count}: {name}", $"Next stop {number}/{count}: {name}");

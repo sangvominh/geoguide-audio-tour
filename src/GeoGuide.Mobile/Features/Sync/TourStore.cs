@@ -7,10 +7,18 @@ namespace GeoGuide.Mobile.Features.Sync;
 /// <summary>Provides the tours: at once from the phone, then from the server when it answers.</summary>
 public sealed class TourStore(HttpClient http, LocalDatabase database)
 {
+    /// <summary>The tours saved last time, or the ones shipped with the app on the first run.</summary>
     public async Task<IReadOnlyList<TourDto>> LoadSavedAsync()
     {
         var json = await database.GetToursJsonAsync();
-        return json is null ? [] : JsonSerializer.Deserialize<List<TourDto>>(json, JsonSerializerOptions.Web) ?? [];
+        if (json is null)
+        {
+            await using var stream = await FileSystem.OpenAppPackageFileAsync("tour-fallback.json");
+            using var reader = new StreamReader(stream);
+            json = await reader.ReadToEndAsync();
+        }
+
+        return JsonSerializer.Deserialize<List<TourDto>>(json, JsonSerializerOptions.Web) ?? [];
     }
 
     /// <summary>Downloads every published tour and saves it for offline use. Returns null when the server cannot be reached.</summary>
