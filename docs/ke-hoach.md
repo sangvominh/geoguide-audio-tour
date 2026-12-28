@@ -17,8 +17,9 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | | "Tôi có 45 phút": chọn 30, 45 hoặc 90 phút (xong) | Tôi có 45 phút |
 | | Ảnh xưa và nay (xong) | Sài Gòn xưa và nay |
 | | Chuyện ngắn có nhãn nguồn, màn hình nghe chuyện (xong) | Chuyện thật |
-| 29/12 | Tour trung tâm bảy điểm; bài thử đi bộ liên tục hết cả tour với màn hình tắt, có đoạn mất mạng | Tour bỏ túi |
+| 29/12 | Tour trung tâm bảy điểm; bài thử đi bộ liên tục hết cả tour với màn hình tắt, có đoạn mất mạng (xong trên Android ảo) | Tour bỏ túi |
 | | Một lượt iPhone ảo trên `develop` đạt đủ mọi bài cùng lúc | Tất cả |
+| | Chuyện mở đầu bằng "Đây là…" thay cho "Bạn đang ở…", để nghe ở nhà cũng đúng | Chuyện thật |
 | 30/12 | Chuyện đầu tiên đọc ngay lúc mở app; ảnh thật trên thẻ địa điểm | Giao diện |
 | | Đi qua app như người mới trên cả hai điện thoại ảo, sửa chỗ khó hiểu hoặc giật | Giao diện |
 | | Cuối ngày: mọi thứ đã gộp vào `develop`, sau đó chỉ sửa lỗi | Tất cả |
