@@ -2,6 +2,7 @@ using GeoGuide.Mobile.Controls;
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Map;
 using GeoGuide.Mobile.Features.Narration;
+using GeoGuide.Mobile.Features.Photos;
 using GeoGuide.Mobile.Features.Stamps;
 using GeoGuide.Shared;
 
@@ -44,6 +45,14 @@ public partial class StoryPage : ContentPage
 
         NameLabel.Text = poi.Name;
         Cover.Place = poi;
+        if (PlacePhotos.For(poi.Id)?.Now is { } photo)
+        {
+            Photo.Source = photo.Source;
+            Photo.Credit = photo.Credit;
+            Photo.IsVisible = true;
+        }
+
+        OldAndNew.Poi = poi;
         Steps.IsVisible = StoryList.IsVisible = PreviousButton.IsVisible = NextButton.IsVisible = _stories.Count > 1;
         SemanticProperties.SetDescription(BackButton, AppText.Back);
         SemanticProperties.SetDescription(PreviousButton, AppText.PreviousStory);

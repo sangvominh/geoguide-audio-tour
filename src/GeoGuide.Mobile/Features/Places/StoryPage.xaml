@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:photos="clr-namespace:GeoGuide.Mobile.Features.Photos"
              xmlns:places="clr-namespace:GeoGuide.Mobile.Features.Places"
              x:Class="GeoGuide.Mobile.Features.Places.StoryPage"
              SafeAreaEdges="Container"
@@ -15,7 +16,8 @@
                 <!-- The place -->
                 <Grid MinimumHeightRequest="280">
                     <places:PlaceCover x:Name="Cover" />
-                    <BoxView Background="{StaticResource PhotoShade}" />
+                    <controls:PhotoView x:Name="Photo" HasShade="False" IsVisible="False" />
+                    <BoxView Background="{StaticResource PhotoShade}" InputTransparent="True" />
                     <VerticalStackLayout Padding="20,72,20,12" Spacing="4" VerticalOptions="End">
                         <Label x:Name="NameLabel" Style="{StaticResource DisplayText}" />
                         <Label x:Name="DetailsLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" />
@@ -30,6 +32,8 @@
                         <Label x:Name="TitleLabel" Style="{StaticResource StoryTitleText}" FontSize="30" TextColor="{StaticResource OnBrand}" />
                         <Label x:Name="ScriptLabel" Style="{StaticResource StoryText}" />
                     </VerticalStackLayout>
+
+                    <photos:PlacePhotosView x:Name="OldAndNew" />
 
                     <!-- Where it comes from -->
                     <Border x:Name="SourcesPanel" Style="{StaticResource Card}" Padding="16,12">

@@ -8,6 +8,7 @@ namespace GeoGuide.Mobile.Features.Tours;
 public partial class TourBar : ContentView
 {
     private TourGuide? _guide;
+    private Position? _position;
 
     public TourBar()
     {
@@ -18,9 +19,10 @@ public partial class TourBar : ContentView
     public void Show(TourGuide guide, Position? position)
     {
         _guide = guide;
+        _position = position;
         var walk = guide.Walk;
 
-        IsVisible = walk is not null || guide.Available.Count > 0;
+        IsVisible = walk is not null || guide.HasPlaces;
         ChooseButton.IsVisible = walk is null;
         WalkPanel.IsVisible = walk is not null;
         ChooseButton.Text = AppText.Tours;
@@ -48,7 +50,7 @@ public partial class TourBar : ContentView
         // A second tap while the page opens must not open it twice.
         if (_guide is not null && Navigation.ModalStack.Count == 0)
         {
-            await Navigation.PushModalAsync(new ToursPage(_guide));
+            await Navigation.PushModalAsync(new ToursPage(_guide, () => _position));
         }
     }
 

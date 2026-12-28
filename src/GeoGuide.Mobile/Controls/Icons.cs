@@ -5,6 +5,7 @@ public static class Icons
 {
     public const string Back = "\ue5c4";
     public const string Done = "\ue86c";
+    public const string Drag = "\ue8d4";
     public const string Headphones = "\ue310";
     public const string Journal = "\ue865";
     public const string Language = "\ue8e2";

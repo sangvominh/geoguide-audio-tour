@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:photos="clr-namespace:GeoGuide.Mobile.Features.Photos"
+             x:Class="GeoGuide.Mobile.Features.Photos.ComparePage"
+             SafeAreaEdges="Container"
+             BackgroundColor="{StaticResource Brand}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" Padding="4,8,16,8">
+            <Button x:Name="BackButton" Text="{x:Static controls:Icons.Back}" Style="{StaticResource IconButton}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource OnBrand}" Clicked="OnBackClicked" VerticalOptions="Start" />
+            <VerticalStackLayout Grid.Column="1">
+                <Label x:Name="NameLabel" Style="{StaticResource DisplayText}" />
+                <Label x:Name="HintLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Outside the scrolling part, so that dragging never scrolls the page -->
+        <photos:PhotoCompareView x:Name="Photos" Grid.Row="1" />
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="20,16" Spacing="16">
+                <Label x:Name="TextLabel" TextColor="{StaticResource OnBrand}" LineHeight="1.4" />
+                <VerticalStackLayout x:Name="Credits" Spacing="4" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

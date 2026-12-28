@@ -1,3 +1,6 @@
+using System.Text.Json;
+using GeoGuide.Shared;
+
 namespace GeoGuide.Mobile;
 
 /// <summary>The few choices the app remembers on the phone.</summary>
@@ -21,6 +24,15 @@ public static class AppSettings
     {
         get => Guid.TryParse(Preferences.Default.Get<string?>("tour_id", null), out var id) ? id : null;
         set => Preferences.Default.Set("tour_id", value?.ToString());
+    }
+
+    /// <summary>The tour made from the time the visitor had; the server does not know it.</summary>
+    public static TourDto? BuiltTour
+    {
+        get => Preferences.Default.Get<string?>("built_tour", null) is { } json
+            ? JsonSerializer.Deserialize<TourDto>(json, JsonSerializerOptions.Web)
+            : null;
+        set => Preferences.Default.Set("built_tour", value is null ? null : JsonSerializer.Serialize(value, JsonSerializerOptions.Web));
     }
 
     /// <summary>Stops of that tour which the visitor has heard or skipped.</summary>
