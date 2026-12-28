@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:thenNow="clr-namespace:GeoGuide.Mobile.Features.ThenNow"
+             x:Class="GeoGuide.Mobile.Features.ThenNow.ThenNowPage"
+             SafeAreaEdges="Container"
+             BackgroundColor="{StaticResource Brand}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" BackgroundColor="{StaticResource Surface}">
+
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" Padding="4,8,16,8" BackgroundColor="{StaticResource Brand}">
+            <Button x:Name="BackButton" Text="{x:Static controls:Icons.Back}" Style="{StaticResource IconButton}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource OnBrand}" Clicked="OnBackClicked" />
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label x:Name="TitleLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" />
+                <Label x:Name="NameLabel" Style="{StaticResource TitleText}" TextColor="{StaticResource OnBrand}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Outside the scrolling part, so that dragging never scrolls the page -->
+        <thenNow:PhotoCompareView x:Name="Photos" Grid.Row="1" />
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="20,16" Spacing="12">
+                <Label x:Name="TextLabel" FontSize="18" LineHeight="1.3" />
+                <VerticalStackLayout x:Name="Credits" Spacing="4" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid x:Name="Steps" Grid.Row="3" ColumnDefinitions="*,Auto,*" ColumnSpacing="12" Padding="20,8,20,16">
+            <Button x:Name="PreviousButton" Clicked="OnPreviousClicked" />
+            <Label x:Name="CountLabel" Grid.Column="1" Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+            <Button x:Name="NextButton" Grid.Column="2" Clicked="OnNextClicked" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

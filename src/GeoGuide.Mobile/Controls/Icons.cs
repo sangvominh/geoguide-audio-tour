@@ -4,6 +4,7 @@ namespace GeoGuide.Mobile.Controls;
 public static class Icons
 {
     public const string Back = "\ue5c4";
+    public const string Compare = "\ue3b9";
     public const string Headphones = "\ue310";
     public const string Language = "\ue8e2";
     public const string LocationOff = "\ue0c7";
