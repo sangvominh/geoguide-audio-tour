@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:photos="clr-namespace:GeoGuide.Mobile.Features.Photos"
              x:Class="GeoGuide.Mobile.Features.Places.PlacePage"
              SafeAreaEdges="Container"
              BackgroundColor="{StaticResource Brand}">
@@ -19,6 +20,7 @@
 
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="20" Spacing="16">
+                <photos:PlacePhotosView x:Name="Photos" />
                 <Label x:Name="DescriptionLabel" Style="{StaticResource HeadingText}" FontSize="18" />
                 <Label x:Name="NarrationLabel" FontSize="18" LineHeight="1.3" />
             </VerticalStackLayout>

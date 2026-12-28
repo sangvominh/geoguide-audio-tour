@@ -70,18 +70,6 @@
                 </Grid>
             </Border>
             <CollectionView x:Name="PlaceList" Grid.Row="1">
-                <CollectionView.Header>
-                    <Grid ColumnDefinitions="Auto,*" Padding="16,10" ColumnSpacing="12" BackgroundColor="{StaticResource PrimarySoft}">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnThenNowTapped" />
-                        </Grid.GestureRecognizers>
-                        <Label Text="{x:Static controls:Icons.Compare}" Style="{StaticResource IconText}" TextColor="{StaticResource Primary}" />
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <Label x:Name="ThenNowLabel" Style="{StaticResource HeadingText}" />
-                            <Label x:Name="ThenNowHint" Style="{StaticResource CaptionText}" />
-                        </VerticalStackLayout>
-                    </Grid>
-                </CollectionView.Header>
                 <CollectionView.EmptyView>
                     <Label x:Name="EmptyLabel" Style="{StaticResource CaptionText}" Padding="24" HorizontalTextAlignment="Center" />
                 </CollectionView.EmptyView>

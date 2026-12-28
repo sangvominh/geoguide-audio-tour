@@ -451,8 +451,6 @@ public partial class MapPage : ContentPage
         StopButton.Text = AppText.Stop;
         SearchEntry.Placeholder = AppText.Search;
         EmptyLabel.Text = AppText.NoPlaces;
-        ThenNowLabel.Text = AppText.ThenNow;
-        ThenNowHint.Text = AppText.ThenNowHint;
         SemanticProperties.SetDescription(LanguageButton, AppText.ChooseLanguage);
         SemanticProperties.SetDescription(RecenterButton, AppText.MyLocation);
         ShowAutoPlay();

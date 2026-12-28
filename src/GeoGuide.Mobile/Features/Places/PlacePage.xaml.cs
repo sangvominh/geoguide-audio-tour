@@ -27,6 +27,7 @@ public partial class PlacePage : ContentPage
 
         var narration = Shared.Narration.For(poi, AppSettings.Language ?? Languages.Vietnamese);
         NameLabel.Text = poi.Name;
+        Photos.Poi = poi;
         NarrationLabel.Text = narration.Text;
 
         // The description is always Vietnamese, and a place without a script already reads it aloud.
