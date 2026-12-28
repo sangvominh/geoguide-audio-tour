@@ -30,7 +30,23 @@ class VisitorTestCase: XCTestCase {
         places = try JSONDecoder().decode([Place].self, from: Data(contentsOf: file))
 
         // Launching over the app of the test before once left a black screen on the virtual iPhone.
+        // Launching right after the end of another test timed out there too.
         app.terminate()
+        _ = app.wait(for: .notRunning, timeout: 60)
+        Thread.sleep(forTimeInterval: 20)
+    }
+
+    /// Without the tour that another test may have left unfinished, because a tour hides all other places.
+    func launchWithoutTour() {
+        app.launchArguments = ["-tour_id", "none"]
+        app.launch()
+    }
+
+    /// The place with this name that can be tapped; the screen below may show it too.
+    func tapPlace(_ name: String) {
+        let places = app.staticTexts.matching(NSPredicate(format: "label == %@", name))
+        waitFor("'\(name)' can be chosen") { places.allElementsBoundByIndex.contains { $0.isHittable } }
+        places.allElementsBoundByIndex.first { $0.isHittable }?.tap()
     }
 
     func text(_ start: String) -> XCUIElement {
@@ -49,9 +65,9 @@ class VisitorTestCase: XCTestCase {
         position = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
     }
 
-    /// The virtual iPhone is slow, and a stop is only read when the one before is finished.
+    /// The virtual iPhone is slow, and the app asks up to four times when the voice does not start.
     func waitFor(_ description: String, _ condition: () -> Bool) {
-        let end = Date(timeIntervalSinceNow: 180)
+        let end = Date(timeIntervalSinceNow: 240)
         repeat {
             // Sent again and again, as a real GPS does. It must be a new location each time: the app ignores old ones.
             XCUIDevice.shared.location = XCUILocation(

@@ -8,12 +8,10 @@ final class ComparePhotosTests: VisitorTestCase {
     func testDragBetweenOldAndRecentPhoto() throws {
         let cathedral = try XCTUnwrap(places.first { $0.name == "Nhà thờ Đức Bà" })
         stand(at: cathedral)
-        app.launch()
+        launchWithoutTour()
         waitFor("the phone is at the cathedral") { shows("Gần nhất: \(cathedral.name)") }
 
-        let place = app.staticTexts[cathedral.name].firstMatch
-        waitFor("the cathedral is in the list") { place.exists && place.isHittable }
-        place.tap()
+        tapPlace(cathedral.name)
         let compare = app.buttons["So ảnh xưa và nay"].firstMatch
         waitFor("its page opened") { app.buttons["Quay lại"].exists }
         waitFor("its page offers two photos below the story") {

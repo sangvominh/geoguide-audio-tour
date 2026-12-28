@@ -92,6 +92,7 @@ public static class TourPlanner
     {
         var count = places.Count;
         var atStop = places.Select(place => (ListeningTime(place.Poi, language) + LookAround).TotalMinutes).ToArray();
+        var walkMinutes = MinutesBetween(places);
         var minutes = new double[1 << count, count];
         var previous = new int[1 << count, count];
         var best = (Stops: 0, Minutes: double.PositiveInfinity, Set: 0, Last: -1);
@@ -124,9 +125,7 @@ public static class TourPlanner
                         continue;
                     }
 
-                    var origin = places[from].Poi;
-                    var total = minutes[before, from] + atStop[last]
-                        + WalkingTime(StreetMeters(origin.Latitude, origin.Longitude, places[last].Poi)).TotalMinutes;
+                    var total = minutes[before, from] + walkMinutes[from, last] + atStop[last];
                     if (total <= available.TotalMinutes && total < minutes[set, last])
                     {
                         minutes[set, last] = total;
@@ -145,6 +144,22 @@ public static class TourPlanner
         }
 
         return OrderOf(previous, best.Set, best.Last);
+    }
+
+    /// <summary>Worked out once, because comparing the orders needs every walk thousands of times.</summary>
+    private static double[,] MinutesBetween(IReadOnlyList<(PoiDto Poi, double Meters)> places)
+    {
+        var minutes = new double[places.Count, places.Count];
+        for (var from = 0; from < places.Count; from++)
+        {
+            for (var to = 0; to < places.Count; to++)
+            {
+                var origin = places[from].Poi;
+                minutes[from, to] = WalkingTime(StreetMeters(origin.Latitude, origin.Longitude, places[to].Poi)).TotalMinutes;
+            }
+        }
+
+        return minutes;
     }
 
     private static List<int> OrderOf(int[,] previous, int set, int last)
