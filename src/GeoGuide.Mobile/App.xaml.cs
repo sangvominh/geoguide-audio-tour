@@ -15,10 +15,15 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(AppSettings.Language is null
+        // Android also comes here when it builds the screen again, for example after the text size was changed.
+        return new Window(AppSettings.Language is null || AppSettings.IsStartingUp
             ? _services.GetRequiredService<StartupPage>()
             : _services.GetRequiredService<MapPage>());
     }
 
-    public void ShowMap() => Windows[0].Page = _services.GetRequiredService<MapPage>();
+    public void ShowMap()
+    {
+        AppSettings.IsStartingUp = false;
+        Windows[0].Page = _services.GetRequiredService<MapPage>();
+    }
 }
