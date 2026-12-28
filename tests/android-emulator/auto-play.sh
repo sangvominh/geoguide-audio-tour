@@ -34,8 +34,9 @@ fail() {
   echo "On screen:"
   screen_text | grep -oP 'text="\K[^"]+' || true
   echo "App and speech log:"
-  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
-  adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
+  # Ends by itself when the virtual phone is gone.
+  timeout 30 adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
+  timeout 30 adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
   exit 1
 }
 
@@ -52,6 +53,7 @@ wait_for() {
 }
 
 shows() { screen_text | grep -qF "$1"; }
+map_without_stamp() { screen_text | grep -F "Tự đọc khi đến gần" | grep -vqF "Bạn vừa nhận con dấu"; }
 
 # Stands at a place: sends its position again and again, as a real GPS does.
 stand_at() {
@@ -191,6 +193,7 @@ wait_for "the stamp was earned at the place" shows "Nghe tại nơi"
 screenshot 4-journal
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back after the journal" shows "Tự đọc khi đến gần"
+wait_for "the new stamp went away by itself" map_without_stamp
 
 # One story started by itself; the visitor asks for the next one, reads along, and the last one follows by itself.
 STORIES=$(jq '.[0].stories | length' result/pois.json)
@@ -205,7 +208,7 @@ wait_for "the third story follows" shows "Chuyện 3/$STORIES"
 wait_for "the visitor stops it" tap "Dừng"
 wait_for "it can be started again" shows 'text="Nghe"'
 screenshot 4-story-stopped
-adb shell input swipe 500 1500 500 500 400
+wait_for "the sources of the story are below" scroll_to "Nguồn"
 sleep 1
 screenshot 4-story-sources
 adb shell input keyevent KEYCODE_BACK
@@ -313,7 +316,7 @@ wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
 
 # A tour made from the time the visitor has starts where the visitor stands. The server does not know it.
-next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.]+ k?m\)\"|\")" | head -1; }
+next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.,]+ k?m\)\"|\")" | head -1; }
 finished_or_at() { shows "Bạn đã đi hết tour." || shows "Điểm tiếp theo $1/"; }
 
 stand_at "$FIRST_LNG" "$FIRST_LAT"

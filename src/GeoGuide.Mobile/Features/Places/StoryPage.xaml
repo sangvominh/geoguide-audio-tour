@@ -14,9 +14,9 @@
             <VerticalStackLayout>
 
                 <!-- The place -->
-                <Grid MinimumHeightRequest="280">
+                <Grid HeightRequest="340">
                     <places:PlaceCover x:Name="Cover" />
-                    <controls:PhotoView x:Name="Photo" HasShade="False" IsVisible="False" />
+                    <controls:PhotoView x:Name="Photo" HasShade="False" IsDrifting="True" IsVisible="False" />
                     <BoxView Background="{StaticResource PhotoShade}" InputTransparent="True" Margin="0,0,0,-1" />
                     <VerticalStackLayout Padding="20,72,20,12" Spacing="4" VerticalOptions="End">
                         <Label x:Name="NameLabel" Style="{StaticResource DisplayText}" />
@@ -30,18 +30,16 @@
                     <VerticalStackLayout x:Name="StoryPanel" Spacing="8">
                         <Label x:Name="NumberLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource AccentOnBrand}" />
                         <Label x:Name="TitleLabel" Style="{StaticResource StoryTitleText}" FontSize="30" TextColor="{StaticResource OnBrand}" />
-                        <Label x:Name="ScriptLabel" Style="{StaticResource StoryText}" />
+                        <controls:SpokenText x:Name="ScriptLabel" />
                     </VerticalStackLayout>
 
                     <photos:PlacePhotosView x:Name="OldAndNew" />
 
-                    <!-- Where it comes from -->
-                    <Border x:Name="SourcesPanel" Style="{StaticResource Card}" Padding="16,12">
-                        <controls:SourcesView x:Name="SourcesList" />
-                    </Border>
-
                     <!-- Every story of the place -->
                     <VerticalStackLayout x:Name="StoryList" Spacing="8" />
+
+                    <!-- Where the open story comes from -->
+                    <controls:SourcesView x:Name="SourcesList" />
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>

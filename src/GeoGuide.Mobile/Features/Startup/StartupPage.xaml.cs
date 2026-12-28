@@ -1,6 +1,7 @@
 using GeoGuide.Mobile.Controls;
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Narration;
+using GeoGuide.Mobile.Features.Photos;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Shared;
 
@@ -9,34 +10,70 @@ namespace GeoGuide.Mobile.Features.Startup;
 /// <summary>Shown once. After choosing a language the visitor hears a story at once, and only then is asked for the location.</summary>
 public partial class StartupPage : ContentPage
 {
+    /// <summary>The central post office: its old and its recent photo are taken from the same spot.</summary>
+    private static readonly Guid WelcomePlace = Guid.Parse("97076944-e23c-593b-9465-879238695de6");
+
+    private static readonly TimeSpan PhotoDuration = TimeSpan.FromSeconds(2.5);
+    private const uint PhotoFade = 1500;
+
     private readonly PoiStore _store;
     private readonly NarrationPlayer _player;
-    private readonly AutoPlayRule _autoPlay;
 
     private PoiDto? _place;
+    private IReadOnlyList<Story> _stories = [];
+    private int _shownStory;
     private bool _wasPlayed;
 
-    public StartupPage(PoiStore store, NarrationPlayer player, AutoPlayRule autoPlay)
+    public StartupPage(PoiStore store, NarrationPlayer player)
     {
         InitializeComponent();
         _store = store;
         _player = player;
-        _autoPlay = autoPlay;
+
+        var photos = PlacePhotos.For(WelcomePlace);
+        ShowPhoto(WelcomeNow, photos?.Now);
+        ShowPhoto(WelcomeThen, photos?.Then);
     }
 
     protected override void OnAppearing()
     {
         base.OnAppearing();
         _player.Changed += OnPlayerChanged;
+        _player.SentenceChanged += OnSentenceChanged;
+        _ = ShowThenAndNowAsync();
     }
 
     protected override void OnDisappearing()
     {
         _player.Changed -= OnPlayerChanged;
+        _player.SentenceChanged -= OnSentenceChanged;
         base.OnDisappearing();
     }
 
     // ----- 1. Language -----
+
+    /// <summary>The same building fades between a hundred years ago and today until a language is chosen.</summary>
+    private async Task ShowThenAndNowAsync()
+    {
+        if (Motion.IsReduced || WelcomeThen.Source is null)
+        {
+            return;
+        }
+
+        WelcomeThen.Opacity = 1;
+        while (WelcomeStep.IsVisible && Window is not null)
+        {
+            await Task.Delay(PhotoDuration);
+            await WelcomeThen.FadeToAsync(WelcomeThen.Opacity > 0.5 ? 0 : 1, PhotoFade, Easing.SinInOut);
+        }
+    }
+
+    private static void ShowPhoto(PhotoView view, PlacePhoto? photo)
+    {
+        view.Source = photo?.Source;
+        view.Credit = photo?.Credit;
+        view.IsVisible = photo is not null;
+    }
 
     private async void OnLanguageClicked(object? sender, EventArgs e)
     {
@@ -44,7 +81,8 @@ public partial class StartupPage : ContentPage
         AppSettings.Language = (string)((Button)sender!).CommandParameter;
 
         // Shipped with the app, so the first story needs neither the network nor the server.
-        _place = (await _store.LoadSavedAsync()).FirstOrDefault();
+        var places = await _store.LoadSavedAsync();
+        _place = places.FirstOrDefault(place => place.Stories.Count > 0) ?? places.FirstOrDefault();
         ShowTexts();
         if (_place is null)
         {
@@ -61,14 +99,19 @@ public partial class StartupPage : ContentPage
     private void ShowTexts()
     {
         FirstStoryLabel.Text = AppText.FirstStory;
-        Cover.Place = _place;
-        PlaceLabel.Text = _place?.Name;
-        StoryLabel.Text = _place is null ? null : Shared.Narration.For(_place, AppSettings.Language!).Text;
         ContinueButton.Text = AppText.Continue;
         WalkTitle.Text = AppText.WalkTitle;
         WalkText.Text = AppText.WalkText;
         PrivacyLabel.Text = AppText.LocationPrivacy;
         LaterButton.Text = AppText.ListenAtHome;
+        if (_place is not null)
+        {
+            _stories = Story.Of(_place, AppSettings.Language!);
+            PlaceLabel.Text = _place.Name;
+            Cover.Place = _place;
+            ShowPhoto(StoryPhoto, PlacePhotos.For(_place.Id)?.Now);
+            ShowStory(0);
+        }
     }
 
     private void ShowStep(View step)
@@ -90,11 +133,18 @@ public partial class StartupPage : ContentPage
             return;
         }
 
-        // Someone who is already standing there must not hear it a second time on the map.
         _wasPlayed = true;
-        _autoPlay.MarkPlayed(_place.Id, DateTimeOffset.UtcNow);
-        await _player.PlayAsync(_place, TriggerTypes.Manual);
+        await _player.PlayAsync(_place, TriggerTypes.Manual, _shownStory);
     }
+
+    private void ShowStory(int index)
+    {
+        _shownStory = index;
+        StoryTitle.Text = _stories[index].Title.Length > 0 ? _stories[index].Title : _place!.Name;
+        StoryLabel.Show(_stories[index].Script);
+    }
+
+    private void OnSentenceChanged(object? sender, EventArgs e) => StoryLabel.Highlight(_player.Sentence);
 
     private async void OnListenClicked(object? sender, EventArgs e)
     {
@@ -114,6 +164,16 @@ public partial class StartupPage : ContentPage
     {
         var isPlaying = _player.Current is not null;
         var canPlay = _place is not null && _player.CanPlay(_place);
+        if (isPlaying && _player.StoryIndex != _shownStory)
+        {
+            // The voice went on with the next story of this place.
+            ShowStory(_player.StoryIndex);
+        }
+        else if (!isPlaying)
+        {
+            StoryLabel.Highlight(null);
+        }
+
         Wave.IsActive = isPlaying;
         Wave.IsVisible = canPlay;
         StatusLabel.Text = !canPlay ? AppText.ReadInstead : isPlaying ? AppText.Playing : _player.Error;

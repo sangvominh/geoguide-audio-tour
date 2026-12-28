@@ -68,7 +68,7 @@
                 </VerticalStackLayout>
                 <Button x:Name="AllButton" Grid.Column="2" Clicked="OnAllClicked" BackgroundColor="Transparent" Padding="8,0" />
             </Grid>
-            <CollectionView x:Name="Cards" HeightRequest="188" HorizontalScrollBarVisibility="Never" Scrolled="OnCardsScrolled">
+            <CollectionView x:Name="Cards" HeightRequest="212" HorizontalScrollBarVisibility="Never" Scrolled="OnCardsScrolled">
                 <CollectionView.EmptyView>
                     <Label x:Name="LoadingLabel" Style="{StaticResource CaptionText}" Padding="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
                 </CollectionView.EmptyView>
@@ -77,20 +77,23 @@
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="map:PoiListItem">
-                        <Border WidthRequest="296" HeightRequest="188" Margin="6,0" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                        <Border WidthRequest="296" HeightRequest="212" Margin="6,0" StrokeThickness="0" StrokeShape="RoundRectangle 12">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnCardTapped" />
                             </Border.GestureRecognizers>
                             <Grid>
                                 <places:PlaceCover Place="{Binding Poi}" />
-                                <BoxView Background="{StaticResource PhotoShade}" />
-                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,12" VerticalOptions="End">
+                                <controls:PhotoView Source="{Binding Photo}" Credit="{Binding PhotoCredit}" HasShade="False" IsVisible="{Binding HasPhoto}" />
+                                <BoxView Background="{StaticResource TallPhotoShade}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,12,16,16" VerticalOptions="End" RowDefinitions="Auto,Auto" RowSpacing="12">
                                     <VerticalStackLayout VerticalOptions="End" Spacing="2">
                                         <Label Text="{Binding Name}" Style="{StaticResource DisplayText}" FontSize="28" LineHeight="0.95" MaxLines="2" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding StoryTitle}" IsVisible="{Binding HasStories}" Style="{StaticResource HeadingText}" TextColor="{StaticResource OnBrand}" MaxLines="2" LineBreakMode="TailTruncation" />
                                         <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrand}" LineBreakMode="TailTruncation" />
                                     </VerticalStackLayout>
                                     <Button Grid.Column="1" Text="{Binding Icon}" Style="{StaticResource ListenButton}" Clicked="OnPlayClicked" VerticalOptions="End"
                                             WidthRequest="56" HeightRequest="56" CornerRadius="28" SemanticProperties.Description="{Binding ListenDescription}" />
+                                    <controls:StorySteps Grid.Row="1" Grid.ColumnSpan="2" Heard="{Binding Heard}" IsVisible="{Binding HasStories}" />
                                 </Grid>
                             </Grid>
                         </Border>

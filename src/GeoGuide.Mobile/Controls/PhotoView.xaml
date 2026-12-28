@@ -10,7 +10,7 @@
         <BoxView x:Name="Shade" Background="{StaticResource PhotoShade}" InputTransparent="True" />
 
         <Label x:Name="CreditLabel" Style="{StaticResource CaptionText}" FontSize="12" TextColor="{StaticResource OnBrand}"
-               BackgroundColor="#B00D2340" Padding="8,4" HorizontalOptions="End" VerticalOptions="Start" IsVisible="False" />
+               BackgroundColor="#B00D2340" Padding="8,4" HorizontalOptions="End" VerticalOptions="Start" LineBreakMode="TailTruncation" IsVisible="False" />
     </Grid>
 
 </ContentView>

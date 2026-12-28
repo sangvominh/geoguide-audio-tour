@@ -26,7 +26,7 @@ final class BuiltTourTests: VisitorTestCase {
 
         // It goes on where it was after the app was closed.
         waitFor("stop 1 was read") { nextStop?.number == 2 }
-        app.terminate()
+        quit()
         app.launch()
         waitFor("the tour goes on after the app was closed") { nextStop?.number == 2 }
         screenshot("7-tour-goes-on")
@@ -47,7 +47,7 @@ final class BuiltTourTests: VisitorTestCase {
     private var nextStop: (number: Int, name: String)? {
         let label = text("Điểm tiếp theo ")
         guard label.exists,
-              let match = label.label.firstMatch(of: #/Điểm tiếp theo (\d+)\/\d+: (.+?)( \([\d.]+ k?m\))?$/#),
+              let match = label.label.firstMatch(of: #/Điểm tiếp theo (\d+)\/\d+: (.+?)( \([\d.,]+ k?m\))?$/#),
               let number = Int(match.1) else { return nil }
         return (number, String(match.2))
     }
