@@ -463,6 +463,15 @@ wait_for "a new visitor chooses Vietnamese" tap "Tiếng Việt"
 wait_for "the first story started by itself" shows "Đang đọc"
 sleep 1
 screenshot 19-first-story
+
+# Android builds the screen again when the text size changes. The visitor must not lose the first story.
+adb shell settings put system font_scale 1.15
+sleep 5
+wait_for "the first story is still there after the text size changed" shows "Chuyện đầu tiên của bạn"
+wait_for "it is still being read" shows "Đang đọc"
+screenshot 19-larger-text
+adb shell settings put system font_scale 1.0
+sleep 5
 wait_for "the visitor goes on while it is read" tap "Tiếp tục"
 wait_for "the app asks for the location only now" shows "Cho phép dùng vị trí"
 screenshot 20-ask-location
