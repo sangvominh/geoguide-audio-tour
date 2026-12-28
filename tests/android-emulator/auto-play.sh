@@ -159,6 +159,25 @@ screenshot 4-journal
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back after the journal" shows "Tự đọc khi đến gần"
 
+# One story started by itself; the visitor asks for the next one, reads along, and the last one follows by itself.
+STORIES=$(jq '.[0].stories | length' result/pois.json)
+wait_for "the next story is offered" shows "Nghe tiếp • $FIRST • 2/$STORIES"
+wait_for "the visitor goes on listening" tap "Nghe"
+wait_for "the second story started" shows "Đang đọc • $FIRST • 2/$STORIES"
+wait_for "the visitor opens it" tap "Đang đọc • $FIRST • 2/$STORIES"
+wait_for "the page shows the second story" shows "Chuyện 2/$STORIES"
+sleep 5
+screenshot 4-story
+wait_for "the third story follows" shows "Chuyện 3/$STORIES"
+wait_for "the visitor stops it" tap "Dừng"
+wait_for "it can be started again" shows 'text="Nghe"'
+screenshot 4-story-stopped
+adb shell input swipe 500 1500 500 500 400
+sleep 1
+screenshot 4-story-sources
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back after the stories" shows "Tự đọc khi đến gần"
+
 # Without the server, the app must still open, show the saved places and read the next one.
 kill "$SERVER_PID"
 adb shell am force-stop $APP
