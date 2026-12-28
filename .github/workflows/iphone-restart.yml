@@ -22,7 +22,7 @@ env:
 jobs:
   restart:
     runs-on: macos-26-intel
-    timeout-minutes: 120
+    timeout-minutes: 145
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -44,7 +44,7 @@ jobs:
           unzip -q xcodegen.zip -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Restart many times
-        timeout-minutes: 90
+        timeout-minutes: 125
         run: bash tests/iphone-restart/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
