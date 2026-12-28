@@ -1,0 +1,53 @@
+# Turned into an Xcode project by xcodegen, see run.sh.
+name: Restart
+targets:
+  Restart:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - RestartTests.swift
+      - ../ios-simulator/taps/VisitorTestCase.swift
+      - path: ../../src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json
+        buildPhase: resources
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: com.geoguide.restart
+  PlainOld:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [PlainApp.swift]
+    info:
+      path: gen/PlainOld.plist
+      properties:
+        UILaunchScreen: {}
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.plain.old
+  PlainScene:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [PlainApp.swift]
+    info:
+      path: gen/PlainScene.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Main
+                UISceneDelegateClassName: SceneDelegate
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.plain.scene
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: PLAIN_SCENE
+schemes:
+  Restart:
+    build:
+      targets:
+        Restart: [test]
+        PlainOld: [test]
+        PlainScene: [test]
+    test:
+      targets: [Restart]
