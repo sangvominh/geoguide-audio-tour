@@ -9,7 +9,7 @@
              xmlns:map="clr-namespace:GeoGuide.Mobile.Features.Map"
              x:Class="GeoGuide.Mobile.Features.Map.MapPage"
              SafeAreaEdges="All"
-             BackgroundColor="{StaticResource Brand}">
+             Background="{StaticResource HeaderAndSurface}">
 
     <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" BackgroundColor="{StaticResource Surface}">
 
@@ -69,6 +69,9 @@
                 <Button x:Name="AllButton" Grid.Column="2" Clicked="OnAllClicked" BackgroundColor="Transparent" Padding="8,0" />
             </Grid>
             <CollectionView x:Name="Cards" HeightRequest="188" HorizontalScrollBarVisibility="Never" Scrolled="OnCardsScrolled">
+                <CollectionView.EmptyView>
+                    <Label x:Name="LoadingLabel" Style="{StaticResource CaptionText}" Padding="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                </CollectionView.EmptyView>
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout Orientation="Horizontal" ItemSpacing="0" SnapPointsType="MandatorySingle" SnapPointsAlignment="Center" />
                 </CollectionView.ItemsLayout>

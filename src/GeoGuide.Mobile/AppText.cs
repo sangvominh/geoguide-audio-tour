@@ -7,6 +7,7 @@ public static partial class AppText
 {
     public static string AutoPlay => Pick("Tự đọc khi đến gần", "Play when I am near");
     public static string AllPlaces => Pick("Tất cả các nơi", "All places");
+    public static string LoadingPlaces => Pick("Đang mở các câu chuyện…", "Opening the stories…");
     public static string SeeAll => Pick("Xem tất cả", "See all");
     public static string Search => Pick("Tìm địa điểm", "Search places");
     public static string NoPlaces => Pick("Không có địa điểm phù hợp.", "No matching places.");

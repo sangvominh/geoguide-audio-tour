@@ -6,7 +6,7 @@
              xmlns:map="clr-namespace:GeoGuide.Mobile.Features.Map"
              x:Class="GeoGuide.Mobile.Features.Places.PlacesPage"
              SafeAreaEdges="Container"
-             BackgroundColor="{StaticResource Brand}">
+             Background="{StaticResource HeaderAndSurface}">
 
     <Grid RowDefinitions="Auto,Auto,*" BackgroundColor="{StaticResource Surface}">
 

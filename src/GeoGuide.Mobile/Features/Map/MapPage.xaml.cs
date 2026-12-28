@@ -527,6 +527,7 @@ public partial class MapPage : ContentPage
         PlayerStatus.Text = AppText.Playing;
         StopButton.Text = AppText.Stop;
         AllButton.Text = AppText.SeeAll;
+        LoadingLabel.Text = AppText.LoadingPlaces;
         _ = ShowStampCountAsync();
         SemanticProperties.SetDescription(LanguageButton, AppText.ChooseLanguage);
         SemanticProperties.SetDescription(RecenterButton, AppText.MyLocation);
