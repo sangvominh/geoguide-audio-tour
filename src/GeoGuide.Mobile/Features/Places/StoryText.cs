@@ -4,7 +4,6 @@ namespace GeoGuide.Mobile;
 public static partial class AppText
 {
     public static string Introduction => Pick("Giới thiệu", "Introduction");
-    public static string ListenToAll => Pick("Nghe tất cả", "Listen to all");
     public static string ListenOn => Pick("Nghe tiếp", "Keep listening");
     public static string PreviousStory => Pick("Chuyện trước", "Previous story");
     public static string NextStory => Pick("Chuyện sau", "Next story");

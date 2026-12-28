@@ -5,7 +5,7 @@ using GeoGuide.Shared;
 namespace GeoGuide.Mobile.Features.Narration;
 
 /// <summary>Tells one story at a time: plays the recording if there is one, otherwise the phone reads the script.</summary>
-public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, PhoneVoice voice)
+public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, AutoPlayRule autoPlay, PhoneVoice voice)
 {
     private CancellationTokenSource? _cancellation;
     private Task _playback = Task.CompletedTask;
@@ -72,6 +72,7 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
     /// <param name="storyIndex">Null for the first story the visitor has not heard yet.</param>
     public async Task PlayAsync(PoiDto poi, string triggerType, int? storyIndex = null)
     {
+        autoPlay.MarkPlayed(poi.Id, DateTimeOffset.UtcNow);
         _cancellation?.Cancel();
         var cancellation = _cancellation = new CancellationTokenSource();
 

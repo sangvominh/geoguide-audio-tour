@@ -220,7 +220,7 @@ public partial class MapPage : ContentPage
         if (Navigation.ModalStack.Count == 0)
         {
             var distance = _items.FirstOrDefault(item => item.Poi.Id == poi.Id)?.DistanceMeters;
-            await Navigation.PushModalAsync(new PlacePage(poi, distance, _player, _tracker, _stamps, PlayAsync));
+            await Navigation.PushModalAsync(new StoryPage(poi, distance, _player, _tracker, _stamps));
         }
     }
 
@@ -387,14 +387,6 @@ public partial class MapPage : ContentPage
 
     // ----- Player -----
 
-    private Task PlayAsync(PoiDto poi, int storyIndex) => PlayAsync(poi, TriggerTypes.Manual, storyIndex);
-
-    private async Task PlayAsync(PoiDto poi, string triggerType, int? storyIndex = null)
-    {
-        _autoPlay.MarkPlayed(poi.Id, DateTimeOffset.UtcNow);
-        await _player.PlayAsync(poi, triggerType, storyIndex);
-    }
-
     private void ShowPlayer()
     {
         var current = _player.Current;
@@ -448,7 +440,7 @@ public partial class MapPage : ContentPage
         }
         else
         {
-            await PlayAsync(item.Poi, TriggerTypes.Manual);
+            await _player.PlayAsync(item.Poi, TriggerTypes.Manual);
         }
     }
 
@@ -456,7 +448,7 @@ public partial class MapPage : ContentPage
     {
         if (_player.Current is null && _player.Next is var (poi, storyIndex))
         {
-            await PlayAsync(poi, storyIndex);
+            await _player.PlayAsync(poi, TriggerTypes.Manual, storyIndex);
         }
         else
         {

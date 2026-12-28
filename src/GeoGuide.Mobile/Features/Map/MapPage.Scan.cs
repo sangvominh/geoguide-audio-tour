@@ -47,7 +47,7 @@ public partial class MapPage
         }
 
         _map.CenterOn(poi.Latitude, poi.Longitude);
-        await PlayAsync(poi, TriggerTypes.Qr);
+        await _player.PlayAsync(poi, TriggerTypes.Qr);
     }
 
     /// <summary>Also finds places that are not a stop of the current tour.</summary>

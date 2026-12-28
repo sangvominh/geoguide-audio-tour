@@ -56,7 +56,7 @@ public sealed class StampView : SKCanvasView
     {
         try
         {
-            await using var file = await FileSystem.OpenAppPackageFileAsync("OpenSans-Semibold.ttf");
+            await using var file = await FileSystem.OpenAppPackageFileAsync("BarlowCondensed-Bold.ttf");
             using var copy = new MemoryStream();
             await file.CopyToAsync(copy);
             return SKTypeface.FromData(SKData.CreateCopy(copy.ToArray())) ?? SKTypeface.Default;
