@@ -1,4 +1,5 @@
 using GeoGuide.Cms.Models;
+using GeoGuide.Shared;
 
 namespace GeoGuide.Cms.Data.Seed;
 
@@ -69,7 +70,27 @@ public static class PoiContentSeedData
         Script("06316341-f9b1-5b9c-968f-f3ce3e11a320", "98746c51-5519-5c15-9218-640a6dd9d6d3", "vi",
             "Bạn đang ở trước Nhà hát Thành phố, khánh thành tháng 1 năm 1900. Từ giữa những năm 1950, nơi đây không còn biểu diễn mà trở thành trụ sở Quốc hội, rồi Hạ nghị viện của Việt Nam Cộng hòa. Sau khi đất nước thống nhất, tòa nhà trở lại làm nhà hát. Mặt tiền từng bị bỏ bớt hoa văn vì bị chê là rườm rà, rồi được phục hồi một phần vào năm 1998, dịp Sài Gòn tròn 300 năm."),
         Script("07750a6b-69f6-56c3-8b5b-7b0c1aa53ca0", "98746c51-5519-5c15-9218-640a6dd9d6d3", "en",
-            "You are in front of the Municipal Theatre, also called the Saigon Opera House, which opened in January 1900. From the mid 1950s there were no shows here: the building housed the National Assembly, and later the Lower House, of the Republic of Vietnam. After reunification it became a theatre again. Some of the decoration on its front was once removed because people found it too ornate. Part of it was restored in 1998, when Saigon turned 300.")
+            "You are in front of the Municipal Theatre, also called the Saigon Opera House, which opened in January 1900. From the mid 1950s there were no shows here: the building housed the National Assembly, and later the Lower House, of the Republic of Vietnam. After reunification it became a theatre again. Some of the decoration on its front was once removed because people found it too ornate. Part of it was restored in 1998, when Saigon turned 300."),
+
+        // Places with stories only: the QR page reads the first story.
+        .. FirstStory("6e885a0f-7f5e-5873-9063-32bb355f783b", "997e3b33-e282-5e98-8f7e-f004e6ad4bcf", "72871584-a1a0-5fb0-8edd-3f19d85e0e70"),
+        .. FirstStory("94e395f5-92b3-5a2e-85c2-cd1fc7140366", "3c797dea-1999-53ef-a485-78964b9c853b", "4c18cf5b-549d-5ea6-a59d-9f6ff4c0ce1f"),
+        .. FirstStory("3933356b-12be-5f20-81bc-773dd38408f1", "112ec228-7834-59bf-9d5b-ffa6466511f5", "48869429-3237-57e8-aeb5-7ada439b68fc"),
+        .. FirstStory("5fd2bfe0-7ebb-584a-a93f-51f99711cfef", "d27cedc0-3cdd-50fb-8133-f791d130e5df", "52c4ee3e-45c1-549f-9b3a-208ca9949790"),
+        .. FirstStory("269136a0-1a33-5c6d-97ba-d62f633d8e63", "7cada9a6-6301-5f0b-9eb1-b14f16618069", "935ea9aa-995d-5e6a-8c6c-968a275c794c"),
+        .. FirstStory("b14350c2-9d7a-59a0-badd-a8551735b4cc", "07661432-5fc8-5e94-b9dd-8be98122eef6", "901aeacf-6a9d-5ccd-b791-5949cd0576ac"),
+        .. FirstStory("bf3b357d-ae29-583a-a46e-225bb863b27d", "b0e3d03a-81bc-56b1-9b0a-65ff6f43d7a3", "cbce3fd2-08aa-52ca-a9e3-06148e65c9ba"),
+        .. FirstStory("df4602d3-e78b-5782-9989-7790e997320b", "46b30ce6-5b93-5144-a943-cb7adbc59001", "764a310c-1c97-542c-a8cc-175ffac053a4"),
+        .. FirstStory("64a399fa-f9e3-595e-93df-4779068cba44", "4c4f3066-197f-527b-b238-944072a4618b", "d7d63a01-1b63-5f43-bcb2-5a0ba17465f8"),
+        .. FirstStory("b263eb11-a1ac-5457-bb87-4c30597cd507", "a987380b-7f3d-5084-87e7-2403503eb7cc", "b14cb75f-c039-59ff-862d-ee8a61eceb27"),
+        .. FirstStory("edc288ca-a186-5d0e-8d75-7bbe01bbe825", "f184578c-94d6-5ac8-b89a-ec230b055ea2", "f1b88c09-7c68-5837-a7ab-f543dc2bc820"),
+        .. FirstStory("a406bbbb-c440-5f35-a6d9-af518425321e", "e446ecdf-70ac-564a-b429-2d2a004d5bfd", "cb3dc27e-1152-510f-8ffa-8ead33727047"),
+        .. FirstStory("8c48941c-5dd9-55ab-a896-62de678c4967", "c435dd0f-82aa-529f-bfd6-f7b2157d8b06", "1957a90e-4559-5e92-ac68-db445f956856"),
+        .. FirstStory("22d6e1db-38c1-5f3e-9541-1cdf679c0556", "3b42087d-1b46-5ed0-9032-bcfbacd76e15", "dc513b08-c251-5f92-9922-44ecd223e534"),
+        .. FirstStory("2d1b290b-5f20-5847-a970-45b071046a5d", "9808b82c-0325-59ff-88fd-fd9e9d10093c", "75f7be89-fde3-588f-bdd1-433379443d6f"),
+        .. FirstStory("3a8003f7-ba71-5fdb-87f8-72583d1a0080", "d780f0d1-b853-5473-a824-18abffd1c916", "6f523215-7760-5cd0-9528-549823ea2679"),
+        .. FirstStory("e85cdd6b-d177-5ad7-9702-0cb2ad31633b", "be2614b6-dbad-5a71-bbff-abb704870a06", "ee6ede02-4864-5ad4-85df-0a6dc9d6a63f"),
+        .. FirstStory("c854d2ce-2a97-5ffb-a97b-26c6c3fba913", "4111bb02-5ef2-571f-8a2d-5d238f4cbbe9", "c3987e6b-a3fd-5f50-8e6a-dee6d1510fc1")
     ];
 
     private static PoiAudio Script(string id, string poiId, string languageCode, string text) => new()
@@ -82,4 +103,15 @@ public static class PoiContentSeedData
         CreatedAt = CreatedAt,
         UpdatedAt = CreatedAt
     };
+
+    private static PoiAudio[] FirstStory(string poiId, string vietnameseId, string englishId)
+    {
+        var story = PoiStorySeedData.All.Single(s => s.PoiId == Guid.Parse(poiId) && s.OrderIndex == 1);
+        string Text(string language) => story.Texts.Single(t => t.LanguageCode == language).Script;
+        return
+        [
+            Script(vietnameseId, poiId, Languages.Vietnamese, Text(Languages.Vietnamese)),
+            Script(englishId, poiId, Languages.English, Text(Languages.English))
+        ];
+    }
 }

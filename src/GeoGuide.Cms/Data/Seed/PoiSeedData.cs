@@ -4,7 +4,7 @@ using static GeoGuide.Cms.Data.Seed.SourceSeedData;
 
 namespace GeoGuide.Cms.Data.Seed;
 
-public static class PoiSeedData
+public static partial class PoiSeedData
 {
     public static readonly Poi[] All = BuildPois();
 
@@ -302,7 +302,8 @@ public static class PoiSeedData
                 Wikipedia("Ho Chi Minh City Opera House", "Ho_Chi_Minh_City_Opera_House"),
                 Map("way/801710792")
             ]
-        }
+        },
+        .. BuildStoryPlaces()
         ];
 
         foreach (var poi in pois)

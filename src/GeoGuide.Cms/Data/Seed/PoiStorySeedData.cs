@@ -13,7 +13,13 @@ public static partial class PoiStorySeedData
 {
     public static readonly PoiStory[] All =
     [
-        .. Cathedral(), .. PostOffice(), .. IndependencePalace(), .. Theatre()
+        .. Cathedral(), .. PostOffice(), .. IndependencePalace(), .. Theatre(),
+        .. BenThanhMarket(), .. CityMuseum(), .. TaoDanPark(), .. CityHall(),
+        .. NguyenHueStreet(), .. FineArtsMuseum(), .. HistoryMuseum(), .. DragonHouse(),
+        .. MongBridge(), .. TurtleLake(), .. TanDinhChurch(), .. HuyenSyChurch(),
+        .. WarRemnants(), .. JadeEmperorPagoda(), .. ThienHauTemple(), .. MeLinhSquare(),
+        .. ContinentalHotel(), .. BookStreet(), .. Zoo(), .. MariammanTemple(),
+        .. BinhTayMarket()
     ];
 
     private static PoiStory[] Cathedral()
