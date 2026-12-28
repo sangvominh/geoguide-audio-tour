@@ -41,6 +41,31 @@ final class BuiltTourTests: VisitorTestCase {
         tap("Kết thúc")
     }
 
+    /// At home, the stories of a tour follow one another without a tap.
+    func testHearTourFromAfar() throws {
+        launchWithoutTour()
+        waitFor("a distance to the nearest place") { shows("Gần nhất") }
+        openTours()
+        tap("Bắt đầu")
+        let first = try XCTUnwrap(stopAt(1))
+        tap("Nghe cả tour từ đây")
+        waitFor("'\(first)' is told") { shows("Đang đọc • \(first)") }
+        screenshot("16-tour-from-afar")
+        waitFor("the next stop follows by itself") { nextStop?.number == 3 && shows("Đang đọc • ") && !shows("Đang đọc • \(first)") }
+        tap("Dừng")
+        waitFor("the tour can be heard from afar again") { app.buttons["Nghe cả tour từ đây"].exists }
+        tap("Kết thúc")
+        let confirm = app.alerts.buttons["Kết thúc"]
+        waitFor("the app asks before ending") { confirm.exists }
+        confirm.tap()
+        waitFor("the tour was ended") { nextStop == nil }
+    }
+
+    private func stopAt(_ number: Int) -> String? {
+        waitFor("the tour asks for stop \(number)") { nextStop?.number == number }
+        return nextStop?.name
+    }
+
     private var isFinished: Bool { shows("Bạn đã đi hết tour.") }
 
     /// From "Điểm tiếp theo 2/4: Nhà thờ Đức Bà (440 m)".

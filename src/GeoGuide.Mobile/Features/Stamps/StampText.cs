@@ -11,8 +11,8 @@ public static partial class AppText
     public static string HeardFromAfar => Pick("Nghe từ xa", "Heard from afar");
     public static string NotHeardYet => Pick("Chưa có", "Not yet");
     public static string JournalHint => Pick(
-        "Nghe hết lời giới thiệu của một nơi để nhận con dấu của nơi đó. Nghe lại khi đứng tại nơi, con dấu sẽ được đóng mới.",
-        "Hear the whole introduction of a place to earn its stamp. Hear it again while standing there and it is stamped anew.");
+        "Nghe hết một chuyện của một nơi để nhận con dấu của nơi đó. Nghe lại khi đứng tại nơi, con dấu sẽ được đóng mới.",
+        "Hear a whole story of a place to earn its stamp. Hear it again while standing there and it is stamped anew.");
 
     public static string StampCount(int earned, int all) =>
         Pick($"{earned}/{all} con dấu", $"{earned} of {all} stamps");

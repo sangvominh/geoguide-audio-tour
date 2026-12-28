@@ -13,6 +13,9 @@
             <VerticalStackLayout>
                 <Label x:Name="TourLabel" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
                 <Label x:Name="NextLabel" Style="{StaticResource HeadingText}" />
+                <!-- Far from the tour, for example at home -->
+                <Button x:Name="ListenButton" Style="{StaticResource PrimaryButton}" Clicked="OnListenClicked" Margin="0,8,0,0" />
+
                 <HorizontalStackLayout Spacing="24">
                     <Button x:Name="SkipButton" Clicked="OnSkipClicked" Padding="0" BackgroundColor="Transparent" />
                     <Button x:Name="EndButton" Clicked="OnEndClicked" Padding="0" BackgroundColor="Transparent" />

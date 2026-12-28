@@ -72,6 +72,7 @@ public partial class MapPage : ContentPage
         _player.Changed += (_, _) => ShowPlayer();
         _player.Changed += (_, _) => MarkStopVisited();
         _tours.Changed += (_, _) => OnTourChanged();
+        TourBar.ListenRequested += async (_, _) => await ListenToTourAsync();
         _stamps.Earned += (_, stamp) => OnStampEarned(stamp);
     }
 
@@ -214,7 +215,7 @@ public partial class MapPage : ContentPage
             ShowPins();
         }
 
-        TourBar.Show(_tours, _position);
+        TourBar.Show(_tours, _position, CanListenFromHere);
     }
 
     /// <summary>Nearest first; on a tour, the stops still to visit in walking order.</summary>
@@ -357,7 +358,7 @@ public partial class MapPage : ContentPage
         {
             _ = PlayNearbyAsync(next);
         }
-        else if (_tours.Walk is { } walk && AppSettings.AutoPlay && _player.Current is null
+        else if (_tours.Walk is { } walk && AppSettings.AutoPlay && _player.Current is null && !_isListeningToTour
             && _directions.Update(walk.Next, position.Latitude, position.Longitude, position.AccuracyMeters, DateTimeOffset.UtcNow) is { } cue)
         {
             _ = _player.SayAsync(AppText.Spoken(cue), AppSettings.Language ?? Languages.Vietnamese);

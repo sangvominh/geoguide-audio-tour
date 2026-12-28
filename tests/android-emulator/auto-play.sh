@@ -315,6 +315,21 @@ screenshot 13-tour-finished
 wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
 
+# At home, far from the tour, its stories follow one another without a tap.
+stand_at 106.6000 10.9000
+wait_for "the visitor is far away" shows "Gần nhất: Nhà thờ Tân Định (15"
+wait_for "the list of tours opened again" tap "Tour đi bộ"
+wait_for "the tour was started from afar" tap "Bắt đầu"
+wait_for "the visitor listens to the tour from afar" tap "Nghe cả tour từ đây"
+wait_for "the first stop is told" shows "Đang đọc • $(stop_name 1)"
+screenshot 13-tour-from-afar
+WAIT=240 wait_for "the second stop follows by itself" shows "Đang đọc • $(stop_name 2)"
+wait_for "the visitor stopped it" tap "Dừng"
+wait_for "the tour can be heard from afar again" shows "Nghe cả tour từ đây"
+wait_for "the visitor ends the tour" tap "Kết thúc"
+wait_for "the app asks before ending" tap "K(ết thúc|ẾT THÚC)"
+wait_for "all places are back after listening from afar" shows "Tour đi bộ"
+
 # A tour made from the time the visitor has starts where the visitor stands. The server does not know it.
 next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.,]+ k?m\)\"|\")" | head -1; }
 finished_or_at() { shows "Bạn đã đi hết tour." || shows "Điểm tiếp theo $1/"; }
