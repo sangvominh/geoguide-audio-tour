@@ -1,0 +1,41 @@
+[
+  {
+    "id": "a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501",
+    "name": "Điểm đến trung tâm Sài Gòn",
+    "description": "Bảy nơi nổi tiếng ở trung tâm, đi một mạch từ chợ Bến Thành tới Dinh Độc Lập, không phải quay lại.",
+    "poiIds": [
+      "9f0bbf75-a9fc-4a94-93a1-7c5ef0fc6a01",
+      "a76542f8-e34f-45ee-96c9-0e3961c4ca30",
+      "6e885a0f-7f5e-5873-9063-32bb355f783b",
+      "98746c51-5519-5c15-9218-640a6dd9d6d3",
+      "97076944-e23c-593b-9465-879238695de6",
+      "458a1a0e-b524-4e95-92f4-684e80ea7b97",
+      "68609aa7-15af-5aa8-9403-bb95b1778b4b"
+    ]
+  },
+  {
+    "id": "d5a4a947-56fc-4671-a10f-d3cad0bdb8a2",
+    "name": "Phố ẩm thực Vĩnh Khánh",
+    "description": "Tuyến ẩm thực buổi tối ở khu Vĩnh Khánh.",
+    "poiIds": [
+      "91f6b815-2206-532a-8ccf-09a5bbc21843",
+      "0d0c5121-1a7a-57cd-8e72-03dcb0350d64",
+      "79a73bbb-3938-56cf-b796-d9be2a121cc4",
+      "c1f7f987-719a-5000-8cd0-2b2f991378ff"
+    ]
+  },
+  {
+    "id": "8fc8fa9c-b1d9-5972-b1d1-dd6031f855be",
+    "name": "Từ con kênh xưa ra bến cảng",
+    "description": "Đi từ Nhà hát Thành phố, dọc con đường từng là kênh, ra bờ sông và Bến Nhà Rồng.",
+    "poiIds": [
+      "98746c51-5519-5c15-9218-640a6dd9d6d3",
+      "3933356b-12be-5f20-81bc-773dd38408f1",
+      "6e885a0f-7f5e-5873-9063-32bb355f783b",
+      "94e395f5-92b3-5a2e-85c2-cd1fc7140366",
+      "269136a0-1a33-5c6d-97ba-d62f633d8e63",
+      "b263eb11-a1ac-5457-bb87-4c30597cd507",
+      "edc288ca-a186-5d0e-8d75-7bbe01bbe825"
+    ]
+  }
+]

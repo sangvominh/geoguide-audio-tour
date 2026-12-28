@@ -16,7 +16,11 @@ public partial class TourBar : ContentView
         IsVisible = false;
     }
 
-    public void Show(TourGuide guide, Position? position)
+    /// <summary>The visitor wants to hear the stops one after another without walking.</summary>
+    public event EventHandler? ListenRequested;
+
+    /// <param name="canListenFromHere">The visitor is not where the tour is.</param>
+    public void Show(TourGuide guide, Position? position, bool canListenFromHere)
     {
         _guide = guide;
         _position = position;
@@ -36,6 +40,8 @@ public partial class TourBar : ContentView
 
         TourLabel.Text = walk.Tour.Name;
         SkipButton.IsVisible = walk.Next is not null;
+        ListenButton.Text = AppText.ListenFromHere;
+        ListenButton.IsVisible = canListenFromHere && walk.Next is not null;
         NextLabel.Text = walk.Next is { } next
             ? AppText.NextStop(walk.NumberOf(next), walk.Stops.Count, next.Name) + DistanceTo(next, position)
             : AppText.TourFinished;
@@ -53,6 +59,8 @@ public partial class TourBar : ContentView
             await Navigation.PushModalAsync(new ToursPage(_guide, () => _position));
         }
     }
+
+    private void OnListenClicked(object? sender, EventArgs e) => ListenRequested?.Invoke(this, EventArgs.Empty);
 
     private void OnSkipClicked(object? sender, EventArgs e)
     {
