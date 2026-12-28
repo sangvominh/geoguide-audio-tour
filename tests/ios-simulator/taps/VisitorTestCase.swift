@@ -29,8 +29,12 @@ class VisitorTestCase: XCTestCase {
         let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "poi-fallback", withExtension: "json"))
         places = try JSONDecoder().decode([Place].self, from: Data(contentsOf: file))
 
-        // Launching over the app of the test before once left a black screen on the virtual iPhone.
-        // Launching right after the end of another test timed out there too.
+        quit()
+    }
+
+    /// Closes the app and gives the virtual iPhone time to notice. Launching again within a second or two
+    /// left a black screen there: the app ran, but the home screen never brought it to the front.
+    func quit() {
         app.terminate()
         _ = app.wait(for: .notRunning, timeout: 60)
         Thread.sleep(forTimeInterval: 20)

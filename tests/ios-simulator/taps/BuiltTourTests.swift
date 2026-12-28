@@ -26,7 +26,7 @@ final class BuiltTourTests: VisitorTestCase {
 
         // It goes on where it was after the app was closed.
         waitFor("stop 1 was read") { nextStop?.number == 2 }
-        app.terminate()
+        quit()
         app.launch()
         waitFor("the tour goes on after the app was closed") { nextStop?.number == 2 }
         screenshot("7-tour-goes-on")

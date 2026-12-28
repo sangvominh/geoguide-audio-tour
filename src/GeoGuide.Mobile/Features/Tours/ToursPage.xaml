@@ -5,9 +5,9 @@
              xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
              x:Class="GeoGuide.Mobile.Features.Tours.ToursPage"
              SafeAreaEdges="Container"
-             BackgroundColor="{StaticResource Brand}">
+             Background="{StaticResource HeaderAndSurface}">
 
-    <Grid RowDefinitions="Auto,*" BackgroundColor="{StaticResource SurfaceMuted}">
+    <Grid RowDefinitions="Auto,*" BackgroundColor="{StaticResource Surface}">
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" Padding="4,8,16,8" BackgroundColor="{StaticResource Brand}">
             <Button x:Name="CloseButton" Text="{x:Static controls:Icons.Back}" Style="{StaticResource IconButton}"
                     BackgroundColor="Transparent" TextColor="{StaticResource OnBrand}" Clicked="OnCloseClicked" />
