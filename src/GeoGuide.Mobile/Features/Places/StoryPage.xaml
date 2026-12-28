@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:places="clr-namespace:GeoGuide.Mobile.Features.Places"
              x:Class="GeoGuide.Mobile.Features.Places.StoryPage"
              SafeAreaEdges="Container"
              BackgroundColor="{StaticResource Brand}">
@@ -12,8 +13,9 @@
             <VerticalStackLayout>
 
                 <!-- The place -->
-                <Grid x:Name="PlacePanel">
-                    <controls:PhotoView x:Name="Photo" />
+                <Grid MinimumHeightRequest="280">
+                    <places:PlaceCover x:Name="Cover" />
+                    <BoxView Background="{StaticResource PhotoShade}" />
                     <VerticalStackLayout Padding="20,72,20,12" Spacing="4" VerticalOptions="End">
                         <Label x:Name="NameLabel" Style="{StaticResource DisplayText}" />
                         <Label x:Name="DetailsLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" />

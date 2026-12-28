@@ -43,8 +43,7 @@ public partial class StoryPage : ContentPage
         }
 
         NameLabel.Text = poi.Name;
-        // Without a photo the name moves up, so the story starts higher.
-        PlacePanel.MinimumHeightRequest = Photo.Source is null ? 0 : 320;
+        Cover.Place = poi;
         Steps.IsVisible = StoryList.IsVisible = PreviousButton.IsVisible = NextButton.IsVisible = _stories.Count > 1;
         SemanticProperties.SetDescription(BackButton, AppText.Back);
         SemanticProperties.SetDescription(PreviousButton, AppText.PreviousStory);

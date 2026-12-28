@@ -45,6 +45,13 @@ public static class StampPictures
         ("quán", Bowl), ("món", Bowl), ("ẩm thực", Bowl), ("ăn", Bowl), ("cà phê", Bowl)
     ];
 
+    /// <summary>The landmarks in the order they stand on the first screen: the back row, then the front row.</summary>
+    public static IReadOnlyList<StampArt> Skyline { get; } =
+    [
+        new("", Theatre, Purple, StampEdge.Circle), new("", Cathedral, Brick, StampEdge.Circle), new("", Palace, Green, StampEdge.Circle),
+        new("", PostOffice, Navy, StampEdge.Circle), new("", Market, Brown, StampEdge.Circle), new("", Museum, Teal, StampEdge.Circle)
+    ];
+
     /// <param name="category">Empty when the place is no longer on the server.</param>
     public static StampArt For(Guid poiId, string name, string category)
     {

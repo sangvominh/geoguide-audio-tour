@@ -114,6 +114,13 @@ first_screen() {
 wait_for "the first screen asks for a language" first_screen
 screenshot 1-language
 wait_for "Vietnamese was chosen" tap "Tiếng Việt"
+wait_for "the first story is there at once" shows "Chuyện đầu tiên của bạn"
+wait_for "without a voice, the visitor can read it" shows "Bạn đọc chuyện bằng chữ nhé"
+screenshot 1-first-story
+wait_for "the visitor goes on" tap "Tiếp tục"
+wait_for "the app explains how to walk with it" shows "Tới nơi, app tự kể"
+screenshot 1-walk
+wait_for "the visitor starts" tap "Bắt đầu đi"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
 
 # No Vietnamese voice yet: the app says so and does not pretend to read.
@@ -229,9 +236,15 @@ hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }
 
 stand_at "$SECOND_LNG" "$SECOND_LAT"
 wait_for "the visitor is back at '$SECOND'" shows "Gần nhất: $SECOND"
+screenshot 14-cards
+wait_for "the list of all places opened" tap "Xem tất cả"
+wait_for "the list can be searched" shows "Tìm địa điểm"
+screenshot 14-all-places
 wait_for "a place was chosen in the list" tap "$SECOND"
 wait_for "its page opened" shows "Quay lại"
 screenshot 14-place
+adb shell input keyevent KEYCODE_BACK
+wait_for "the list is back" shows "Tìm địa điểm"
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back" shows "Tự đọc khi đến gần"
 
@@ -273,4 +286,18 @@ adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the new version still has the saved places" shows "Gần nhất: "
 wait_for "the new version still has the $STAMPS stamps" has_stamps "$STAMPS"
 screenshot 18-updated
+
+# A new visitor whose phone has the voice hears the first story right after choosing a language, even without a network.
+adb shell pm clear $APP > /dev/null
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "a new visitor chooses Vietnamese" tap "Tiếng Việt"
+wait_for "the first story started by itself" shows "Đang đọc"
+sleep 1
+screenshot 19-first-story
+wait_for "the visitor goes on while it is read" tap "Tiếp tục"
+wait_for "the app asks for the location only now" shows "Cho phép dùng vị trí"
+screenshot 20-ask-location
+wait_for "the visitor listens at home" tap "Để sau, tôi nghe ở nhà"
+wait_for "the story goes on over the map" shows "Đang đọc"
+screenshot 21-story-goes-on
 echo "All checks passed."
