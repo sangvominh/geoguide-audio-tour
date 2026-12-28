@@ -102,7 +102,7 @@
                                     <Label.Triggers>
                                         <DataTrigger TargetType="Label" Binding="{Binding IsHere}" Value="True">
                                             <Setter Property="TextColor" Value="{StaticResource Accent}" />
-                                            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+                                            <Setter Property="FontFamily" Value="BodyStrong" />
                                         </DataTrigger>
                                     </Label.Triggers>
                                 </Label>
