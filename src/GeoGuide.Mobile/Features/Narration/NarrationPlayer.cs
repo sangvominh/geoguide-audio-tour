@@ -4,17 +4,30 @@ using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Narration;
 
-/// <summary>Plays one narration at a time: the recording if there is one, otherwise the phone reads the script.</summary>
+/// <summary>Tells one story at a time: plays the recording if there is one, otherwise the phone reads the script.</summary>
 public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, PhoneVoice voice)
 {
     private CancellationTokenSource? _cancellation;
     private Task _playback = Task.CompletedTask;
     private IReadOnlyList<string> _missingVoices = [];
 
-    /// <summary>Raised on the main thread when Current, Error or MissingVoice changes.</summary>
+    /// <summary>Raised on the main thread when anything but Sentence changes.</summary>
     public event EventHandler? Changed;
 
+    /// <summary>Raised on the main thread when the next sentence starts.</summary>
+    public event EventHandler? SentenceChanged;
+
+    /// <summary>The place whose story is being told; null when it is quiet.</summary>
     public PoiDto? Current { get; private set; }
+
+    /// <summary>The story being told, counted from 0 in the stories of Current.</summary>
+    public int StoryIndex { get; private set; }
+
+    /// <summary>The sentence being read, counted from 0; null when the voice does not tell or a recording is played.</summary>
+    public int? Sentence { get; private set; }
+
+    /// <summary>The story to offer after the last one was heard to the end; null when there is none.</summary>
+    public (PoiDto Poi, int StoryIndex)? Next { get; private set; }
 
     public string? Error { get; private set; }
 
@@ -25,9 +38,9 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
     public async Task CheckVoicesAsync(IEnumerable<PoiDto> pois)
     {
         var languages = pois
-            .Select(NarrationFor)
+            .SelectMany(StoriesOf)
             .Where(NeedsVoice)
-            .GroupBy(narration => narration.LanguageCode)
+            .GroupBy(story => story.LanguageCode)
             .OrderByDescending(group => group.Key == AppSettings.Language)
             .Select(group => group.Key)
             .ToList();
@@ -49,14 +62,15 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
     }
 
     /// <summary>False while the phone lacks the voice this place needs.</summary>
-    public bool CanPlay(PoiDto poi)
-    {
-        var narration = NarrationFor(poi);
-        return !NeedsVoice(narration) || !_missingVoices.Contains(narration.LanguageCode);
-    }
+    public bool CanPlay(PoiDto poi) =>
+        StoriesOf(poi).All(story => !NeedsVoice(story) || !_missingVoices.Contains(story.LanguageCode));
 
-    /// <summary>Stops what is playing and starts this place. Call from the main thread.</summary>
-    public async Task PlayAsync(PoiDto poi, string triggerType)
+    /// <summary>
+    /// Stops what is playing and tells a story of this place. Call from the main thread.
+    /// A place that starts by itself tells one story and offers the next; a visitor who asked for it hears them all.
+    /// </summary>
+    /// <param name="storyIndex">Null for the first story the visitor has not heard yet.</param>
+    public async Task PlayAsync(PoiDto poi, string triggerType, int? storyIndex = null)
     {
         _cancellation?.Cancel();
         var cancellation = _cancellation = new CancellationTokenSource();
@@ -65,7 +79,7 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
         await _playback;
         if (!cancellation.IsCancellationRequested)
         {
-            await (_playback = RunAsync(poi, triggerType, cancellation.Token));
+            await (_playback = RunAsync(poi, triggerType, storyIndex, cancellation.Token));
         }
     }
 
@@ -113,21 +127,53 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
 
     public void Stop() => _cancellation?.Cancel();
 
-    private async Task RunAsync(PoiDto poi, string triggerType, CancellationToken cancellationToken)
+    /// <summary>Stops offering the next story, because the visitor has walked on.</summary>
+    public void ForgetNext()
     {
-        SetState(poi, null);
+        if (Next is not null)
+        {
+            Next = null;
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    private async Task RunAsync(PoiDto poi, string triggerType, int? storyIndex, CancellationToken cancellationToken)
+    {
+        var stories = StoriesOf(poi);
         string? error = null;
+        (PoiDto, int)? next = null;
+        SetState(poi, Math.Clamp(storyIndex ?? 0, 0, stories.Count - 1), null, null);
 
         try
         {
-            var startedAt = DateTimeOffset.UtcNow;
             var onSite = stamps.IsOnSite(poi, triggerType);
-            error = await ReadAloudAsync(NarrationFor(poi), cancellationToken);
-            if (error is null && !cancellationToken.IsCancellationRequested)
+            var index = storyIndex ?? await FirstUnheardAsync(stories);
+            var isLogged = false;
+
+            for (; index < stories.Count; index++)
             {
-                await logs.AddAsync(poi.Id, triggerType, startedAt);
-                _ = logs.SendPendingAsync();
-                await stamps.AddListenAsync(poi, onSite);
+                SetState(poi, index, null, null);
+                var startedAt = DateTimeOffset.UtcNow;
+                error = await ReadAloudAsync(stories[index], cancellationToken);
+                if (error is not null || cancellationToken.IsCancellationRequested)
+                {
+                    break;
+                }
+
+                // Several stories in a row are one visit to the place.
+                if (!isLogged)
+                {
+                    isLogged = true;
+                    await logs.AddAsync(poi.Id, triggerType, startedAt);
+                    _ = logs.SendPendingAsync();
+                }
+
+                await stamps.AddListenAsync(poi, stories[index].Id, onSite);
+                if (triggerType == TriggerTypes.Gps)
+                {
+                    next = index + 1 < stories.Count ? (poi, index + 1) : null;
+                    break;
+                }
             }
         }
         catch (System.OperationCanceledException)
@@ -140,17 +186,31 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
             error = AppText.ReadError;
         }
 
-        SetState(null, error);
+        SetState(null, 0, next, error);
+    }
+
+    private async Task<int> FirstUnheardAsync(IReadOnlyList<Story> stories)
+    {
+        var heard = await stamps.GetHeardStoriesAsync();
+        for (var i = 0; i < stories.Count; i++)
+        {
+            if (!heard.Contains(stories[i].Id))
+            {
+                return i;
+            }
+        }
+
+        return 0;
     }
 
     /// <returns>A message for the visitor when the phone has no voice for the language.</returns>
-    private async Task<string?> ReadAloudAsync(Shared.Narration narration, CancellationToken cancellationToken)
+    private async Task<string?> ReadAloudAsync(Story story, CancellationToken cancellationToken)
     {
-        if (!string.IsNullOrWhiteSpace(narration.AudioUrl))
+        if (!string.IsNullOrWhiteSpace(story.AudioUrl))
         {
             try
             {
-                await AudioPlayer.PlayAsync(narration.AudioUrl, cancellationToken);
+                await AudioPlayer.PlayAsync(story.AudioUrl, cancellationToken);
                 return null;
             }
             catch (Exception ex) when (ex is not System.OperationCanceledException)
@@ -160,19 +220,31 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
             }
         }
 
-        return await voice.ReadAsync(narration.Text, narration.LanguageCode, cancellationToken)
+        void OnSentence(int sentence) => MainThread.BeginInvokeOnMainThread(() =>
+        {
+            // A report can arrive after the visitor has stopped this story.
+            if (!cancellationToken.IsCancellationRequested)
+            {
+                Sentence = sentence;
+                SentenceChanged?.Invoke(this, EventArgs.Empty);
+            }
+        });
+
+        return await voice.ReadAsync(story.Script, story.LanguageCode, cancellationToken, OnSentence)
             ? null
-            : AppText.NoVoice(narration.LanguageCode);
+            : AppText.NoVoice(story.LanguageCode);
     }
 
-    private static Shared.Narration NarrationFor(PoiDto poi) =>
-        Shared.Narration.For(poi, AppSettings.Language ?? Languages.Vietnamese);
+    private static IReadOnlyList<Story> StoriesOf(PoiDto poi) => Story.Of(poi, AppSettings.Language ?? Languages.Vietnamese);
 
-    private static bool NeedsVoice(Shared.Narration narration) => string.IsNullOrWhiteSpace(narration.AudioUrl);
+    private static bool NeedsVoice(Story story) => string.IsNullOrWhiteSpace(story.AudioUrl);
 
-    private void SetState(PoiDto? current, string? error)
+    private void SetState(PoiDto? current, int storyIndex, (PoiDto, int)? next, string? error)
     {
         Current = current;
+        StoryIndex = storyIndex;
+        Sentence = null;
+        Next = next;
         Error = error;
         Changed?.Invoke(this, EventArgs.Empty);
     }

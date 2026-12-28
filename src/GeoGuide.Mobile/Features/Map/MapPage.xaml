@@ -49,12 +49,12 @@
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnPlayerTapped" />
                 </Grid.GestureRecognizers>
-                <Label Text="{x:Static controls:Icons.Speaking}" Style="{StaticResource IconText}" FontSize="32" TextColor="{StaticResource OnAccent}" />
+                <Label x:Name="PlayerIcon" Style="{StaticResource IconText}" FontSize="32" TextColor="{StaticResource OnAccent}" />
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                     <Label x:Name="PlayerStatus" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnAccent}" />
                     <Label x:Name="PlayerTitle" Style="{StaticResource HeadingText}" FontSize="18" TextColor="{StaticResource OnAccent}" LineBreakMode="TailTruncation" />
                 </VerticalStackLayout>
-                <Button x:Name="StopButton" Grid.Column="2" Clicked="OnStopClicked" VerticalOptions="Center"
+                <Button x:Name="StopButton" Grid.Column="2" Clicked="OnPlayerButtonClicked" VerticalOptions="Center"
                         BackgroundColor="{StaticResource Surface}" TextColor="{StaticResource Accent}" />
             </Grid>
 

@@ -220,7 +220,7 @@ public partial class MapPage : ContentPage
         if (Navigation.ModalStack.Count == 0)
         {
             var distance = _items.FirstOrDefault(item => item.Poi.Id == poi.Id)?.DistanceMeters;
-            await Navigation.PushModalAsync(new PlacePage(poi, distance, _player, _tracker, PlayAsync));
+            await Navigation.PushModalAsync(new PlacePage(poi, distance, _player, _tracker, _stamps, PlayAsync));
         }
     }
 
@@ -275,6 +275,7 @@ public partial class MapPage : ContentPage
 
         RefreshPlaces();
         ShowLocation();
+        ForgetNextAfterLeaving(position);
 
         // A narration in progress is never interrupted by another place; the visitor hears that one afterwards.
         var next = _autoPlay.Update(
@@ -386,19 +387,18 @@ public partial class MapPage : ContentPage
 
     // ----- Player -----
 
-    private Task PlayAsync(PoiDto poi) => PlayAsync(poi, TriggerTypes.Manual);
+    private Task PlayAsync(PoiDto poi, int storyIndex) => PlayAsync(poi, TriggerTypes.Manual, storyIndex);
 
-    private async Task PlayAsync(PoiDto poi, string triggerType)
+    private async Task PlayAsync(PoiDto poi, string triggerType, int? storyIndex = null)
     {
         _autoPlay.MarkPlayed(poi.Id, DateTimeOffset.UtcNow);
-        await _player.PlayAsync(poi, triggerType);
+        await _player.PlayAsync(poi, triggerType, storyIndex);
     }
 
     private void ShowPlayer()
     {
         var current = _player.Current;
-        PlayerBar.IsVisible = current is not null;
-        PlayerTitle.Text = current?.Name;
+        ShowPlayerBar();
 
         var noVoice = _player.MissingVoice is { } language ? AppText.NoVoice(language) : null;
         VoiceNotice.Show(noVoice, AppText.Download);
@@ -406,6 +406,37 @@ public partial class MapPage : ContentPage
 
         RefreshPlaces();
         _map.ShowPlaces(_items.Select(item => item.Poi), current?.Id);
+    }
+
+    /// <summary>What is being told, or the next story to go on with.</summary>
+    private void ShowPlayerBar()
+    {
+        var isPlaying = _player.Current is not null;
+        var (poi, index) = isPlaying ? (_player.Current, _player.StoryIndex) : _player.Next ?? (null, 0);
+        PlayerBar.IsVisible = poi is not null;
+        if (poi is null)
+        {
+            return;
+        }
+
+        var stories = Story.Of(poi, AppSettings.Language ?? Languages.Vietnamese);
+        index = Math.Min(index, stories.Count - 1);
+        var status = isPlaying ? AppText.Playing : AppText.ListenOn;
+
+        PlayerIcon.Text = isPlaying ? Controls.Icons.Speaking : Controls.Icons.Headphones;
+        PlayerStatus.Text = stories.Count > 1 ? $"{status} • {poi.Name} • {index + 1}/{stories.Count}" : status;
+        PlayerTitle.Text = stories[index].Title.Length > 0 ? stories[index].Title : poi.Name;
+        StopButton.Text = isPlaying ? AppText.Stop : AppText.Listen;
+    }
+
+    private void ForgetNextAfterLeaving(Position position)
+    {
+        const double marginMeters = 50;
+        if (_player.Next is { Poi: var poi }
+            && GeoDistance.Meters(position.Latitude, position.Longitude, poi.Latitude, poi.Longitude) > poi.TriggerRadiusMeters + marginMeters)
+        {
+            _player.ForgetNext();
+        }
     }
 
     private async void OnPlayClicked(object? sender, EventArgs e)
@@ -417,15 +448,25 @@ public partial class MapPage : ContentPage
         }
         else
         {
-            await PlayAsync(item.Poi);
+            await PlayAsync(item.Poi, TriggerTypes.Manual);
         }
     }
 
-    private void OnStopClicked(object? sender, EventArgs e) => _player.Stop();
+    private async void OnPlayerButtonClicked(object? sender, EventArgs e)
+    {
+        if (_player.Current is null && _player.Next is var (poi, storyIndex))
+        {
+            await PlayAsync(poi, storyIndex);
+        }
+        else
+        {
+            _player.Stop();
+        }
+    }
 
     private async void OnPlayerTapped(object? sender, TappedEventArgs e)
     {
-        if (_player.Current is { } poi)
+        if ((_player.Current ?? _player.Next?.Poi) is { } poi)
         {
             await ShowPlaceAsync(poi);
         }
@@ -458,8 +499,6 @@ public partial class MapPage : ContentPage
         LanguageButton.Text = AppSettings.Language == Languages.English ? "EN" : "VI";
         ScanButton.Text = AppText.Scan;
         AutoPlayLabel.Text = AppText.AutoPlay;
-        PlayerStatus.Text = AppText.Playing;
-        StopButton.Text = AppText.Stop;
         SearchEntry.Placeholder = AppText.Search;
         EmptyLabel.Text = AppText.NoPlaces;
         _ = ShowStampCountAsync();

@@ -1,6 +1,7 @@
 using Android.Content;
 using Android.OS;
 using Android.Speech.Tts;
+using GeoGuide.Shared;
 using AndroidTextToSpeech = Android.Speech.Tts.TextToSpeech;
 
 namespace GeoGuide.Mobile.Features.Narration;
@@ -23,9 +24,10 @@ public sealed class PhoneVoice
     /// <summary>Whether the phone can read this language right now.</summary>
     public async Task<bool> CanReadAsync(string languageCode) => await FindAsync(languageCode) is not null;
 
+    /// <param name="onSentence">Told the number of each sentence of the text when it starts, on any thread.</param>
     /// <returns>False when the phone has no voice for the language.</returns>
     /// <exception cref="InvalidOperationException">The phone has a voice but failed to read the text.</exception>
-    public async Task<bool> ReadAsync(string text, string languageCode, CancellationToken cancellationToken)
+    public async Task<bool> ReadAsync(string text, string languageCode, CancellationToken cancellationToken, Action<int>? onSentence = null)
     {
         if (await FindAsync(languageCode) is not var (engine, voice))
         {
@@ -35,22 +37,28 @@ public sealed class PhoneVoice
         cancellationToken.ThrowIfCancellationRequested();
         Console.WriteLine($"GeoGuide reads {languageCode} with {engine.Name}, voice {voice.Name}");
 
-        var speech = new Speech();
+        // Android tells when it starts a part, but not every voice tells where in the part it is.
+        // The phone also refuses a text that is too long, so a very long sentence becomes several parts.
+        var parts = Sentences.Split(text)
+            .SelectMany((sentence, number) => SplitText(sentence, AndroidTextToSpeech.MaxSpeechInputLength).Select(part => (part, number)))
+            .ToList();
+        var speech = new Speech
+        {
+            LastPart = (parts.Count - 1).ToString(),
+            PartStarted = part => onSentence?.Invoke(parts[part].number)
+        };
         engine.Speech.SetOnUtteranceProgressListener(speech);
         if (engine.Speech.SetVoice(voice) != OperationResult.Success)
         {
             throw Failed(engine, $"voice {voice.Name} was refused");
         }
 
-        // The phone refuses a text that is too long, so it is read in parts.
-        var parts = SplitText(text, AndroidTextToSpeech.MaxSpeechInputLength);
-        speech.LastPart = (parts.Count - 1).ToString();
         try
         {
             for (var i = 0; i < parts.Count; i++)
             {
                 var mode = i == 0 ? QueueMode.Flush : QueueMode.Add;
-                if (engine.Speech.Speak(parts[i], mode, null, i.ToString()) != OperationResult.Success)
+                if (engine.Speech.Speak(parts[i].part, mode, null, i.ToString()) != OperationResult.Success)
                 {
                     throw Failed(engine, "the text was refused");
                 }
@@ -242,13 +250,22 @@ public sealed class PhoneVoice
     /// <summary>Follows one narration from its first part to its last.</summary>
     private sealed class Speech : UtteranceProgressListener
     {
-        public string LastPart { get; set; } = string.Empty;
+        public required string LastPart { get; init; }
+
+        public required Action<int> PartStarted { get; init; }
 
         public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         public TaskCompletionSource Finished { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        public override void OnStart(string? utteranceId) => Started.TrySetResult();
+        public override void OnStart(string? utteranceId)
+        {
+            Started.TrySetResult();
+            if (int.TryParse(utteranceId, out var part))
+            {
+                PartStarted(part);
+            }
+        }
 
         public override void OnDone(string? utteranceId)
         {

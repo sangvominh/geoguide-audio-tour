@@ -21,6 +21,33 @@ public sealed record PoiDto
     public int Priority { get; init; }
     public string CategoryLabel { get; init; } = string.Empty;
     public IReadOnlyList<PoiContentDto> Contents { get; init; } = [];
+    public IReadOnlyList<SourceDto> Sources { get; init; } = [];
+
+    /// <summary>In the order to tell them. Without stories, the app reads Contents.</summary>
+    public IReadOnlyList<StoryDto> Stories { get; init; } = [];
+}
+
+public sealed record StoryDto
+{
+    public Guid Id { get; init; }
+    public IReadOnlyList<StoryTextDto> Texts { get; init; } = [];
+    public IReadOnlyList<SourceDto> Sources { get; init; } = [];
+}
+
+public sealed record StoryTextDto
+{
+    public string LanguageCode { get; init; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
+    public string Script { get; init; } = string.Empty;
+}
+
+public sealed record SourceDto
+{
+    public string Name { get; init; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
+    public string Url { get; init; } = string.Empty;
+    public DateOnly AccessedOn { get; init; }
+    public string Use { get; init; } = "content";
 }
 
 /// <summary>Narration in one language: a script for the phone to read, a recording, or both.</summary>
