@@ -54,3 +54,19 @@
         </table>
     </div>
 </div>
+
+@if (Model.Stories.Count > 0)
+{
+    <h2 class="h4 mt-4">Chuyện về địa điểm</h2>
+    @foreach (var story in Model.Stories)
+    {
+        <div class="card shadow-sm p-3 mb-3">
+            @foreach (var text in story.Texts)
+            {
+                <h3 class="h6 mb-1" lang="@text.LanguageCode">@text.Title</h3>
+                <p class="small" lang="@text.LanguageCode">@text.Script</p>
+            }
+            <partial name="_Sources" model="(IReadOnlyList<GeoGuide.Shared.SourceDto>)story.Sources" />
+        </div>
+    }
+}

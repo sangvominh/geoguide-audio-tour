@@ -27,6 +27,12 @@
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
     <div class="col-12">
+        <label for="@SourceLines.Field" class="form-label">Nguồn (khách thấy trong app)</label>
+        <textarea id="@SourceLines.Field" name="@SourceLines.Field" class="form-control" rows="3" aria-describedby="source-help">@SourceLines.Format(Model.Sources)</textarea>
+        <div id="source-help" class="form-text">Mỗi dòng một nguồn: tên | tên bài | đường dẫn | nội dung hoặc vị trí | ngày xem (năm-tháng-ngày). Hai mục cuối có thể bỏ trống. Không lưu vị trí lấy từ Google Maps.</div>
+        @Html.ValidationMessage(SourceLines.Field, new { @class = "text-danger" })
+    </div>
+    <div class="col-12">
         <partial name="_LocationPicker" model="(Model.Latitude, Model.Longitude)" />
     </div>
     <div class="col-md-4">
