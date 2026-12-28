@@ -5,7 +5,7 @@
              xmlns:stamps="clr-namespace:GeoGuide.Mobile.Features.Stamps"
              x:Class="GeoGuide.Mobile.Features.Stamps.JournalPage"
              SafeAreaEdges="Container"
-             BackgroundColor="{StaticResource Brand}">
+             Background="{StaticResource HeaderAndSurface}">
 
     <Grid RowDefinitions="Auto,*" BackgroundColor="{StaticResource Surface}">
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4" Padding="4,8,16,8" BackgroundColor="{StaticResource Brand}">

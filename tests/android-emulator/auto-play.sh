@@ -34,16 +34,17 @@ fail() {
   echo "On screen:"
   screen_text | grep -oP 'text="\K[^"]+' || true
   echo "App and speech log:"
-  adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
-  adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
+  # Ends by itself when the virtual phone is gone.
+  timeout 30 adb logcat -d | grep -iE 'DOTNET|AndroidRuntime: (FATAL|java|at |Process)|TextToSpeech|geoguide' | grep -v AccessibilityNodeInfoDumper | tail -40 || true
+  timeout 30 adb shell dumpsys location | grep -iE 'last location|geoguide' | head -20 || true
   exit 1
 }
 
-# Repeats a command for about a minute until it succeeds.
+# Repeats a command for about a minute, or for WAIT seconds, until it succeeds.
 wait_for() {
   local description=$1
   shift
-  local end=$((SECONDS + 75))
+  local end=$((SECONDS + ${WAIT:-75}))
   until "$@"; do
     [ $SECONDS -lt $end ] || fail "$description"
     sleep 1
@@ -52,11 +53,27 @@ wait_for() {
 }
 
 shows() { screen_text | grep -qF "$1"; }
+map_without_stamp() { screen_text | grep -F "Tự đọc khi đến gần" | grep -vqF "Bạn vừa nhận con dấu"; }
 
 # Stands at a place: sends its position again and again, as a real GPS does.
 stand_at() {
   [ -z "${GPS_PID:-}" ] || kill "$GPS_PID" 2> /dev/null || true
   while true; do adb emu geo fix "$1" "$2" > /dev/null 2>&1; sleep 1; done &
+  GPS_PID=$!
+}
+
+# Walks in a straight line at 10 m a second, faster than people do, and then stands still.
+# walk <from longitude> <from latitude> <to longitude> <to latitude>
+walk() {
+  kill "$GPS_PID" 2> /dev/null || true
+  while read -r lng lat; do
+    adb emu geo fix "$lng" "$lat" > /dev/null 2>&1
+    sleep 1
+  done < <(awk -v x1="$1" -v y1="$2" -v x2="$3" -v y2="$4" 'BEGIN {
+    steps = int(sqrt(((x2 - x1) * 109200) ^ 2 + ((y2 - y1) * 111195) ^ 2) / 10) + 1
+    for (i = 1; i <= steps; i++) printf "%.6f %.6f\n", x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps
+    while (1) printf "%.6f %.6f\n", x2, y2
+  }') &
   GPS_PID=$!
 }
 
@@ -97,8 +114,6 @@ listens() {
     "select count(*) from playback_logs where poi_id = '$1' and trigger_type = 'gps'"
 }
 
-listened_again() { [ "$(listens "$1")" -gt "$2" ]; }
-
 # What the app said between two stops of a tour.
 said() { adb logcat -d | grep -qF "GeoGuide said: $1"; }
 
@@ -124,6 +139,7 @@ IFS='|' read -r SECOND SECOND_LNG SECOND_LAT <<< "$(place 1)"
 # A slow emulator may say that its own home screen "isn't responding", on top of the app.
 # The setting stops new messages; one that came up while the emulator started must be closed.
 adb shell settings put global hide_error_dialogs 1
+adb logcat -G 16M
 adb install -g apk/*-Signed.apk
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 first_screen() {
@@ -177,6 +193,7 @@ wait_for "the stamp was earned at the place" shows "Nghe tại nơi"
 screenshot 4-journal
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back after the journal" shows "Tự đọc khi đến gần"
+wait_for "the new stamp went away by itself" map_without_stamp
 
 # One story started by itself; the visitor asks for the next one, reads along, and the last one follows by itself.
 STORIES=$(jq '.[0].stories | length' result/pois.json)
@@ -191,7 +208,7 @@ wait_for "the third story follows" shows "Chuyện 3/$STORIES"
 wait_for "the visitor stops it" tap "Dừng"
 wait_for "it can be started again" shows 'text="Nghe"'
 screenshot 4-story-stopped
-adb shell input swipe 500 1500 500 500 400
+wait_for "the sources of the story are below" scroll_to "Nguồn"
 sleep 1
 screenshot 4-story-sources
 adb shell input keyevent KEYCODE_BACK
@@ -238,11 +255,9 @@ screenshot 9-qr-scanned
 # A tour leads from stop to stop, and goes on where it was after the app was closed.
 curl -sf "$SERVER/api/v1/tours" > result/tours.json
 COUNT=$(jq '.[0].poiIds | length' result/tours.json)
-stand_at_stop() {
-  local id
-  id=$(jq -r ".[0].poiIds[$1 - 1]" result/tours.json)
-  stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
-}
+stop_id() { jq -r ".[0].poiIds[$1 - 1]" result/tours.json; }
+
+stop_position() { jq -r ".[] | select(.id == \"$(stop_id "$1")\") | \"\(.longitude) \(.latitude)\"" result/pois.json; }
 
 stop_name() {
   jq -r --slurpfile pois result/pois.json ".[0].poiIds[$1 - 1] as \$id | \$pois[0][] | select(.id == \$id) | .name" result/tours.json
@@ -258,7 +273,7 @@ wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
 wait_for "the app said the way to stop 1" said "Điểm tiếp theo là $(stop_name 1), ở phía đông nam, cách khoảng"
 screenshot 11-tour-started
-stand_at_stop 1
+stand_at $(stop_position 1)
 wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
 screenshot 12-tour-stop-1
 adb shell am force-stop $APP
@@ -266,20 +281,32 @@ stand_at 106.6000 10.9000
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the tour goes on after the app was closed" shows "Điểm tiếp theo 2/$COUNT"
 
-# The visitor turns the screen off and puts the phone away for the rest of the tour.
+# The visitor turns the screen off, puts the phone away and walks the rest of the tour without touching it.
+# Between two stops in the middle there is no network.
+OFFLINE_FROM=$((COUNT / 2 + 1))
+OFFLINE_TO=$((OFFLINE_FROM + 1))
 adb shell input keyevent KEYCODE_SLEEP
 wait_for "the screen is off" asleep
+declare -A BEFORE
+counted_once() { [ $(($(listens "$(stop_id "$1")") - BEFORE[$1])) -eq 1 ]; }
+for ((stop = 2; stop <= COUNT; stop++)); do BEFORE[$stop]=$(listens "$(stop_id $stop)"); done
 for ((stop = 2; stop <= COUNT; stop++)); do
-  STOP_ID=$(jq -r ".[0].poiIds[$stop - 1]" result/tours.json)
-  BEFORE=$(listens "$STOP_ID")
-  stand_at_stop $stop
-  wait_for "stop $stop was read with the screen off" listened_again "$STOP_ID" "$BEFORE"
+  [ $stop -ne $OFFLINE_FROM ] || adb shell cmd connectivity airplane-mode enable
+  [ $stop -ne $((OFFLINE_TO + 1)) ] || adb shell cmd connectivity airplane-mode disable
+  # The app has just been opened again, and would read stop 1 again if the walk began there.
+  FROM=$(stop_position $((stop - 1)))
+  [ $stop -ne 2 ] || FROM=$(awk '{ print ($1 + $3) / 2, ($2 + $4) / 2 }' CONVFMT=%.6f OFMT=%.6f <<< "$FROM $(stop_position 2)")
+  walk $FROM $(stop_position $stop)
   if [ $stop -lt "$COUNT" ]; then
-    wait_for "the app said the way to stop $((stop + 1))" said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
+    WAIT=240 wait_for "stop $stop was read and the app said the way to stop $((stop + 1))" said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
   else
-    wait_for "the app said that the tour is finished" said "Bạn đã đi hết tour."
+    WAIT=240 wait_for "stop $stop was read and the app said that the tour is finished" said "Bạn đã đi hết tour."
   fi
   asleep || fail "the screen went on by itself"
+done
+said "Sắp tới " || fail "the app never said that a stop is near"
+for ((stop = 2; stop <= COUNT; stop++)); do
+  wait_for "the server counted stop $stop once" counted_once $stop
 done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
@@ -289,7 +316,7 @@ wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
 
 # A tour made from the time the visitor has starts where the visitor stands. The server does not know it.
-next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.]+ k?m\)\"|\")" | head -1; }
+next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.,]+ k?m\)\"|\")" | head -1; }
 finished_or_at() { shows "Bạn đã đi hết tour." || shows "Điểm tiếp theo $1/"; }
 
 stand_at "$FIRST_LNG" "$FIRST_LAT"
@@ -436,6 +463,15 @@ wait_for "a new visitor chooses Vietnamese" tap "Tiếng Việt"
 wait_for "the first story started by itself" shows "Đang đọc"
 sleep 1
 screenshot 19-first-story
+
+# Android builds the screen again when the text size changes. The visitor must not lose the first story.
+adb shell settings put system font_scale 1.15
+sleep 5
+wait_for "the first story is still there after the text size changed" shows "Chuyện đầu tiên của bạn"
+wait_for "it is still being read" shows "Đang đọc"
+screenshot 19-larger-text
+adb shell settings put system font_scale 1.0
+sleep 5
 wait_for "the visitor goes on while it is read" tap "Tiếp tục"
 wait_for "the app asks for the location only now" shows "Cho phép dùng vị trí"
 screenshot 20-ask-location

@@ -24,6 +24,9 @@ public partial class MapPage : ContentPage
     /// <summary>Nobody walks this far between two positions, which are about 3 seconds apart.</summary>
     private const double JumpMeters = 500;
 
+    /// <summary>Farther than this from every place, the best-known places come first instead of the nearest.</summary>
+    private const double FarMeters = 3000;
+
     private readonly PoiStore _store;
     private readonly PlaybackLogQueue _logs;
     private readonly LocationTracker _tracker;
@@ -183,6 +186,7 @@ public partial class MapPage : ContentPage
             ? pois.Select(poi => new PoiListItem(poi)).ToList()
             : walk.Stops.Select((stop, i) => new PoiListItem(stop, i + 1)).ToList();
 
+        _ = ShowHeardAsync();
         RefreshPlaces();
         _map.ShowRoute(walk?.Stops ?? []);
         ShowPins();
@@ -217,10 +221,21 @@ public partial class MapPage : ContentPage
     private IEnumerable<PoiListItem> Sorted() => _items
         .OrderBy(item => item.IsVisited)
         .ThenBy(item => item.StopNumber ?? 0)
-        .ThenBy(item => item.DistanceMeters ?? 0)
+        .ThenBy(item => _items.Min(other => other.DistanceMeters) < FarMeters ? item.DistanceMeters ?? 0 : 0)
         .ThenBy(item => item.Poi.Priority);
 
-    private void ShowPins() => _map.ShowPlaces(_items.Select(item => item.Poi), _player.Current?.Id, CardAt(_shownCard)?.Poi.Id);
+    private void ShowPins() => _map.ShowPlaces(_items, _player.Current?.Id, CardAt(_shownCard)?.Poi.Id);
+
+    private async Task ShowHeardAsync()
+    {
+        var heard = await _stamps.GetHeardStoriesAsync();
+        foreach (var item in _items)
+        {
+            item.ShowStories(heard);
+        }
+
+        ShowPins();
+    }
 
     private PoiListItem? CardAt(int index) => (Cards.ItemsSource as List<PoiListItem>)?.ElementAtOrDefault(index);
 
@@ -471,7 +486,7 @@ public partial class MapPage : ContentPage
         PlayerNotice.Show(_player.Error == noVoice ? null : _player.Error);
 
         RefreshPlaces();
-        ShowPins();
+        _ = ShowHeardAsync();
     }
 
     /// <summary>What is being told, or the next story to go on with.</summary>

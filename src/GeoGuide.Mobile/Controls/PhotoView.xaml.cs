@@ -18,10 +18,24 @@ public partial class PhotoView : ContentView
         nameof(HasShade), typeof(bool), typeof(PhotoView), true,
         propertyChanged: (view, _, value) => ((PhotoView)view).Shade.IsVisible = (bool)value);
 
+    private const uint DriftDuration = 14000;
+    private const double DriftScale = 1.08;
+
     public PhotoView()
     {
         InitializeComponent();
+        Loaded += (_, _) =>
+        {
+            if (IsDrifting && !Motion.IsReduced)
+            {
+                _ = Photo.ScaleToAsync(DriftScale, DriftDuration, Easing.SinInOut);
+            }
+        };
+        Unloaded += (_, _) => Photo.CancelAnimations();
     }
+
+    /// <summary>The photo comes a little closer, very slowly. For the one large photo of a screen.</summary>
+    public bool IsDrifting { get; set; }
 
     public ImageSource? Source
     {

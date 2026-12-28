@@ -22,9 +22,10 @@ public sealed class PoiMap
     /// <summary>Between the market and the cathedral; shown until the places or the visitor are known.</summary>
     private const double CityLatitude = 10.7765, CityLongitude = 106.6995;
 
-    // Brand and Accent of Resources/Styles/Colors.xaml, and the usual blue dot for the visitor.
+    // Brand, Accent and Heard of Resources/Styles/Colors.xaml, and the usual blue dot for the visitor.
     private const string PlaceColor = "#0D2340";
     private const string PlayingColor = "#C2410C";
+    private const string HeardColor = "#F2B632";
     private const string VisitorColor = "#1A73E8";
 
     private readonly MapControl _control;
@@ -33,6 +34,7 @@ public sealed class PoiMap
     private readonly MemoryLayer _visitor = new() { Name = "Visitor", Style = VisitorDot() };
     private readonly MemoryLayer _route = new() { Name = "Route", Style = new VectorStyle { Line = new Pen(Color.FromString(VisitorColor), 4) } };
     private List<Guid> _stops = [];
+    private HashSet<Guid> _heard = [];
 
     public event EventHandler<PoiDto>? PlaceTapped;
 
@@ -60,10 +62,11 @@ public sealed class PoiMap
     }
 
     /// <param name="chosenId">The place whose card is in the middle of the screen.</param>
-    public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId, Guid? chosenId)
+    public void ShowPlaces(IReadOnlyList<PoiListItem> items, Guid? playingId, Guid? chosenId)
     {
         // The two pins with a name are drawn last, on top of the others.
-        var places = pois.ToLookup(poi => poi.Id == playingId || poi.Id == chosenId);
+        _heard = items.Where(item => item.HasStories && item.IsAllHeard).Select(item => item.Poi.Id).ToHashSet();
+        var places = items.Select(item => item.Poi).ToLookup(poi => poi.Id == playingId || poi.Id == chosenId);
         _places.Features = places[false].Select(poi => Place(poi, Pin(poi, PlaceColor, 1), NumberInPin(poi, PlaceColor, 1))).ToList();
         _playing.Features = places[true]
             .OrderBy(poi => poi.Id == playingId)
@@ -133,13 +136,13 @@ public sealed class PoiMap
         return feature;
     }
 
-    /// <summary>A map pin whose tip is at the place. It shows the picture of the place, or on a tour leaves room for a number.</summary>
+    /// <summary>A map pin whose tip is at the place. Its edge is yellow once all its stories are heard. It shows the picture of the place, or on a tour leaves room for a number.</summary>
     private ImageStyle Pin(PoiDto poi, string color, double scale) => new()
     {
         Image = new Mapsui.Styles.Image
         {
             Source = "svg-content://<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"36\" height=\"46\" viewBox=\"0 0 36 46\">"
-                + $"<path d=\"M18 2C9 2 2 9 2 18c0 11 16 26 16 26s16-15 16-26C34 9 27 2 18 2z\" fill=\"{color}\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>"
+                + $"<path d=\"M18 2C9 2 2 9 2 18c0 11 16 26 16 26s16-15 16-26C34 9 27 2 18 2z\" fill=\"{color}\" stroke=\"{(_heard.Contains(poi.Id) ? HeardColor : "#FFFFFF")}\" stroke-width=\"3\"/>"
                 + "<circle cx=\"18\" cy=\"18\" r=\"12\" fill=\"#FFFFFF\"/>"
                 + (_stops.Contains(poi.Id)
                     ? string.Empty
