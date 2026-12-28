@@ -109,7 +109,6 @@ public partial class StoryPage : ContentPage
 
         IReadOnlyList<SourceDto> sources = [.. story.Sources, .. _item.Poi.Sources.Where(source => source.Use == SourceUses.Location)];
         SourcesList.Show(sources);
-        SourcesPanel.IsVisible = sources.Count > 0;
         ShowSentence();
     }
 

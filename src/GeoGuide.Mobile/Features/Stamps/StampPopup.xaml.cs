@@ -25,6 +25,10 @@ public partial class StampPopup : ContentView
         Stamp.Scale = 2.2;
         Stamp.Opacity = 0;
         await Task.WhenAll(Stamp.ScaleToAsync(1, 350, Easing.CubicIn), Stamp.FadeToAsync(1, 250));
+        if (HapticFeedback.Default.IsSupported)
+        {
+            HapticFeedback.Default.Perform(HapticFeedbackType.LongPress);
+        }
 
         await Task.Delay(Duration);
         if (turn == _shown)

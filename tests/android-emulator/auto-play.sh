@@ -191,7 +191,7 @@ wait_for "the third story follows" shows "Chuyện 3/$STORIES"
 wait_for "the visitor stops it" tap "Dừng"
 wait_for "it can be started again" shows 'text="Nghe"'
 screenshot 4-story-stopped
-adb shell input swipe 500 1500 500 500 400
+wait_for "the sources of the story are below" scroll_to "Nguồn"
 sleep 1
 screenshot 4-story-sources
 adb shell input keyevent KEYCODE_BACK

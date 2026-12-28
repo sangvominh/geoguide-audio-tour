@@ -14,7 +14,7 @@ public sealed class SpokenText : Label
 
     public void Show(string script)
     {
-        _sentences = Sentences.Split(script).Select(sentence => new Span { Text = sentence }).ToList();
+        _sentences = Sentences.Split(script).Select(NewSpan).ToList();
         var text = new FormattedString();
         foreach (var sentence in _sentences)
         {
@@ -24,6 +24,9 @@ public sealed class SpokenText : Label
         FormattedText = text;
         Highlight(null);
     }
+
+    /// <summary>A span does not take over the font of its label.</summary>
+    private Span NewSpan(string sentence) => new() { Text = sentence, FontFamily = FontFamily, FontSize = FontSize, LineHeight = LineHeight };
 
     /// <param name="current">The sentence being read, counted from 0; null while nothing is read, which leaves the whole text bright.</param>
     public void Highlight(int? current)
