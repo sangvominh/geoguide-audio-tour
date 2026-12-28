@@ -28,7 +28,7 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 
 Bản Android mới cài đè được lên bản cũ và giữ dữ liệu.
 
-- [ ] Bài thử cài bản mới đè lên bản đang có: số bản dựng tăng, các địa điểm đã lưu vẫn còn.
+- [x] Bài thử cài bản mới đè lên bản đang có: số bản dựng tăng, các địa điểm đã lưu vẫn còn.
 - [ ] Bản ở link tải được ký bằng khóa cố định, đúng dấu chứng thực ghi trong `android.yml`.
 
 iPhone cài bản mới qua Sideloadly theo [cai-iphone.md](cai-iphone.md).
