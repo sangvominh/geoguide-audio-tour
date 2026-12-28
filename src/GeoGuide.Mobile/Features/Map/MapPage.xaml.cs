@@ -2,6 +2,7 @@ using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Narration;
 using GeoGuide.Mobile.Features.Places;
 using GeoGuide.Mobile.Features.Scan;
+using GeoGuide.Mobile.Features.Stamps;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Mobile.Features.Tours;
 using GeoGuide.Shared;
@@ -30,6 +31,7 @@ public partial class MapPage : ContentPage
     private readonly PhoneVoice _voice;
     private readonly TourGuide _tours;
     private readonly PlaceLinkInbox _links;
+    private readonly StampBook _stamps;
     private readonly PoiMap _map;
 
     private IReadOnlyList<PoiDto> _pois = [];
@@ -40,7 +42,7 @@ public partial class MapPage : ContentPage
     private Guid? _shownTourId;
     private bool _isStarted;
 
-    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PhoneVoice voice, TourGuide tours, PlaceLinkInbox links)
+    public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PhoneVoice voice, TourGuide tours, PlaceLinkInbox links, StampBook stamps)
     {
         InitializeComponent();
         _store = store;
@@ -51,6 +53,7 @@ public partial class MapPage : ContentPage
         _voice = voice;
         _tours = tours;
         _links = links;
+        _stamps = stamps;
         _map = new PoiMap(MapView);
 
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
@@ -62,20 +65,28 @@ public partial class MapPage : ContentPage
         _player.Changed += (_, _) => ShowPlayer();
         _player.Changed += (_, _) => MarkStopVisited();
         _tours.Changed += (_, _) => OnTourChanged();
+        _stamps.Earned += (_, stamp) => OnStampEarned(stamp);
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        ShowNewStamp();
         if (_isStarted)
         {
             return;
         }
 
         _isStarted = true;
-        Window.Resumed += async (_, _) => await StartTrackingAsync();
+        Window.Resumed += async (_, _) =>
+        {
+            _isHidden = false;
+            ShowNewStamp();
+            await StartTrackingAsync();
+        };
         Window.Stopped += (_, _) =>
         {
+            _isHidden = true;
             if (!LocationTracker.WorksWhenHidden || !AppSettings.AutoPlay)
             {
                 _tracker.Stop();
@@ -451,6 +462,7 @@ public partial class MapPage : ContentPage
         StopButton.Text = AppText.Stop;
         SearchEntry.Placeholder = AppText.Search;
         EmptyLabel.Text = AppText.NoPlaces;
+        _ = ShowStampCountAsync();
         SemanticProperties.SetDescription(LanguageButton, AppText.ChooseLanguage);
         SemanticProperties.SetDescription(RecenterButton, AppText.MyLocation);
         ShowAutoPlay();

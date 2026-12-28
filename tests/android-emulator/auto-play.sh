@@ -88,6 +88,8 @@ heard() {
 
 place() { jq -r ".[$1] | \"\(.name)|\(.longitude)|\(.latitude)\"" result/pois.json; }
 
+has_stamps() { shows "Sổ hành trình: $1\""; }
+
 cleanup() {
   kill "${GPS_PID:-}" "${SERVER_PID:-}" 2> /dev/null || true
   adb logcat -d > result/logcat.txt 2>&1 || true
@@ -137,6 +139,17 @@ wait_for "'$FIRST' started by itself" shows "Đang đọc"
 wait_for "a Vietnamese voice reads it" read_with_vietnamese_voice
 screenshot 4-playing
 wait_for "the server counted the listen" heard "$FIRST"
+sleep 1
+screenshot 4-stamp
+
+# Hearing a place to the end earned its stamp, which is in the journal.
+wait_for "the first stamp was counted" has_stamps 1
+wait_for "the journal was opened" tap "Sổ hành trình: 1"
+wait_for "the journal shows one stamp" shows "1/$(jq length result/pois.json) con dấu"
+wait_for "the stamp was earned at the place" shows "Nghe tại nơi"
+screenshot 4-journal
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back after the journal" shows "Tự đọc khi đến gần"
 
 # Without the server, the app must still open, show the saved places and read the next one.
 kill "$SERVER_PID"
@@ -147,6 +160,7 @@ wait_for "'$SECOND' started by itself without the server" shows "Đang đọc"
 screenshot 5-offline
 wait_for "the narration finished" bash -c "! adb shell uiautomator dump /dev/tty | grep -qF 'Đang đọc'"
 heard "$SECOND" && fail "the listen reached a stopped server"
+wait_for "the first stamp was kept and the second one was earned without the server" has_stamps 2
 
 # Back online, the saved listen is sent.
 start_server

@@ -4,6 +4,7 @@
              xmlns:mapsui="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
              xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
              xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
+             xmlns:stamps="clr-namespace:GeoGuide.Mobile.Features.Stamps"
              xmlns:map="clr-namespace:GeoGuide.Mobile.Features.Map"
              x:Class="GeoGuide.Mobile.Features.Map.MapPage"
              SafeAreaEdges="All"
@@ -11,13 +12,18 @@
 
     <Grid RowDefinitions="Auto,Auto,11*,Auto,9*" BackgroundColor="{StaticResource Surface}">
 
-        <!-- Title, nearest place and language -->
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,8" BackgroundColor="{StaticResource Brand}">
+        <!-- Title, nearest place, journal and language -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="16,8" BackgroundColor="{StaticResource Brand}">
             <VerticalStackLayout VerticalOptions="Center">
                 <Label Text="GeoGuide" Style="{StaticResource TitleText}" FontSize="20" TextColor="{StaticResource OnBrand}" />
                 <Label x:Name="LocationLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" LineBreakMode="TailTruncation" />
             </VerticalStackLayout>
-            <Button x:Name="LanguageButton" Grid.Column="1" Clicked="OnLanguageClicked" VerticalOptions="Center" />
+            <Button x:Name="JournalButton" Grid.Column="1" Clicked="OnJournalClicked" VerticalOptions="Center">
+                <Button.ImageSource>
+                    <FontImageSource Glyph="{x:Static controls:Icons.Journal}" FontFamily="MaterialIcons" Size="24" Color="{StaticResource Primary}" />
+                </Button.ImageSource>
+            </Button>
+            <Button x:Name="LanguageButton" Grid.Column="2" Clicked="OnLanguageClicked" VerticalOptions="Center" />
         </Grid>
 
         <!-- What keeps the app from working well, and how to fix it -->
@@ -35,6 +41,7 @@
         <tours:TourBar x:Name="TourBar" Grid.Row="2" Margin="12" VerticalOptions="Start" />
         <Button x:Name="ScanButton" Grid.Row="2" Clicked="OnScanClicked" MinimumHeightRequest="56" CornerRadius="28" Margin="16"
                 BackgroundColor="{StaticResource Primary}" TextColor="{StaticResource OnBrand}" HorizontalOptions="Start" VerticalOptions="End" />
+        <stamps:StampPopup x:Name="StampPopup" Grid.Row="2" />
 
         <!-- Listening -->
         <VerticalStackLayout Grid.Row="3">
