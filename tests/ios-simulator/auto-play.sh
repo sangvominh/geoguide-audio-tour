@@ -18,8 +18,9 @@ fail() {
 }
 
 # A virtual iPhone that just started, or just opened an app, keeps the Mac so busy that speech does not get its turn.
+# Usually that takes a few minutes, on some of GitHub's Macs 20: $2 says how many seconds to wait at most.
 wait_until_calm() {
-  local end=$((SECONDS + 300)) idle
+  local end=$((SECONDS + ${2:-300})) idle
   while idle=$(top -l 2 -n 0 -s 3 | awk '/^CPU usage/ { idle = int($7) } END { print idle }')
     [ "$idle" -lt 40 ] && [ $SECONDS -lt $end ]; do sleep 2; done
   echo "Processor $idle% idle after ${SECONDS}s ($1)"
@@ -85,7 +86,7 @@ SERVER_PID=$!
 DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
 xcrun simctl bootstatus "$DEVICE" -b
 xcrun simctl list devices booted
-wait_until_calm "phone started"
+wait_until_calm "phone started" 1200
 xcrun simctl install booted app/*.app
 
 xcrun simctl launch booted $APP
