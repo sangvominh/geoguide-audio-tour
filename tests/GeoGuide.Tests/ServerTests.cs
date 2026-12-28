@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.RegularExpressions;
 using GeoGuide.Cms.Controllers.Seller;
+using GeoGuide.Cms.Data.Seed;
 using GeoGuide.Shared;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,7 +13,9 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
     [Fact]
     public async Task App_receives_places_with_both_languages()
     {
-        var pois = await GetPoisAsync();
+        // Other tests add places without a narration.
+        var ours = PoiSeedData.All.Select(p => p.Id).ToHashSet();
+        var pois = (await GetPoisAsync()).Where(p => ours.Contains(p.Id)).ToList();
 
         Assert.NotEmpty(pois);
         Assert.All(pois, poi =>
@@ -217,6 +220,87 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
 
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
         Assert.Contains(await GetPoisAsync(), p => p.Contents.Any(c => c.Script == script));
+    }
+
+    [Fact]
+    public async Task Admin_edits_the_sources_that_visitors_see()
+    {
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var name = $"Địa điểm {Guid.NewGuid():N}";
+        var fields = PlaceFields(name);
+        fields["IsActive"] = "true";
+        fields["sourceLines"] = "Báo thử | Bài về <chợ> | https://example.com/cho?a=1&b=2\nOpenStreetMap | Bản đồ | https://example.com/map | vị trí | 2026-12-28";
+        Assert.Equal(HttpStatusCode.Redirect, (await ServerFixture.SubmitAsync(admin, "/PoisAdmin/Create", fields)).StatusCode);
+
+        var poi = (await GetPoisAsync()).Single(p => p.Name == name);
+        Assert.Equal(["Báo thử", "OpenStreetMap"], poi.Sources.Select(s => s.Name));
+        Assert.Equal([SourceUses.Content, SourceUses.Location], poi.Sources.Select(s => s.Use));
+        Assert.Equal(new DateOnly(2026, 12, 28), poi.Sources[1].AccessedOn);
+
+        var page = await server.CreateClient().GetStringAsync(PlaceLink.PathFor(poi.Id));
+        Assert.Contains("https://example.com/cho?a=1&amp;b=2", page);
+        Assert.DoesNotContain("<chợ>", page);
+
+        // Opening and saving the form again keeps them.
+        var form = WebUtility.HtmlDecode(await admin.GetStringAsync($"/PoisAdmin/Edit/{poi.Id}"));
+        Assert.Contains("OpenStreetMap | Bản đồ | https://example.com/map | vị trí | 2026-12-28", form);
+    }
+
+    [Theory]
+    [InlineData("Chỉ có tên")]
+    [InlineData("Tên | Bài | javascript:alert(1)")]
+    [InlineData("Tên | Bài | https://example.com | nội dung | hôm qua")]
+    public async Task A_source_without_a_usable_address_is_refused(string line)
+    {
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        var name = $"Địa điểm {Guid.NewGuid():N}";
+        var fields = PlaceFields(name);
+        fields["sourceLines"] = line;
+
+        var response = await ServerFixture.SubmitAsync(admin, "/PoisAdmin/Create", fields);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.False(await server.QueryAsync(db => db.Pois.AnyAsync(p => p.Name == name)));
+    }
+
+    [Fact]
+    public async Task Stories_reach_the_app_in_order_with_their_sources()
+    {
+        var poi = (await GetPoisAsync())[0];
+        await server.QueryAsync(async db =>
+        {
+            foreach (var order in (int[])[102, 101])
+            {
+                db.PoiStories.Add(new()
+                {
+                    Id = Guid.NewGuid(),
+                    PoiId = poi.Id,
+                    OrderIndex = order,
+                    Texts = [new() { LanguageCode = "vi", Title = $"Chuyện {order}", Script = "Có thật." }],
+                    Sources = [new() { Name = "Báo thử", Title = "Bài", Url = "https://example.com" }]
+                });
+            }
+
+            return await db.SaveChangesAsync();
+        });
+
+        var stories = (await GetPoisAsync()).Single(p => p.Id == poi.Id).Stories;
+        Assert.Equal(["Chuyện 101", "Chuyện 102"], stories.TakeLast(2).Select(s => s.Texts[0].Title));
+        Assert.Equal("Báo thử", stories[^1].Sources[0].Name);
+
+        var admin = await server.SignInAsync(ServerFixture.AdminEmail);
+        Assert.Contains("Chuyện 102", WebUtility.HtmlDecode(await admin.GetStringAsync($"/PoiContentsAdmin?poiId={poi.Id}")));
+    }
+
+    [Fact]
+    public async Task A_sellers_place_says_that_the_seller_wrote_it()
+    {
+        var name = $"Quán {Guid.NewGuid():N}";
+        await SubmitPlaceAsync(await RegisterSellerAsync(), name);
+        var id = await FindIdAsync(name);
+        await DecideAsync(await server.SignInAsync(ServerFixture.AdminEmail), id, await FindVersionAsync(id));
+
+        Assert.Equal("Chủ quán", (await GetPoisAsync()).Single(p => p.Name == name).Sources.Single().Name);
     }
 
     [Fact]

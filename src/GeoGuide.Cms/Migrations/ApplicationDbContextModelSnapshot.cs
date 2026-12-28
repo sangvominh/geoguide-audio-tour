@@ -211,6 +211,13 @@ namespace GeoGuide.Cms.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("review_note");
 
+                    b.Property<string>("Sources")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("sources")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
                     b.Property<Guid?>("TenantId")
                         .HasColumnType("uuid")
                         .HasColumnName("tenant_id");
@@ -247,6 +254,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.6983,
                             Name = "Chợ Bến Thành",
                             Priority = 1,
+                            Sources = "[]",
                             TriggerRadiusMeters = 80,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -265,6 +273,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.699,
                             Name = "Nhà thờ Đức Bà",
                             Priority = 2,
+                            Sources = "[]",
                             TriggerRadiusMeters = 90,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -283,6 +292,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.69280500000001,
                             Name = "Công viên Tao Đàn",
                             Priority = 3,
+                            Sources = "[]",
                             TriggerRadiusMeters = 150,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -301,6 +311,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.69962099999999,
                             Name = "Bảo tàng Thành phố Hồ Chí Minh",
                             Priority = 4,
+                            Sources = "[]",
                             TriggerRadiusMeters = 75,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 4, 9, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -319,6 +330,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.701314,
                             Name = "Phố ẩm thực Vĩnh Khánh",
                             Priority = 1,
+                            Sources = "[]",
                             TriggerRadiusMeters = 40,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -337,6 +349,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.702156,
                             Name = "Ốc Phát",
                             Priority = 2,
+                            Sources = "[]",
                             TriggerRadiusMeters = 25,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -355,6 +368,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.702364,
                             Name = "Ốc Thảo",
                             Priority = 3,
+                            Sources = "[]",
                             TriggerRadiusMeters = 25,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -373,6 +387,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.70269500000001,
                             Name = "Ốc Vũ",
                             Priority = 4,
+                            Sources = "[]",
                             TriggerRadiusMeters = 30,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -391,6 +406,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.703174,
                             Name = "Ốc Oanh",
                             Priority = 5,
+                            Sources = "[]",
                             TriggerRadiusMeters = 35,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -409,6 +425,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.705416,
                             Name = "Lãng Quán",
                             Priority = 6,
+                            Sources = "[]",
                             TriggerRadiusMeters = 30,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -427,6 +444,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.706806,
                             Name = "Bún thịt nướng Cô Nga",
                             Priority = 7,
+                            Sources = "[]",
                             TriggerRadiusMeters = 30,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -445,6 +463,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.69999199999999,
                             Name = "Bưu điện Trung tâm Sài Gòn",
                             Priority = 5,
+                            Sources = "[]",
                             TriggerRadiusMeters = 45,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -463,6 +482,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.695488,
                             Name = "Dinh Độc Lập",
                             Priority = 6,
+                            Sources = "[]",
                             TriggerRadiusMeters = 170,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -481,6 +501,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.703249,
                             Name = "Nhà hát Thành phố",
                             Priority = 7,
+                            Sources = "[]",
                             TriggerRadiusMeters = 60,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
@@ -842,6 +863,42 @@ namespace GeoGuide.Cms.Migrations
                             TtsContent = "You are in front of the Municipal Theatre, also called the Saigon Opera House, which opened in January 1900. From the mid 1950s there were no shows here: the building housed the National Assembly, and later the Lower House, of the Republic of Vietnam. After reunification it became a theatre again. Some of the decoration on its front was once removed because people found it too ornate. Part of it was restored in 1998, when Saigon turned 300.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
+                });
+
+            modelBuilder.Entity("GeoGuide.Cms.Models.PoiStory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer")
+                        .HasColumnName("order_index");
+
+                    b.Property<Guid>("PoiId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("poi_id");
+
+                    b.Property<string>("Sources")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("sources")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
+                    b.Property<string>("Texts")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("texts")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PoiId");
+
+                    b.ToTable("poi_stories", (string)null);
                 });
 
             modelBuilder.Entity("GeoGuide.Cms.Models.PoiTenant", b =>
@@ -1222,6 +1279,17 @@ namespace GeoGuide.Cms.Migrations
                     b.Navigation("Poi");
                 });
 
+            modelBuilder.Entity("GeoGuide.Cms.Models.PoiStory", b =>
+                {
+                    b.HasOne("GeoGuide.Cms.Models.Poi", "Poi")
+                        .WithMany("Stories")
+                        .HasForeignKey("PoiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Poi");
+                });
+
             modelBuilder.Entity("GeoGuide.Cms.Models.TourPoiMapping", b =>
                 {
                     b.HasOne("GeoGuide.Cms.Models.Poi", "Poi")
@@ -1295,6 +1363,8 @@ namespace GeoGuide.Cms.Migrations
             modelBuilder.Entity("GeoGuide.Cms.Models.Poi", b =>
                 {
                     b.Navigation("Audios");
+
+                    b.Navigation("Stories");
 
                     b.Navigation("TourMappings");
                 });

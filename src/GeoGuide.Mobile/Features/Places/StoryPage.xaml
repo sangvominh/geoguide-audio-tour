@@ -29,6 +29,11 @@
                         <Label x:Name="ScriptLabel" Style="{StaticResource StoryText}" />
                     </VerticalStackLayout>
 
+                    <!-- Where it comes from -->
+                    <Border x:Name="SourcesPanel" Style="{StaticResource Card}" Padding="16,12">
+                        <controls:SourcesView x:Name="SourcesList" />
+                    </Border>
+
                     <!-- Every story of the place -->
                     <VerticalStackLayout x:Name="StoryList" Spacing="8" />
                 </VerticalStackLayout>

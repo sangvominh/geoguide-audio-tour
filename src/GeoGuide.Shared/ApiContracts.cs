@@ -21,19 +21,24 @@ public sealed record PoiDto
     public int Priority { get; init; }
     public string CategoryLabel { get; init; } = string.Empty;
     public IReadOnlyList<PoiContentDto> Contents { get; init; } = [];
-    public IReadOnlyList<SourceDto> Sources { get; init; } = [];
 
-    /// <summary>In the order to tell them. Without stories, the app reads Contents.</summary>
+    /// <summary>True stories about the place, in the order to tell them. Empty when there is only the introduction.</summary>
     public IReadOnlyList<StoryDto> Stories { get; init; } = [];
+
+    /// <summary>Where the introduction and the position come from.</summary>
+    public IReadOnlyList<SourceDto> Sources { get; init; } = [];
 }
 
+/// <summary>A short true story about a place.</summary>
 public sealed record StoryDto
 {
+    /// <summary>Never changes, so the phone can remember which stories were heard.</summary>
     public Guid Id { get; init; }
     public IReadOnlyList<StoryTextDto> Texts { get; init; } = [];
     public IReadOnlyList<SourceDto> Sources { get; init; } = [];
 }
 
+/// <summary>A story in one language.</summary>
 public sealed record StoryTextDto
 {
     public string LanguageCode { get; init; } = string.Empty;
@@ -41,13 +46,29 @@ public sealed record StoryTextDto
     public string Script { get; init; } = string.Empty;
 }
 
+/// <summary>A page that a text or a position was taken from. Visitors see it, so they can check it themselves.</summary>
 public sealed record SourceDto
 {
+    /// <summary>Who published it, such as "Wikipedia".</summary>
     public string Name { get; init; } = string.Empty;
+
+    /// <summary>Title of the page.</summary>
     public string Title { get; init; } = string.Empty;
+
+    /// <summary>Empty when the information did not come from a web page.</summary>
     public string Url { get; init; } = string.Empty;
+
+    /// <summary>The day the page was read. It may have changed since.</summary>
     public DateOnly AccessedOn { get; init; }
-    public string Use { get; init; } = "content";
+
+    /// <summary>One of <see cref="SourceUses"/>.</summary>
+    public string Use { get; init; } = SourceUses.Content;
+}
+
+public static class SourceUses
+{
+    public const string Content = "content";
+    public const string Location = "location";
 }
 
 /// <summary>Narration in one language: a script for the phone to read, a recording, or both.</summary>

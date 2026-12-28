@@ -21,7 +21,8 @@ public sealed record Story(Guid Id, string LanguageCode, string Title, string Sc
         }
 
         var introduction = Narration.For(poi, preferredLanguage);
-        return [new Story(poi.Id, introduction.LanguageCode, string.Empty, introduction.Text, introduction.AudioUrl, [])];
+        return [new Story(poi.Id, introduction.LanguageCode, string.Empty, introduction.Text, introduction.AudioUrl,
+            [.. poi.Sources.Where(source => source.Use == SourceUses.Content)])];
     }
 
     /// <summary>At the pace of the phone's voice, about 150 words a minute.</summary>

@@ -22,6 +22,15 @@ public class StoryTests
     }
 
     [Fact]
+    public void The_introduction_names_the_sources_of_its_text_but_not_those_of_the_position()
+    {
+        var text = new SourceDto { Name = "Wikipedia", Use = SourceUses.Content };
+        var position = new SourceDto { Name = "OpenStreetMap", Use = SourceUses.Location };
+
+        Assert.Equal([text], Assert.Single(Story.Of(Place with { Sources = [text, position] }, "vi")).Sources);
+    }
+
+    [Fact]
     public void Stories_keep_their_order_and_use_the_language_of_the_visitor_or_Vietnamese()
     {
         var both = new StoryDto { Id = Guid.NewGuid(), Texts = [Text("vi", "Một"), Text("en", "One")] };

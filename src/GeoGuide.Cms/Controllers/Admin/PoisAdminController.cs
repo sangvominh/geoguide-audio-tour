@@ -37,8 +37,9 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Poi input)
+    public async Task<IActionResult> Create(Poi input, string? sourceLines)
     {
+        input.Sources = ModelState.ParseSources(sourceLines);
         ModelState.RequirePosition(input.Latitude, input.Longitude);
         if (!ModelState.IsValid)
         {
@@ -69,8 +70,9 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(Guid id, Poi input)
+    public async Task<IActionResult> Edit(Guid id, Poi input, string? sourceLines)
     {
+        input.Sources = ModelState.ParseSources(sourceLines);
         ModelState.RequirePosition(input.Latitude, input.Longitude);
         if (!ModelState.IsValid)
         {
@@ -134,6 +136,7 @@ public class PoisAdminController(ApplicationDbContext dbContext) : Controller
         poi.Priority = input.Priority;
         poi.SetCategory(input.CategoryLabel);
         poi.IsActive = input.IsActive;
+        poi.Sources = input.Sources;
         poi.UpdatedAt = DateTimeOffset.UtcNow;
     }
 
