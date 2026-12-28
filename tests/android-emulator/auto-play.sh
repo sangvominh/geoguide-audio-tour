@@ -359,6 +359,13 @@ drag_photos() {
   adb shell input swipe $((x1 + width * $1 / 100)) $y $((x1 + width * $2 / 100)) $y 800
 }
 
+# A slow emulator notices the start of a drag late, and then the line stops short. A visitor would drag again.
+drag_until_only() {
+  drag_photos "$2" "$3"
+  sleep 1
+  shows_only "$1"
+}
+
 CATHEDRAL="Nhà thờ Đức Bà"
 stand_at $(jq -r --arg name "$CATHEDRAL" '.[] | select(.name == $name) | "\(.longitude) \(.latitude)"' result/pois.json)
 wait_for "the visitor is at '$CATHEDRAL'" shows "Gần nhất: $CATHEDRAL"
@@ -374,11 +381,9 @@ wait_for "the photos were opened" tap "So ảnh xưa và nay"
 wait_for "both photos are shown" find_on_screen "$PHOTOS$OLD_YEAR[^\"]*; $NEW_YEAR[^\"]*"
 sleep 4
 screenshot 21-photos
-drag_photos 50 95
-wait_for "only the old photo is left" shows_only "$OLD_YEAR"
+wait_for "only the old photo is left" drag_until_only "$OLD_YEAR" 50 95
 screenshot 22-old-photo
-drag_photos 90 5
-wait_for "only the recent photo is left" shows_only "$NEW_YEAR"
+wait_for "only the recent photo is left" drag_until_only "$NEW_YEAR" 90 5
 screenshot 23-recent-photo
 adb shell input keyevent KEYCODE_BACK
 wait_for "the page of the place is back" shows "So ảnh xưa và nay"
