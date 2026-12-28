@@ -23,6 +23,10 @@ xcrun simctl install booted app/*.app
 xcrun simctl spawn booted defaults write $APP language vi
 xcrun simctl privacy booted grant location $APP
 sleep 60 # a phone that just started is too busy to speak
+# Xcode gives up when the very first start of the app takes over 30 seconds, so that one is done here.
+xcrun simctl launch booted $APP
+sleep 30
+xcrun simctl terminate booted $APP
 
 START=$(date '+%Y-%m-%d %H:%M:%S')
 xcode test-without-building || {
