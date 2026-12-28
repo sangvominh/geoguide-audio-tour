@@ -30,10 +30,10 @@
         <Grid x:Name="StoryStep" RowDefinitions="2*,3*,Auto" IsVisible="False">
             <places:PlaceCover x:Name="Cover" />
             <controls:PhotoView x:Name="StoryPhoto" HasShade="False" IsDrifting="True" IsVisible="False" />
-            <BoxView Background="{StaticResource PhotoShade}" />
+            <BoxView Background="{StaticResource TallPhotoShade}" />
             <VerticalStackLayout Padding="24,0,24,8" Spacing="4" VerticalOptions="End">
                 <Label x:Name="FirstStoryLabel" Style="{StaticResource HeadingText}" TextColor="{StaticResource AccentOnBrand}" />
-                <Label x:Name="StoryTitle" Style="{StaticResource DisplayText}" />
+                <Label x:Name="StoryTitle" Style="{StaticResource DisplayText}" FontSize="36" LineHeight="0.95" />
                 <Label x:Name="PlaceLabel" TextColor="{StaticResource OnBrandMuted}" />
             </VerticalStackLayout>
             <ScrollView Grid.Row="1" Padding="24,8">

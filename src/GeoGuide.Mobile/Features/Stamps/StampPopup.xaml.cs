@@ -25,15 +25,25 @@ public partial class StampPopup : ContentView
         Stamp.Scale = 2.2;
         Stamp.Opacity = 0;
         await Task.WhenAll(Stamp.ScaleToAsync(1, 350, Easing.CubicIn), Stamp.FadeToAsync(1, 250));
-        if (HapticFeedback.Default.IsSupported)
-        {
-            HapticFeedback.Default.Perform(HapticFeedbackType.LongPress);
-        }
+        Tap();
 
         await Task.Delay(Duration);
         if (turn == _shown)
         {
             IsVisible = false;
+        }
+    }
+
+    /// <summary>A short tap in the hand. A phone that refuses it must not keep the stamp on the map.</summary>
+    private static void Tap()
+    {
+        try
+        {
+            HapticFeedback.Default.Perform(HapticFeedbackType.LongPress);
+        }
+        catch (Exception exception) when (exception is FeatureNotSupportedException or PermissionException)
+        {
+            Console.WriteLine($"GeoGuide could not tap: {exception.Message}");
         }
     }
 }

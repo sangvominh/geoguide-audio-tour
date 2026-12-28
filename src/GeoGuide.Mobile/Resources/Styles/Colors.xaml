@@ -34,6 +34,13 @@
         <GradientStop Offset="1" Color="#FF0D2340" />
     </LinearGradientBrush>
 
+    <!-- The same, where several lines cover more than the lower half -->
+    <LinearGradientBrush x:Key="TallPhotoShade" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0.1" Color="#000D2340" />
+        <GradientStop Offset="0.5" Color="#C00D2340" />
+        <GradientStop Offset="1" Color="#FF0D2340" />
+    </LinearGradientBrush>
+
     <!-- A page with a Brand header and light content, seen above and below them on phones without a frame -->
     <LinearGradientBrush x:Key="HeaderAndSurface" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0.5" Color="{StaticResource Brand}" />

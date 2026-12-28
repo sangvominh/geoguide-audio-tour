@@ -53,6 +53,7 @@ wait_for() {
 }
 
 shows() { screen_text | grep -qF "$1"; }
+map_without_stamp() { screen_text | grep -F "Tự đọc khi đến gần" | grep -vqF "Bạn vừa nhận con dấu"; }
 
 # Stands at a place: sends its position again and again, as a real GPS does.
 stand_at() {
@@ -192,6 +193,7 @@ wait_for "the stamp was earned at the place" shows "Nghe tại nơi"
 screenshot 4-journal
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back after the journal" shows "Tự đọc khi đến gần"
+wait_for "the new stamp went away by itself" map_without_stamp
 
 # One story started by itself; the visitor asks for the next one, reads along, and the last one follows by itself.
 STORIES=$(jq '.[0].stories | length' result/pois.json)
