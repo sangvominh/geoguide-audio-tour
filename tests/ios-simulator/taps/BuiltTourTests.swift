@@ -45,9 +45,9 @@ final class BuiltTourTests: VisitorTestCase {
 
     /// From "Điểm tiếp theo 2/4: Nhà thờ Đức Bà (440 m)".
     private var nextStop: (number: Int, name: String)? {
-        let label = text("Điểm tiếp theo ")
-        guard label.exists,
-              let match = label.label.firstMatch(of: #/Điểm tiếp theo (\d+)\/\d+: (.+?)( \([\d.,]+ k?m\))?$/#),
+        // One look at the screen: the text can go away between asking whether it is there and reading it.
+        guard let label = try? text("Điểm tiếp theo ").snapshot().label,
+              let match = label.firstMatch(of: #/Điểm tiếp theo (\d+)\/\d+: (.+?)( \([\d.,]+ k?m\))?$/#),
               let number = Int(match.1) else { return nil }
         return (number, String(match.2))
     }
