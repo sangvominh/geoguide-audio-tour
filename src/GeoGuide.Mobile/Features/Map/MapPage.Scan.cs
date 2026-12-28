@@ -40,7 +40,7 @@ public partial class MapPage
             poi = FindPlace(poiId);
             if (poi is null)
             {
-                var reason = _downloadFailed ? AppText.PlaceNotSaved : AppText.UnknownPlace;
+                var reason = _failedDownloads > 0 ? AppText.PlaceNotSaved : AppText.UnknownPlace;
                 await DisplayAlertAsync(AppText.Scan, reason, AppText.Close);
                 return;
             }
