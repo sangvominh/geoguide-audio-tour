@@ -289,7 +289,7 @@ wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
 
 # A tour made from the time the visitor has starts where the visitor stands. The server does not know it.
-next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.]+ k?m\)\"|\")" | head -1; }
+next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.,]+ k?m\)\"|\")" | head -1; }
 finished_or_at() { shows "Bạn đã đi hết tour." || shows "Điểm tiếp theo $1/"; }
 
 stand_at "$FIRST_LNG" "$FIRST_LAT"

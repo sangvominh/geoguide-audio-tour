@@ -103,7 +103,7 @@ public sealed class PoiListItem(PoiDto poi, int? stopNumber = null) : INotifyPro
 
     public static string FormatDistance(double meters) => meters < 1000
         ? $"{Math.Round(meters)} m"
-        : string.Create(CultureInfo.InvariantCulture, $"{meters / 1000:0.0} km");
+        : string.Create(CultureInfo.GetCultureInfo(AppSettings.Language ?? Languages.Vietnamese), $"{meters / 1000:0.0} km");
 
     private void Notify(string property) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property));
 }
