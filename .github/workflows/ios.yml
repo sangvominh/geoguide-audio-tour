@@ -30,7 +30,7 @@ jobs:
   # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
   simulator:
     runs-on: macos-26-intel
-    timeout-minutes: 75
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -52,6 +52,11 @@ jobs:
       - name: Check on the virtual iPhone
         timeout-minutes: 40
         run: bash tests/ios-simulator/auto-play.sh
+      - name: Tap and drag on the virtual iPhone
+        timeout-minutes: 40
+        run: |
+          which xcodegen || brew install xcodegen
+          bash tests/ios-simulator/tap.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,61 @@
+import CoreLocation
+import XCTest
+
+/// What the tests on the virtual iPhone share: finding texts, tapping buttons and standing at a place.
+class VisitorTestCase: XCTestCase {
+    struct Place: Decodable {
+        let name: String
+        let latitude: Double
+        let longitude: Double
+    }
+
+    let app = XCUIApplication(bundleIdentifier: "com.geoguide.mobile")
+    private(set) var places: [Place] = []
+
+    /// Sent again and again, as a real GPS does.
+    private var position = CLLocation(latitude: 10.9, longitude: 106.6)
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "poi-fallback", withExtension: "json"))
+        places = try JSONDecoder().decode([Place].self, from: Data(contentsOf: file))
+    }
+
+    func text(_ start: String) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+    }
+
+    func shows(_ start: String) -> Bool { text(start).exists }
+
+    func tap(_ button: String) {
+        let element = app.buttons[button].firstMatch
+        waitFor("the button '\(button)'") { element.exists && element.isHittable }
+        element.tap()
+    }
+
+    func stand(at place: Place) {
+        position = CLLocation(latitude: place.latitude, longitude: place.longitude)
+    }
+
+    /// The virtual iPhone is slow, and a stop is only read when the one before is finished.
+    func waitFor(_ description: String, _ condition: () -> Bool) {
+        let end = Date(timeIntervalSinceNow: 180)
+        repeat {
+            XCUIDevice.shared.location = XCUILocation(location: position)
+            if condition() {
+                print("OK: \(description)")
+                return
+            }
+            Thread.sleep(forTimeInterval: 1)
+        } while Date() < end
+
+        screenshot("failed")
+        print(app.debugDescription)
+        XCTFail("Not seen: \(description)")
+    }
+
+    func screenshot(_ name: String) {
+        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"] else { return }
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
+    }
+}

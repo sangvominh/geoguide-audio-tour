@@ -21,6 +21,8 @@ public sealed class PhotoCompareView : ContentView
     /// <summary>Where the line is, from 0 (only the recent photo) to 1 (only the old one).</summary>
     private double _split = 0.5;
     private double _splitAtStart;
+    private string _thenCredit = string.Empty;
+    private string _nowCredit = string.Empty;
 
     public PhotoCompareView()
     {
@@ -73,6 +75,9 @@ public sealed class PhotoCompareView : ContentView
         _now.Source = now.Source;
         _thenYear.Text = then.Year;
         _nowYear.Text = now.Year;
+        _thenCredit = then.Credit;
+        _nowCredit = now.Credit;
+        MoveTo(_split);
     }
 
     /// <summary>Moves the line a little to each side once, so that the visitor sees that it moves.</summary>
@@ -107,6 +112,13 @@ public sealed class PhotoCompareView : ContentView
     private void MoveTo(double split)
     {
         _split = Math.Clamp(split, 0, 1);
+        var showsThen = _split > YearNeeds;
+        var showsNow = _split < 1 - YearNeeds;
+        if (CanDrag)
+        {
+            SemanticProperties.SetDescription(this, AppText.PhotosShown(showsThen ? _thenCredit : null, showsNow ? _nowCredit : null));
+        }
+
         if (Width <= 0 || Height <= 0)
         {
             return;
@@ -116,8 +128,8 @@ public sealed class PhotoCompareView : ContentView
         _then.Clip = new RectangleGeometry(new Rect(0, 0, x, Height));
         _line.TranslationX = x - _line.WidthRequest / 2;
         _handle.TranslationX = Math.Clamp(x - HandleSize / 2, 0, Width - HandleSize);
-        _thenYear.Opacity = _split > YearNeeds ? 1 : 0;
-        _nowYear.Opacity = _split < 1 - YearNeeds ? 1 : 0;
+        _thenYear.Opacity = showsThen ? 1 : 0;
+        _nowYear.Opacity = showsNow ? 1 : 0;
     }
 
     private static Label Year(LayoutOptions side)

@@ -34,7 +34,9 @@ public sealed class PlacePhotosView : ContentView
 
         var preview = new PhotoCompareView { CanDrag = false };
         preview.Show(photos!.Then!, photos.Now!);
-        preview.SizeChanged += (_, _) => preview.HeightRequest = preview.Width * 2 / 3;
+        // Wide photos fill the preview; a tall one is cut to a square, so that a tower keeps its top.
+        var shape = Math.Clamp(photos!.Then!.WidthPerHeight, 1, 1.5);
+        preview.SizeChanged += (_, _) => preview.HeightRequest = preview.Width / shape;
 
         var button = new Button { Text = AppText.ComparePhotos };
         button.Clicked += OnOpen;

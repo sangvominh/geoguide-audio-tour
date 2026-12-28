@@ -17,11 +17,10 @@ public partial class ComparePage : ContentPage
         HintLabel.Text = AppText.DragToCompare;
         TextLabel.Text = photos.Text;
         SemanticProperties.SetDescription(BackButton, AppText.Back);
-        SemanticProperties.SetDescription(Photos, $"{photos.Then.Credit}. {photos.Now!.Credit}. {photos.Text}");
-        Photos.Show(photos.Then, photos.Now);
+        Photos.Show(photos.Then, photos.Now!);
 
         AddCredit(photos.Then);
-        AddCredit(photos.Now);
+        AddCredit(photos.Now!);
         Credits.Add(Caption(AppText.PhotosWereCropped));
         SizeChanged += (_, _) => FitPhotos();
     }
