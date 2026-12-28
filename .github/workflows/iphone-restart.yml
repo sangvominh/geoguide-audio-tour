@@ -1,0 +1,62 @@
+name: iPhone restart check
+
+on:
+  push:
+    paths:
+      - 'tests/iphone-restart/**'
+      - '.github/workflows/iphone-restart.yml'
+
+concurrency:
+  group: iphone-restart-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  MobilePlatform: ios
+  DOTNET_SDK: 10.0.303
+  WORKLOAD: 10.0.303.1
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app
+
+jobs:
+  restart:
+    runs-on: macos-26-intel
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK }}
+      - name: Install MAUI iOS workload
+        run: |
+          echo "{\"sdk\":{\"version\":\"$DOTNET_SDK\",\"rollForward\":\"disable\"}}" > global.json
+          dotnet workload install maui-ios --version "$WORKLOAD"
+      - name: Build for the virtual iPhone
+        run: |
+          dotnet build src/GeoGuide.Mobile -c Debug -r iossimulator-x64 -p:ServerUrl=http://localhost:5005/
+          mkdir app
+          cp -R src/GeoGuide.Mobile/bin/Debug/net10.0-ios/iossimulator-x64/*.app app/
+      - name: Install xcodegen
+        run: |
+          curl -fsSL --retry 3 -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
+          echo "a2e905fb68446e9bb4008cdfe2e13e3f176d0cbcca828b71770f8e53fca91b73  xcodegen.zip" | shasum -a 256 -c
+          unzip -q xcodegen.zip -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Get the pictures of the run that failed
+        uses: actions/download-artifact@v4
+        with:
+          name: iphone-taps-screenshots
+          path: earlier
+          run-id: 52283483308
+          github-token: ${{ github.token }}
+      - name: Restart many times
+        timeout-minutes: 80
+        run: bash tests/iphone-restart/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-restart
+          path: result/
+          if-no-files-found: ignore
