@@ -366,6 +366,9 @@ wait_for "'$CATHEDRAL' was chosen in the list" tap "$CATHEDRAL"
 wait_for "its page opened" shows "Quay lại"
 screenshot 20-place
 wait_for "its page offers two photos below the story" scroll_to "So ảnh xưa và nay"
+# Its edge may be all that is in sight, under the listen button.
+adb shell input swipe 500 1500 500 1000 400
+sleep 1
 screenshot 20-place-with-photos
 wait_for "the photos were opened" tap "So ảnh xưa và nay"
 wait_for "both photos are shown" find_on_screen "$PHOTOS$OLD_YEAR[^\"]*; $NEW_YEAR[^\"]*"

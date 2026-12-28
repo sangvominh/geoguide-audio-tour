@@ -43,7 +43,8 @@ public partial class StoryPage : ContentPage
             StoryList.Add(_rows[i]);
         }
 
-        NameLabel.Text = poi.Name;
+        NameLabel.Text = TopNameLabel.Text = poi.Name;
+        AutomationProperties.SetIsInAccessibleTree(TopNameLabel, false);
         Cover.Place = poi;
         if (PlacePhotos.For(poi.Id)?.Now is { } photo)
         {
@@ -91,6 +92,8 @@ public partial class StoryPage : ContentPage
         _item.DistanceMeters = GeoDistance.Meters(position.Latitude, position.Longitude, _item.Poi.Latitude, _item.Poi.Longitude);
         ShowDetails();
     }
+
+    private void OnScrolled(object? sender, ScrolledEventArgs e) => TopBar.Opacity = Math.Clamp((e.ScrollY - 140) / 60, 0, 1);
 
     private void ShowDetails() => DetailsLabel.Text = _item.Details;
 

@@ -10,14 +10,14 @@
 
     <Grid RowDefinitions="*,Auto">
 
-        <ScrollView x:Name="Scroll">
+        <ScrollView x:Name="Scroll" Scrolled="OnScrolled">
             <VerticalStackLayout>
 
                 <!-- The place -->
                 <Grid MinimumHeightRequest="280">
                     <places:PlaceCover x:Name="Cover" />
                     <controls:PhotoView x:Name="Photo" HasShade="False" IsVisible="False" />
-                    <BoxView Background="{StaticResource PhotoShade}" InputTransparent="True" />
+                    <BoxView Background="{StaticResource PhotoShade}" InputTransparent="True" Margin="0,0,0,-1" />
                     <VerticalStackLayout Padding="20,72,20,12" Spacing="4" VerticalOptions="End">
                         <Label x:Name="NameLabel" Style="{StaticResource DisplayText}" />
                         <Label x:Name="DetailsLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" />
@@ -45,6 +45,13 @@
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
+
+        <!-- Appears when the photo has scrolled away, so the text does not run behind the back button -->
+        <Grid x:Name="TopBar" HeightRequest="72" Padding="72,0,20,0" Opacity="0" InputTransparent="True"
+              BackgroundColor="{StaticResource Brand}" VerticalOptions="Start">
+            <Label x:Name="TopNameLabel" Style="{StaticResource TitleText}" TextColor="{StaticResource OnBrand}"
+                   LineBreakMode="TailTruncation" MaxLines="1" VerticalOptions="Center" />
+        </Grid>
 
         <Button x:Name="BackButton" Text="{x:Static controls:Icons.Back}" Style="{StaticResource IconButton}"
                 BackgroundColor="{StaticResource BrandSoft}" TextColor="{StaticResource OnBrand}"
