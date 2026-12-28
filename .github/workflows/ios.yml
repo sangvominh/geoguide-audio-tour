@@ -52,11 +52,11 @@ jobs:
       - name: Check on the virtual iPhone
         timeout-minutes: 40
         run: bash tests/ios-simulator/auto-play.sh
-      - name: Make a 45-minute tour and walk it
+      - name: Make a 45-minute tour and compare photos
         timeout-minutes: 25
         run: |
           which xcodegen || brew install xcodegen
-          bash tests/ios-simulator/built-tour.sh
+          bash tests/ios-simulator/tap.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

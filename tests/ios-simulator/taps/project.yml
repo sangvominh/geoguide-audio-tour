@@ -1,4 +1,4 @@
-# Turned into an Xcode project by xcodegen, see ../built-tour.sh.
+# Turned into an Xcode project by xcodegen, see ../tap.sh.
 name: Taps
 targets:
   Taps:
@@ -6,7 +6,9 @@ targets:
     platform: iOS
     deploymentTarget: "17.0"
     sources:
+      - VisitorTestCase.swift
       - BuiltTourTests.swift
+      - ComparePhotosTests.swift
       - path: ../../../src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json
         buildPhase: resources
     settings:

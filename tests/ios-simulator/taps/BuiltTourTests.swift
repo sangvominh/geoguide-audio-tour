@@ -1,26 +1,7 @@
-import CoreLocation
 import XCTest
 
 /// Uses the app as a visitor with 45 minutes does: choose the time, start the tour and walk to every stop.
-final class BuiltTourTests: XCTestCase {
-    private struct Place: Decodable {
-        let name: String
-        let latitude: Double
-        let longitude: Double
-    }
-
-    private let app = XCUIApplication(bundleIdentifier: "com.geoguide.mobile")
-    private var places: [Place] = []
-
-    /// Sent again and again, as a real GPS does.
-    private var position = CLLocation(latitude: 10.9, longitude: 106.6)
-
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "poi-fallback", withExtension: "json"))
-        places = try JSONDecoder().decode([Place].self, from: Data(contentsOf: file))
-    }
-
+final class BuiltTourTests: VisitorTestCase {
     func testTourOf45Minutes() throws {
         app.launch()
 
@@ -57,6 +38,7 @@ final class BuiltTourTests: XCTestCase {
 
         XCTAssertTrue(isFinished)
         screenshot("8-tour-finished")
+        tap("Kết thúc")
     }
 
     private var isFinished: Bool { shows("Bạn đã đi hết tour.") }
@@ -70,46 +52,8 @@ final class BuiltTourTests: XCTestCase {
         return (number, String(match.2))
     }
 
-    private func text(_ start: String) -> XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
-    }
-
-    private func shows(_ start: String) -> Bool { text(start).exists }
-
     private func openTours() {
         tap("Tour đi bộ")
         waitFor("the list of tours opened") { shows("Bạn có bao nhiêu thời gian?") }
-    }
-
-    private func tap(_ button: String) {
-        let element = app.buttons[button].firstMatch
-        waitFor("the button '\(button)'") { element.exists && element.isHittable }
-        element.tap()
-    }
-
-    private func stand(at place: Place) {
-        position = CLLocation(latitude: place.latitude, longitude: place.longitude)
-    }
-
-    /// The virtual iPhone is slow, and a stop is only read when the one before is finished.
-    private func waitFor(_ description: String, _ condition: () -> Bool) {
-        let end = Date(timeIntervalSinceNow: 180)
-        repeat {
-            XCUIDevice.shared.location = XCUILocation(location: position)
-            if condition() {
-                print("OK: \(description)")
-                return
-            }
-            Thread.sleep(forTimeInterval: 1)
-        } while Date() < end
-
-        screenshot("failed")
-        print(app.debugDescription)
-        XCTFail("Not seen: \(description)")
-    }
-
-    private func screenshot(_ name: String) {
-        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"] else { return }
-        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
     }
 }

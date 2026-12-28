@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Makes a 45-minute tour on the virtual iPhone and walks it, without a server. Taps need Xcode, which simctl has not.
+# Makes a 45-minute tour on the virtual iPhone and walks it, and compares the photos of a place, without a server.
+# Taps need Xcode, which simctl has not.
 # Run after auto-play.sh, which starts the phone, installs the app and answers its first questions.
 set -euo pipefail
 

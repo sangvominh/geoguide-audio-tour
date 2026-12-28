@@ -60,12 +60,16 @@ stand_at() {
   GPS_PID=$!
 }
 
-# Taps the element with this text or description (a regular expression).
-tap() {
+# Finds the element with this text or description (a regular expression).
+find_on_screen() {
   local bounds
   bounds=$(screen_text | grep -oP "(text|content-desc)=\"$1\"[^>]*bounds=\"\K[^\"]+" | head -1)
   [ -n "$bounds" ] || return 1
   read -r x1 y1 x2 y2 <<< "$(tr -c '0-9\n' ' ' <<< "$bounds")"
+}
+
+tap() {
+  find_on_screen "$1" || return 1
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
@@ -251,6 +255,40 @@ wait_for "its page opened" shows "Quay lại"
 screenshot 14-place
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back" shows "Tự đọc khi đến gần"
+
+# The old and the recent photo of a place: the line between them can be dragged to both sides.
+PHOTOS="Đang hiện ảnh: "
+OLD_YEAR="Khoảng 1895"
+NEW_YEAR="2011"
+shows_only() { find_on_screen "$PHOTOS$1[^\"]*" && ! find_on_screen "$PHOTOS$OLD_YEAR[^\"]*; $NEW_YEAR[^\"]*"; }
+
+# Drags from one place to another on the photos, both in percent of their width.
+drag_photos() {
+  find_on_screen "$PHOTOS[^\"]*" || fail "the photos are on screen"
+  local y=$(((y1 + y2) / 2)) width=$((x2 - x1))
+  adb shell input swipe $((x1 + width * $1 / 100)) $y $((x1 + width * $2 / 100)) $y 800
+}
+
+CATHEDRAL="Nhà thờ Đức Bà"
+stand_at $(jq -r --arg name "$CATHEDRAL" '.[] | select(.name == $name) | "\(.longitude) \(.latitude)"' result/pois.json)
+wait_for "the visitor is at '$CATHEDRAL'" shows "Gần nhất: $CATHEDRAL"
+wait_for "'$CATHEDRAL' was chosen in the list" tap "$CATHEDRAL"
+wait_for "its page offers two photos" shows "So ảnh xưa và nay"
+screenshot 20-place-with-photos
+wait_for "the photos were opened" tap "So ảnh xưa và nay"
+wait_for "both photos are shown" find_on_screen "$PHOTOS$OLD_YEAR[^\"]*; $NEW_YEAR[^\"]*"
+sleep 4
+screenshot 21-photos
+drag_photos 50 95
+wait_for "only the old photo is left" shows_only "$OLD_YEAR"
+screenshot 22-old-photo
+drag_photos 90 5
+wait_for "only the recent photo is left" shows_only "$NEW_YEAR"
+screenshot 23-recent-photo
+adb shell input keyevent KEYCODE_BACK
+wait_for "the page of the place is back" shows "So ảnh xưa và nay"
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back after the photos" shows "Tự đọc khi đến gần"
 
 NO_INTERNET="Không có mạng."
 adb shell cmd connectivity airplane-mode enable
