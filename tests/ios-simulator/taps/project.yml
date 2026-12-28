@@ -1,0 +1,21 @@
+# Turned into an Xcode project by xcodegen, see ../built-tour.sh.
+name: Taps
+targets:
+  Taps:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - BuiltTourTests.swift
+      - path: ../../../src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json
+        buildPhase: resources
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: com.geoguide.taps
+schemes:
+  Taps:
+    build:
+      targets:
+        Taps: [test]
+    test:
+      targets: [Taps]
