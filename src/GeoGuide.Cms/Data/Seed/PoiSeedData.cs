@@ -1,4 +1,6 @@
 using GeoGuide.Cms.Models;
+using GeoGuide.Shared;
+using static GeoGuide.Cms.Data.Seed.SourceSeedData;
 
 namespace GeoGuide.Cms.Data.Seed;
 
@@ -16,14 +18,20 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Chợ Bến Thành",
             Description = "Khu chợ nổi tiếng ở trung tâm Thành phố Hồ Chí Minh.",
-            Latitude = 10.7720,
-            Longitude = 106.6983,
-            TriggerRadiusMeters = 80,
+            // The middle of the market; the radius reaches the south gate.
+            Latitude = 10.77253,
+            Longitude = 106.698037,
+            TriggerRadiusMeters = 110,
             Priority = 1,
             CategoryKey = "attraction",
             CategoryLabel = "Tham quan",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-09T10:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Wikipedia("Bến Thành Market", "B%E1%BA%BFn_Th%C3%A0nh_Market"),
+                Map("way/39514795")
+            ]
         },
         new()
         {
@@ -31,21 +39,27 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Nhà thờ Đức Bà",
             Description = "Nhà thờ Đức Bà Sài Gòn với kiến trúc Pháp tiêu biểu.",
-            Latitude = 10.7798,
-            Longitude = 106.6990,
+            Latitude = 10.779733,
+            Longitude = 106.699039,
             TriggerRadiusMeters = 90,
             Priority = 2,
             CategoryKey = "attraction",
             CategoryLabel = "Tham quan",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-09T10:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("hddmvn.net", "Lịch sử Nhà thờ Đức Bà Sài Gòn", "https://hddmvn.net/lich-su-nha-tho-duc-ba-sai-gon/"),
+                Wikipedia("Notre-Dame Cathedral Basilica of Saigon", "Notre-Dame_Cathedral_Basilica_of_Saigon"),
+                Map("way/801950766")
+            ]
         },
         new()
         {
             Id = Guid.Parse("5807657e-240d-42cb-b6e8-b46fd35652ce"),
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Công viên Tao Đàn",
-            Description = "Công viên xanh phù hợp cho đi bộ và thư giãn.",
+            Description = "Công viên rộng khoảng mười héc ta, vốn là khu vườn của dinh Toàn quyền.",
             // OpenStreetMap way 500888743. The park is about 400 m wide.
             Latitude = 10.774522,
             Longitude = 106.692805,
@@ -54,7 +68,12 @@ public static class PoiSeedData
             CategoryKey = "park",
             CategoryLabel = "Công viên",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-09T10:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Wikipedia("Tao Đàn Park", "Tao_%C4%90%C3%A0n_Park"),
+                Map("way/500888743")
+            ]
         },
         new()
         {
@@ -70,14 +89,19 @@ public static class PoiSeedData
             CategoryKey = "museum",
             CategoryLabel = "Bảo tàng",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-04-09T10:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Wikipedia("Museum of Ho Chi Minh City", "Museum_of_Ho_Chi_Minh_City"),
+                Map("way/802105071")
+            ]
         },
         new()
         {
             Id = Guid.Parse("91f6b815-2206-532a-8ccf-09a5bbc21843"),
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Phố ẩm thực Vĩnh Khánh",
-            Description = "Con phố dài khoảng một cây số với nhiều quán ốc và hải sản, đông nhất vào buổi tối.",
+            Description = "Con phố nổi tiếng với ốc và hải sản, sôi động từ chiều đến khuya.",
             // OpenStreetMap way 32587472: the end of the street near Bến Vân Đồn.
             Latitude = 10.764192,
             Longitude = 106.701314,
@@ -86,7 +110,13 @@ public static class PoiSeedData
             CategoryKey = "food-street",
             CategoryLabel = "Ẩm thực",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("VOH", "Phố ốc Vĩnh Khánh vào danh sách 31 con đường hấp dẫn nhất thế giới 2025", "https://voh.com.vn/du-lich/pho-oc-vinh-khanh-vao-danh-sach-31-con-duong-hap-dan-nhat-the-gioi-2025-639090.html"),
+                Page("Tuổi Trẻ", "Phố ẩm thực Vĩnh Khánh nhộn nhịp ngày cuối tuần", "https://tuoitre.vn/pho-am-thuc-vinh-khanh-nhon-nhip-ngay-cuoi-tuan-20180331202940493.htm"),
+                Map("way/32587472")
+            ]
         },
         new()
         {
@@ -94,31 +124,36 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Ốc Phát",
             Description = "Quán ốc và hải sản bình dân ở số 361 Vĩnh Khánh.",
-            // OpenStreetMap node 2954494133; 8 m from the Google Maps position.
+            // OpenStreetMap node 2954494133. Hidden: no page was found that supports what the narration said.
             Latitude = 10.761912,
             Longitude = 106.702156,
             TriggerRadiusMeters = 25,
             Priority = 2,
             CategoryKey = "food-street",
             CategoryLabel = "Ốc và hải sản",
-            IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+            IsActive = false,
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources = [Map("node/2954494133")]
         },
         new()
         {
             Id = Guid.Parse("0cea2ae7-5258-579d-9000-04d0e5ac4468"),
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Ốc Thảo",
-            Description = "Quán ốc ở số 383 Vĩnh Khánh, khởi đầu từ một xe ốc nhỏ.",
-            // Google Maps position, worked out from the map embedded at ghiensaigon.com/oc-thao-quan-4.
-            Latitude = 10.761685,
-            Longitude = 106.702364,
+            Description = "Quán ốc ở số 383 Vĩnh Khánh.",
+            // Hidden: its only known position came from Google Maps, which may not be stored. This is a point on the street (OpenStreetMap way 32578226).
+            Latitude = 10.760856,
+            Longitude = 106.704643,
             TriggerRadiusMeters = 25,
             Priority = 3,
             CategoryKey = "food-street",
             CategoryLabel = "Ốc và hải sản",
-            IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+            IsActive = false,
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("MIA.vn", "Phố ẩm thực Vĩnh Khánh, địa điểm ăn chơi quen thuộc của giới trẻ quận 4", "https://mia.vn/cam-nang-du-lich/pho-am-thuc-vinh-khanh-14606")
+            ]
         },
         new()
         {
@@ -126,31 +161,42 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Ốc Vũ",
             Description = "Quán ốc và hải sản ở số 37 Vĩnh Khánh.",
-            // Google Maps position from wanderlog.com/place/details/1082842; 5 m from OpenStreetMap node 9584833474.
-            Latitude = 10.761393,
-            Longitude = 106.702695,
+            Latitude = 10.761436,
+            Longitude = 106.702672,
             TriggerRadiusMeters = 30,
             Priority = 4,
             CategoryKey = "food-street",
             CategoryLabel = "Ốc và hải sản",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("Vinpearl", "Ăn sạch 11+ quán ngon phố ẩm thực Vĩnh Khánh chỉ thổ địa mới biết", "https://vinpearl.com/vi/an-sach-11-quan-ngon-pho-am-thuc-vinh-khanh-chi-tho-dia-moi-biet"),
+                Page("MIA.vn", "Phố ẩm thực Vĩnh Khánh, địa điểm ăn chơi quen thuộc của giới trẻ quận 4", "https://mia.vn/cam-nang-du-lich/pho-am-thuc-vinh-khanh-14606"),
+                Map("node/9584833474")
+            ]
         },
         new()
         {
             Id = Guid.Parse("79a73bbb-3938-56cf-b796-d9be2a121cc4"),
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Ốc Oanh",
-            Description = "Quán ốc hơn hai mươi năm tuổi ở số 534 Vĩnh Khánh, có tên trong cẩm nang Michelin.",
-            // Google Maps position from wanderlog.com/place/details/400429 and restaurantguru.com; the Michelin Guide puts it 34 m away.
-            Latitude = 10.760994,
-            Longitude = 106.703174,
+            Description = "Quán ốc ở số 534 Vĩnh Khánh, có tên trong cẩm nang Michelin 2026.",
+            // The position that the Michelin Guide publishes. OpenStreetMap has the shop beside Ốc Vũ, 90 m away.
+            Latitude = 10.760723,
+            Longitude = 106.703309,
             TriggerRadiusMeters = 35,
             Priority = 5,
             CategoryKey = "food-street",
             CategoryLabel = "Ốc và hải sản",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("MICHELIN Guide", "Ốc Oanh", "https://guide.michelin.com/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/oc-oanh"),
+                Page("Vinpearl", "Ăn sạch 11+ quán ngon phố ẩm thực Vĩnh Khánh chỉ thổ địa mới biết", "https://vinpearl.com/vi/an-sach-11-quan-ngon-pho-am-thuc-vinh-khanh-chi-tho-dia-moi-biet"),
+                Page("MICHELIN Guide", "Ốc Oanh", "https://guide.michelin.com/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/oc-oanh") with { Use = SourceUses.Location }
+            ]
         },
         new()
         {
@@ -158,15 +204,19 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Lãng Quán",
             Description = "Quán nhậu và lẩu nướng mở khuya ở số 531 Vĩnh Khánh.",
-            // Google Maps position, worked out from the map embedded at ghiensaigon.com/lang-quan.
-            Latitude = 10.761118,
-            Longitude = 106.705416,
+            // Hidden: its only known position came from Google Maps, which may not be stored. This is a point on the street (OpenStreetMap way 32578226).
+            Latitude = 10.760856,
+            Longitude = 106.704643,
             TriggerRadiusMeters = 30,
             Priority = 6,
             CategoryKey = "food-street",
             CategoryLabel = "Quán nhậu",
-            IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+            IsActive = false,
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("MIA.vn", "Phố ẩm thực Vĩnh Khánh, địa điểm ăn chơi quen thuộc của giới trẻ quận 4", "https://mia.vn/cam-nang-du-lich/pho-am-thuc-vinh-khanh-14606")
+            ]
         },
         new()
         {
@@ -174,15 +224,19 @@ public static class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Bún thịt nướng Cô Nga",
             Description = "Quán bún thịt nướng ở số 14 Vĩnh Khánh.",
-            // Google Maps position from wanderlog.com/place/details/6344354; 9 m from OpenStreetMap node 13555998781.
-            Latitude = 10.760789,
-            Longitude = 106.706806,
+            Latitude = 10.760835,
+            Longitude = 106.706738,
             TriggerRadiusMeters = 30,
             Priority = 7,
             CategoryKey = "food-street",
             CategoryLabel = "Món bún",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("Wanderlog", "Bún Thịt Nướng Cô Nga - Vĩnh Khánh", "https://wanderlog.com/place/details/6344354"),
+                Map("node/13555998781")
+            ]
         },
         new()
         {
@@ -198,7 +252,12 @@ public static class PoiSeedData
             CategoryKey = "attraction",
             CategoryLabel = "Tham quan",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Wikipedia("Saigon Central Post Office", "Saigon_Central_Post_Office"),
+                Map("way/39514793")
+            ]
         },
         new()
         {
@@ -214,7 +273,13 @@ public static class PoiSeedData
             CategoryKey = "attraction",
             CategoryLabel = "Tham quan",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("VnExpress", "Bốn năm xây dựng Dinh Độc Lập", "https://vnexpress.net/bon-nam-xay-dung-dinh-doc-lap-5138776.html"),
+                Page("VnExpress", "Cẩm nang du lịch Dinh Độc Lập", "https://vnexpress.net/cam-nang-du-lich-dinh-doc-lap-4875331.html"),
+                Map("way/39598493")
+            ]
         },
         new()
         {
@@ -230,7 +295,13 @@ public static class PoiSeedData
             CategoryKey = "attraction",
             CategoryLabel = "Tham quan",
             IsActive = true,
-            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z")
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            Sources =
+            [
+                Page("Historic Vietnam (Tim Doling)", "The Municipal Theatre", "https://historicvietnam.com/the-municipal-theatre"),
+                Wikipedia("Ho Chi Minh City Opera House", "Ho_Chi_Minh_City_Opera_House"),
+                Map("way/801710792")
+            ]
         }
         ];
 

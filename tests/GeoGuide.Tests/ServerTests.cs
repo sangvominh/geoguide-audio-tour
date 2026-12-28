@@ -264,6 +264,35 @@ public class ServerTests(ServerFixture server) : IClassFixture<ServerFixture>
     }
 
     [Fact]
+    public async Task Everything_we_wrote_names_its_sources()
+    {
+        var ours = PoiSeedData.All.Where(p => p.IsActive).Select(p => p.Id).ToHashSet();
+        var pois = (await GetPoisAsync()).Where(p => ours.Contains(p.Id)).ToList();
+        var stories = PoiStorySeedData.All;
+
+        Assert.Equal(ours.Count, pois.Count);
+        Assert.All(pois, poi =>
+        {
+            Assert.Contains(poi.Sources, s => s.Use == SourceUses.Content);
+            Assert.Contains(poi.Sources, s => s.Use == SourceUses.Location);
+        });
+        Assert.All(stories, story =>
+        {
+            Assert.NotEmpty(story.Sources);
+            Assert.Equal([Languages.Vietnamese, Languages.English], story.Texts.Select(t => t.LanguageCode));
+            Assert.All(story.Texts, text => Assert.InRange(text.Script.Split(' ').Length, 40, 170));
+        });
+        Assert.All(stories.GroupBy(s => s.PoiId), group =>
+            Assert.Equal(Enumerable.Range(1, group.Count()), group.Select(s => s.OrderIndex)));
+        Assert.All(pois.SelectMany(p => p.Sources).Concat(stories.SelectMany(s => s.Sources)), source =>
+        {
+            Assert.StartsWith("https://", source.Url);
+            Assert.NotEmpty(source.Name);
+            Assert.NotEmpty(source.Title);
+        });
+    }
+
+    [Fact]
     public async Task Stories_reach_the_app_in_order_with_their_sources()
     {
         var poi = (await GetPoisAsync())[0];
