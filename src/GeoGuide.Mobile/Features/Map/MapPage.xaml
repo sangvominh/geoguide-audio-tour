@@ -62,7 +62,10 @@
         <VerticalStackLayout Grid.Row="4" Padding="0,4,0,16">
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Padding="16,4,8,4">
                 <Switch x:Name="AutoPlaySwitch" Toggled="OnAutoPlayToggled" VerticalOptions="Center" />
-                <Label x:Name="AutoPlayLabel" Grid.Column="1" Style="{StaticResource HeadingText}" VerticalOptions="Center" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label x:Name="AutoPlayLabel" Style="{StaticResource HeadingText}" />
+                    <Label x:Name="AutoPlayHint" Style="{StaticResource CaptionText}" />
+                </VerticalStackLayout>
                 <Button x:Name="AllButton" Grid.Column="2" Clicked="OnAllClicked" BackgroundColor="Transparent" Padding="8,0" />
             </Grid>
             <CollectionView x:Name="Cards" HeightRequest="188" HorizontalScrollBarVisibility="Never" Scrolled="OnCardsScrolled">

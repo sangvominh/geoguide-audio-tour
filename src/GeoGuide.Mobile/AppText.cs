@@ -21,6 +21,9 @@ public static partial class AppText
     public static string UnknownLocation => Pick("Chưa biết vị trí của bạn", "Your location is unknown");
     public static string YouAreHere => Pick("Bạn đang ở đây", "You are here");
     public static string WeakGps => Pick("Tín hiệu GPS yếu, chưa thể tự đọc.", "Weak GPS signal, cannot play by itself yet.");
+    public static string AutoPlayOn => Pick("Cứ đi, không cần bấm gì.", "Just walk, no need to tap.");
+    public static string ScreenCanBeOff => Pick("Bạn có thể tắt màn hình và cất điện thoại.", "You can turn off the screen and put the phone away.");
+    public static string AutoPlayOff => Pick("Đang tắt. Bấm nút cam ở từng địa điểm để nghe.", "Off. Tap the orange button of a place to listen.");
     public static string Playing => Pick("Đang đọc", "Now playing");
     public static string ReadError => Pick("Không đọc được địa điểm này. Hãy thử lại.", "This place could not be read aloud. Please try again.");
     public static string ChooseLanguage => Pick("Ngôn ngữ", "Language");

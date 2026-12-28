@@ -6,7 +6,7 @@ using AndroidLocation = Android.Locations.Location;
 namespace GeoGuide.Mobile.Features.Location;
 
 /// <summary>
-/// Follows the visitor's position while the app is on screen.
+/// Follows the visitor's position, with auto-play on also while the screen is off (see <see cref="AutoPlayService"/>).
 /// Uses Android directly: MAUI's Geolocation only reports after 50 m of movement, so it cannot tell that
 /// a visitor is standing at a place.
 /// </summary>
@@ -17,9 +17,6 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
     /// <summary>How long a satellite position is preferred over a less precise one from Wi-Fi and cell towers.</summary>
     private static readonly TimeSpan GpsLifetime = TimeSpan.FromSeconds(15);
 
-    /// <summary>Whether positions keep coming after the visitor locks the phone.</summary>
-    public static bool WorksWhenHidden => false;
-
     private readonly LocationManager _manager =
         (LocationManager)Android.App.Application.Context.GetSystemService(Context.LocationService)!;
 
@@ -28,7 +25,7 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
     /// <summary>Raised on the main thread about every 3 seconds, also when the visitor stands still.</summary>
     public event EventHandler<Position>? Updated;
 
-    /// <summary>Raised on the main thread when the visitor turns the phone's location on or off.</summary>
+    /// <summary>Raised on the main thread when the visitor turns the phone's location on or off, or stops auto-play from the notification.</summary>
     public event EventHandler? StateChanged;
 
     public TrackingState State { get; private set; } = TrackingState.Stopped;
@@ -51,6 +48,15 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
         }
 
         State = CheckProviders();
+
+        if (AppSettings.AutoPlay)
+        {
+            AutoPlayService.Start(Android.App.Application.Context);
+        }
+        else
+        {
+            AutoPlayService.Stop(Android.App.Application.Context);
+        }
     }
 
     private IEnumerable<string> Providers =>
@@ -62,11 +68,29 @@ public sealed class LocationTracker : Java.Lang.Object, ILocationListener
     public void Stop()
     {
         _manager.RemoveUpdates(this);
+        AutoPlayService.Stop(Android.App.Application.Context);
         State = TrackingState.Stopped;
     }
 
-    public static async Task<bool> RequestPermissionAsync() =>
-        await Permissions.RequestAsync<Permissions.LocationWhenInUse>() == PermissionStatus.Granted;
+    /// <summary>The visitor pressed stop in the notification.</summary>
+    public void StopAutoPlay()
+    {
+        AppSettings.AutoPlay = false;
+        AutoPlayService.Stop(Android.App.Application.Context);
+        StateChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public static async Task<bool> RequestPermissionAsync()
+    {
+        if (await Permissions.RequestAsync<Permissions.LocationWhenInUse>() != PermissionStatus.Granted)
+        {
+            return false;
+        }
+
+        // For the button that stops reading with the screen off. Reading also works without it.
+        await Permissions.RequestAsync<Permissions.PostNotifications>();
+        return true;
+    }
 
     /// <summary>Opens the phone's screen with the switch for location.</summary>
     public static void OpenGpsSettings() => Android.App.Application.Context.StartActivity(

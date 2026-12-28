@@ -91,6 +91,18 @@ heard() {
     "select count(*) from playback_logs l join pois p on p.id = l.poi_id where p.name = '$1' and l.trigger_type = '${2:-gps}'")" -ge 1 ]
 }
 
+# How often a place was read by itself.
+listens() {
+  psql -h localhost -U postgres -d geoguide -Atc \
+    "select count(*) from playback_logs where poi_id = '$1' and trigger_type = 'gps'"
+}
+
+listened_again() { [ "$(listens "$1")" -gt "$2" ]; }
+
+asleep() { adb shell dumpsys power | grep -q "mWakefulness=Asleep"; }
+
+auto_play_runs() { adb shell dumpsys activity services $APP | grep -q "isForeground=true"; }
+
 place() { jq -r ".[$1] | \"\(.name)|\(.longitude)|\(.latitude)\"" result/pois.json; }
 
 has_stamps() { shows "Sổ hành trình: $1\""; }
@@ -245,12 +257,19 @@ adb shell am force-stop $APP
 stand_at 106.6000 10.9000
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the tour goes on after the app was closed" shows "Điểm tiếp theo 2/$COUNT"
+
+# The visitor turns the screen off and puts the phone away for the rest of the tour.
+adb shell input keyevent KEYCODE_SLEEP
+wait_for "the screen is off" asleep
 for ((stop = 2; stop <= COUNT; stop++)); do
+  STOP_ID=$(jq -r ".[0].poiIds[$stop - 1]" result/tours.json)
+  BEFORE=$(listens "$STOP_ID")
   stand_at_stop $stop
-  if [ $stop -lt "$COUNT" ]; then
-    wait_for "stop $stop was read" shows "Điểm tiếp theo $((stop + 1))/$COUNT"
-  fi
+  wait_for "stop $stop was read with the screen off" listened_again "$STOP_ID" "$BEFORE"
+  asleep || fail "the screen went on by itself"
 done
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
 wait_for "the tour is finished" shows "Bạn đã đi hết tour."
 screenshot 13-tour-finished
 wait_for "the tour was ended" tap "Kết thúc"
@@ -284,6 +303,18 @@ wait_for "the tour that was made is ended" tap "Kết thúc"
 
 # How long the voice really reads, to compare with the estimate in TourPlanner.
 psql -h localhost -U postgres -d geoguide -c "select p.name, max(l.duration_seconds) as seconds from playback_logs l join pois p on p.id = l.poi_id group by p.name"
+
+# The notification has a button to stop.
+stop_from_notification() { tap "Dừng" || { tap "Expand" && false; }; }
+auto_play_runs || fail "auto-play does not run in the background"
+adb shell cmd statusbar expand-notifications
+sleep 2
+screenshot 13-notification
+wait_for "the visitor stopped it from the notification" stop_from_notification
+wait_for "auto-play ended" bash -c "! adb shell dumpsys activity services $APP | grep -q isForeground=true"
+adb shell cmd statusbar collapse
+wait_for "the app says that auto-play is off" shows "Đang tắt."
+wait_for "the app still knows where the visitor is" shows "Gần nhất: "
 
 # The page of a place, and what the app says when something is missing.
 hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }
