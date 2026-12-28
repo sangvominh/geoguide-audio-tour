@@ -206,6 +206,7 @@ public partial class MapPage : ContentPage
         {
             _shownCard = 0;
             Cards.ItemsSource = sorted;
+            ShowPins();
         }
 
         TourBar.Show(_tours, _position);

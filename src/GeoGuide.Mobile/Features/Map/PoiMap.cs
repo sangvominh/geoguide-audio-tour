@@ -38,6 +38,7 @@ public sealed class PoiMap
         Mapsui.Widgets.InfoWidgets.LoggingWidget.ShowLoggingInMap = Mapsui.Widgets.ActiveMode.No;
 
         _control = control;
+        _control.Map.BackColor = Color.FromString("#E9EDF2"); // while the map picture loads, or without internet
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
         _control.Map.Layers.First().Opacity = 0.75; // paler, so that the places stand out
         _control.Map.Layers.Add(_route);
