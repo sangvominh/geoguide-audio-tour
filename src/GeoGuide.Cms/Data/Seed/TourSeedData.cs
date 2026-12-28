@@ -10,7 +10,7 @@ public static class TourSeedData
         {
             Id = Guid.Parse("a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501"),
             Name = "Điểm đến trung tâm Sài Gòn",
-            Description = "Tuyến tham quan nhanh gồm chợ, nhà thờ và bảo tàng ở trung tâm thành phố.",
+            Description = "Bảy nơi nổi tiếng ở trung tâm, đi một mạch từ chợ Bến Thành tới Dinh Độc Lập, không phải quay lại.",
             IsActive = true,
             IsDeleted = false,
             CreatedAt = DateTimeOffset.Parse("2026-04-09T10:00:00Z"),
@@ -49,14 +49,38 @@ public static class TourSeedData
         new()
         {
             TourId = Guid.Parse("a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501"),
-            PoiId = Guid.Parse("458a1a0e-b524-4e95-92f4-684e80ea7b97"),
+            PoiId = Guid.Parse("a76542f8-e34f-45ee-96c9-0e3961c4ca30"),
             OrderIndex = 2
         },
         new()
         {
             TourId = Guid.Parse("a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501"),
-            PoiId = Guid.Parse("a76542f8-e34f-45ee-96c9-0e3961c4ca30"),
+            PoiId = Guid.Parse("6e885a0f-7f5e-5873-9063-32bb355f783b"),
             OrderIndex = 3
+        },
+        new()
+        {
+            TourId = Guid.Parse("a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501"),
+            PoiId = Guid.Parse("98746c51-5519-5c15-9218-640a6dd9d6d3"),
+            OrderIndex = 4
+        },
+        new()
+        {
+            TourId = Guid.Parse("a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501"),
+            PoiId = Guid.Parse("97076944-e23c-593b-9465-879238695de6"),
+            OrderIndex = 5
+        },
+        new()
+        {
+            TourId = Guid.Parse("a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501"),
+            PoiId = Guid.Parse("458a1a0e-b524-4e95-92f4-684e80ea7b97"),
+            OrderIndex = 6
+        },
+        new()
+        {
+            TourId = Guid.Parse("a91b4ac0-0b3d-425f-8cd7-6b7f7ec6d501"),
+            PoiId = Guid.Parse("68609aa7-15af-5aa8-9403-bb95b1778b4b"),
+            OrderIndex = 7
         },
         new()
         {
