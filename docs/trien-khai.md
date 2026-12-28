@@ -28,7 +28,9 @@ Gói miễn phí của Render tắt server khi không có ai dùng, nên lần m
 ## 3. Tạo file APK
 
 1. Mỗi khi mã của app được gộp vào `develop`, GitHub tạo APK mới và chạy thử trên điện thoại ảo. Nếu đạt, APK được đưa lên link cố định, không cần đăng nhập GitHub: https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk
-2. Mở link đó trên điện thoại rồi mở file vừa tải để cài. Mỗi bản được ký bằng một khóa khác nhau, nên phải gỡ bản cũ trước khi cài bản mới.
+2. Mở link đó trên điện thoại rồi mở file vừa tải để cài. Các bản ký bằng cùng một khóa thì cài đè lên nhau được và giữ nguyên dữ liệu trong app; trang tải ghi rõ bản đó có phải gỡ bản cũ không.
+
+Khóa ký nằm trong **Settings > Secrets and variables > Actions > Secrets**, tên `ANDROID_SIGNING_KEY` (tệp PKCS12 mã hóa base64). Thiếu khóa này thì APK vẫn được tạo nhưng không cài đè được. Hãy giữ một bản sao ở nơi riêng tư, không đưa vào kho mã: mất khóa thì mọi người phải gỡ app để cài bản mới, lộ khóa thì người khác tạo được bản cập nhật giả.
 
 APK của các nhánh khác nằm ở **Actions > Android app**, mục `geoguide-android-apk`.
 

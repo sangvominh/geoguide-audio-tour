@@ -12,6 +12,10 @@
     <Color x:Key="OnBrand">#FFFFFF</Color>
     <Color x:Key="OnBrandMuted">#C5D6EC</Color>
     <Color x:Key="AccentOnBrand">#FF9B5E</Color>
+    <!-- Panels, buttons and empty photos on a Brand background -->
+    <Color x:Key="BrandSoft">#1E3A60</Color>
+    <!-- Stories already heard and progress, only on Brand; the yellow of the central post office -->
+    <Color x:Key="Heard">#F2B632</Color>
 
     <!-- Listening: the play buttons and whatever is being read -->
     <Color x:Key="Accent">#C2410C</Color>

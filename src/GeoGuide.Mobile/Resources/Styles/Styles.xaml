@@ -6,28 +6,57 @@
 
     <Style TargetType="Label">
         <Setter Property="TextColor" Value="{StaticResource Ink}" />
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="Body" />
         <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!--
+        Names of places, stories and screens use Display, the narrow letters of Saigon's street signs.
+        Everything that is read in whole sentences uses Body.
+    -->
+
+    <!-- The one large name on a screen, often over a photo -->
+    <Style x:Key="DisplayText" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource OnBrand}" />
+        <Setter Property="FontFamily" Value="Display" />
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
     </Style>
 
     <!-- Name of a screen -->
     <Style x:Key="TitleText" TargetType="Label">
         <Setter Property="TextColor" Value="{StaticResource Ink}" />
-        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontFamily" Value="Display" />
+        <Setter Property="FontSize" Value="28" />
+    </Style>
+
+    <!-- Title of a story or a place on a card -->
+    <Style x:Key="StoryTitleText" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontFamily" Value="Display" />
         <Setter Property="FontSize" Value="24" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <!-- The words of a story, on a dark screen -->
+    <Style x:Key="StoryText" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource OnBrand}" />
+        <Setter Property="FontFamily" Value="Body" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="LineHeight" Value="1.4" />
     </Style>
 
     <!-- Name of a place in a list, or of a part of a screen -->
     <Style x:Key="HeadingText" TargetType="Label">
         <Setter Property="TextColor" Value="{StaticResource Ink}" />
-        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontFamily" Value="BodyStrong" />
         <Setter Property="FontSize" Value="16" />
     </Style>
 
     <!-- Secondary information -->
     <Style x:Key="CaptionText" TargetType="Label">
         <Setter Property="TextColor" Value="{StaticResource InkMuted}" />
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="Body" />
         <Setter Property="FontSize" Value="14" />
     </Style>
 
@@ -44,7 +73,7 @@
     <Style x:Key="SecondaryButton" TargetType="Button">
         <Setter Property="BackgroundColor" Value="{StaticResource PrimarySoft}" />
         <Setter Property="TextColor" Value="{StaticResource Primary}" />
-        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontFamily" Value="BodyStrong" />
         <Setter Property="FontSize" Value="16" />
         <Setter Property="Padding" Value="18,0" />
         <Setter Property="CornerRadius" Value="24" />
@@ -89,12 +118,18 @@
         <Setter Property="CornerRadius" Value="28" />
     </Style>
 
+    <!-- Any other button on a dark screen or over a photo -->
+    <Style x:Key="OnBrandButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="BackgroundColor" Value="{StaticResource BrandSoft}" />
+        <Setter Property="TextColor" Value="{StaticResource OnBrand}" />
+    </Style>
+
     <!-- ===== Input ===== -->
 
     <Style TargetType="Entry">
         <Setter Property="TextColor" Value="{StaticResource Ink}" />
         <Setter Property="PlaceholderColor" Value="{StaticResource InkMuted}" />
-        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontFamily" Value="Body" />
         <Setter Property="FontSize" Value="16" />
         <Setter Property="MinimumHeightRequest" Value="48" />
     </Style>
@@ -104,7 +139,7 @@
         <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
         <Setter Property="Stroke" Value="{StaticResource Line}" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
     </Style>
 
     <!-- The rounded box around an Entry -->
