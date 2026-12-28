@@ -12,8 +12,11 @@ public class TourPlannerTests
     private const double MetersPerMinute = 4000 / 60.0;
 
     private static readonly int[] TimeChoices = [30, 45, 90];
-    private static readonly List<PoiDto> Places = Read<List<PoiDto>>("poi-fallback.json");
     private static readonly Streets Map = Read<Streets>("street-distances.json");
+
+    /// <summary>A place added later is left out until its distances are measured too.</summary>
+    private static readonly List<PoiDto> Places =
+        [.. Read<List<PoiDto>>("poi-fallback.json").Where(place => Map.Places.Contains(place.Name))];
 
     public static TheoryData<string, int, string> Choices()
     {

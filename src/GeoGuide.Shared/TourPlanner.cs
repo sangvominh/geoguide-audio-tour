@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace GeoGuide.Shared;
 
 /// <summary>A tour made for one visitor: where to go and how long it takes from where the visitor stands.</summary>
@@ -53,22 +55,16 @@ public static class TourPlanner
             .Take(MostStops)
             .ToList();
 
-        var walks = QuickestWalks(places, language, available);
-        var best = walks
-            .Where(walk => walk.Stops.Count >= FewestStops)
-            .OrderByDescending(walk => walk.Stops.Count)
-            .ThenBy(walk => walk.Minutes)
-            .FirstOrDefault();
-
-        if (best.Stops is null)
+        var order = BestOrder(places, language, available);
+        if (order.Count == 0)
         {
             return null;
         }
 
-        var stops = best.Stops.Select(i => places[i].Poi).ToList();
+        var stops = order.Select(i => places[i].Poi).ToList();
         return new TourPlan(
             stops,
-            places[best.Stops[0]].Meters
+            places[order[0]].Meters
                 + stops.Zip(stops.Skip(1), (from, to) => StreetMeters(from.Latitude, from.Longitude, to)).Sum(),
             stops.Aggregate(TimeSpan.Zero, (sum, stop) => sum + ListeningTime(stop, language)),
             LookAround * stops.Count);
@@ -84,16 +80,18 @@ public static class TourPlanner
     }
 
     /// <summary>
-    /// For every set of places that fits in the time and every last stop, the quickest order to visit them.
+    /// Finds, for every set of places that fits in the time and every last stop, the quickest order to visit them,
+    /// and returns the best of these orders; empty when there is none.
     /// A set is a number whose bit i says that place i is in it; larger sets are built from smaller ones.
     /// </summary>
-    private static IEnumerable<(double Minutes, IReadOnlyList<int> Stops)> QuickestWalks(
+    private static IReadOnlyList<int> BestOrder(
         IReadOnlyList<(PoiDto Poi, double Meters)> places, string language, TimeSpan available)
     {
         var count = places.Count;
         var atStop = places.Select(place => (ListeningTime(place.Poi, language) + LookAround).TotalMinutes).ToArray();
         var minutes = new double[1 << count, count];
         var previous = new int[1 << count, count];
+        var best = (Stops: 0, Minutes: double.PositiveInfinity, Set: 0, Last: -1);
 
         for (var set = 1; set < 1 << count; set++)
         {
@@ -133,12 +131,17 @@ public static class TourPlanner
                     }
                 }
 
-                if (!double.IsInfinity(minutes[set, last]))
+                var stops = BitOperations.PopCount((uint)set);
+                if (stops >= FewestStops
+                    && !double.IsInfinity(minutes[set, last])
+                    && (stops > best.Stops || (stops == best.Stops && minutes[set, last] < best.Minutes)))
                 {
-                    yield return (minutes[set, last], OrderOf(previous, set, last));
+                    best = (stops, minutes[set, last], set, last);
                 }
             }
         }
+
+        return OrderOf(previous, best.Set, best.Last);
     }
 
     private static List<int> OrderOf(int[,] previous, int set, int last)
