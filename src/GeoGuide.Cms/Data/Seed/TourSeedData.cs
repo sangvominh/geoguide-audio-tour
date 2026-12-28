@@ -25,6 +25,16 @@ public static class TourSeedData
             IsDeleted = false,
             CreatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z"),
             UpdatedAt = DateTimeOffset.Parse("2026-04-16T03:30:00Z")
+        },
+        new()
+        {
+            Id = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            Name = "Từ con kênh xưa ra bến cảng",
+            Description = "Đi từ Nhà hát Thành phố, dọc con đường từng là kênh, ra bờ sông và Bến Nhà Rồng.",
+            IsActive = true,
+            IsDeleted = false,
+            CreatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z"),
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z")
         }
     ];
 
@@ -88,6 +98,48 @@ public static class TourSeedData
         {
             TourId = Guid.Parse("d5a4a947-56fc-4671-a10f-d3cad0bdb8a2"),
             PoiId = Guid.Parse("c1f7f987-719a-5000-8cd0-2b2f991378ff"),
+            OrderIndex = 7
+        },
+        new()
+        {
+            TourId = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            PoiId = Guid.Parse("98746c51-5519-5c15-9218-640a6dd9d6d3"),
+            OrderIndex = 1
+        },
+        new()
+        {
+            TourId = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            PoiId = Guid.Parse("3933356b-12be-5f20-81bc-773dd38408f1"),
+            OrderIndex = 2
+        },
+        new()
+        {
+            TourId = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            PoiId = Guid.Parse("6e885a0f-7f5e-5873-9063-32bb355f783b"),
+            OrderIndex = 3
+        },
+        new()
+        {
+            TourId = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            PoiId = Guid.Parse("94e395f5-92b3-5a2e-85c2-cd1fc7140366"),
+            OrderIndex = 4
+        },
+        new()
+        {
+            TourId = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            PoiId = Guid.Parse("269136a0-1a33-5c6d-97ba-d62f633d8e63"),
+            OrderIndex = 5
+        },
+        new()
+        {
+            TourId = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            PoiId = Guid.Parse("b263eb11-a1ac-5457-bb87-4c30597cd507"),
+            OrderIndex = 6
+        },
+        new()
+        {
+            TourId = Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be"),
+            PoiId = Guid.Parse("edc288ca-a186-5d0e-8d75-7bbe01bbe825"),
             OrderIndex = 7
         }
     ];

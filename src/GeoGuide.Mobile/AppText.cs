@@ -34,6 +34,17 @@ public static partial class AppText
     public static string Back => Pick("Quay lại", "Back");
     public static string MyLocation => Pick("Về vị trí của tôi", "Go to my location");
 
+    public static string Sources => Pick("Nguồn", "Sources");
+    public static string OpensInBrowser => Pick("Mở trang nguồn trong trình duyệt", "Opens the source in the browser");
+
+    public static string SourceDetails(SourceDto source)
+    {
+        var day = source.AccessedOn.ToString("dd'/'MM'/'yyyy");
+        return source.Use == SourceUses.Location
+            ? Pick($"Vị trí, xem ngày {day}", $"Position, read on {day}")
+            : Pick($"Nội dung, xem ngày {day}", $"Text, read on {day}");
+    }
+
     public static string NoVoice(string languageCode) => languageCode == Languages.English
         ? Pick("Điện thoại chưa có giọng đọc tiếng Anh.", "This phone has no English voice.")
         : Pick("Điện thoại chưa có giọng đọc tiếng Việt.", "This phone has no Vietnamese voice.");

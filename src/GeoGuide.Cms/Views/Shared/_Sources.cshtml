@@ -1,0 +1,26 @@
+@using GeoGuide.Shared
+@model IReadOnlyList<SourceDto>
+
+@if (Model.Count > 0)
+{
+    var english = ViewData["Language"] as string == Languages.English;
+    <div class="sources small">
+        <strong>@(english ? "Sources" : "Nguồn")</strong>
+        <ul>
+            @foreach (var source in Model)
+            {
+                <li>
+                    @if (source.Url.Length > 0)
+                    {
+                        <a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Name: @source.Title</a>
+                        <span>(@(source.Use == SourceUses.Location ? (english ? "position" : "vị trí") : (english ? "text" : "nội dung")), @(english ? "read on" : "xem ngày") @source.AccessedOn.ToString("dd'/'MM'/'yyyy"))</span>
+                    }
+                    else
+                    {
+                        @source.Title
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+}
