@@ -1,5 +1,7 @@
 # Kế hoạch GeoGuide
 
+Đích đến: khách nghe chuyện thật của Sài Gòn ngay tại nơi nó xảy ra. Tới gần một địa điểm, điện thoại tự kể, kể cả khi tắt màn hình hoặc không có mạng, trên Android và iPhone.
+
 Mỗi mục tiêu là một thứ khách thấy được, có cách đo và ngày nhắm tới. Các mục tiêu được làm song song. Hạn chung là **tối 31/12/2026**: có bản hoàn chỉnh cho Android và iPhone để cài và trải nghiệm. Nếu một ngày không còn khả thi thì ghi ngày mới kèm lý do ngay tại đây.
 
 Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày của nó. Phép đo chạy trên điện thoại Android ảo và iPhone ảo; kết quả trên điện thoại thật được ghi riêng.
@@ -15,9 +17,11 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | | "Tôi có 45 phút": chọn 30, 45 hoặc 90 phút | Tôi có 45 phút |
 | 30/12 | App nhắc khi sắp tới nơi, và khi đi xa dần nếu còn thời gian; không chen vào lời đang kể | Tour bỏ túi |
 | | Ảnh xưa và nay cho 5 địa điểm đầu | Sài Gòn xưa và nay |
-| | Thêm địa điểm thật; mỗi địa điểm hiện nhãn nguồn nội dung trong app | Nội dung thật |
+| | Khoảng 10 nơi ở trung tâm, mỗi nơi 3 đến 5 chuyện ngắn có nhãn nguồn | Chuyện thật |
+| | Màn hình nghe chuyện: nghe lần lượt, chọn chuyện, xem nguồn | Chuyện thật |
+| | Phong cách chung cho mọi màn hình | Giao diện |
 | | Cuối ngày: mọi thứ đã gộp vào `develop`, sau đó chỉ sửa lỗi | Tất cả |
-| 31/12 | Bài thử đi bộ liên tục hết cả tour với màn hình tắt, có đoạn mất mạng giữa đường; thử mọi tính năng cùng nhau | Tất cả |
+| 31/12 | Bài thử đi bộ liên tục hết cả tour với màn hình tắt, có đoạn mất mạng giữa đường; nghe hết chuyện ở một nơi, sang nơi kế và nghe khi mất mạng; đi qua app như người mới | Tất cả |
 | | Trước 18:00: file cài Android và iPhone ở link cố định, kèm lộ trình ngắn để trải nghiệm từng tính năng | Tất cả |
 
 ## Nền tảng: cài đè bản mới
@@ -30,6 +34,12 @@ Bản Android mới cài đè được lên bản cũ và giữ dữ liệu.
 iPhone cài bản mới qua Sideloadly theo [cai-iphone.md](cai-iphone.md).
 
 ## Các mục tiêu
+
+### Chuyện thật của Sài Gòn (31/12/2026), mục tiêu chính
+
+Mỗi nơi có 3 đến 5 chuyện ngắn về lịch sử, kiến trúc và con người, kèm ảnh xưa và nay. Nội dung lấy từ nguồn tìm được (trang chính thức, báo, sách, bản đồ), không bịa; khách mở được nguồn ngay trong app.
+
+**Đạt khi:** có khoảng 10 nơi ở trung tâm như vậy, mọi thông tin đều có trong nguồn đi kèm; trên cả hai điện thoại ảo, khách nghe hết chuyện ở một nơi, sang nơi kế và nghe tiếp khi mất mạng.
 
 ### Tour bỏ túi (31/12/2026)
 
@@ -55,11 +65,11 @@ Khách kéo để so ảnh xưa với ảnh nay tại chỗ đang đứng.
 
 **Đạt khi:** có 5 địa điểm dùng ảnh thật (10 địa điểm vào 24/1/2027), mỗi ảnh ghi nguồn và giấy phép cho dùng lại.
 
-### Nội dung thật, có nguồn (30/12/2026)
+### Giao diện (31/12/2026)
 
-Địa điểm và lời giới thiệu lấy từ nguồn tìm được (bản đồ, trang chính thức, báo, blog), không bịa. Khách thấy nguồn ngay trong app.
+Mọi màn hình cùng một phong cách, đẹp và mượt, người mới hiểu ngay.
 
-**Đạt khi:** mọi địa điểm đang hiện đều có nhãn nguồn mở được, và mọi thông tin trong lời giới thiệu đều có trong nguồn đó.
+**Đạt khi:** đi qua app như người mới từ lần mở đầu trên cả hai điện thoại ảo, chụp lại từng màn hình, và đã sửa mọi chỗ khó hiểu, vỡ chữ hoặc giật.
 
 ## Điều kiện để gộp mọi thay đổi
 
@@ -72,4 +82,4 @@ Hiện không có.
 
 ## Không làm
 
-AI viết lời thuyết minh, tiếng bíp, bản đồ ngoại tuyến, mã Trial/Full, dữ liệu mẫu hoặc bịa, câu chuyện và nhân vật hư cấu.
+AI viết lời thuyết minh, tiếng bíp, bản đồ ngoại tuyến, mã Trial/Full, dữ liệu mẫu hoặc bịa, câu chuyện và nhân vật hư cấu, săn câu đố.
