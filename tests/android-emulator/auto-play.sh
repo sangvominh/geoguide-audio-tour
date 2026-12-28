@@ -3,7 +3,8 @@
 # in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
 # Then it follows a tour from the first stop to the last.
 # It also checks that the QR code of a place starts its introduction, from a link and through the camera.
-# Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
+# Expects: a running emulator, PostgreSQL on localhost, the server published to server/ the APK in apk/
+# and the APK for phones, a newer version of the same app, in update/.
 set -euo pipefail
 
 APP=com.geoguide.mobile
@@ -240,4 +241,19 @@ adb shell pm revoke $APP android.permission.ACCESS_COARSE_LOCATION
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the app asks for location access" shows "App chưa được phép dùng vị trí"
 screenshot 17-no-permission
+
+# The build for phones installs over this one and keeps what was saved. It talks to the real server, so it stays offline.
+version() { adb shell dumpsys package $APP | grep -oP 'versionCode=\K[0-9]+' | head -1; }
+
+OLD_VERSION=$(version)
+adb shell cmd connectivity airplane-mode enable
+adb install -r update/*-Signed.apk || fail "the new version did not install over the old one"
+[ "$(version)" -gt "$OLD_VERSION" ] || fail "the version is still $OLD_VERSION"
+echo "OK: version $(version) was installed over version $OLD_VERSION"
+adb shell pm grant $APP android.permission.ACCESS_COARSE_LOCATION
+adb shell pm grant $APP android.permission.ACCESS_FINE_LOCATION
+stand_at 106.6000 10.9000
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the new version still has the saved places" shows "Gần nhất: "
+screenshot 18-updated
 echo "All checks passed."

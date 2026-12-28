@@ -23,6 +23,11 @@ jobs:
     env:
       # Set the SERVER_URL repository variable to build for another server.
       PHONE_SERVER_URL: ${{ vars.SERVER_URL || 'https://geoguide-cms.onrender.com' }}
+      # SHA-256 of the certificate that belongs to the ANDROID_SIGNING_KEY secret. Phones only install an update
+      # over an older GeoGuide when both have this certificate, so it must never change.
+      CERTIFICATE: b02a72332e458c7b5bfe3c02a171885e2c1046e1808ea1ea20ddd1512fae9152
+    outputs:
+      fixed-key: ${{ steps.key.outputs.fixed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -34,12 +39,38 @@ jobs:
           java-version: 21
       - name: Install MAUI Android workload
         run: dotnet workload install maui-android
+      # Without the secret (as in a fork), .NET signs with a key that it makes for this run only.
+      - name: Use the fixed signing key
+        id: key
+        env:
+          ANDROID_SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+        run: |
+          if [ -z "$ANDROID_SIGNING_KEY" ]; then
+            echo "::warning::The ANDROID_SIGNING_KEY secret is missing, so this APK cannot update an installed GeoGuide."
+            exit 0
+          fi
+          base64 -d <<< "$ANDROID_SIGNING_KEY" > "$RUNNER_TEMP/geoguide.p12"
+          # The password protects nothing: whoever has the secret has the key.
+          {
+            echo "AndroidKeyStore=true"
+            echo "AndroidSigningKeyStore=$RUNNER_TEMP/geoguide.p12"
+            echo "AndroidSigningKeyAlias=geoguide"
+            echo "AndroidSigningStorePass=geoguide"
+            echo "AndroidSigningKeyPass=geoguide"
+          } >> "$GITHUB_ENV"
+          echo "fixed=true" >> "$GITHUB_OUTPUT"
       - name: Build APK for the emulator test
         run: dotnet publish src/GeoGuide.Mobile -c Release -p:AndroidPackageFormat=apk -o emulator
       - name: Build APK for phones
         env:
           ServerUrl: ${{ env.PHONE_SERVER_URL }}
         run: dotnet publish src/GeoGuide.Mobile -c Release -p:AndroidPackageFormat=apk -p:ApplicationVersion=${{ github.run_number }} -o phone
+      - name: Check that the APK is signed with the fixed key
+        if: steps.key.outputs.fixed
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs phone/*-Signed.apk | tee certificates.txt
+          grep -q "certificate SHA-256 digest: $CERTIFICATE" certificates.txt
       - uses: actions/upload-artifact@v4
         with:
           name: emulator-apk
@@ -77,6 +108,10 @@ jobs:
         with:
           name: emulator-apk
           path: apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: geoguide-android-apk
+          path: update
       - run: dotnet publish src/GeoGuide.Cms -c Release -o server
       - name: Allow hardware acceleration for the emulator
         run: |
@@ -104,7 +139,7 @@ jobs:
   # Puts the tested APK behind a fixed link that needs no GitHub account:
   # https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk
   release:
-    needs: emulator
+    needs: [build, emulator]
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     permissions:
@@ -112,6 +147,10 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      UPDATE_NOTE: >-
+        ${{ needs.build.outputs.fixed-key
+        && 'Nếu đã cài bản cũ, cứ cài đè lên, dữ liệu trong app được giữ nguyên. Riêng bản dựng số 46 trở về trước thì phải gỡ một lần.'
+        || 'Nếu đã cài bản cũ thì gỡ bản cũ trước.' }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -121,7 +160,7 @@ jobs:
         run: |
           mv phone/*-Signed.apk geoguide.apk
           cat > notes.md <<EOF
-          Mở trang này trên điện thoại Android, chạm vào **geoguide.apk** để tải rồi mở file để cài. Nếu đã cài bản cũ thì gỡ bản cũ trước.
+          Mở trang này trên điện thoại Android, chạm vào **geoguide.apk** để tải rồi mở file để cài. $UPDATE_NOTE
 
           Bản dựng số ${{ github.run_number }}, từ mã ${{ github.sha }}, đã qua bài thử trên điện thoại ảo.
           EOF
