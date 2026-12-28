@@ -27,6 +27,17 @@ public static class PoiProjection
                     Script = a.TtsContent,
                     AudioUrl = a.AudioUrl
                 })
-                .ToList()
+                .ToList(),
+            Stories = p.Stories
+                .OrderBy(s => s.OrderIndex)
+                .Select(s => new StoryDto { Id = s.Id, Texts = s.Texts, Sources = s.Sources })
+                .ToList(),
+            Sources = SourcesOf(p.TenantId, p.Sources)
         });
+
+    private static readonly SourceDto[] FromTheSeller = [new() { Name = "Chủ quán", Title = "Thông tin do chủ quán cung cấp" }];
+
+    /// <summary>A place that a seller added without a source is labelled as the seller's own words.</summary>
+    private static IReadOnlyList<SourceDto> SourcesOf(Guid? tenantId, List<SourceDto> sources) =>
+        sources.Count == 0 && tenantId is not null ? FromTheSeller : sources;
 }

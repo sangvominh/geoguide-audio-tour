@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using GeoGuide.Shared;
 
 namespace GeoGuide.Cms.Models;
 
@@ -68,6 +69,11 @@ public class Poi
 
     [Url]
     public string? MapUrl { get; set; }
+
+    /// <summary>Where the introduction and the position come from.</summary>
+    public List<SourceDto> Sources { get; set; } = [];
+
+    public ICollection<PoiStory> Stories { get; set; } = [];
 
     [Display(Name = "Hiện trên app")]
     public bool IsActive { get; set; } = true;
