@@ -260,6 +260,8 @@ screenshot 17-no-permission
 version() { adb shell dumpsys package $APP | grep -oP 'versionCode=\K[0-9]+' | head -1; }
 
 OLD_VERSION=$(version)
+# One stamp for every place that was heard to the end.
+STAMPS=$(psql -h localhost -U postgres -d geoguide -Atc "select count(distinct poi_id) from playback_logs")
 adb shell cmd connectivity airplane-mode enable
 adb install -r update/*-Signed.apk || fail "the new version did not install over the old one"
 [ "$(version)" -gt "$OLD_VERSION" ] || fail "the version is still $OLD_VERSION"
@@ -269,5 +271,6 @@ adb shell pm grant $APP android.permission.ACCESS_FINE_LOCATION
 stand_at 106.6000 10.9000
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the new version still has the saved places" shows "Gần nhất: "
+wait_for "the new version still has the $STAMPS stamps" has_stamps "$STAMPS"
 screenshot 18-updated
 echo "All checks passed."
