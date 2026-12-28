@@ -1,3 +1,4 @@
+using GeoGuide.Mobile.Controls;
 using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Narration;
 using GeoGuide.Mobile.Features.Places;
@@ -38,6 +39,7 @@ public partial class MapPage : ContentPage
     private Task _download = Task.CompletedTask;
     private bool _downloadFailed;
     private Guid? _shownTourId;
+    private int _shownCard;
     private bool _isStarted;
 
     public MapPage(PoiStore store, PlaybackLogQueue logs, LocationTracker tracker, AutoPlayRule autoPlay, NarrationPlayer player, PhoneVoice voice, TourGuide tours, PlaceLinkInbox links)
@@ -56,7 +58,7 @@ public partial class MapPage : ContentPage
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
         ApplyLanguage();
 
-        _map.PlaceTapped += async (_, poi) => await ShowPlaceAsync(poi);
+        _map.PlaceTapped += (_, poi) => ShowCard(poi);
         _tracker.Updated += (_, position) => OnPosition(position);
         _tracker.StateChanged += (_, _) => OnTrackingChanged();
         _player.Changed += (_, _) => ShowPlayer();
@@ -171,7 +173,7 @@ public partial class MapPage : ContentPage
 
         RefreshPlaces();
         _map.ShowRoute(walk?.Stops ?? []);
-        _map.ShowPlaces(_items.Select(item => item.Poi), _player.Current?.Id);
+        ShowPins();
     }
 
     private void RefreshPlaces()
@@ -185,28 +187,61 @@ public partial class MapPage : ContentPage
             item.IsVisited = item.StopNumber is not null && _tours.Walk?.Done.Contains(item.Poi.Id) == true;
         }
 
-        var search = SearchEntry.Text?.Trim() ?? string.Empty;
-        var visible = _items
-            .Where(item => item.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || item.Poi.CategoryLabel.Contains(search, StringComparison.CurrentCultureIgnoreCase))
-            .OrderBy(item => item.StopNumber ?? 0)
-            .ThenBy(item => item.DistanceMeters ?? 0)
-            .ThenBy(item => item.Poi.Priority)
-            .ToList();
-
-        // Replacing the list resets its scroll position, so only do it when the order changes.
-        if (PlaceList.ItemsSource is not List<PoiListItem> shown || !shown.SequenceEqual(visible))
+        // Replacing the cards brings the first one back, so leave them alone while the visitor looks at another one.
+        var sorted = Sorted().ToList();
+        var shown = Cards.ItemsSource as List<PoiListItem>;
+        var isSameTour = shown is not null && shown.Count == sorted.Count && !shown.Except(sorted).Any();
+        if (!isSameTour || (_shownCard == 0 && !shown!.SequenceEqual(sorted)))
         {
-            PlaceList.ItemsSource = visible;
+            _shownCard = 0;
+            Cards.ItemsSource = sorted;
         }
 
         TourBar.Show(_tours, _position);
     }
 
+    /// <summary>Nearest first; on a tour, the stops still to visit in walking order.</summary>
+    private IEnumerable<PoiListItem> Sorted() => _items
+        .OrderBy(item => item.IsVisited)
+        .ThenBy(item => item.StopNumber ?? 0)
+        .ThenBy(item => item.DistanceMeters ?? 0)
+        .ThenBy(item => item.Poi.Priority);
+
+    private void ShowPins() => _map.ShowPlaces(_items.Select(item => item.Poi), _player.Current?.Id, CardAt(_shownCard)?.Poi.Id);
+
+    private PoiListItem? CardAt(int index) => (Cards.ItemsSource as List<PoiListItem>)?.ElementAtOrDefault(index);
+
+    /// <summary>The map moves to the place whose card the visitor swiped to.</summary>
+    private void OnCardsScrolled(object? sender, ItemsViewScrolledEventArgs e)
+    {
+        if (e.CenterItemIndex != _shownCard && CardAt(e.CenterItemIndex) is { } item)
+        {
+            _shownCard = e.CenterItemIndex;
+            _map.MoveTo(item.Poi.Latitude, item.Poi.Longitude);
+            ShowPins();
+        }
+    }
+
+    private void ShowCard(PoiDto poi)
+    {
+        if ((Cards.ItemsSource as List<PoiListItem>)?.FindIndex(item => item.Poi.Id == poi.Id) is { } index and >= 0)
+        {
+            Cards.ScrollTo(index, position: ScrollToPosition.Center, animate: !Motion.IsReduced);
+        }
+    }
+
+    private async void OnAllClicked(object? sender, EventArgs e)
+    {
+        if (Navigation.ModalStack.Count == 0)
+        {
+            await Navigation.PushModalAsync(new PlacesPage(Sorted().ToList(), item => ShowPlaceAsync(item.Poi), TogglePlayingAsync));
+        }
+    }
+
     private async Task ShowPlaceAsync(PoiDto poi)
     {
         // A double tap must not open the place twice.
-        if (Navigation.ModalStack.Count == 0)
+        if (Navigation.ModalStack.LastOrDefault() is null or PlacesPage)
         {
             var distance = _items.FirstOrDefault(item => item.Poi.Id == poi.Id)?.DistanceMeters;
             await Navigation.PushModalAsync(new PlacePage(poi, distance, _player, _tracker, PlayAsync));
@@ -350,11 +385,8 @@ public partial class MapPage : ContentPage
     private void OnAutoPlayToggled(object? sender, ToggledEventArgs e)
     {
         AppSettings.AutoPlay = e.Value;
-        ShowAutoPlay();
         KeepScreenOn();
     }
-
-    private void ShowAutoPlay() => AutoPlayHint.Text = AppSettings.AutoPlay ? AppText.AutoPlayOn : AppText.AutoPlayOff;
 
     /// <summary>Where the position is only reported while the app is on screen, the screen must not turn off.</summary>
     private static void KeepScreenOn() =>
@@ -386,7 +418,13 @@ public partial class MapPage : ContentPage
     private void ShowPlayer()
     {
         var current = _player.Current;
+        if (current is not null && !PlayerBar.IsVisible)
+        {
+            _ = Motion.RiseAsync(PlayerBar);
+        }
+
         PlayerBar.IsVisible = current is not null;
+        PlayerWave.IsActive = current is not null;
         PlayerTitle.Text = current?.Name;
 
         var noVoice = _player.MissingVoice is { } language ? AppText.NoVoice(language) : null;
@@ -394,12 +432,13 @@ public partial class MapPage : ContentPage
         PlayerNotice.Show(_player.Error == noVoice ? null : _player.Error);
 
         RefreshPlaces();
-        _map.ShowPlaces(_items.Select(item => item.Poi), current?.Id);
+        ShowPins();
     }
 
-    private async void OnPlayClicked(object? sender, EventArgs e)
+    private async void OnPlayClicked(object? sender, EventArgs e) => await TogglePlayingAsync((PoiListItem)((Button)sender!).BindingContext);
+
+    private async Task TogglePlayingAsync(PoiListItem item)
     {
-        var item = (PoiListItem)((Button)sender!).BindingContext;
         if (item.IsPlaying)
         {
             _player.Stop();
@@ -420,14 +459,8 @@ public partial class MapPage : ContentPage
         }
     }
 
-    private async void OnPlaceTapped(object? sender, TappedEventArgs e)
-    {
-        var poi = ((PoiListItem)((Grid)sender!).BindingContext).Poi;
-        _map.CenterOn(poi.Latitude, poi.Longitude);
-        await ShowPlaceAsync(poi);
-    }
-
-    private void OnSearchChanged(object? sender, TextChangedEventArgs e) => RefreshPlaces();
+    private async void OnCardTapped(object? sender, TappedEventArgs e) =>
+        await ShowPlaceAsync(((PoiListItem)((Border)sender!).BindingContext).Poi);
 
     // ----- Language -----
 
@@ -449,11 +482,9 @@ public partial class MapPage : ContentPage
         AutoPlayLabel.Text = AppText.AutoPlay;
         PlayerStatus.Text = AppText.Playing;
         StopButton.Text = AppText.Stop;
-        SearchEntry.Placeholder = AppText.Search;
-        EmptyLabel.Text = AppText.NoPlaces;
+        AllButton.Text = AppText.SeeAll;
         SemanticProperties.SetDescription(LanguageButton, AppText.ChooseLanguage);
         SemanticProperties.SetDescription(RecenterButton, AppText.MyLocation);
-        ShowAutoPlay();
         ShowLocation();
         ShowConnection();
         ShowPlayer();

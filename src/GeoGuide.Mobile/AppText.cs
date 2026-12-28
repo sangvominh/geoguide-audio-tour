@@ -6,6 +6,8 @@ namespace GeoGuide.Mobile;
 public static partial class AppText
 {
     public static string AutoPlay => Pick("Tự đọc khi đến gần", "Play when I am near");
+    public static string AllPlaces => Pick("Tất cả các nơi", "All places");
+    public static string SeeAll => Pick("Xem tất cả", "See all");
     public static string Search => Pick("Tìm địa điểm", "Search places");
     public static string NoPlaces => Pick("Không có địa điểm phù hợp.", "No matching places.");
     public static string NoInternet => Pick("Không có mạng. Bạn vẫn nghe được các địa điểm đã lưu, chỉ hình bản đồ có thể bị trống.", "No internet. You can still listen to the saved places; only the map picture may be empty.");
@@ -19,8 +21,6 @@ public static partial class AppText
     public static string UnknownLocation => Pick("Chưa biết vị trí của bạn", "Your location is unknown");
     public static string YouAreHere => Pick("Bạn đang ở đây", "You are here");
     public static string WeakGps => Pick("Tín hiệu GPS yếu, chưa thể tự đọc.", "Weak GPS signal, cannot play by itself yet.");
-    public static string AutoPlayOn => Pick("Cứ đi, không cần bấm gì.", "Just walk, no need to tap.");
-    public static string AutoPlayOff => Pick("Đang tắt. Bấm nút cam ở từng địa điểm để nghe.", "Off. Tap the orange button of a place to listen.");
     public static string Playing => Pick("Đang đọc", "Now playing");
     public static string ReadError => Pick("Không đọc được địa điểm này. Hãy thử lại.", "This place could not be read aloud. Please try again.");
     public static string ChooseLanguage => Pick("Ngôn ngữ", "Language");

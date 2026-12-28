@@ -1,3 +1,4 @@
+using GeoGuide.Mobile.Controls;
 using GeoGuide.Shared;
 using Mapsui;
 using Mapsui.Extensions;
@@ -51,11 +52,17 @@ public sealed class PoiMap
         };
     }
 
-    public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId)
+    /// <param name="chosenId">The place whose card is in the middle of the screen.</param>
+    public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId, Guid? chosenId)
     {
-        var places = pois.ToLookup(poi => poi.Id == playingId);
+        // The two pins with a name are drawn last, on top of the others.
+        var places = pois.ToLookup(poi => poi.Id == playingId || poi.Id == chosenId);
         _places.Features = places[false].Select(poi => Place(poi, Pin(PlaceColor, 0.9), NumberInPin(poi, PlaceColor, 0.9))).ToList();
-        _playing.Features = places[true].Select(poi => Place(poi, Pin(PlayingColor, 1.3), NumberInPin(poi, PlayingColor, 1.3), NameBelowPin(poi.Name))).ToList();
+        _playing.Features = places[true]
+            .OrderBy(poi => poi.Id == playingId)
+            .Select(poi => (Poi: poi, Color: poi.Id == playingId ? PlayingColor : PlaceColor))
+            .Select(pin => Place(pin.Poi, Pin(pin.Color, 1.3), NumberInPin(pin.Poi, pin.Color, 1.3), NameBelowPin(pin.Poi.Name, pin.Color)))
+            .ToList();
         _places.DataHasChanged();
         _playing.DataHasChanged();
     }
@@ -101,6 +108,10 @@ public sealed class PoiMap
         navigator.CenterOnAndZoomTo(ToMap(latitude, longitude), navigator.Resolutions[StreetZoom]);
     }
 
+    /// <summary>Slides to a place without changing the zoom.</summary>
+    public void MoveTo(double latitude, double longitude) =>
+        _control.Map.Navigator.CenterOn(ToMap(latitude, longitude), Motion.IsReduced ? -1 : Motion.Appear);
+
     private static MPoint ToMap(double latitude, double longitude) =>
         SphericalMercator.FromLonLat(longitude, latitude).ToMPoint();
 
@@ -143,12 +154,12 @@ public sealed class PoiMap
         };
     }
 
-    private static LabelStyle NameBelowPin(string name) => new()
+    private static LabelStyle NameBelowPin(string name, string color) => new()
     {
         Text = name,
         Font = new Mapsui.Styles.Font { Size = 14, Bold = true },
         ForeColor = Color.White,
-        BackColor = new Brush(Color.FromString(PlayingColor)),
+        BackColor = new Brush(Color.FromString(color)),
         CornerRounding = 8,
         VerticalAlignment = LabelStyle.VerticalAlignmentEnum.Top,
         Offset = new Offset(0, 6)
