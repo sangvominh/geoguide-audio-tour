@@ -10,7 +10,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
-Dữ liệu ban đầu có 14 địa điểm ở TP.HCM và 2 tour: trung tâm Sài Gòn và phố ẩm thực Vĩnh Khánh. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
+Dữ liệu ban đầu có 29 địa điểm thật ở TP.HCM và 3 tour. 25 nơi có chuyện kể ngắn bằng tiếng Việt và tiếng Anh, chuyện nào cũng ghi nguồn. Vị trí lấy từ OpenStreetMap và cẩm nang Michelin, chưa được kiểm tra tại chỗ.
 
 ## Ai dùng, làm gì
 
@@ -45,6 +45,7 @@ Muốn sửa phần nào thì mở:
 | Trang của một địa điểm | `src/GeoGuide.Mobile/Features/Places` |
 | Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
 | Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Shared/TourPlanner.cs`, `src/GeoGuide.Mobile/Features/Tours` |
+| Con dấu, sổ hành trình | `src/GeoGuide.Shared/StampAlbum.cs`, `src/GeoGuide.Mobile/Features/Stamps` |
 | Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
 | Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
@@ -67,6 +68,13 @@ Muốn sửa phần nào thì mở:
 3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
 4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
 5. Trong **Tour đi bộ**, khách chọn 30, 45 hoặc 90 phút để app ghép tour từ chỗ đang đứng, qua nhiều địa điểm nhất mà vẫn kịp giờ. App tính đi bộ 4 km/giờ, thời gian nghe và 2 phút dừng xem ở mỗi điểm. App không biết đường phố nên lấy khoảng cách thẳng nhân 1,7; chỗ có kênh chắn vẫn có thể lâu hơn. Nơi quá xa hoặc ở bên kia sông Sài Gòn thì app báo, không ghép tour.
+
+## Con dấu hoạt động thế nào
+
+1. Nghe hết lời giới thiệu của một nơi thì khách nhận con dấu của nơi đó, kể cả khi nghe từ xa. Bấm dừng giữa chừng thì chưa có.
+2. Con dấu ghi rõ nghe tại nơi hay nghe từ xa. Nghe lại khi đứng tại nơi, con dấu được đóng mới.
+3. Con dấu chỉ nằm trên điện thoại của khách. Mất mạng, đóng app hoặc cập nhật app không làm mất; gỡ app thì mất.
+4. Nơi mới tự có con dấu, hình vẽ theo loại địa điểm. Vài nơi nổi tiếng có hình riêng trong `StampPictures.cs`.
 
 ## Mã QR
 

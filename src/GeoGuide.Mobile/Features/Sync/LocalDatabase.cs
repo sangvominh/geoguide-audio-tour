@@ -2,7 +2,7 @@ using SQLite;
 
 namespace GeoGuide.Mobile.Features.Sync;
 
-/// <summary>SQLite file on the phone: the last places and tours received, and listening logs not sent yet.</summary>
+/// <summary>SQLite file on the phone: the last places and tours received, listening logs not sent yet, and the stamps.</summary>
 public sealed class LocalDatabase
 {
     private readonly Lazy<Task<SQLiteAsyncConnection>> _connection = new(OpenAsync);
@@ -49,12 +49,25 @@ public sealed class LocalDatabase
         await connection.DeleteAsync(log);
     }
 
+    public async Task<IReadOnlyList<SavedStamp>> GetStampsAsync()
+    {
+        var connection = await _connection.Value;
+        return await connection.Table<SavedStamp>().ToListAsync();
+    }
+
+    public async Task SaveStampAsync(SavedStamp stamp)
+    {
+        var connection = await _connection.Value;
+        await connection.InsertOrReplaceAsync(stamp);
+    }
+
     private static async Task<SQLiteAsyncConnection> OpenAsync()
     {
         var connection = new SQLiteAsyncConnection(Path.Combine(FileSystem.AppDataDirectory, "geoguide.db3"));
         await connection.CreateTableAsync<SavedPois>();
         await connection.CreateTableAsync<SavedTours>();
         await connection.CreateTableAsync<PendingLog>();
+        await connection.CreateTableAsync<SavedStamp>();
         return connection;
     }
 }
@@ -82,4 +95,14 @@ public sealed class PendingLog
     [PrimaryKey]
     public string Id { get; set; } = string.Empty;
     public string Json { get; set; } = string.Empty;
+}
+
+/// <summary>Exists only on this phone, so changes to this table must keep the rows that are already there.</summary>
+public sealed class SavedStamp
+{
+    [PrimaryKey]
+    public string PoiId { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string EarnedAt { get; set; } = string.Empty;
+    public bool OnSite { get; set; }
 }

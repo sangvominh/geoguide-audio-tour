@@ -1,29 +1,27 @@
 #!/usr/bin/env bash
-# Makes a 45-minute tour on the virtual iPhone and walks it, without a server. Taps need Xcode, which simctl has not.
-# Run after auto-play.sh, which starts the phone, installs the app and answers its first questions.
+# Makes a 45-minute tour on a virtual iPhone and walks it, without a server. Taps need Xcode, which simctl has not.
+# Expects the simulator build in app/ and xcodegen. Runs on a Mac.
 set -euo pipefail
 
-xcrun simctl terminate booted com.geoguide.mobile || true
-DEVICE=$(xcrun simctl list devices booted -j | jq -r '[.devices[][]][0].udid')
+APP=com.geoguide.mobile
+mkdir -p result
 
-# auto-play.sh leaves the phone locked. The Home button wakes and opens it; if that fails, a restart does.
-locked() { [[ "$(xcrun simctl spawn booted notifyutil -g com.apple.springboard.lockstate)" == *" 1" ]]; }
-if locked; then
-  osascript -e 'tell application "Simulator" to activate' -e 'delay 2' \
-    -e 'tell application "System Events" to keystroke "h" using {command down, shift down}' -e 'delay 2' \
-    -e 'tell application "System Events" to keystroke "h" using {command down, shift down}' || true
-  sleep 5
-  if locked; then
-    echo "Restarting the phone to unlock it"
-    xcrun simctl shutdown "$DEVICE"
-    xcrun simctl bootstatus "$DEVICE" -b
-  fi
-fi
+DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
+
+xcode() {
+  TEST_RUNNER_SCREENSHOTS="$PWD/result" xcodebuild "$1" \
+    -project tests/ios-simulator/taps/Taps.xcodeproj -scheme Taps \
+    -destination "id=$DEVICE" -derivedDataPath taps-build 2>&1 | tee "result/$1.log" | grep -E '^OK: |error:|Not seen|\*\* '
+}
 
 (cd tests/ios-simulator/taps && xcodegen generate)
-TEST_RUNNER_SCREENSHOTS="$PWD/result" xcodebuild test \
-  -project tests/ios-simulator/taps/Taps.xcodeproj -scheme Taps \
-  -destination "id=$DEVICE" -derivedDataPath taps-build \
-  > result/taps.log 2>&1 || { grep -E '^OK: |error:|Not seen|failed' result/taps.log || true; tail -80 result/taps.log; exit 1; }
-grep '^OK: ' result/taps.log
+xcode build-for-testing
+
+xcrun simctl bootstatus "$DEVICE" -b
+xcrun simctl install booted app/*.app
+xcrun simctl spawn booted defaults write $APP language vi
+xcrun simctl privacy booted grant location $APP
+sleep 60 # a phone that just started is too busy to speak
+
+xcode test-without-building
 echo "All checks passed."

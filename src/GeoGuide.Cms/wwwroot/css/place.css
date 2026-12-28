@@ -78,3 +78,18 @@ audio {
 [hidden] {
   display: none;
 }
+
+.sources {
+  margin-top: 2rem;
+  color: #5a6170;
+  font-size: 1rem;
+}
+
+.sources ul {
+  margin: .25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.sources a {
+  color: #0058bc;
+}

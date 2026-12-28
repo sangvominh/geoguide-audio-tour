@@ -30,20 +30,24 @@ jobs:
   # Walks a virtual iPhone to a place and checks that the introduction starts by itself.
   simulator:
     runs-on: macos-26-intel
-    timeout-minutes: 100
+    timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - &checkout
+        uses: actions/checkout@v4
+      - &dotnet
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_SDK }}
-      - name: Install MAUI iOS workload
+      - &workload
+        name: Install MAUI iOS workload
         run: |
           xcodebuild -version
           # The Mac comes with newer .NET versions, which would otherwise be used.
           echo "{\"sdk\":{\"version\":\"$DOTNET_SDK\",\"rollForward\":\"disable\"}}" > global.json
           dotnet workload install maui-ios --version "$WORKLOAD"
           dotnet workload list
-      - name: Build for the virtual iPhone
+      - &build
+        name: Build for the virtual iPhone
         run: |
           rid=iossimulator-$([ "$(uname -m)" = arm64 ] && echo arm64 || echo x64)
           dotnet build src/GeoGuide.Mobile -c Debug -r $rid -p:ServerUrl=http://localhost:5005/
@@ -52,15 +56,36 @@ jobs:
       - name: Check on the virtual iPhone
         timeout-minutes: 40
         run: bash tests/ios-simulator/auto-play.sh
-      - name: Make a 45-minute tour and walk it
-        timeout-minutes: 25
-        run: |
-          which xcodegen || brew install xcodegen
-          bash tests/ios-simulator/built-tour.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: iphone-simulator-screenshots
+          path: result/
+          if-no-files-found: ignore
+
+  # Makes a tour from the time a visitor has and walks it, tapping the buttons as a visitor does.
+  taps:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *dotnet
+      - *workload
+      - *build
+      - name: Install xcodegen
+        run: |
+          # Homebrew has no finished build for this Mac and needs 18 minutes to make one.
+          curl -fsSL --retry 3 -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
+          echo "a2e905fb68446e9bb4008cdfe2e13e3f176d0cbcca828b71770f8e53fca91b73  xcodegen.zip" | shasum -a 256 -c
+          unzip -q xcodegen.zip -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Make a 45-minute tour and walk it
+        timeout-minutes: 35
+        run: bash tests/ios-simulator/built-tour.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-taps-screenshots
           path: result/
           if-no-files-found: ignore
 
@@ -99,7 +124,7 @@ jobs:
   # Puts the tested file behind a fixed link that needs no GitHub account:
   # https://github.com/sangvominh/geoguide-audio-tour/releases/download/iphone/GeoGuide.ipa
   release:
-    needs: [simulator, phone]
+    needs: [simulator, taps, phone]
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     permissions:
