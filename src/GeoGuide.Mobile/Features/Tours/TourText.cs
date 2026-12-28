@@ -31,8 +31,8 @@ public static partial class AppText
         $"{minutes} minutes is not enough to reach two places from here. Choose {enough} minutes.");
 
     public static string TooFarForTour(string nearest, string distance) => Pick(
-        $"Bạn đang ở quá xa để ghép tour đi bộ. Nơi gần nhất là {nearest}, cách {distance}. Hãy tới gần hơn rồi chọn lại.",
-        $"You are too far away for a walking tour. The nearest place is {nearest}, {distance} away. Come closer and choose again.");
+        $"Chỗ này quá xa hoặc bị sông chắn, không đi bộ kịp tới hai địa điểm. Nơi gần nhất là {nearest}, cách {distance} theo đường thẳng. Hãy tới gần hơn rồi chọn lại.",
+        $"This is too far away, or across the river, to walk to two places in time. The nearest place is {nearest}, {distance} away in a straight line. Come closer and choose again.");
 
     public static string NextStop(int number, int count, string name) =>
         Pick($"Điểm tiếp theo {number}/{count}: {name}", $"Next stop {number}/{count}: {name}");

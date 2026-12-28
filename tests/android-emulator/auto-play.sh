@@ -189,7 +189,7 @@ stand_at 106.6000 10.9000
 wait_for "the list of tours opened" tap "Tour đi bộ"
 wait_for "the first tour is shown" shows "Bắt đầu"
 wait_for "the visitor has 45 minutes" tap "45 phút"
-wait_for "the app says that this is too far for a tour" shows "Bạn đang ở quá xa để ghép tour đi bộ."
+wait_for "the app says that this is too far for a tour" shows "Chỗ này quá xa"
 screenshot 10-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"

@@ -29,6 +29,9 @@ public static class TourPlanner
     /// </summary>
     private const double StreetFactor = 1.7;
 
+    /// <summary>Meters, more than anyone walks: the other side of the Saigon River.</summary>
+    private const double Unreachable = 1_000_000;
+
     /// <summary>4 km an hour, a stroll that includes waiting to cross the street.</summary>
     private const double WalkMetersPerMinute = 4000 / 60.0;
 
@@ -159,5 +162,7 @@ public static class TourPlanner
     }
 
     private static double StreetMeters(double latitude, double longitude, PoiDto to) =>
-        GeoDistance.Meters(latitude, longitude, to.Latitude, to.Longitude) * StreetFactor;
+        SaigonRiver.IsBetween(latitude, longitude, to.Latitude, to.Longitude)
+            ? Unreachable
+            : GeoDistance.Meters(latitude, longitude, to.Latitude, to.Longitude) * StreetFactor;
 }
