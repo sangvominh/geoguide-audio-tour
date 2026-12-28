@@ -45,6 +45,7 @@ Muốn sửa phần nào thì mở:
 | Trang của một địa điểm | `src/GeoGuide.Mobile/Features/Places` |
 | Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
 | Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Mobile/Features/Tours` |
+| Con dấu, sổ hành trình | `src/GeoGuide.Shared/StampAlbum.cs`, `src/GeoGuide.Mobile/Features/Stamps` |
 | Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
 | Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
@@ -66,6 +67,13 @@ Muốn sửa phần nào thì mở:
 2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
 3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
 4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
+
+## Con dấu hoạt động thế nào
+
+1. Nghe hết lời giới thiệu của một nơi thì khách nhận con dấu của nơi đó, kể cả khi nghe từ xa. Bấm dừng giữa chừng thì chưa có.
+2. Con dấu ghi rõ nghe tại nơi hay nghe từ xa. Nghe lại khi đứng tại nơi, con dấu được đóng mới.
+3. Con dấu chỉ nằm trên điện thoại của khách. Mất mạng, đóng app hoặc cập nhật app không làm mất; gỡ app thì mất.
+4. Nơi mới tự có con dấu, hình vẽ theo loại địa điểm. Vài nơi nổi tiếng có hình riêng trong `StampPictures.cs`.
 
 ## Mã QR
 

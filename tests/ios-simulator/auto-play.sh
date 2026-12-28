@@ -48,6 +48,22 @@ wait_until_heard() {
   grep "$id" result/listens.jsonl
 }
 
+# Stamps earned while standing at the place, read from the app's own database.
+stamps() {
+  local database
+  database=$(find "$(xcrun simctl get_app_container booted $APP data)" -name geoguide.db3 | head -1)
+  sqlite3 "$database" "select count(*) from SavedStamp where OnSite = 1"
+}
+
+wait_for_stamps() {
+  local end=$((SECONDS + 30))
+  until [ "$(stamps)" = "$1" ]; do
+    [ $SECONDS -lt $end ] || fail "$(stamps) stamps instead of $1 ($2)"
+    sleep 1
+  done
+  echo "OK: $1 stamps ($2)"
+}
+
 cleanup() {
   kill "${GPS_PID:-}" "${SERVER_PID:-}" 2> /dev/null || true
   xcrun simctl spawn booted log show --last 10m --predicate 'process == "GeoGuide.Mobile" OR ((process CONTAINS "runningboard" OR process CONTAINS[c] "speech" OR process CONTAINS[c] "tts") AND eventMessage CONTAINS[c] "speech")' > result/system.log 2>&1 || true
@@ -77,6 +93,9 @@ xcrun simctl launch --stdout="$PWD/result/app.log" --stderr="$PWD/result/app.log
 sleep 20
 screenshot 2-playing
 wait_until_heard 0 "app on screen, Vietnamese"
+sleep 1
+screenshot 2-stamp
+wait_for_stamps 1 "first place"
 
 xcrun simctl launch booted com.apple.Preferences
 sleep 5
@@ -87,6 +106,21 @@ for place in 1 2 4 6; do
   wait_until_heard $place "another app in front"
 done
 
+xcrun simctl launch booted $APP
+sleep 5
+screenshot 4-back-in-app
+wait_for_stamps 5 "another app in front"
+
+# An update must keep the stamps.
+xcrun simctl terminate booted $APP
+xcrun simctl install booted app/*.app
+xcrun simctl launch booted $APP
+sleep 15
+screenshot 5-installed-again
+wait_for_stamps 5 "installed again"
+xcrun simctl launch booted com.apple.Preferences
+sleep 5
+
 # simctl has no command to lock the phone, but the Simulator window does it with Cmd+L.
 open -a Simulator --args -CurrentDeviceUDID "$DEVICE"
 sleep 15
@@ -94,7 +128,7 @@ wait_until_calm "window opened"
 osascript -e 'tell application "Simulator" to activate' -e 'delay 2' \
   -e 'tell application "System Events" to keystroke "l" using command down'
 sleep 5
-screenshot 4-locked
+screenshot 6-locked
 LOCKED=$(xcrun simctl spawn booted notifyutil -g com.apple.springboard.lockstate)
 echo "$LOCKED"
 [[ "$LOCKED" == *" 1" ]] || fail "the phone is not locked"
@@ -102,4 +136,5 @@ for place in 8 10; do
   stand_at $place
   wait_until_heard $place "phone locked"
 done
+wait_for_stamps 7 "all places"
 echo "All checks passed."

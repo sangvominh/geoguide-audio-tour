@@ -1,10 +1,11 @@
+using GeoGuide.Mobile.Features.Stamps;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Narration;
 
 /// <summary>Plays one narration at a time: the recording if there is one, otherwise the phone reads the script.</summary>
-public sealed class NarrationPlayer(PlaybackLogQueue logs, PhoneVoice voice)
+public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, PhoneVoice voice)
 {
     private CancellationTokenSource? _cancellation;
     private Task _playback = Task.CompletedTask;
@@ -68,6 +69,48 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, PhoneVoice voice)
         }
     }
 
+    /// <summary>
+    /// Reads a short message, such as the way to the next stop. It never interrupts a place, gives way when one starts,
+    /// replaces an earlier message and does not count as a listen. Call from the main thread.
+    /// </summary>
+    /// <returns>True when the message was read to the end.</returns>
+    public async Task<bool> SayAsync(string text, string languageCode)
+    {
+        if (Current is not null)
+        {
+            return false;
+        }
+
+        _cancellation?.Cancel();
+        var cancellation = _cancellation = new CancellationTokenSource();
+        await _playback;
+        if (cancellation.IsCancellationRequested)
+        {
+            return false;
+        }
+
+        var message = SayNowAsync(text, languageCode, cancellation.Token);
+        _playback = message;
+        return await message;
+    }
+
+    private async Task<bool> SayNowAsync(string text, string languageCode, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await voice.ReadAsync(text, languageCode, cancellationToken);
+        }
+        catch (System.OperationCanceledException)
+        {
+            return false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"GeoGuide message failed: {ex}");
+            return false;
+        }
+    }
+
     public void Stop() => _cancellation?.Cancel();
 
     private async Task RunAsync(PoiDto poi, string triggerType, CancellationToken cancellationToken)
@@ -78,11 +121,13 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, PhoneVoice voice)
         try
         {
             var startedAt = DateTimeOffset.UtcNow;
+            var onSite = stamps.IsOnSite(poi, triggerType);
             error = await ReadAloudAsync(NarrationFor(poi), cancellationToken);
             if (error is null && !cancellationToken.IsCancellationRequested)
             {
                 await logs.AddAsync(poi.Id, triggerType, startedAt);
                 _ = logs.SendPendingAsync();
+                await stamps.AddListenAsync(poi, onSite);
             }
         }
         catch (System.OperationCanceledException)
