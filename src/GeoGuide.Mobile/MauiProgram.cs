@@ -25,8 +25,9 @@ public static class MauiProgram
             .UseBarcodeReader()
             .ConfigureFonts(fonts =>
             {
-                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                fonts.AddFont("BeVietnamPro-Regular.ttf", "Body");
+                fonts.AddFont("BeVietnamPro-SemiBold.ttf", "BodyStrong");
+                fonts.AddFont("BarlowCondensed-Bold.ttf", "Display");
                 fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialIcons");
             });
 

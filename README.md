@@ -56,7 +56,7 @@ Muốn sửa phần nào thì mở:
 ## Tính năng tự đọc hoạt động thế nào
 
 1. App tải mọi địa điểm đang hiện cùng lời thuyết minh rồi lưu vào máy. Khi mất mạng, app dùng bản đã lưu.
-2. Khi đang mở, app nhận vị trí GPS khoảng 3 giây một lần.
+2. App nhận vị trí GPS khoảng 3 giây một lần.
 3. Khách ở trong bán kính của một địa điểm đủ 8 giây thì app bắt đầu đọc. Nếu có nhiều nơi, app chọn nơi gần nhất.
 4. App không ngắt lời đang đọc. Mỗi nơi chỉ đọc lại sau khi khách đã rời đi và hết thời gian chờ.
 5. App báo lượt nghe về server. Lượt nghe lúc mất mạng được gửi sau.
@@ -86,7 +86,7 @@ Mã đã in vẫn dùng được trong app khi đổi server, nhưng trang web t
 
 ## Giới hạn hiện tại
 
-Trên Android, app phải đang mở và màn hình phải sáng (app tự giữ màn hình sáng khi bật tự đọc). Trên iPhone, app vẫn tự đọc khi khóa màn hình, miễn là chưa vuốt tắt app. Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
+App vẫn tự đọc khi tắt màn hình hoặc đang dùng app khác, miễn là chưa vuốt tắt app. Trên Android, thông báo của GeoGuide có nút **Dừng**. Hình bản đồ nền cần mạng. Điện thoại cần có giọng đọc của ngôn ngữ đã chọn.
 
 ## Chạy trên máy
 
