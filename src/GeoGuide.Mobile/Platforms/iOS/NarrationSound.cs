@@ -17,7 +17,7 @@ public static class NarrationSound
 
         player.Changed += (_, _) =>
         {
-            if (player.Current is not null)
+            if (player.IsAudible)
             {
                 Log(session.SetActive(true));
             }

@@ -64,6 +64,15 @@ wait_for_stamps() {
   echo "OK: $1 stamps ($2)"
 }
 
+# Between two stops of a tour the app says the way.
+wait_until_said() {
+  local end=$((SECONDS + 150))
+  until grep -F "GeoGuide said: $1" result/tour.log; do
+    [ $SECONDS -lt $end ] || { cat result/tour.log; fail "the app did not say '$1'"; }
+    sleep 1
+  done
+}
+
 cleanup() {
   kill "${GPS_PID:-}" "${SERVER_PID:-}" 2> /dev/null || true
   xcrun simctl spawn booted log show --last 10m --predicate 'process == "GeoGuide.Mobile" OR ((process CONTAINS "runningboard" OR process CONTAINS[c] "speech" OR process CONTAINS[c] "tts") AND eventMessage CONTAINS[c] "speech")' > result/system.log 2>&1 || true
@@ -114,10 +123,13 @@ wait_for_stamps 5 "another app in front"
 # An update must keep the stamps.
 xcrun simctl terminate booted $APP
 xcrun simctl install booted app/*.app
-xcrun simctl launch booted $APP
+# The app goes on with this tour, as if the visitor had started it. The tour is in server.py.
+xcrun simctl spawn booted defaults write $APP tour_id 11111111-1111-1111-1111-111111111111
+xcrun simctl launch --stdout="$PWD/result/tour.log" --stderr="$PWD/result/tour.log" booted $APP
 sleep 15
 screenshot 5-installed-again
 wait_for_stamps 5 "installed again"
+wait_until_said "Điểm tiếp theo là $(jq -r '.[8].name' "$POIS")"
 xcrun simctl launch booted com.apple.Preferences
 sleep 5
 
@@ -132,9 +144,11 @@ screenshot 6-locked
 LOCKED=$(xcrun simctl spawn booted notifyutil -g com.apple.springboard.lockstate)
 echo "$LOCKED"
 [[ "$LOCKED" == *" 1" ]] || fail "the phone is not locked"
-for place in 8 10; do
-  stand_at $place
-  wait_until_heard $place "phone locked"
-done
+stand_at 8
+wait_until_heard 8 "phone locked"
+wait_until_said "Điểm tiếp theo là $(jq -r '.[10].name' "$POIS")"
+stand_at 10
+wait_until_heard 10 "phone locked"
+wait_until_said "Bạn đã đi hết tour."
 wait_for_stamps 7 "all places"
 echo "All checks passed."

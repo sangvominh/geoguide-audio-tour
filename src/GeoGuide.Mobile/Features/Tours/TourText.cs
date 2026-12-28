@@ -28,6 +28,7 @@ public static partial class AppText
         var direction = SpokenDirection(cue.Direction);
         return cue.Kind switch
         {
+            TourCueKind.Finished => TourFinished,
             TourCueKind.Near => Pick($"Sắp tới {name}, còn khoảng {distance}.", $"You are almost at {name}, about {distance} to go."),
             TourCueKind.Away => Pick(
                 $"Bạn đang đi xa dần. {name} ở phía {direction}, cách khoảng {distance}.",

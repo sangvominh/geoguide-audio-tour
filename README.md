@@ -65,7 +65,7 @@ Muốn sửa phần nào thì mở:
 
 1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
 2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
-3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
+3. App nói thành tiếng điểm tiếp theo ở hướng nào, cách bao xa, và nhắc khi sắp tới hoặc khi khách đi xa dần. Tới nơi thì app đọc rồi chuyển sang điểm sau, nên khách có thể cất điện thoại. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
 4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
 
 ## Con dấu hoạt động thế nào

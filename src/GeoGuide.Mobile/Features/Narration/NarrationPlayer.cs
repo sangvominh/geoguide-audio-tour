@@ -9,12 +9,16 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
 {
     private CancellationTokenSource? _cancellation;
     private Task _playback = Task.CompletedTask;
+    private bool _isSaying;
     private IReadOnlyList<string> _missingVoices = [];
 
-    /// <summary>Raised on the main thread when Current, Error or MissingVoice changes.</summary>
+    /// <summary>Raised on the main thread when Current, IsAudible, Error or MissingVoice changes.</summary>
     public event EventHandler? Changed;
 
     public PoiDto? Current { get; private set; }
+
+    /// <summary>Whether a place or a short message is being read.</summary>
+    public bool IsAudible => Current is not null || _isSaying;
 
     public string? Error { get; private set; }
 
@@ -96,9 +100,12 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
 
     private async Task<bool> SayNowAsync(string text, string languageCode, CancellationToken cancellationToken)
     {
+        SetSaying(true);
         try
         {
-            return await voice.ReadAsync(text, languageCode, cancellationToken);
+            var wasRead = await voice.ReadAsync(text, languageCode, cancellationToken);
+            Console.WriteLine(wasRead ? $"GeoGuide said: {text}" : $"GeoGuide has no voice for: {text}");
+            return wasRead;
         }
         catch (System.OperationCanceledException)
         {
@@ -108,6 +115,10 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
         {
             Console.WriteLine($"GeoGuide message failed: {ex}");
             return false;
+        }
+        finally
+        {
+            SetSaying(false);
         }
     }
 
@@ -169,6 +180,12 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Pho
         Shared.Narration.For(poi, AppSettings.Language ?? Languages.Vietnamese);
 
     private static bool NeedsVoice(Shared.Narration narration) => string.IsNullOrWhiteSpace(narration.AudioUrl);
+
+    private void SetSaying(bool isSaying)
+    {
+        _isSaying = isSaying;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
 
     private void SetState(PoiDto? current, string? error)
     {

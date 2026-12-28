@@ -70,6 +70,25 @@ public class TourDirectionsTests
         Assert.Same(following, _directions.Update(following, 10, 106, 5, _now)?.Stop);
     }
 
+    [Fact]
+    public void Says_once_that_the_tour_is_finished()
+    {
+        Assert.Null(_directions.Update(null, 10, 106, 5, _now));
+        WalkTo(500);
+
+        Assert.Equal(TourCueKind.Finished, _directions.Update(null, 10, 106, 5, _now)?.Kind);
+        Assert.Null(_directions.Update(null, 10, 106, 5, _now));
+    }
+
+    [Fact]
+    public void Is_silent_when_the_visitor_ends_the_tour()
+    {
+        WalkTo(500);
+        _directions.Reset();
+
+        Assert.Null(_directions.Update(null, 10, 106, 5, _now));
+    }
+
     [Theory]
     [InlineData(1, 0, CompassDirection.North)]
     [InlineData(1, 1, CompassDirection.NorthEast)]
