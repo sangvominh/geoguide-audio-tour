@@ -122,6 +122,21 @@ public class AutoPlayRuleTests
         Assert.Null(Update([poi], meters: 20, seconds: 10));
     }
 
+    [Fact]
+    public void Tries_a_failed_place_again_but_not_forever()
+    {
+        var poi = PoiAt(meters: 0);
+        Update([poi], meters: 20, seconds: 0);
+
+        for (var attempt = 1; attempt <= AutoPlayRule.MaximumAttempts; attempt++)
+        {
+            Assert.Same(poi, Update([poi], meters: 20, seconds: 10 * attempt));
+            _rule.MarkFailed(poi.Id);
+        }
+
+        Assert.Null(Update([poi], meters: 20, seconds: 600));
+    }
+
     private void PlayOnce(PoiDto poi)
     {
         Update([poi], meters: 20, seconds: 0);

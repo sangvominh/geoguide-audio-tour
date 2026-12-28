@@ -5,25 +5,26 @@
              xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
              xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
              xmlns:stamps="clr-namespace:GeoGuide.Mobile.Features.Stamps"
+             xmlns:places="clr-namespace:GeoGuide.Mobile.Features.Places"
              xmlns:map="clr-namespace:GeoGuide.Mobile.Features.Map"
              x:Class="GeoGuide.Mobile.Features.Map.MapPage"
              SafeAreaEdges="All"
-             BackgroundColor="{StaticResource Brand}">
+             Background="{StaticResource HeaderAndSurface}">
 
-    <Grid RowDefinitions="Auto,Auto,11*,Auto,9*" BackgroundColor="{StaticResource Surface}">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" BackgroundColor="{StaticResource Surface}">
 
         <!-- Title, nearest place, journal and language -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="16,8" BackgroundColor="{StaticResource Brand}">
             <VerticalStackLayout VerticalOptions="Center">
-                <Label Text="GeoGuide" Style="{StaticResource TitleText}" FontSize="20" TextColor="{StaticResource OnBrand}" />
+                <Label Text="GeoGuide" Style="{StaticResource TitleText}" FontSize="24" TextColor="{StaticResource OnBrand}" />
                 <Label x:Name="LocationLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" LineBreakMode="TailTruncation" />
             </VerticalStackLayout>
-            <Button x:Name="JournalButton" Grid.Column="1" Clicked="OnJournalClicked" VerticalOptions="Center">
+            <Button x:Name="JournalButton" Grid.Column="1" Clicked="OnJournalClicked" Style="{StaticResource OnBrandButton}" VerticalOptions="Center">
                 <Button.ImageSource>
-                    <FontImageSource Glyph="{x:Static controls:Icons.Journal}" FontFamily="MaterialIcons" Size="24" Color="{StaticResource Primary}" />
+                    <FontImageSource Glyph="{x:Static controls:Icons.Journal}" FontFamily="MaterialIcons" Size="24" Color="{StaticResource Heard}" />
                 </Button.ImageSource>
             </Button>
-            <Button x:Name="LanguageButton" Grid.Column="2" Clicked="OnLanguageClicked" VerticalOptions="Center" />
+            <Button x:Name="LanguageButton" Grid.Column="2" Clicked="OnLanguageClicked" Style="{StaticResource OnBrandButton}" VerticalOptions="Center" />
         </Grid>
 
         <!-- What keeps the app from working well, and how to fix it -->
@@ -44,71 +45,59 @@
         <stamps:StampPopup x:Name="StampPopup" Grid.Row="2" />
 
         <!-- Listening -->
-        <VerticalStackLayout Grid.Row="3">
-            <Grid x:Name="PlayerBar" IsVisible="False" BackgroundColor="{StaticResource Accent}" Padding="16,10" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnPlayerTapped" />
-                </Grid.GestureRecognizers>
-                <Label Text="{x:Static controls:Icons.Speaking}" Style="{StaticResource IconText}" FontSize="32" TextColor="{StaticResource OnAccent}" />
-                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                    <Label x:Name="PlayerStatus" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnAccent}" />
-                    <Label x:Name="PlayerTitle" Style="{StaticResource HeadingText}" FontSize="18" TextColor="{StaticResource OnAccent}" LineBreakMode="TailTruncation" />
-                </VerticalStackLayout>
-                <Button x:Name="StopButton" Grid.Column="2" Clicked="OnStopClicked" VerticalOptions="Center"
-                        BackgroundColor="{StaticResource Surface}" TextColor="{StaticResource Accent}" />
-            </Grid>
+        <Grid x:Name="PlayerBar" Grid.Row="3" IsVisible="False" BackgroundColor="{StaticResource Accent}" Padding="16,10" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnPlayerTapped" />
+            </Grid.GestureRecognizers>
+            <controls:SoundWave x:Name="PlayerWave" Color="{StaticResource OnAccent}" />
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label x:Name="PlayerStatus" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnAccent}" />
+                <Label x:Name="PlayerTitle" Style="{StaticResource StoryTitleText}" FontSize="22" TextColor="{StaticResource OnAccent}" LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+            <Button x:Name="StopButton" Grid.Column="2" Clicked="OnPlayerButtonClicked" VerticalOptions="Center"
+                    BackgroundColor="{StaticResource Surface}" TextColor="{StaticResource Accent}" />
+        </Grid>
 
-            <Grid Padding="16,8" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                <Label Text="{x:Static controls:Icons.Headphones}" Style="{StaticResource IconText}" TextColor="{StaticResource Accent}" />
+        <!-- Places with their stories, nearest first; the map follows the card in the middle -->
+        <VerticalStackLayout Grid.Row="4" Padding="0,4,0,16">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Padding="16,4,8,4">
+                <Switch x:Name="AutoPlaySwitch" Toggled="OnAutoPlayToggled" VerticalOptions="Center" />
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                     <Label x:Name="AutoPlayLabel" Style="{StaticResource HeadingText}" />
                     <Label x:Name="AutoPlayHint" Style="{StaticResource CaptionText}" />
                 </VerticalStackLayout>
-                <Switch x:Name="AutoPlaySwitch" Grid.Column="2" Toggled="OnAutoPlayToggled" VerticalOptions="Center" />
+                <Button x:Name="AllButton" Grid.Column="2" Clicked="OnAllClicked" BackgroundColor="Transparent" Padding="8,0" />
             </Grid>
-        </VerticalStackLayout>
-
-        <!-- Places, nearest first -->
-        <Grid Grid.Row="4" RowDefinitions="Auto,*">
-            <Border Style="{StaticResource InputBox}" Margin="16,0,16,4">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                    <Label Text="{x:Static controls:Icons.Search}" Style="{StaticResource IconText}" />
-                    <Entry x:Name="SearchEntry" Grid.Column="1" TextChanged="OnSearchChanged" ClearButtonVisibility="WhileEditing" />
-                </Grid>
-            </Border>
-            <CollectionView x:Name="PlaceList" Grid.Row="1">
+            <CollectionView x:Name="Cards" HeightRequest="188" HorizontalScrollBarVisibility="Never" Scrolled="OnCardsScrolled">
                 <CollectionView.EmptyView>
-                    <Label x:Name="EmptyLabel" Style="{StaticResource CaptionText}" Padding="24" HorizontalTextAlignment="Center" />
+                    <Label x:Name="LoadingLabel" Style="{StaticResource CaptionText}" Padding="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
                 </CollectionView.EmptyView>
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="0" SnapPointsType="MandatorySingle" SnapPointsAlignment="Center" />
+                </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="map:PoiListItem">
-                        <Grid ColumnDefinitions="*,Auto" Padding="16,10" ColumnSpacing="12">
-                            <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPlaceTapped" />
-                            </Grid.GestureRecognizers>
-                            <Grid.Triggers>
-                                <DataTrigger TargetType="Grid" Binding="{Binding IsPlaying}" Value="True">
-                                    <Setter Property="BackgroundColor" Value="{StaticResource AccentSoft}" />
-                                </DataTrigger>
-                            </Grid.Triggers>
-                            <VerticalStackLayout VerticalOptions="Center">
-                                <Label Text="{Binding Name}" Style="{StaticResource HeadingText}" LineBreakMode="TailTruncation" />
-                                <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation">
-                                    <Label.Triggers>
-                                        <DataTrigger TargetType="Label" Binding="{Binding IsHere}" Value="True">
-                                            <Setter Property="TextColor" Value="{StaticResource Accent}" />
-                                            <Setter Property="FontFamily" Value="BodyStrong" />
-                                        </DataTrigger>
-                                    </Label.Triggers>
-                                </Label>
-                            </VerticalStackLayout>
-                            <Button Grid.Column="1" Text="{Binding Icon}" Style="{StaticResource ListenButton}" Clicked="OnPlayClicked"
-                                    SemanticProperties.Description="{Binding ListenDescription}" />
-                        </Grid>
+                        <Border WidthRequest="296" HeightRequest="188" Margin="6,0" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCardTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <places:PlaceCover Place="{Binding Poi}" />
+                                <BoxView Background="{StaticResource PhotoShade}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,12" VerticalOptions="End">
+                                    <VerticalStackLayout VerticalOptions="End" Spacing="2">
+                                        <Label Text="{Binding Name}" Style="{StaticResource DisplayText}" FontSize="28" LineHeight="0.95" MaxLines="2" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrand}" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="{Binding Icon}" Style="{StaticResource ListenButton}" Clicked="OnPlayClicked" VerticalOptions="End"
+                                            WidthRequest="56" HeightRequest="56" CornerRadius="28" SemanticProperties.Description="{Binding ListenDescription}" />
+                                </Grid>
+                            </Grid>
+                        </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
-        </Grid>
+        </VerticalStackLayout>
     </Grid>
 
 </ContentPage>

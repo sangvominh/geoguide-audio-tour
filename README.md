@@ -16,7 +16,7 @@ Dữ liệu ban đầu có 29 địa điểm thật ở TP.HCM và 3 tour. 25 n�
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android, iPhone | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, đi theo một tour, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android, iPhone | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, đi theo một tour hoặc để app ghép tour 30, 45, 90 phút từ chỗ đang đứng, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
 | Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, in mã QR, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
 
@@ -42,12 +42,13 @@ Muốn sửa phần nào thì mở:
 | Chọn ngôn ngữ, chọn lời đọc | `src/GeoGuide.Shared/Narration.cs` |
 | Dữ liệu app nhận và gửi | `src/GeoGuide.Shared/ApiContracts.cs` |
 | Màn hình bản đồ | `src/GeoGuide.Mobile/Features/Map` |
-| Trang của một địa điểm | `src/GeoGuide.Mobile/Features/Places` |
+| Màn hình nghe chuyện | `src/GeoGuide.Mobile/Features/Places` |
 | Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
-| Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Mobile/Features/Tours` |
+| Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Shared/TourPlanner.cs`, `src/GeoGuide.Mobile/Features/Tours` |
 | Con dấu, sổ hành trình | `src/GeoGuide.Shared/StampAlbum.cs`, `src/GeoGuide.Mobile/Features/Stamps` |
 | Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
 | Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
+| Chọn chuyện, tách câu | `src/GeoGuide.Shared/Story.cs`, `src/GeoGuide.Shared/Sentences.cs` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
 | Tải và lưu dữ liệu trên máy | `src/GeoGuide.Mobile/Features/Sync` |
 | Trang quản trị, trang chủ quán | `src/GeoGuide.Cms/Controllers/Admin`, `src/GeoGuide.Cms/Controllers/Seller` |
@@ -65,8 +66,9 @@ Muốn sửa phần nào thì mở:
 
 1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
 2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
-3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
+3. App nói thành tiếng điểm tiếp theo ở hướng nào, cách bao xa, và nhắc khi sắp tới hoặc khi khách đi xa dần. Tới nơi thì app đọc rồi chuyển sang điểm sau, nên khách có thể cất điện thoại. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
 4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
+5. Trong **Tour đi bộ**, khách chọn 30, 45 hoặc 90 phút để app ghép tour từ chỗ đang đứng, qua nhiều địa điểm nhất mà vẫn kịp giờ. App tính đi bộ 4 km/giờ, thời gian nghe và 2 phút dừng xem ở mỗi điểm. App không biết đường phố nên lấy khoảng cách thẳng nhân 1,7; chỗ có kênh chắn vẫn có thể lâu hơn. Nơi quá xa hoặc ở bên kia sông Sài Gòn thì app báo, không ghép tour.
 
 ## Con dấu hoạt động thế nào
 

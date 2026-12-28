@@ -1,3 +1,5 @@
+using GeoGuide.Mobile.Controls;
+using GeoGuide.Mobile.Features.Stamps;
 using GeoGuide.Shared;
 using Mapsui;
 using Mapsui.Extensions;
@@ -16,6 +18,9 @@ namespace GeoGuide.Mobile.Features.Map;
 public sealed class PoiMap
 {
     private const int StreetZoom = 16;
+
+    /// <summary>Between the market and the cathedral; shown until the places or the visitor are known.</summary>
+    private const double CityLatitude = 10.7765, CityLongitude = 106.6995;
 
     // Brand and Accent of Resources/Styles/Colors.xaml, and the usual blue dot for the visitor.
     private const string PlaceColor = "#0D2340";
@@ -36,11 +41,14 @@ public sealed class PoiMap
         Mapsui.Widgets.InfoWidgets.LoggingWidget.ShowLoggingInMap = Mapsui.Widgets.ActiveMode.No;
 
         _control = control;
+        _control.Map.BackColor = Color.FromString("#E9EDF2"); // while the map picture loads, or without internet
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
+        _control.Map.Layers.First().Opacity = 0.75; // paler, so that the places stand out
         _control.Map.Layers.Add(_route);
         _control.Map.Layers.Add(_visitor);
         _control.Map.Layers.Add(_places);
         _control.Map.Layers.Add(_playing);
+        CenterOn(CityLatitude, CityLongitude);
         _control.Info += (_, e) =>
         {
             if (e.GetMapInfo([_playing, _places]).Feature?.Data is PoiDto poi)
@@ -51,11 +59,17 @@ public sealed class PoiMap
         };
     }
 
-    public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId)
+    /// <param name="chosenId">The place whose card is in the middle of the screen.</param>
+    public void ShowPlaces(IEnumerable<PoiDto> pois, Guid? playingId, Guid? chosenId)
     {
-        var places = pois.ToLookup(poi => poi.Id == playingId);
-        _places.Features = places[false].Select(poi => Place(poi, Pin(PlaceColor, 0.9), NumberInPin(poi, PlaceColor, 0.9))).ToList();
-        _playing.Features = places[true].Select(poi => Place(poi, Pin(PlayingColor, 1.3), NumberInPin(poi, PlayingColor, 1.3), NameBelowPin(poi.Name))).ToList();
+        // The two pins with a name are drawn last, on top of the others.
+        var places = pois.ToLookup(poi => poi.Id == playingId || poi.Id == chosenId);
+        _places.Features = places[false].Select(poi => Place(poi, Pin(poi, PlaceColor, 1), NumberInPin(poi, PlaceColor, 1))).ToList();
+        _playing.Features = places[true]
+            .OrderBy(poi => poi.Id == playingId)
+            .Select(poi => (Poi: poi, Color: poi.Id == playingId ? PlayingColor : PlaceColor))
+            .Select(pin => Place(pin.Poi, Pin(pin.Poi, pin.Color, 1.4), NumberInPin(pin.Poi, pin.Color, 1.4), NameBelowPin(pin.Poi.Name, pin.Color)))
+            .ToList();
         _places.DataHasChanged();
         _playing.DataHasChanged();
     }
@@ -101,6 +115,10 @@ public sealed class PoiMap
         navigator.CenterOnAndZoomTo(ToMap(latitude, longitude), navigator.Resolutions[StreetZoom]);
     }
 
+    /// <summary>Slides to a place without changing the zoom.</summary>
+    public void MoveTo(double latitude, double longitude) =>
+        _control.Map.Navigator.CenterOn(ToMap(latitude, longitude), Motion.IsReduced ? -1 : Motion.Appear);
+
     private static MPoint ToMap(double latitude, double longitude) =>
         SphericalMercator.FromLonLat(longitude, latitude).ToMPoint();
 
@@ -115,14 +133,18 @@ public sealed class PoiMap
         return feature;
     }
 
-    /// <summary>A map pin whose tip is at the place.</summary>
-    private static ImageStyle Pin(string color, double scale) => new()
+    /// <summary>A map pin whose tip is at the place. It shows the picture of the place, or on a tour leaves room for a number.</summary>
+    private ImageStyle Pin(PoiDto poi, string color, double scale) => new()
     {
         Image = new Mapsui.Styles.Image
         {
             Source = "svg-content://<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"36\" height=\"46\" viewBox=\"0 0 36 46\">"
                 + $"<path d=\"M18 2C9 2 2 9 2 18c0 11 16 26 16 26s16-15 16-26C34 9 27 2 18 2z\" fill=\"{color}\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>"
-                + "<circle cx=\"18\" cy=\"18\" r=\"9\" fill=\"#FFFFFF\"/></svg>"
+                + "<circle cx=\"18\" cy=\"18\" r=\"12\" fill=\"#FFFFFF\"/>"
+                + (_stops.Contains(poi.Id)
+                    ? string.Empty
+                    : $"<path transform=\"translate(10 10) scale(0.16)\" d=\"{StampPictures.For(poi.Id, poi.Name, poi.CategoryLabel).Picture}\" fill=\"{color}\" fill-rule=\"evenodd\"/>")
+                + "</svg>"
         },
         SymbolScale = scale,
         RelativeOffset = new RelativeOffset(0, 0.5)
@@ -143,12 +165,12 @@ public sealed class PoiMap
         };
     }
 
-    private static LabelStyle NameBelowPin(string name) => new()
+    private static LabelStyle NameBelowPin(string name, string color) => new()
     {
         Text = name,
         Font = new Mapsui.Styles.Font { Size = 14, Bold = true },
         ForeColor = Color.White,
-        BackColor = new Brush(Color.FromString(PlayingColor)),
+        BackColor = new Brush(Color.FromString(color)),
         CornerRounding = 8,
         VerticalAlignment = LabelStyle.VerticalAlignmentEnum.Top,
         Offset = new Offset(0, 6)

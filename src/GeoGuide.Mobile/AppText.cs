@@ -6,6 +6,9 @@ namespace GeoGuide.Mobile;
 public static partial class AppText
 {
     public static string AutoPlay => Pick("Tự đọc khi đến gần", "Play when I am near");
+    public static string AllPlaces => Pick("Tất cả các nơi", "All places");
+    public static string LoadingPlaces => Pick("Đang mở các câu chuyện…", "Opening the stories…");
+    public static string SeeAll => Pick("Xem tất cả", "See all");
     public static string Search => Pick("Tìm địa điểm", "Search places");
     public static string NoPlaces => Pick("Không có địa điểm phù hợp.", "No matching places.");
     public static string NoInternet => Pick("Không có mạng. Bạn vẫn nghe được các địa điểm đã lưu, chỉ hình bản đồ có thể bị trống.", "No internet. You can still listen to the saved places; only the map picture may be empty.");

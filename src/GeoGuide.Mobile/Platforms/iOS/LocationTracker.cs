@@ -11,8 +11,11 @@ public sealed class LocationTracker
 {
     private static readonly TimeSpan ReportInterval = TimeSpan.FromSeconds(3);
 
-    /// <summary>iOS may stay silent while the visitor stands still, so the last position stays valid for a while.</summary>
-    private static readonly TimeSpan PositionLifetime = TimeSpan.FromSeconds(60);
+    /// <summary>
+    /// iOS may stay silent while the visitor stands still, so the last position stays valid for longer than it takes
+    /// to hear the stories of a place. Otherwise the app would not know the way to the next stop after them.
+    /// </summary>
+    private static readonly TimeSpan PositionLifetime = TimeSpan.FromMinutes(5);
 
     private readonly CLLocationManager _manager = new()
     {

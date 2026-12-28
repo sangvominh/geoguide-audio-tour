@@ -27,6 +27,9 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="stamps:JournalItem">
                     <VerticalStackLayout Padding="12,12,12,16" Spacing="2">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnStampTapped" />
+                        </VerticalStackLayout.GestureRecognizers>
                         <stamps:StampView Art="{Binding Art}" Date="{Binding Date}" WidthRequest="140" HeightRequest="140" HorizontalOptions="Center" />
                         <Label Text="{Binding Name}" Style="{StaticResource HeadingText}" HorizontalTextAlignment="Center" MaxLines="2" LineBreakMode="TailTruncation" />
                         <Label Text="{Binding Status}" Style="{StaticResource CaptionText}" HorizontalTextAlignment="Center" />

@@ -14,6 +14,7 @@ public class SavedPlacesTests
 
         Assert.NotEmpty(pois);
         Assert.Equal(pois.Count, pois.DistinctBy(poi => poi.Id).Count());
+        Assert.All(pois, poi => Assert.False(string.IsNullOrWhiteSpace(Story.Of(poi, "vi")[0].Script)));
         Assert.Equal(pois.Sum(poi => poi.Stories.Count), pois.SelectMany(poi => poi.Stories).DistinctBy(story => story.Id).Count());
     }
 

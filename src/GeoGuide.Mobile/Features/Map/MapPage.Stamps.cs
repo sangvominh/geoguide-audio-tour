@@ -36,11 +36,12 @@ public partial class MapPage
     private async void OnJournalClicked(object? sender, EventArgs e)
     {
         var stamps = await _stamps.GetAsync();
+        var heard = await _stamps.GetHeardStoriesAsync();
 
         // A double tap must not open the journal twice.
         if (Navigation.ModalStack.Count == 0)
         {
-            await Navigation.PushModalAsync(new JournalPage(_pois, stamps));
+            await Navigation.PushModalAsync(new JournalPage(_pois, stamps, heard, ShowPlaceAsync));
         }
     }
 }

@@ -11,8 +11,8 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | Ngày | Tính năng, trên cả Android và iPhone | Mục tiêu |
 | --- | --- | --- |
 | 28/12 | Con dấu cho từng địa điểm và sổ hành trình | Con dấu |
-| | Bản Android mới cài đè được lên bản cũ | Nền tảng |
-| 29/12 | Tự đọc khi màn hình tắt; Android có thông báo đang chạy và nút dừng | Tour bỏ túi |
+| | Bản Android mới cài đè được lên bản cũ (đạt 28/12) | Nền tảng |
+| 29/12 | Tự đọc khi màn hình tắt; Android có thông báo đang chạy và nút dừng (đạt 28/12) | Tour bỏ túi |
 | | Sau mỗi điểm, app nói tên, hướng và khoảng cách của điểm kế, bằng tiếng Việt và tiếng Anh | Tour bỏ túi |
 | | "Tôi có 45 phút": chọn 30, 45 hoặc 90 phút | Tôi có 45 phút |
 | 30/12 | App nhắc khi sắp tới nơi, và khi đi xa dần nếu còn thời gian; không chen vào lời đang kể | Tour bỏ túi |
@@ -29,7 +29,7 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 Bản Android mới cài đè được lên bản cũ và giữ dữ liệu.
 
 - [x] Bài thử cài bản mới đè lên bản đang có: số bản dựng tăng, các địa điểm đã lưu vẫn còn.
-- [ ] Bản ở link tải được ký bằng khóa cố định, đúng dấu chứng thực ghi trong `android.yml`.
+- [x] Bản ở link tải được ký bằng khóa cố định, đúng dấu chứng thực ghi trong `android.yml`.
 
 iPhone cài bản mới qua Sideloadly theo [cai-iphone.md](cai-iphone.md).
 

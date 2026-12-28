@@ -2,25 +2,63 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:startup="clr-namespace:GeoGuide.Mobile.Features.Startup"
+             xmlns:places="clr-namespace:GeoGuide.Mobile.Features.Places"
              x:Class="GeoGuide.Mobile.Features.Startup.StartupPage"
              SafeAreaEdges="Container"
              BackgroundColor="{StaticResource Brand}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="32" Spacing="16" VerticalOptions="Center" MaximumWidthRequest="420">
-            <Label Text="{x:Static controls:Icons.Place}" Style="{StaticResource IconText}" FontSize="72"
-                   TextColor="{StaticResource AccentOnBrand}" HorizontalOptions="Center" />
-            <Label Text="GeoGuide" Style="{StaticResource TitleText}" FontSize="38" TextColor="{StaticResource OnBrand}" HorizontalOptions="Center" />
-            <Label Text="Đi tới đâu, nghe chuyện ở đó.&#10;Walk around and hear the story of each place."
-                   TextColor="{StaticResource OnBrandMuted}" HorizontalTextAlignment="Center" Margin="0,0,0,24" />
+    <Grid MaximumWidthRequest="560">
 
-            <Button Text="Tiếng Việt" CommandParameter="vi" Clicked="OnLanguageClicked" Style="{StaticResource PrimaryButton}" />
-            <Button Text="English" CommandParameter="en" Clicked="OnLanguageClicked" Style="{StaticResource PrimaryButton}" />
+        <!-- 1. What the app is, and the language -->
+        <Grid x:Name="WelcomeStep" RowDefinitions="*,Auto,Auto">
+            <startup:Skyline />
+            <VerticalStackLayout Grid.Row="1" Padding="24,24,24,0" Spacing="8">
+                <Label Text="GeoGuide" Style="{StaticResource HeadingText}" TextColor="{StaticResource AccentOnBrand}" />
+                <Label Text="Sài Gòn có chuyện kể bạn nghe" Style="{StaticResource DisplayText}" FontSize="52" LineHeight="0.95" />
+                <Label Text="Saigon has stories to tell you" TextColor="{StaticResource OnBrandMuted}" FontSize="18" />
+            </VerticalStackLayout>
+            <VerticalStackLayout x:Name="LanguageButtons" Grid.Row="2" Padding="24,28,24,24" Spacing="12">
+                <Button Text="Tiếng Việt" CommandParameter="vi" Clicked="OnLanguageClicked" Style="{StaticResource PrimaryButton}" />
+                <Button Text="English" CommandParameter="en" Clicked="OnLanguageClicked" Style="{StaticResource OnBrandButton}"
+                        FontSize="18" MinimumHeightRequest="56" CornerRadius="28" />
+            </VerticalStackLayout>
+        </Grid>
 
-            <Label Text="Ở bước sau, hãy cho phép dùng vị trí để app biết bạn đang ở gần đâu.&#10;Next, allow location access so the app knows which place is near."
-                   Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}"
-                   HorizontalTextAlignment="Center" Margin="0,16,0,0" />
-        </VerticalStackLayout>
-    </ScrollView>
+        <!-- 2. The first story, at once -->
+        <Grid x:Name="StoryStep" RowDefinitions="2*,3*,Auto" IsVisible="False">
+            <places:PlaceCover x:Name="Cover" />
+            <BoxView Background="{StaticResource PhotoShade}" />
+            <VerticalStackLayout Padding="24,0,24,8" Spacing="4" VerticalOptions="End">
+                <Label x:Name="FirstStoryLabel" Style="{StaticResource HeadingText}" TextColor="{StaticResource AccentOnBrand}" />
+                <Label x:Name="PlaceLabel" Style="{StaticResource DisplayText}" />
+            </VerticalStackLayout>
+            <ScrollView Grid.Row="1" Padding="24,8">
+                <Label x:Name="StoryLabel" Style="{StaticResource StoryText}" />
+            </ScrollView>
+            <VerticalStackLayout Grid.Row="2" Padding="24,12,24,24" Spacing="12">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                    <controls:SoundWave x:Name="Wave" Color="{StaticResource AccentOnBrand}" />
+                    <Label x:Name="StatusLabel" Grid.Column="1" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" VerticalOptions="Center" />
+                    <Button x:Name="ListenButton" Grid.Column="2" Clicked="OnListenClicked" Style="{StaticResource OnBrandButton}" />
+                </Grid>
+                <Button x:Name="ContinueButton" Clicked="OnContinueClicked" Style="{StaticResource PrimaryButton}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- 3. Why the app needs the location, before the phone asks for it -->
+        <Grid x:Name="LocationStep" RowDefinitions="*,Auto,Auto" IsVisible="False">
+            <startup:Skyline />
+            <VerticalStackLayout Grid.Row="1" Padding="24" Spacing="16">
+                <Label x:Name="WalkTitle" Style="{StaticResource DisplayText}" FontSize="48" LineHeight="0.95" />
+                <Label x:Name="WalkText" Style="{StaticResource StoryText}" FontSize="18" />
+                <Label x:Name="PrivacyLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Row="2" Padding="24,12,24,24" Spacing="12">
+                <Button x:Name="AllowButton" Clicked="OnAllowClicked" Style="{StaticResource PrimaryButton}" />
+                <Button x:Name="LaterButton" Clicked="OnLaterClicked" Style="{StaticResource OnBrandButton}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 
 </ContentPage>

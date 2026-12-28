@@ -12,9 +12,13 @@ public sealed class AutoPlayRule
     /// <summary>A reading less accurate than this cannot tell which place the visitor is at.</summary>
     public const double WorstUsableAccuracyMeters = 100;
 
+    /// <summary>A busy phone may fail to start its voice, and works a moment later.</summary>
+    public const int MaximumAttempts = 4;
+
     private readonly Dictionary<Guid, DateTimeOffset> _enteredAt = [];
     private readonly Dictionary<Guid, DateTimeOffset> _playedAt = [];
     private readonly HashSet<Guid> _playedThisVisit = [];
+    private readonly Dictionary<Guid, int> _failuresThisVisit = [];
 
     /// <summary>
     /// Call with every location reading. Returns the place to play now, or null.
@@ -42,6 +46,7 @@ public sealed class AutoPlayRule
             {
                 _enteredAt.Remove(poi.Id);
                 _playedThisVisit.Remove(poi.Id);
+                _failuresThisVisit.Remove(poi.Id);
                 continue;
             }
 
@@ -72,6 +77,17 @@ public sealed class AutoPlayRule
     {
         _playedAt[poiId] = now;
         _playedThisVisit.Add(poiId);
+    }
+
+    /// <summary>The place could not be read aloud. It is tried again, but not forever.</summary>
+    public void MarkFailed(Guid poiId)
+    {
+        var failures = _failuresThisVisit.GetValueOrDefault(poiId) + 1;
+        _failuresThisVisit[poiId] = failures;
+        if (failures < MaximumAttempts)
+        {
+            Forget([poiId]);
+        }
     }
 
     /// <summary>Lets places play again at once, because the visitor starts a tour and expects to hear every stop.</summary>

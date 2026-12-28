@@ -2,7 +2,7 @@ using SQLite;
 
 namespace GeoGuide.Mobile.Features.Sync;
 
-/// <summary>SQLite file on the phone: the last places and tours received, listening logs not sent yet, and the stamps.</summary>
+/// <summary>SQLite file on the phone: the last places and tours received, listening logs not sent yet, the stamps and the stories heard.</summary>
 public sealed class LocalDatabase
 {
     private readonly Lazy<Task<SQLiteAsyncConnection>> _connection = new(OpenAsync);
@@ -61,6 +61,18 @@ public sealed class LocalDatabase
         await connection.InsertOrReplaceAsync(stamp);
     }
 
+    public async Task<IReadOnlyList<HeardStory>> GetHeardStoriesAsync()
+    {
+        var connection = await _connection.Value;
+        return await connection.Table<HeardStory>().ToListAsync();
+    }
+
+    public async Task SaveHeardStoryAsync(Guid storyId)
+    {
+        var connection = await _connection.Value;
+        await connection.InsertOrReplaceAsync(new HeardStory { StoryId = storyId.ToString() });
+    }
+
     private static async Task<SQLiteAsyncConnection> OpenAsync()
     {
         var connection = new SQLiteAsyncConnection(Path.Combine(FileSystem.AppDataDirectory, "geoguide.db3"));
@@ -68,6 +80,7 @@ public sealed class LocalDatabase
         await connection.CreateTableAsync<SavedTours>();
         await connection.CreateTableAsync<PendingLog>();
         await connection.CreateTableAsync<SavedStamp>();
+        await connection.CreateTableAsync<HeardStory>();
         return connection;
     }
 }
@@ -105,4 +118,11 @@ public sealed class SavedStamp
     public string Name { get; set; } = string.Empty;
     public string EarnedAt { get; set; } = string.Empty;
     public bool OnSite { get; set; }
+}
+
+/// <summary>Exists only on this phone, like <see cref="SavedStamp"/>.</summary>
+public sealed class HeardStory
+{
+    [PrimaryKey]
+    public string StoryId { get; set; } = string.Empty;
 }

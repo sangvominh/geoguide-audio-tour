@@ -58,9 +58,10 @@ public sealed class SoundWave : HorizontalStackLayout
         this.AbortAnimation(AnimationName);
         if (!IsActive || !IsLoaded || Motion.IsReduced)
         {
-            foreach (var bar in Children.Cast<BoxView>())
+            // Without movement, bars of different heights still look like sound.
+            for (var i = 0; i < Peaks.Length; i++)
             {
-                bar.ScaleY = IsActive ? 1 : RestingHeight;
+                ((BoxView)Children[i]).ScaleY = IsActive ? RestingHeight + Peaks[i] : RestingHeight;
             }
 
             return;

@@ -16,9 +16,10 @@ public sealed class PhoneVoice
     /// <summary>Whether the phone can read this language right now.</summary>
     public Task<bool> CanReadAsync(string languageCode) => Task.FromResult(Find(languageCode) is not null);
 
+    /// <param name="onSentence">Told the number of each sentence of the text when it starts, on any thread.</param>
     /// <returns>False when the phone has no voice for the language.</returns>
     /// <exception cref="TimeoutException">The phone has a voice but did not start reading.</exception>
-    public async Task<bool> ReadAsync(string text, string languageCode, CancellationToken cancellationToken)
+    public async Task<bool> ReadAsync(string text, string languageCode, CancellationToken cancellationToken, Action<int>? onSentence = null)
     {
         if (Find(languageCode) is not { } voice)
         {
@@ -27,18 +28,18 @@ public sealed class PhoneVoice
 
         try
         {
-            await SpeakAsync(text, voice, cancellationToken);
+            await SpeakAsync(text, voice, onSentence, cancellationToken);
         }
         catch (TimeoutException)
         {
             // iOS reads in a separate process, which can get stuck while the app is hidden. Asking again starts it afresh.
-            await SpeakAsync(text, voice, cancellationToken);
+            await SpeakAsync(text, voice, onSentence, cancellationToken);
         }
 
         return true;
     }
 
-    private static async Task SpeakAsync(string text, AVSpeechSynthesisVoice voice, CancellationToken cancellationToken)
+    private static async Task SpeakAsync(string text, AVSpeechSynthesisVoice voice, Action<int>? onSentence, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         Console.WriteLine($"GeoGuide reads {voice.Language} with voice {voice.Identifier}");
@@ -51,8 +52,27 @@ public sealed class PhoneVoice
         void OnStarted(object? sender, AVSpeechSynthesizerUteranceEventArgs e) => started.TrySetResult();
         void OnFinished(object? sender, AVSpeechSynthesizerUteranceEventArgs e) => finished.TrySetResult();
 
+        // iOS tells the position of every word. The sentence is the last one that starts at or before it.
+        var sentenceStarts = new List<int> { 0 };
+        foreach (var sentence in Sentences.Split(text))
+        {
+            sentenceStarts.Add(sentenceStarts[^1] + sentence.Length);
+        }
+
+        var current = -1;
+        void OnWord(object? sender, AVSpeechSynthesizerWillSpeakEventArgs e)
+        {
+            var number = sentenceStarts.FindLastIndex(sentenceStarts.Count - 2, start => start <= (int)e.CharacterRange.Location);
+            if (number != current)
+            {
+                current = number;
+                onSentence?.Invoke(number);
+            }
+        }
+
         synthesizer.DidStartSpeechUtterance += OnStarted;
         synthesizer.DidFinishSpeechUtterance += OnFinished;
+        synthesizer.WillSpeakRangeOfSpeechString += OnWord;
         try
         {
             synthesizer.SpeakUtterance(utterance);
@@ -64,6 +84,7 @@ public sealed class PhoneVoice
         {
             synthesizer.DidStartSpeechUtterance -= OnStarted;
             synthesizer.DidFinishSpeechUtterance -= OnFinished;
+            synthesizer.WillSpeakRangeOfSpeechString -= OnWord;
             synthesizer.StopSpeaking(AVSpeechBoundary.Immediate);
         }
     }

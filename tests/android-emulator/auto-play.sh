@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
 # in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
-# Then it follows a tour from the first stop to the last.
+# Then it follows a tour from the first stop to the last, and one made for a visitor with 45 minutes.
 # It also checks that the QR code of a place starts its introduction, from a link and through the camera.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ the APK in apk/
 # and the APK for phones, a newer version of the same app, in update/.
@@ -60,12 +60,16 @@ stand_at() {
   GPS_PID=$!
 }
 
-# Taps the element with this text or description (a regular expression).
-tap() {
+# Finds the element with this text or description (a regular expression).
+find_on_screen() {
   local bounds
   bounds=$(screen_text | grep -oP "(text|content-desc)=\"$1\"[^>]*bounds=\"\K[^\"]+" | head -1)
   [ -n "$bounds" ] || return 1
   read -r x1 y1 x2 y2 <<< "$(tr -c '0-9\n' ' ' <<< "$bounds")"
+}
+
+tap() {
+  find_on_screen "$1" || return 1
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
@@ -94,6 +98,9 @@ listens() {
 }
 
 listened_again() { [ "$(listens "$1")" -gt "$2" ]; }
+
+# What the app said between two stops of a tour.
+said() { adb logcat -d | grep -qF "GeoGuide said: $1"; }
 
 asleep() { adb shell dumpsys power | grep -q "mWakefulness=Asleep"; }
 
@@ -126,6 +133,13 @@ first_screen() {
 wait_for "the first screen asks for a language" first_screen
 screenshot 1-language
 wait_for "Vietnamese was chosen" tap "Tiếng Việt"
+wait_for "the first story is there at once" shows "Chuyện đầu tiên của bạn"
+wait_for "without a voice, the visitor can read it" shows "Bạn đọc chuyện bằng chữ nhé"
+screenshot 1-first-story
+wait_for "the visitor goes on" tap "Tiếp tục"
+wait_for "the app explains how to walk with it" shows "Tới nơi, app tự kể"
+screenshot 1-walk
+wait_for "the visitor starts" tap "Bắt đầu đi"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
 
 # No Vietnamese voice yet: the app says so and does not pretend to read.
@@ -163,6 +177,25 @@ wait_for "the stamp was earned at the place" shows "Nghe tại nơi"
 screenshot 4-journal
 adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back after the journal" shows "Tự đọc khi đến gần"
+
+# One story started by itself; the visitor asks for the next one, reads along, and the last one follows by itself.
+STORIES=$(jq '.[0].stories | length' result/pois.json)
+wait_for "the next story is offered" shows "Nghe tiếp • $FIRST • 2/$STORIES"
+wait_for "the visitor goes on listening" tap "Nghe"
+wait_for "the second story started" shows "Đang đọc • $FIRST • 2/$STORIES"
+wait_for "the visitor opens it" tap "Đang đọc • $FIRST • 2/$STORIES"
+wait_for "the page shows the second story" shows "Chuyện 2/$STORIES"
+sleep 5
+screenshot 4-story
+wait_for "the third story follows" shows "Chuyện 3/$STORIES"
+wait_for "the visitor stops it" tap "Dừng"
+wait_for "it can be started again" shows 'text="Nghe"'
+screenshot 4-story-stopped
+adb shell input swipe 500 1500 500 500 400
+sleep 1
+screenshot 4-story-sources
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back after the stories" shows "Tự đọc khi đến gần"
 
 # Without the server, the app must still open, show the saved places and read the next one.
 kill "$SERVER_PID"
@@ -211,12 +244,19 @@ stand_at_stop() {
   stand_at $(jq -r ".[] | select(.id == \"$id\") | \"\(.longitude) \(.latitude)\"" result/pois.json)
 }
 
+stop_name() {
+  jq -r --slurpfile pois result/pois.json ".[0].poiIds[$1 - 1] as \$id | \$pois[0][] | select(.id == \$id) | .name" result/tours.json
+}
+
 stand_at 106.6000 10.9000
 wait_for "the list of tours opened" tap "Tour đi bộ"
 wait_for "the first tour is shown" shows "Bắt đầu"
+wait_for "the visitor has 45 minutes" tap "45 phút"
+wait_for "the app says that this is too far for a tour" shows "Chỗ này quá xa"
 screenshot 10-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
+wait_for "the app said the way to stop 1" said "Điểm tiếp theo là $(stop_name 1), ở phía đông nam, cách khoảng"
 screenshot 11-tour-started
 stand_at_stop 1
 wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
@@ -234,6 +274,11 @@ for ((stop = 2; stop <= COUNT; stop++)); do
   BEFORE=$(listens "$STOP_ID")
   stand_at_stop $stop
   wait_for "stop $stop was read with the screen off" listened_again "$STOP_ID" "$BEFORE"
+  if [ $stop -lt "$COUNT" ]; then
+    wait_for "the app said the way to stop $((stop + 1))" said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
+  else
+    wait_for "the app said that the tour is finished" said "Bạn đã đi hết tour."
+  fi
   asleep || fail "the screen went on by itself"
 done
 adb shell input keyevent KEYCODE_WAKEUP
@@ -242,6 +287,35 @@ wait_for "the tour is finished" shows "Bạn đã đi hết tour."
 screenshot 13-tour-finished
 wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
+
+# A tour made from the time the visitor has starts where the visitor stands. The server does not know it.
+next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.]+ k?m\)\"|\")" | head -1; }
+finished_or_at() { shows "Bạn đã đi hết tour." || shows "Điểm tiếp theo $1/"; }
+
+stand_at "$FIRST_LNG" "$FIRST_LAT"
+wait_for "the visitor is back at '$FIRST'" shows "Gần nhất: $FIRST"
+wait_for "the list of tours opened again" tap "Tour đi bộ"
+wait_for "the visitor has 45 minutes at '$FIRST'" tap "45 phút"
+wait_for "a tour was made" shows "Tour 45 phút của bạn"
+screenshot 20-built-tour
+wait_for "the tour that was made is started" tap "Bắt đầu"
+wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/"
+adb shell am force-stop $APP
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the tour that was made goes on after the app was closed" shows "Điểm tiếp theo 2/"
+screenshot 21-built-tour-goes-on
+stop=2
+until shows "Bạn đã đi hết tour."; do
+  NAME=$(next_stop $stop)
+  [ -n "$NAME" ] || fail "the tour does not say where stop $stop is"
+  stand_at $(jq -r --arg name "$NAME" '.[] | select(.name == $name) | "\(.longitude) \(.latitude)"' result/pois.json)
+  stop=$((stop + 1))
+  wait_for "'$NAME' was read" finished_or_at $stop
+done
+wait_for "the tour that was made is ended" tap "Kết thúc"
+
+# How long the voice really reads, to compare with the estimate in TourPlanner.
+psql -h localhost -U postgres -d geoguide -c "select p.name, max(l.duration_seconds) as seconds from playback_logs l join pois p on p.id = l.poi_id group by p.name"
 
 # The notification has a button to stop.
 stop_from_notification() { tap "Dừng" || { tap "Expand" && false; }; }
@@ -260,11 +334,61 @@ hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }
 
 stand_at "$SECOND_LNG" "$SECOND_LAT"
 wait_for "the visitor is back at '$SECOND'" shows "Gần nhất: $SECOND"
+screenshot 14-cards
+wait_for "the list of all places opened" tap "Xem tất cả"
+wait_for "the list can be searched" shows "Tìm địa điểm"
+screenshot 14-all-places
 wait_for "a place was chosen in the list" tap "$SECOND"
 wait_for "its page opened" shows "Quay lại"
 screenshot 14-place
 adb shell input keyevent KEYCODE_BACK
+wait_for "the list is back" shows "Tìm địa điểm"
+adb shell input keyevent KEYCODE_BACK
 wait_for "the map is back" shows "Tự đọc khi đến gần"
+
+# The old and the recent photo of a place: the line between them can be dragged to both sides.
+PHOTOS="Đang hiện ảnh: "
+OLD_YEAR="Khoảng 1895"
+NEW_YEAR="2011"
+shows_only() { find_on_screen "$PHOTOS$1[^\"]*" && ! find_on_screen "$PHOTOS$OLD_YEAR[^\"]*; $NEW_YEAR[^\"]*"; }
+
+# Drags from one place to another on the photos, both in percent of their width.
+drag_photos() {
+  find_on_screen "$PHOTOS[^\"]*" || fail "the photos are on screen"
+  local y=$(((y1 + y2) / 2)) width=$((x2 - x1))
+  adb shell input swipe $((x1 + width * $1 / 100)) $y $((x1 + width * $2 / 100)) $y 800
+}
+
+# A slow emulator notices the start of a drag late, and then the line stops short. A visitor would drag again.
+drag_until_only() {
+  drag_photos "$2" "$3"
+  sleep 1
+  shows_only "$1"
+}
+
+CATHEDRAL="Nhà thờ Đức Bà"
+stand_at $(jq -r --arg name "$CATHEDRAL" '.[] | select(.name == $name) | "\(.longitude) \(.latitude)"' result/pois.json)
+wait_for "the visitor is at '$CATHEDRAL'" shows "Gần nhất: $CATHEDRAL"
+wait_for "'$CATHEDRAL' was chosen in the list" tap "$CATHEDRAL"
+wait_for "its page opened" shows "Quay lại"
+screenshot 20-place
+wait_for "its page offers two photos below the story" scroll_to "So ảnh xưa và nay"
+# Its edge may be all that is in sight, under the listen button.
+adb shell input swipe 500 1500 500 1000 400
+sleep 1
+screenshot 20-place-with-photos
+wait_for "the photos were opened" tap "So ảnh xưa và nay"
+wait_for "both photos are shown" find_on_screen "$PHOTOS$OLD_YEAR[^\"]*; $NEW_YEAR[^\"]*"
+sleep 4
+screenshot 21-photos
+wait_for "only the old photo is left" drag_until_only "$OLD_YEAR" 50 95
+screenshot 22-old-photo
+wait_for "only the recent photo is left" drag_until_only "$NEW_YEAR" 90 5
+screenshot 23-recent-photo
+adb shell input keyevent KEYCODE_BACK
+wait_for "the page of the place is back" shows "So ảnh xưa và nay"
+adb shell input keyevent KEYCODE_BACK
+wait_for "the map is back after the photos" shows "Tự đọc khi đến gần"
 
 NO_INTERNET="Không có mạng."
 adb shell cmd connectivity airplane-mode enable
@@ -304,4 +428,18 @@ adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the new version still has the saved places" shows "Gần nhất: "
 wait_for "the new version still has the $STAMPS stamps" has_stamps "$STAMPS"
 screenshot 18-updated
+
+# A new visitor whose phone has the voice hears the first story right after choosing a language, even without a network.
+adb shell pm clear $APP > /dev/null
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "a new visitor chooses Vietnamese" tap "Tiếng Việt"
+wait_for "the first story started by itself" shows "Đang đọc"
+sleep 1
+screenshot 19-first-story
+wait_for "the visitor goes on while it is read" tap "Tiếp tục"
+wait_for "the app asks for the location only now" shows "Cho phép dùng vị trí"
+screenshot 20-ask-location
+wait_for "the visitor listens at home" tap "Để sau, tôi nghe ở nhà"
+wait_for "the story goes on over the map" shows "Đang đọc"
+screenshot 21-story-goes-on
 echo "All checks passed."
