@@ -13,6 +13,13 @@ public static class AppSettings
         set => Preferences.Default.Set("language", value);
     }
 
+    /// <summary>True from choosing the language for the first time until the map opens.</summary>
+    public static bool IsStartingUp
+    {
+        get => Preferences.Default.Get("is_starting_up", false);
+        set => Preferences.Default.Set("is_starting_up", value);
+    }
+
     public static bool AutoPlay
     {
         get => Preferences.Default.Get("auto_play", true);

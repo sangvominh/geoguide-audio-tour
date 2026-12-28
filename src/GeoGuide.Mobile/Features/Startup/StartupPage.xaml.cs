@@ -33,6 +33,7 @@ public partial class StartupPage : ContentPage
         var photos = PlacePhotos.For(WelcomePlace);
         ShowPhoto(WelcomeNow, photos?.Now);
         ShowPhoto(WelcomeThen, photos?.Then);
+        WelcomeStep.IsVisible = !AppSettings.IsStartingUp;
     }
 
     protected override void OnAppearing()
@@ -40,7 +41,14 @@ public partial class StartupPage : ContentPage
         base.OnAppearing();
         _player.Changed += OnPlayerChanged;
         _player.SentenceChanged += OnSentenceChanged;
-        _ = ShowThenAndNowAsync();
+        if (AppSettings.IsStartingUp && _place is null)
+        {
+            _ = ShowFirstStoryAsync();
+        }
+        else
+        {
+            _ = ShowThenAndNowAsync();
+        }
     }
 
     protected override void OnDisappearing()
@@ -79,7 +87,14 @@ public partial class StartupPage : ContentPage
     {
         LanguageButtons.IsEnabled = false;
         AppSettings.Language = (string)((Button)sender!).CommandParameter;
+        AppSettings.IsStartingUp = true;
+        await ShowFirstStoryAsync();
+    }
 
+    // ----- 2. First story -----
+
+    private async Task ShowFirstStoryAsync()
+    {
         // Shipped with the app, so the first story needs neither the network nor the server.
         var places = await _store.LoadSavedAsync();
         _place = places.FirstOrDefault(place => place.Stories.Count > 0) ?? places.FirstOrDefault();
@@ -93,7 +108,10 @@ public partial class StartupPage : ContentPage
         ShowStep(StoryStep);
         await _player.CheckVoicesAsync([_place]);
         ShowPlayer();
-        await PlayAsync();
+        if (_player.Current is null)
+        {
+            await PlayAsync();
+        }
     }
 
     private void ShowTexts()
@@ -123,8 +141,6 @@ public partial class StartupPage : ContentPage
 
         _ = Motion.RiseAsync(step);
     }
-
-    // ----- 2. First story -----
 
     private async Task PlayAsync()
     {
