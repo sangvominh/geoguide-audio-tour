@@ -4,6 +4,7 @@ using GeoGuide.Mobile.Features.Map;
 using GeoGuide.Mobile.Features.Narration;
 using GeoGuide.Mobile.Features.Scan;
 using GeoGuide.Mobile.Features.Startup;
+using GeoGuide.Mobile.Features.Stamps;
 using GeoGuide.Mobile.Features.Sync;
 using GeoGuide.Mobile.Features.Tours;
 using GeoGuide.Shared;
@@ -52,6 +53,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<AutoPlayRule>();
         builder.Services.AddSingleton<PhoneVoice>();
         builder.Services.AddSingleton<TourGuide>();
+        builder.Services.AddSingleton<StampBook>();
         builder.Services.AddSingleton<NarrationPlayer>();
         builder.Services.AddSingleton<PlaceLinkInbox>();
         builder.Services.AddTransient<StartupPage>();

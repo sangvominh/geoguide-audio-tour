@@ -1,4 +1,5 @@
 using GeoGuide.Mobile.Controls;
+using GeoGuide.Mobile.Features.Stamps;
 using GeoGuide.Shared;
 using Mapsui;
 using Mapsui.Extensions;
@@ -38,6 +39,7 @@ public sealed class PoiMap
 
         _control = control;
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
+        _control.Map.Layers.First().Opacity = 0.75; // paler, so that the places stand out
         _control.Map.Layers.Add(_route);
         _control.Map.Layers.Add(_visitor);
         _control.Map.Layers.Add(_places);
@@ -57,11 +59,11 @@ public sealed class PoiMap
     {
         // The two pins with a name are drawn last, on top of the others.
         var places = pois.ToLookup(poi => poi.Id == playingId || poi.Id == chosenId);
-        _places.Features = places[false].Select(poi => Place(poi, Pin(PlaceColor, 0.9), NumberInPin(poi, PlaceColor, 0.9))).ToList();
+        _places.Features = places[false].Select(poi => Place(poi, Pin(poi, PlaceColor, 1), NumberInPin(poi, PlaceColor, 1))).ToList();
         _playing.Features = places[true]
             .OrderBy(poi => poi.Id == playingId)
             .Select(poi => (Poi: poi, Color: poi.Id == playingId ? PlayingColor : PlaceColor))
-            .Select(pin => Place(pin.Poi, Pin(pin.Color, 1.3), NumberInPin(pin.Poi, pin.Color, 1.3), NameBelowPin(pin.Poi.Name, pin.Color)))
+            .Select(pin => Place(pin.Poi, Pin(pin.Poi, pin.Color, 1.4), NumberInPin(pin.Poi, pin.Color, 1.4), NameBelowPin(pin.Poi.Name, pin.Color)))
             .ToList();
         _places.DataHasChanged();
         _playing.DataHasChanged();
@@ -126,14 +128,18 @@ public sealed class PoiMap
         return feature;
     }
 
-    /// <summary>A map pin whose tip is at the place.</summary>
-    private static ImageStyle Pin(string color, double scale) => new()
+    /// <summary>A map pin whose tip is at the place. It shows the picture of the place, or on a tour leaves room for a number.</summary>
+    private ImageStyle Pin(PoiDto poi, string color, double scale) => new()
     {
         Image = new Mapsui.Styles.Image
         {
             Source = "svg-content://<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"36\" height=\"46\" viewBox=\"0 0 36 46\">"
                 + $"<path d=\"M18 2C9 2 2 9 2 18c0 11 16 26 16 26s16-15 16-26C34 9 27 2 18 2z\" fill=\"{color}\" stroke=\"#FFFFFF\" stroke-width=\"3\"/>"
-                + "<circle cx=\"18\" cy=\"18\" r=\"9\" fill=\"#FFFFFF\"/></svg>"
+                + "<circle cx=\"18\" cy=\"18\" r=\"12\" fill=\"#FFFFFF\"/>"
+                + (_stops.Contains(poi.Id)
+                    ? string.Empty
+                    : $"<path transform=\"translate(10 10) scale(0.16)\" d=\"{StampPictures.For(poi.Id, poi.Name, poi.CategoryLabel).Picture}\" fill=\"{color}\" fill-rule=\"evenodd\"/>")
+                + "</svg>"
         },
         SymbolScale = scale,
         RelativeOffset = new RelativeOffset(0, 0.5)

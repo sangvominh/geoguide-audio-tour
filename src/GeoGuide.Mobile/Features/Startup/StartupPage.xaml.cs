@@ -61,6 +61,7 @@ public partial class StartupPage : ContentPage
     private void ShowTexts()
     {
         FirstStoryLabel.Text = AppText.FirstStory;
+        Cover.Place = _place;
         PlaceLabel.Text = _place?.Name;
         StoryLabel.Text = _place is null ? null : Shared.Narration.For(_place, AppSettings.Language!).Text;
         ContinueButton.Text = AppText.Continue;

@@ -7,15 +7,7 @@
         <Image x:Name="Photo" Aspect="AspectFill" />
 
         <!-- Darkens the lower part, where a name and the credit are written -->
-        <BoxView x:Name="Shade" InputTransparent="True">
-            <BoxView.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Offset="0.3" Color="#000D2340" />
-                    <GradientStop Offset="0.75" Color="#D00D2340" />
-                    <GradientStop Offset="1" Color="#FF0D2340" />
-                </LinearGradientBrush>
-            </BoxView.Background>
-        </BoxView>
+        <BoxView x:Name="Shade" Background="{StaticResource PhotoShade}" InputTransparent="True" />
 
         <Label x:Name="CreditLabel" Style="{StaticResource CaptionText}" FontSize="12" TextColor="{StaticResource OnBrand}"
                BackgroundColor="#B00D2340" Padding="8,4" HorizontalOptions="End" VerticalOptions="Start" IsVisible="False" />

@@ -48,6 +48,22 @@ wait_until_heard() {
   grep "$id" result/listens.jsonl
 }
 
+# Stamps earned while standing at the place, read from the app's own database.
+stamps() {
+  local database
+  database=$(find "$(xcrun simctl get_app_container booted $APP data)" -name geoguide.db3 | head -1)
+  sqlite3 "$database" "select count(*) from SavedStamp where OnSite = 1"
+}
+
+wait_for_stamps() {
+  local end=$((SECONDS + 30))
+  until [ "$(stamps)" = "$1" ]; do
+    [ $SECONDS -lt $end ] || fail "$(stamps) stamps instead of $1 ($2)"
+    sleep 1
+  done
+  echo "OK: $1 stamps ($2)"
+}
+
 cleanup() {
   kill "${GPS_PID:-}" "${SERVER_PID:-}" 2> /dev/null || true
   xcrun simctl spawn booted log show --last 10m --predicate 'process == "GeoGuide.Mobile" OR ((process CONTAINS "runningboard" OR process CONTAINS[c] "speech" OR process CONTAINS[c] "tts") AND eventMessage CONTAINS[c] "speech")' > result/system.log 2>&1 || true
@@ -77,6 +93,9 @@ xcrun simctl launch --stdout="$PWD/result/app.log" --stderr="$PWD/result/app.log
 sleep 20
 screenshot 2-playing
 wait_until_heard 0 "app on screen, Vietnamese"
+sleep 1
+screenshot 2-stamp
+wait_for_stamps 1 "first place"
 
 xcrun simctl launch booted com.apple.Preferences
 sleep 5
@@ -90,4 +109,13 @@ done
 xcrun simctl launch booted $APP
 sleep 5
 screenshot 4-back-in-app
+wait_for_stamps 5 "all places"
+
+# An update must keep the stamps.
+xcrun simctl terminate booted $APP
+xcrun simctl install booted app/*.app
+xcrun simctl launch booted $APP
+sleep 15
+screenshot 5-installed-again
+wait_for_stamps 5 "installed again"
 echo "All checks passed."
