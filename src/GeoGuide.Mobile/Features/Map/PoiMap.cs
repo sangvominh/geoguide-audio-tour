@@ -19,6 +19,9 @@ public sealed class PoiMap
 {
     private const int StreetZoom = 16;
 
+    /// <summary>Between the market and the cathedral; shown until the places or the visitor are known.</summary>
+    private const double CityLatitude = 10.7765, CityLongitude = 106.6995;
+
     // Brand and Accent of Resources/Styles/Colors.xaml, and the usual blue dot for the visitor.
     private const string PlaceColor = "#0D2340";
     private const string PlayingColor = "#C2410C";
@@ -45,6 +48,7 @@ public sealed class PoiMap
         _control.Map.Layers.Add(_visitor);
         _control.Map.Layers.Add(_places);
         _control.Map.Layers.Add(_playing);
+        CenterOn(CityLatitude, CityLongitude);
         _control.Info += (_, e) =>
         {
             if (e.GetMapInfo([_playing, _places]).Feature?.Data is PoiDto poi)

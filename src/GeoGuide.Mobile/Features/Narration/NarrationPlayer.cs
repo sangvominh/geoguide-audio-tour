@@ -9,6 +9,7 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
 {
     private CancellationTokenSource? _cancellation;
     private Task _playback = Task.CompletedTask;
+    private bool _isSaying;
     private IReadOnlyList<string> _missingVoices = [];
 
     /// <summary>Raised on the main thread when anything but Sentence changes.</summary>
@@ -28,6 +29,9 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
 
     /// <summary>The story to offer after the last one was heard to the end; null when there is none.</summary>
     public (PoiDto Poi, int StoryIndex)? Next { get; private set; }
+
+    /// <summary>Whether a place or a short message is being read.</summary>
+    public bool IsAudible => Current is not null || _isSaying;
 
     public string? Error { get; private set; }
 
@@ -111,9 +115,12 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
 
     private async Task<bool> SayNowAsync(string text, string languageCode, CancellationToken cancellationToken)
     {
+        SetSaying(true);
         try
         {
-            return await voice.ReadAsync(text, languageCode, cancellationToken);
+            var wasRead = await voice.ReadAsync(text, languageCode, cancellationToken);
+            Console.WriteLine(wasRead ? $"GeoGuide said: {text}" : $"GeoGuide has no voice for: {text}");
+            return wasRead;
         }
         catch (System.OperationCanceledException)
         {
@@ -123,6 +130,10 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
         {
             Console.WriteLine($"GeoGuide message failed: {ex}");
             return false;
+        }
+        finally
+        {
+            SetSaying(false);
         }
     }
 
@@ -239,6 +250,12 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
     private static IReadOnlyList<Story> StoriesOf(PoiDto poi) => Story.Of(poi, AppSettings.Language ?? Languages.Vietnamese);
 
     private static bool NeedsVoice(Story story) => string.IsNullOrWhiteSpace(story.AudioUrl);
+
+    private void SetSaying(bool isSaying)
+    {
+        _isSaying = isSaying;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
 
     private void SetState(PoiDto? current, int storyIndex, (PoiDto, int)? next, string? error)
     {
