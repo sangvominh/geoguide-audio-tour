@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on a virtual iPhone: walk near a place and the phone reads it aloud by itself,
-# with the app on screen and with another app in front. Expects the simulator build in app/. Runs on a Mac.
+# with the app on screen, with another app in front and with the phone locked. Expects the simulator build in app/. Runs on a Mac.
 set -euo pipefail
 
 APP=com.geoguide.mobile
@@ -87,7 +87,19 @@ for place in 1 2 4 6; do
   wait_until_heard $place "another app in front"
 done
 
-xcrun simctl launch booted $APP
+# simctl has no command to lock the phone, but the Simulator window does it with Cmd+L.
+open -a Simulator --args -CurrentDeviceUDID "$DEVICE"
+sleep 15
+wait_until_calm "window opened"
+osascript -e 'tell application "Simulator" to activate' -e 'delay 2' \
+  -e 'tell application "System Events" to keystroke "l" using command down'
 sleep 5
-screenshot 4-back-in-app
+screenshot 4-locked
+LOCKED=$(xcrun simctl spawn booted notifyutil -g com.apple.springboard.lockstate)
+echo "$LOCKED"
+[[ "$LOCKED" == *" 1" ]] || fail "the phone is not locked"
+for place in 8 10; do
+  stand_at $place
+  wait_until_heard $place "phone locked"
+done
 echo "All checks passed."
