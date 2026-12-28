@@ -88,8 +88,16 @@ class VisitorTestCase: XCTestCase {
         XCTFail("Not seen: \(description)")
     }
 
+    /// Asks tap.sh for a picture and waits until it is taken. Xcode's own pictures time out on a busy Mac,
+    /// and that failed the whole test although the app was fine.
     func screenshot(_ name: String) {
         guard let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"] else { return }
-        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/\(name).png"))
+        let request = "\(folder)/\(name).wanted"
+        guard FileManager.default.createFile(atPath: request, contents: nil) else { return }
+        let end = Date(timeIntervalSinceNow: 60)
+        while FileManager.default.fileExists(atPath: request) && Date() < end {
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        try? FileManager.default.removeItem(atPath: request)
     }
 }

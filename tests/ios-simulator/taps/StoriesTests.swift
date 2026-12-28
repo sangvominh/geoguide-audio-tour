@@ -34,8 +34,13 @@ final class StoriesTests: VisitorTestCase {
             return false
         }
         screenshot("15-story-list")
+        // While the app reads, the voice goes to the chosen story too. On a slow Mac all stories can be over by now;
+        // then a tap only opens the story, and the visitor starts it.
+        let isReading = app.buttons["Dừng"].exists
         first.tap()
-        waitFor("the first story is open again") { shows("Chuyện 1/\(count)") && app.buttons["Dừng"].exists }
+        waitFor("the first story is open again") { shows("Chuyện 1/\(count)") }
+        if !isReading { tap("Nghe") }
+        waitFor("the chosen story is being read") { app.buttons["Dừng"].exists }
         tap("Dừng")
         waitFor("the visitor stopped it") { app.buttons["Nghe"].exists }
         tap("Quay lại")

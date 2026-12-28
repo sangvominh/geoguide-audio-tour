@@ -23,10 +23,28 @@ xcrun simctl install booted app/*.app
 xcrun simctl spawn booted defaults write $APP language vi
 xcrun simctl privacy booted grant location $APP
 sleep 60 # a phone that just started is too busy to speak
+# Some of GitHub's Macs stay busy with it for much longer.
+for _ in $(seq 32); do
+  [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt 10 ] && break
+  sleep 15
+done
+uptime
 # Xcode gives up when the very first start of the app takes over 30 seconds, so that one is done here.
 xcrun simctl launch booted $APP
 sleep 30
 xcrun simctl terminate booted $APP
+
+# Takes the pictures that the tests ask for with a file, see screenshot() in VisitorTestCase.swift.
+while true; do
+  for request in result/*.wanted; do
+    [ -e "$request" ] || continue
+    xcrun simctl io booted screenshot "${request%.wanted}.png" > /dev/null 2>&1 || echo "No picture: $request"
+    rm -f "$request"
+  done
+  sleep 0.5
+done &
+PICTURES=$!
+trap 'kill $PICTURES' EXIT
 
 START=$(date '+%Y-%m-%d %H:%M:%S')
 xcode test-without-building || {
