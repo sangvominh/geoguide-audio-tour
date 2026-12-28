@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on an Android emulator: walk near a place and the phone reads it aloud by itself,
 # in Vietnamese. The emulator starts without a Vietnamese voice, like many phones, so that is checked first.
-# Then it follows a tour from the first stop to the last.
+# Then it follows a tour from the first stop to the last, and one made for a visitor with 45 minutes.
 # It also checks that the QR code of a place starts its introduction, from a link and through the camera.
 # Expects: a running emulator, PostgreSQL on localhost, the server published to server/ and the APK in apk/.
 set -euo pipefail
@@ -187,6 +187,8 @@ stand_at_stop() {
 stand_at 106.6000 10.9000
 wait_for "the list of tours opened" tap "Tour đi bộ"
 wait_for "the first tour is shown" shows "Bắt đầu"
+wait_for "the visitor has 45 minutes" tap "45 phút"
+wait_for "the app says that this is too far for a tour" shows "Bạn đang ở quá xa để ghép tour đi bộ."
 screenshot 10-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
@@ -208,6 +210,35 @@ wait_for "the tour is finished" shows "Bạn đã đi hết tour."
 screenshot 13-tour-finished
 wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
+
+# A tour made from the time the visitor has starts where the visitor stands. The server does not know it.
+next_stop() { screen_text | grep -oP "Điểm tiếp theo $1/\d+: \K[^\"]+?(?= \([\d.]+ k?m\)\"|\")" | head -1; }
+finished_or_at() { shows "Bạn đã đi hết tour." || shows "Điểm tiếp theo $1/"; }
+
+stand_at "$FIRST_LNG" "$FIRST_LAT"
+wait_for "the visitor is back at '$FIRST'" shows "Gần nhất: $FIRST"
+wait_for "the list of tours opened again" tap "Tour đi bộ"
+wait_for "the visitor has 45 minutes at '$FIRST'" tap "45 phút"
+wait_for "a tour was made" shows "Tour 45 phút của bạn"
+screenshot 18-built-tour
+wait_for "the tour that was made is started" tap "Bắt đầu"
+wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/"
+adb shell am force-stop $APP
+adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
+wait_for "the tour that was made goes on after the app was closed" shows "Điểm tiếp theo 2/"
+screenshot 19-built-tour-goes-on
+stop=2
+until shows "Bạn đã đi hết tour."; do
+  NAME=$(next_stop $stop)
+  [ -n "$NAME" ] || fail "the tour does not say where stop $stop is"
+  stand_at $(jq -r --arg name "$NAME" '.[] | select(.name == $name) | "\(.longitude) \(.latitude)"' result/pois.json)
+  stop=$((stop + 1))
+  wait_for "'$NAME' was read" finished_or_at $stop
+done
+wait_for "the tour that was made is ended" tap "Kết thúc"
+
+# How long the voice really reads, to compare with the estimate in TourPlanner.
+psql -h localhost -U postgres -d geoguide -c "select p.name, max(l.duration_seconds) as seconds from playback_logs l join pois p on p.id = l.poi_id group by p.name"
 
 # The page of a place, and what the app says when something is missing.
 hides() { shows "Tự đọc khi đến gần" && ! shows "$1"; }

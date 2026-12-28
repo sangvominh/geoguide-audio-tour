@@ -1,21 +1,80 @@
+using GeoGuide.Mobile.Features.Location;
 using GeoGuide.Mobile.Features.Map;
 using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Tours;
 
-/// <summary>The list of tours. Starting one returns to the map.</summary>
+/// <summary>The list of tours, and a tour made from the time the visitor has. Starting one returns to the map.</summary>
 public partial class ToursPage : ContentPage
 {
-    private readonly TourGuide _guide;
+    private static readonly int[] TimeChoices = [30, 45, 90];
 
-    public ToursPage(TourGuide guide)
+    private readonly TourGuide _guide;
+    private readonly Func<Position?> _position;
+    private readonly IReadOnlyList<TourListItem> _tours;
+
+    /// <param name="position">Asked again for every choice, because the visitor may walk on while this page is open.</param>
+    public ToursPage(TourGuide guide, Func<Position?> position)
     {
         InitializeComponent();
         _guide = guide;
+        _position = position;
         TitleLabel.Text = AppText.Tours;
         SemanticProperties.SetDescription(CloseButton, AppText.Back);
-        TourList.ItemsSource = guide.Available.Select(item => new TourListItem(item.Tour, item.Stops)).ToList();
+        TimeLabel.Text = AppText.HowMuchTime;
+        TimeHint.Text = AppText.HowMuchTimeHint;
+        foreach (var (button, minutes) in TimeButtons.Children.Cast<Button>().Zip(TimeChoices))
+        {
+            button.Text = AppText.Minutes(minutes);
+            button.CommandParameter = minutes;
+        }
+
+        _tours = guide.Available.Select(item => new TourListItem(item.Tour, item.Stops)).ToList();
+        TourList.ItemsSource = _tours;
     }
+
+    private void OnTimeClicked(object? sender, EventArgs e)
+    {
+        var chosen = (Button)sender!;
+        foreach (var button in TimeButtons.Children.Cast<Button>())
+        {
+            button.BackgroundColor = Shade(button == chosen ? "Primary" : "PrimarySoft");
+            button.TextColor = Shade(button == chosen ? "OnBrand" : "Primary");
+        }
+
+        var minutes = (int)chosen.CommandParameter;
+        var position = _position();
+        if (position is null || position.AccuracyMeters > AutoPlayRule.WorstUsableAccuracyMeters)
+        {
+            ShowNoTour(AppText.PositionNeeded);
+        }
+        else if (_guide.Plan(position, minutes) is { } plan)
+        {
+            NoTourLabel.IsVisible = false;
+            TourList.ItemsSource = _tours.Prepend(new TourListItem(plan, minutes)).ToList();
+        }
+        else
+        {
+            var enough = TimeChoices.FirstOrDefault(choice => choice > minutes && _guide.Plan(position, choice) is not null);
+            ShowNoTour(enough > 0 ? AppText.NeedsMoreTime(minutes, enough) : TooFar(position));
+        }
+    }
+
+    private void ShowNoTour(string reason)
+    {
+        NoTourLabel.Text = reason;
+        NoTourLabel.IsVisible = true;
+        TourList.ItemsSource = _tours;
+    }
+
+    private string TooFar(Position position)
+    {
+        var nearest = _guide.NearestTo(position);
+        return AppText.TooFarForTour(nearest.Name, PoiListItem.FormatDistance(
+            GeoDistance.Meters(position.Latitude, position.Longitude, nearest.Latitude, nearest.Longitude)));
+    }
+
+    private static Color Shade(string name) => (Color)Application.Current!.Resources[name];
 
     private async void OnStartClicked(object? sender, EventArgs e)
     {
@@ -34,6 +93,21 @@ public partial class ToursPage : ContentPage
 /// <summary>One card in the list of tours.</summary>
 public sealed class TourListItem(TourDto tour, IReadOnlyList<PoiDto> stops)
 {
+    /// <summary>A tour made for this visitor.</summary>
+    public TourListItem(TourPlan plan, int minutes)
+        : this(
+            new TourDto
+            {
+                Id = Guid.NewGuid(),
+                Name = AppText.BuiltTour(minutes),
+                Description = Times(plan),
+                PoiIds = plan.Stops.Select(stop => stop.Id).ToList()
+            },
+            plan.Stops)
+    {
+        Details = AppText.BuiltTourLength(plan.Stops.Count, WholeMinutes(plan.Total));
+    }
+
     public TourDto Tour { get; } = tour;
 
     public string Name => Tour.Name;
@@ -48,4 +122,18 @@ public sealed class TourListItem(TourDto tour, IReadOnlyList<PoiDto> stops)
     public string StopNames { get; } = string.Join('\n', stops.Select((stop, i) => $"{i + 1}. {stop.Name}"));
 
     public string StartText => AppText.StartTour;
+
+    /// <summary>Walking gets what rounding leaves, so the parts add up to the total on the card.</summary>
+    private static string Times(TourPlan plan)
+    {
+        var listening = WholeMinutes(plan.Listening);
+        var lookingAround = WholeMinutes(plan.LookingAround);
+        return AppText.BuiltTourTimes(
+            WholeMinutes(plan.Total) - listening - lookingAround,
+            PoiListItem.FormatDistance(plan.WalkMeters),
+            listening,
+            lookingAround);
+    }
+
+    private static int WholeMinutes(TimeSpan time) => (int)Math.Ceiling(time.TotalMinutes);
 }

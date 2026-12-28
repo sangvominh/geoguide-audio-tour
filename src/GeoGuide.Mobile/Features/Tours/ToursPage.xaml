@@ -15,6 +15,21 @@
         </Grid>
 
         <CollectionView x:Name="TourList" Grid.Row="1">
+            <CollectionView.Header>
+                <!-- A tour made from the time the visitor has -->
+                <Border Style="{StaticResource Card}" Padding="16" Margin="16,16,16,8">
+                    <VerticalStackLayout Spacing="8">
+                        <Label x:Name="TimeLabel" Style="{StaticResource HeadingText}" FontSize="18" />
+                        <Label x:Name="TimeHint" Style="{StaticResource CaptionText}" />
+                        <Grid x:Name="TimeButtons" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <Button Clicked="OnTimeClicked" Padding="0" />
+                            <Button Grid.Column="1" Clicked="OnTimeClicked" Padding="0" />
+                            <Button Grid.Column="2" Clicked="OnTimeClicked" Padding="0" />
+                        </Grid>
+                        <Label x:Name="NoTourLabel" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="tours:TourListItem">
                     <Border Style="{StaticResource Card}" Padding="16" Margin="16,8">

@@ -16,7 +16,7 @@ Dữ liệu ban đầu có 11 địa điểm ở TP.HCM và 2 tour: trung tâm S
 
 | Người dùng | Ở đâu | Làm được gì |
 | --- | --- | --- |
-| Khách | App Android, iPhone | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, đi theo một tour, chọn tiếng Việt hoặc tiếng Anh |
+| Khách | App Android, iPhone | Xem bản đồ và danh sách địa điểm, nghe tự động khi tới gần, bấm để nghe hoặc quét mã QR tại địa điểm, đi theo một tour hoặc để app ghép tour 30, 45, 90 phút từ chỗ đang đứng, chọn tiếng Việt hoặc tiếng Anh |
 | Chủ quán | Trang web | Đăng ký tài khoản, gửi địa điểm của mình, sửa rồi chờ duyệt lại |
 | Quản trị viên | Trang web | Duyệt địa điểm, viết lời thuyết minh, tạo tour, in mã QR, xem thống kê lượt nghe, đặt lại mật khẩu và khóa tài khoản chủ quán |
 
@@ -43,7 +43,7 @@ Muốn sửa phần nào thì mở:
 | Màn hình bản đồ | `src/GeoGuide.Mobile/Features/Map` |
 | Trang của một địa điểm | `src/GeoGuide.Mobile/Features/Places` |
 | Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
-| Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Mobile/Features/Tours` |
+| Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Shared/TourPlanner.cs`, `src/GeoGuide.Mobile/Features/Tours` |
 | Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
 | Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
 | Đọc thành tiếng | `src/GeoGuide.Mobile/Features/Narration` |
@@ -65,6 +65,7 @@ Muốn sửa phần nào thì mở:
 2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
 3. App cho biết điểm tiếp theo và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
 4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
+5. Trong **Tour đi bộ**, khách chọn 30, 45 hoặc 90 phút để app ghép tour từ chỗ đang đứng, qua nhiều địa điểm nhất mà vẫn kịp giờ. App tính đi bộ 4 km/giờ, thời gian nghe và 2 phút dừng xem ở mỗi điểm. App không biết đường phố nên lấy khoảng cách thẳng nhân 1,7; điểm xuất phát bị kênh hoặc sông chắn vẫn có thể lâu hơn. Nơi quá xa thì app báo, không ghép tour.
 
 ## Mã QR
 

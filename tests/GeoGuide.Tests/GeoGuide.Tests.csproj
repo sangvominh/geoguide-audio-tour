@@ -19,6 +19,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="street-distances.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\src\GeoGuide.Mobile\Resources\Raw\poi-fallback.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\GeoGuide.Cms\GeoGuide.Cms.csproj" />
     <ProjectReference Include="..\..\src\GeoGuide.Shared\GeoGuide.Shared.csproj" />
   </ItemGroup>
