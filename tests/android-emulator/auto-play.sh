@@ -245,7 +245,7 @@ stand_at 106.6000 10.9000
 wait_for "the list of tours opened" tap "Tour đi bộ"
 wait_for "the first tour is shown" shows "Bắt đầu"
 wait_for "the visitor has 45 minutes" tap "45 phút"
-wait_for "the app says that this is too far for a tour" shows "Bạn đang ở quá xa để ghép tour đi bộ."
+wait_for "the app says that this is too far for a tour" shows "Chỗ này quá xa"
 screenshot 10-tours
 wait_for "the first tour was started" tap "Bắt đầu"
 wait_for "the tour asks for stop 1" shows "Điểm tiếp theo 1/$COUNT"
@@ -284,13 +284,13 @@ wait_for "the visitor is back at '$FIRST'" shows "Gần nhất: $FIRST"
 wait_for "the list of tours opened again" tap "Tour đi bộ"
 wait_for "the visitor has 45 minutes at '$FIRST'" tap "45 phút"
 wait_for "a tour was made" shows "Tour 45 phút của bạn"
-screenshot 18-built-tour
+screenshot 20-built-tour
 wait_for "the tour that was made is started" tap "Bắt đầu"
 wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/"
 adb shell am force-stop $APP
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null
 wait_for "the tour that was made goes on after the app was closed" shows "Điểm tiếp theo 2/"
-screenshot 19-built-tour-goes-on
+screenshot 21-built-tour-goes-on
 stop=2
 until shows "Bạn đã đi hết tour."; do
   NAME=$(next_stop $stop)

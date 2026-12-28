@@ -9,7 +9,7 @@ final class BuiltTourTests: VisitorTestCase {
         waitFor("a distance to the nearest place") { shows("Gần nhất") }
         openTours()
         tap("45 phút")
-        waitFor("the app says that this is too far") { shows("Bạn đang ở quá xa để ghép tour đi bộ") }
+        waitFor("the app says that this is too far") { shows("Chỗ này quá xa") }
         screenshot("5-too-far")
         tap("Quay lại")
 
