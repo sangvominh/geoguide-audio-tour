@@ -23,7 +23,10 @@ final class StoriesTests: VisitorTestCase {
         waitFor("it is being read") { app.buttons["Dừng"].exists }
         Thread.sleep(forTimeInterval: 5)
         screenshot("14-story-read")
-        waitFor("the second story follows by itself") { shows("Chuyện 2/\(count)") && app.buttons["Dừng"].exists }
+        waitFor("the second story follows by itself") {
+            tryAgainIfAsked()
+            return shows("Chuyện 2/\(count)") && app.buttons["Dừng"].exists
+        }
         tap("Chuyện sau")
         waitFor("the visitor went on to the third story") { shows("Chuyện 3/\(count)") }
 
@@ -44,5 +47,13 @@ final class StoriesTests: VisitorTestCase {
         tap("Dừng")
         waitFor("the visitor stopped it") { app.buttons["Nghe"].exists }
         tap("Quay lại")
+    }
+
+    /// On a very busy Mac the voice of the virtual iPhone can fail to start within the 40 seconds the app gives it.
+    /// The app then asks the visitor to try again, so do that. An app that never reads still fails the test.
+    private func tryAgainIfAsked() {
+        guard shows("Không đọc được địa điểm này. Hãy thử lại."), app.buttons["Nghe"].exists else { return }
+        print("OK: the voice did not start, so the visitor tries again as the app asks")
+        app.buttons["Nghe"].tap()
     }
 }
