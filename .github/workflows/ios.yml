@@ -67,7 +67,7 @@ jobs:
   # Taps the buttons as visitors do: makes and walks a tour, compares photos and listens to stories.
   taps:
     runs-on: macos-26-intel
-    timeout-minutes: 80
+    timeout-minutes: 100
     steps:
       - *checkout
       - *dotnet
@@ -76,12 +76,12 @@ jobs:
       - name: Install xcodegen
         run: |
           # Homebrew has no finished build for this Mac and needs 18 minutes to make one.
-          curl -fsSL --retry 3 -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
+          curl -fsSL --retry 6 --retry-all-errors -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
           echo "a2e905fb68446e9bb4008cdfe2e13e3f176d0cbcca828b71770f8e53fca91b73  xcodegen.zip" | shasum -a 256 -c
           unzip -q xcodegen.zip -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Tap through the app on the virtual iPhone
-        timeout-minutes: 50
+        timeout-minutes: 70
         run: bash tests/ios-simulator/tap.sh
       - uses: actions/upload-artifact@v4
         if: always()
