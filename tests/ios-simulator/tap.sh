@@ -24,5 +24,9 @@ xcrun simctl spawn booted defaults write $APP language vi
 xcrun simctl privacy booted grant location $APP
 sleep 60 # a phone that just started is too busy to speak
 
-xcode test-without-building
+START=$(date '+%Y-%m-%d %H:%M:%S')
+xcode test-without-building || {
+  xcrun simctl spawn booted log show --start "$START" --predicate 'process == "GeoGuide.Mobile" OR (process == "SpringBoard" AND eventMessage CONTAINS "geoguide")' > result/taps-system.log 2>&1 || true
+  exit 1
+}
 echo "All checks passed."

@@ -22,13 +22,15 @@ class VisitorTestCase: XCTestCase {
     let app = XCUIApplication(bundleIdentifier: "com.geoguide.mobile")
     private(set) var places: [Place] = []
 
-    /// Sent again and again, as a real GPS does.
-    private var position = CLLocation(latitude: 10.9, longitude: 106.6)
+    private var position = CLLocationCoordinate2D(latitude: 10.9, longitude: 106.6)
 
     override func setUpWithError() throws {
         continueAfterFailure = false
         let file = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "poi-fallback", withExtension: "json"))
         places = try JSONDecoder().decode([Place].self, from: Data(contentsOf: file))
+
+        // Launching over the app of the test before once left a black screen on the virtual iPhone.
+        app.terminate()
     }
 
     func text(_ start: String) -> XCUIElement {
@@ -44,14 +46,16 @@ class VisitorTestCase: XCTestCase {
     }
 
     func stand(at place: Place) {
-        position = CLLocation(latitude: place.latitude, longitude: place.longitude)
+        position = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
     }
 
     /// The virtual iPhone is slow, and a stop is only read when the one before is finished.
     func waitFor(_ description: String, _ condition: () -> Bool) {
         let end = Date(timeIntervalSinceNow: 180)
         repeat {
-            XCUIDevice.shared.location = XCUILocation(location: position)
+            // Sent again and again, as a real GPS does. It must be a new location each time: the app ignores old ones.
+            XCUIDevice.shared.location = XCUILocation(
+                location: CLLocation(latitude: position.latitude, longitude: position.longitude))
             if condition() {
                 print("OK: \(description)")
                 return
