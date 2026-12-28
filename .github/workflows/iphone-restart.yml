@@ -12,7 +12,6 @@ concurrency:
 
 permissions:
   contents: read
-  actions: read
 
 env:
   MobilePlatform: ios
@@ -23,7 +22,7 @@ env:
 jobs:
   restart:
     runs-on: macos-26-intel
-    timeout-minutes: 110
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -44,15 +43,8 @@ jobs:
           echo "a2e905fb68446e9bb4008cdfe2e13e3f176d0cbcca828b71770f8e53fca91b73  xcodegen.zip" | shasum -a 256 -c
           unzip -q xcodegen.zip -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
-      - name: Get the pictures of the run that failed
-        uses: actions/download-artifact@v4
-        with:
-          name: iphone-taps-screenshots
-          path: earlier
-          run-id: 52283483308
-          github-token: ${{ github.token }}
       - name: Restart many times
-        timeout-minutes: 80
+        timeout-minutes: 90
         run: bash tests/iphone-restart/run.sh
       - uses: actions/upload-artifact@v4
         if: always()

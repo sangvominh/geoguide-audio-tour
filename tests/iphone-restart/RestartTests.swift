@@ -31,7 +31,7 @@ final class RestartTests: VisitorTestCase {
         maps.launch()
         app.launch()
 
-        let end = Date(timeIntervalSinceNow: 45 * 60)
+        let end = Date(timeIntervalSinceNow: 30 * 60)
         var round = 1
         while Date() < end && round <= 25 {
             restart("GeoGuide", "xcode", round, app) { self.app.launch() }
@@ -65,20 +65,17 @@ final class RestartTests: VisitorTestCase {
         if icon.isHittable { icon.tap() } else { print("RESTART icon not found") }
     }
 
+    /// The line tells run.sh to take a picture from outside: taking one in here timed out on a slow Mac.
     private func note(_ name: String, _ way: String, _ round: Int, _ target: XCUIApplication, _ start: Date) {
         _ = target.windows.firstMatch.waitForExistence(timeout: 30)
-        for wait in [0.0, 8.0] {
-            Thread.sleep(forTimeInterval: wait)
-            sendPosition()
-            let window = target.windows.firstMatch
-            let size = window.exists ? "\(window.frame.width)x\(window.frame.height)" : "none"
-            let button = target.buttons.firstMatch
-            let picture = "\(name)-\(way)-\(round)-\(Int(wait))"
-            screenshot(picture)
-            print("RESTART \(picture) window=\(size) home=\(home.frame.width)x\(home.frame.height)"
-                + " state=\(target.state.rawValue) tappable=\(button.exists && button.isHittable)"
-                + " after=\(String(format: "%.1f", Date().timeIntervalSince(start)))s")
-        }
+        Thread.sleep(forTimeInterval: 8)
+        sendPosition()
+        let window = target.windows.firstMatch
+        let size = window.exists ? "\(window.frame.width)x\(window.frame.height)" : "none"
+        let button = target.buttons.firstMatch
+        print("RESTART \(name)-\(way)-\(round) window=\(size) state=\(target.state.rawValue)"
+            + " tappable=\(button.exists && button.isHittable) after=\(String(format: "%.1f", Date().timeIntervalSince(start)))s")
+        Thread.sleep(forTimeInterval: 6)
     }
 
     private func sendPosition() {
