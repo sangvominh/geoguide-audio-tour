@@ -34,9 +34,6 @@ public sealed class LocationTracker
         _manager.DidChangeAuthorization += async (_, _) => await OnSettingsChangedAsync();
     }
 
-    /// <summary>Whether positions keep coming after the visitor locks the phone.</summary>
-    public static bool WorksWhenHidden => true;
-
     /// <summary>Raised on the main thread about every 3 seconds, also when the visitor stands still.</summary>
     public event EventHandler<Position>? Updated;
 
