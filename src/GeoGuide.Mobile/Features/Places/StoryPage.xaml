@@ -30,7 +30,7 @@
                     <VerticalStackLayout x:Name="StoryPanel" Spacing="8">
                         <Label x:Name="NumberLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource AccentOnBrand}" />
                         <Label x:Name="TitleLabel" Style="{StaticResource StoryTitleText}" FontSize="30" TextColor="{StaticResource OnBrand}" />
-                        <Label x:Name="ScriptLabel" Style="{StaticResource StoryText}" />
+                        <controls:SpokenText x:Name="ScriptLabel" />
                     </VerticalStackLayout>
 
                     <photos:PlacePhotosView x:Name="OldAndNew" />

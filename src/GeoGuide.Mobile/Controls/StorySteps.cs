@@ -3,12 +3,23 @@ namespace GeoGuide.Mobile.Controls;
 /// <summary>One bar for each story of a place, on a Brand background: heard, being read, and still to come.</summary>
 public sealed class StorySteps : Grid
 {
+    public static readonly BindableProperty HeardProperty = BindableProperty.Create(
+        nameof(Heard), typeof(IReadOnlyList<bool>), typeof(StorySteps),
+        propertyChanged: (view, _, value) => ((StorySteps)view).Show((IReadOnlyList<bool>?)value ?? []));
+
     public StorySteps()
     {
         ColumnSpacing = 4;
         HeightRequest = 4;
         // The screen says "story 2 of 4" in words; the bars add nothing for a screen reader.
         AutomationProperties.SetIsInAccessibleTree(this, false);
+    }
+
+    /// <summary>For a list of places, where no story is open. A page with an open story calls Show.</summary>
+    public IReadOnlyList<bool>? Heard
+    {
+        get => (IReadOnlyList<bool>?)GetValue(HeardProperty);
+        set => SetValue(HeardProperty, value);
     }
 
     /// <param name="heard">One entry for each story, in the order they are told.</param>

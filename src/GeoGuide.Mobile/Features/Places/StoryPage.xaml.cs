@@ -18,8 +18,6 @@ public partial class StoryPage : ContentPage
     private readonly IReadOnlyList<Story> _stories;
     private readonly List<StoryRow> _rows;
 
-    private IReadOnlyList<Span> _sentences = [];
-
     /// <summary>The story on screen; it is also the one the listen button starts.</summary>
     private int _open;
 
@@ -107,14 +105,7 @@ public partial class StoryPage : ContentPage
             : AppText.StoryLength(story.Minutes);
         TitleLabel.Text = TitleOf(story);
 
-        _sentences = Sentences.Split(story.Script).Select(sentence => new Span { Text = sentence }).ToList();
-        var text = new FormattedString();
-        foreach (var sentence in _sentences)
-        {
-            text.Spans.Add(sentence);
-        }
-
-        ScriptLabel.FormattedText = text;
+        ScriptLabel.Show(story.Script);
 
         IReadOnlyList<SourceDto> sources = [.. story.Sources, .. _item.Poi.Sources.Where(source => source.Use == SourceUses.Location)];
         SourcesList.Show(sources);
@@ -122,15 +113,7 @@ public partial class StoryPage : ContentPage
         ShowSentence();
     }
 
-    /// <summary>The sentence being read stands out; the whole text is bright while nothing is read.</summary>
-    private void ShowSentence()
-    {
-        var current = IsOpenPlaying ? _player.Sentence : null;
-        for (var i = 0; i < _sentences.Count; i++)
-        {
-            _sentences[i].TextColor = (Color)Application.Current!.Resources[current is null || current == i ? "OnBrand" : "OnBrandMuted"];
-        }
-    }
+    private void ShowSentence() => ScriptLabel.Highlight(IsOpenPlaying ? _player.Sentence : null);
 
     private void OnSentenceChanged(object? sender, EventArgs e) => ShowSentence();
 

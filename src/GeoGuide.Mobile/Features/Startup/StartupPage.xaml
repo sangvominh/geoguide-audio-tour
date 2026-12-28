@@ -12,7 +12,8 @@
 
         <!-- 1. What the app is, and the language -->
         <Grid x:Name="WelcomeStep" RowDefinitions="*,Auto,Auto">
-            <startup:Skyline />
+            <controls:PhotoView x:Name="WelcomeNow" />
+            <controls:PhotoView x:Name="WelcomeThen" Opacity="0" />
             <VerticalStackLayout Grid.Row="1" Padding="24,24,24,0" Spacing="8">
                 <Label Text="GeoGuide" Style="{StaticResource HeadingText}" TextColor="{StaticResource AccentOnBrand}" />
                 <Label Text="Sài Gòn có chuyện kể bạn nghe" Style="{StaticResource DisplayText}" FontSize="52" LineHeight="0.95" />
@@ -28,13 +29,15 @@
         <!-- 2. The first story, at once -->
         <Grid x:Name="StoryStep" RowDefinitions="2*,3*,Auto" IsVisible="False">
             <places:PlaceCover x:Name="Cover" />
+            <controls:PhotoView x:Name="StoryPhoto" HasShade="False" IsVisible="False" />
             <BoxView Background="{StaticResource PhotoShade}" />
             <VerticalStackLayout Padding="24,0,24,8" Spacing="4" VerticalOptions="End">
                 <Label x:Name="FirstStoryLabel" Style="{StaticResource HeadingText}" TextColor="{StaticResource AccentOnBrand}" />
-                <Label x:Name="PlaceLabel" Style="{StaticResource DisplayText}" />
+                <Label x:Name="StoryTitle" Style="{StaticResource DisplayText}" />
+                <Label x:Name="PlaceLabel" TextColor="{StaticResource OnBrandMuted}" />
             </VerticalStackLayout>
             <ScrollView Grid.Row="1" Padding="24,8">
-                <Label x:Name="StoryLabel" Style="{StaticResource StoryText}" />
+                <controls:SpokenText x:Name="StoryLabel" />
             </ScrollView>
             <VerticalStackLayout Grid.Row="2" Padding="24,12,24,24" Spacing="12">
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
