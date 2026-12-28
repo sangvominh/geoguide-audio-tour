@@ -51,7 +51,25 @@ public static class PoiContentSeedData
         Script("70252850-740d-5b59-9dc4-f8af43fc1fc0", "c1f7f987-719a-5000-8cd0-2b2f991378ff", "vi",
             "Bạn đang ở gần quán Bún thịt nướng Cô Nga, số 14 Vĩnh Khánh. Tô bún có thịt nướng, chả giò, rau thơm và đồ chua. Nếu muốn ăn mỗi thứ một ít, bạn hãy gọi tô đặc biệt."),
         Script("29809e23-b23e-5f8a-96eb-d5c22d7a0535", "c1f7f987-719a-5000-8cd0-2b2f991378ff", "en",
-            "You are near Bun Thit Nuong Co Nga, at 14 Vinh Khanh Street. A bowl of rice noodles comes with grilled pork, fried spring rolls, fresh herbs and pickles. To try a bit of everything, ask for the special bowl.")
+            "You are near Bun Thit Nuong Co Nga, at 14 Vinh Khanh Street. A bowl of rice noodles comes with grilled pork, fried spring rolls, fresh herbs and pickles. To try a bit of everything, ask for the special bowl."),
+
+        // Source: en.wikipedia.org/wiki/Saigon_Central_Post_Office.
+        Script("525dd446-cff7-505b-b739-53e8fed2546b", "97076944-e23c-593b-9465-879238695de6", "vi",
+            "Bạn đang ở trước Bưu điện Trung tâm Sài Gòn, được xây từ năm 1886 đến năm 1891 theo thiết kế của kiến trúc sư Alfred Foulhoux. Trên tường ngoài có những tấm biển ghi tên các nhà khoa học như Morse, Volta, Ohm và Faraday. Bước vào trong, bạn sẽ thấy hai tấm bản đồ lớn vẽ năm 1892: một tấm là các đường dây điện báo ở miền Nam Việt Nam và Campuchia, tấm kia là Sài Gòn và vùng phụ cận."),
+        Script("fb36f7fc-0a80-5f73-b4b2-09538af7de83", "97076944-e23c-593b-9465-879238695de6", "en",
+            "You are in front of the Saigon Central Post Office, built between 1886 and 1891 to a design by the architect Alfred Foulhoux. Plaques on the outside wall name scientists such as Morse, Volta, Ohm and Faraday. Step inside to see two large maps painted in 1892: one shows the telegraph lines of southern Vietnam and Cambodia, the other shows Saigon and its surroundings."),
+
+        // Sources: vnexpress.net/bon-nam-xay-dung-dinh-doc-lap-5138776.html, vnexpress.net/cam-nang-du-lich-dinh-doc-lap-4875331.html.
+        Script("f4d81550-d2b6-51e8-8396-1252811e74ec", "68609aa7-15af-5aa8-9403-bb95b1778b4b", "vi",
+            "Trước mặt bạn là Dinh Độc Lập, do kiến trúc sư Ngô Viết Thụ thiết kế. Công trình khởi công ngày 1 tháng 7 năm 1962 và khánh thành ngày 31 tháng 10 năm 1966, trên nền dinh Norodom cũ của người Pháp. Nhìn từ trên cao, dinh có hình chữ Cát, nghĩa là may mắn. Bức rèm đá quanh tầng hai mô phỏng những đốt trúc. Trưa ngày 30 tháng 4 năm 1975, xe tăng húc đổ cổng dinh, đánh dấu chiến tranh kết thúc."),
+        Script("5ed46aa0-8b7c-5c1f-abfe-71141d5f07c8", "68609aa7-15af-5aa8-9403-bb95b1778b4b", "en",
+            "In front of you is the Independence Palace, designed by the architect Ngo Viet Thu. Work began on the first of July 1962, and the palace opened on the thirty-first of October 1966, on the site of the French-built Norodom Palace. Seen from above, it has the shape of a Chinese character that means good fortune. The stone screen around the second floor imitates joints of bamboo. At noon on the thirtieth of April 1975, tanks broke through the gates, marking the end of the war."),
+
+        // Sources: historicvietnam.com/the-municipal-theatre, en.wikipedia.org/wiki/Ho_Chi_Minh_City_Opera_House.
+        Script("06316341-f9b1-5b9c-968f-f3ce3e11a320", "98746c51-5519-5c15-9218-640a6dd9d6d3", "vi",
+            "Bạn đang ở trước Nhà hát Thành phố, khánh thành tháng 1 năm 1900. Từ giữa những năm 1950, nơi đây không còn biểu diễn mà trở thành trụ sở Quốc hội, rồi Hạ nghị viện của Việt Nam Cộng hòa. Sau khi đất nước thống nhất, tòa nhà trở lại làm nhà hát. Mặt tiền từng bị bỏ bớt hoa văn vì bị chê là rườm rà, rồi được phục hồi một phần vào năm 1998, dịp Sài Gòn tròn 300 năm."),
+        Script("07750a6b-69f6-56c3-8b5b-7b0c1aa53ca0", "98746c51-5519-5c15-9218-640a6dd9d6d3", "en",
+            "You are in front of the Municipal Theatre, also called the Saigon Opera House, which opened in January 1900. From the mid 1950s there were no shows here: the building housed the National Assembly, and later the Lower House, of the Republic of Vietnam. After reunification it became a theatre again. Some of the decoration on its front was once removed because people found it too ornate. Part of it was restored in 1998, when Saigon turned 300.")
     ];
 
     private static PoiAudio Script(string id, string poiId, string languageCode, string text) => new()

@@ -5,12 +5,12 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 ## Dùng ngay
 
 - **Trang web** cho quản trị viên và chủ quán: https://geoguide-cms.onrender.com. Khi lâu không có ai dùng, lần mở đầu có thể mất khoảng một phút.
-- **App Android** (Android 5.0 trở lên, máy 64-bit): [tải geoguide.apk](https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk) ngay trên điện thoại rồi mở file để cài, không cần đăng nhập. Link này luôn là bản mới nhất đã đạt bài thử trên điện thoại ảo. Nếu máy đã có bản cũ, hãy gỡ ra trước khi cài.
+- **App Android** (Android 5.0 trở lên, máy 64-bit): [tải geoguide.apk](https://github.com/sangvominh/geoguide-audio-tour/releases/download/android/geoguide.apk) ngay trên điện thoại rồi mở file để cài, không cần đăng nhập. Link này luôn là bản mới nhất đã đạt bài thử trên điện thoại ảo. Trang [phát hành](https://github.com/sangvominh/geoguide-audio-tour/releases/tag/android) ghi rõ bản đó cài đè được hay phải gỡ bản cũ trước.
 - **App iPhone** (iOS 15 trở lên): [tải GeoGuide.ipa](https://github.com/sangvominh/geoguide-audio-tour/releases/download/iphone/GeoGuide.ipa) về máy tính. Apple bắt buộc ký app trước khi cài; [docs/cai-iphone.md](docs/cai-iphone.md) hướng dẫn cách làm miễn phí trên Windows.
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
-Dữ liệu ban đầu có 11 địa điểm ở TP.HCM và 2 tour: trung tâm Sài Gòn và phố ẩm thực Vĩnh Khánh. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
+Dữ liệu ban đầu có 14 địa điểm ở TP.HCM và 2 tour: trung tâm Sài Gòn và phố ẩm thực Vĩnh Khánh. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
 
 ## Ai dùng, làm gì
 
@@ -29,6 +29,7 @@ src/GeoGuide.Mobile   App Android và iPhone (.NET MAUI); phần riêng từng m
 tests/GeoGuide.Tests      Test cho luật tự đọc và server
 tests/android-emulator    Kiểm tra app thật trên điện thoại Android ảo
 tests/ios-simulator       Kiểm tra app thật trên iPhone ảo
+docs/ke-hoach.md      Mục tiêu đang làm và cách tự đo
 docs/trien-khai.md    Cách đưa server lên mạng và tạo file cài đặt cho điện thoại
 docs/cai-iphone.md    Cách cài app lên iPhone từ máy Windows
 ```
