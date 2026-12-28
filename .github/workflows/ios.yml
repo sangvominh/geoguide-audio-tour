@@ -90,7 +90,9 @@ jobs:
           if-no-files-found: ignore
 
   # The file is not signed: Apple's signature belongs to whoever installs it. See docs/cai-iphone.md.
+  # Macs are scarce, so branches only run the test above, on the same code.
   phone:
+    if: github.ref == 'refs/heads/develop' || github.event_name == 'workflow_dispatch'
     runs-on: macos-26-intel
     timeout-minutes: 60
     steps:

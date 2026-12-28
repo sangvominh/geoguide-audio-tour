@@ -340,12 +340,21 @@ public partial class MapPage : ContentPage
 
         if (next is not null)
         {
-            _ = _player.PlayAsync(next, TriggerTypes.Gps);
+            _ = PlayNearbyAsync(next);
         }
         else if (_tours.Walk is { } walk && AppSettings.AutoPlay && _player.Current is null
             && _directions.Update(walk.Next, position.Latitude, position.Longitude, position.AccuracyMeters, DateTimeOffset.UtcNow) is { } cue)
         {
             _ = _player.SayAsync(AppText.Spoken(cue), AppSettings.Language ?? Languages.Vietnamese);
+        }
+    }
+
+    private async Task PlayNearbyAsync(PoiDto poi)
+    {
+        await _player.PlayAsync(poi, TriggerTypes.Gps);
+        if (_player.Current is null && _player.Error is not null)
+        {
+            _autoPlay.MarkFailed(poi.Id);
         }
     }
 
