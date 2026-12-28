@@ -30,7 +30,10 @@ class VisitorTestCase: XCTestCase {
         places = try JSONDecoder().decode([Place].self, from: Data(contentsOf: file))
 
         // Launching over the app of the test before once left a black screen on the virtual iPhone.
+        // Launching right after the end of another test timed out there too.
         app.terminate()
+        _ = app.wait(for: .notRunning, timeout: 60)
+        Thread.sleep(forTimeInterval: 20)
     }
 
     /// Without the tour that another test may have left unfinished, because a tour hides all other places.

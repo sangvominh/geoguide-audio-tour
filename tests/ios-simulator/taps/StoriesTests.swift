@@ -27,8 +27,7 @@ final class StoriesTests: VisitorTestCase {
         tap("Chuyện sau")
         waitFor("the visitor went on to the third story") { shows("Chuyện 3/\(count)") }
 
-        // The title on the page itself is the open story, so the first one is only in the list.
-        let first = app.staticTexts[titles[0]].firstMatch
+        let first = app.staticTexts["1. \(titles[0])"].firstMatch
         waitFor("the list of stories is below the text") {
             if first.exists && first.isHittable { return true }
             app.swipeUp()
