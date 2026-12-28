@@ -10,7 +10,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
-Dữ liệu ban đầu có 11 địa điểm ở TP.HCM và 2 tour: trung tâm Sài Gòn và phố ẩm thực Vĩnh Khánh. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
+Dữ liệu ban đầu có 14 địa điểm ở TP.HCM và 2 tour: trung tâm Sài Gòn và phố ẩm thực Vĩnh Khánh. Vị trí lấy từ bản đồ, chưa được kiểm tra tại chỗ.
 
 ## Ai dùng, làm gì
 

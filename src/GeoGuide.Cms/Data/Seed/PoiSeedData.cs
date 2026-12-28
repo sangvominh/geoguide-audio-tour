@@ -183,6 +183,54 @@ public static class PoiSeedData
             CategoryLabel = "Món bún",
             IsActive = true,
             UpdatedAt = DateTimeOffset.Parse("2026-12-25T00:00:00Z")
+        },
+        new()
+        {
+            Id = Guid.Parse("97076944-e23c-593b-9465-879238695de6"),
+            ApprovalStatus = PoiApprovalStatus.Approved,
+            Name = "Bưu điện Trung tâm Sài Gòn",
+            Description = "Tòa bưu điện xây cuối thế kỷ 19, vẫn đang phục vụ người gửi thư.",
+            // OpenStreetMap way 39514793. A small radius, because the cathedral is 110 m away.
+            Latitude = 10.779956,
+            Longitude = 106.699992,
+            TriggerRadiusMeters = 45,
+            Priority = 5,
+            CategoryKey = "attraction",
+            CategoryLabel = "Tham quan",
+            IsActive = true,
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z")
+        },
+        new()
+        {
+            Id = Guid.Parse("68609aa7-15af-5aa8-9403-bb95b1778b4b"),
+            ApprovalStatus = PoiApprovalStatus.Approved,
+            Name = "Dinh Độc Lập",
+            Description = "Dinh thự do kiến trúc sư Ngô Viết Thụ thiết kế, nơi chiến tranh kết thúc ngày 30 tháng 4 năm 1975.",
+            // OpenStreetMap way 39598493. The radius reaches the main gate, about 150 m from the building.
+            Latitude = 10.777035,
+            Longitude = 106.695488,
+            TriggerRadiusMeters = 170,
+            Priority = 6,
+            CategoryKey = "attraction",
+            CategoryLabel = "Tham quan",
+            IsActive = true,
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z")
+        },
+        new()
+        {
+            Id = Guid.Parse("98746c51-5519-5c15-9218-640a6dd9d6d3"),
+            ApprovalStatus = PoiApprovalStatus.Approved,
+            Name = "Nhà hát Thành phố",
+            Description = "Nhà hát khánh thành năm 1900 ở Công trường Lam Sơn, từng là trụ sở Quốc hội.",
+            // OpenStreetMap way 801710792.
+            Latitude = 10.776744,
+            Longitude = 106.703249,
+            TriggerRadiusMeters = 60,
+            Priority = 7,
+            CategoryKey = "attraction",
+            CategoryLabel = "Tham quan",
+            IsActive = true,
+            UpdatedAt = DateTimeOffset.Parse("2026-12-28T00:00:00Z")
         }
         ];
 
