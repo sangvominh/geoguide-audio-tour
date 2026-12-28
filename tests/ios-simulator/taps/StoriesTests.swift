@@ -8,16 +8,14 @@ final class StoriesTests: VisitorTestCase {
         let count = titles.count
         XCTAssertGreaterThan(count, 2)
 
-        app.launch()
+        launchWithoutTour()
         waitFor("a distance to the nearest place") { shows("Gần nhất") }
         tap("Xem tất cả")
         let search = app.textFields.firstMatch
         waitFor("the list can be searched") { search.exists && search.isHittable }
         search.tap()
         search.typeText("Dinh")
-        let place = app.staticTexts[palace.name].firstMatch
-        waitFor("the palace was found") { place.exists && place.isHittable }
-        place.tap()
+        tapPlace(palace.name)
 
         waitFor("the first story is open") { shows("Chuyện 1/\(count)") }
         screenshot("13-story")

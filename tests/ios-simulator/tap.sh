@@ -27,6 +27,10 @@ sleep 60 # a phone that just started is too busy to speak
 START=$(date '+%Y-%m-%d %H:%M:%S')
 xcode test-without-building || {
   xcrun simctl spawn booted log show --start "$START" --predicate 'process == "GeoGuide.Mobile" OR (process == "SpringBoard" AND eventMessage CONTAINS "geoguide")' > result/taps-system.log 2>&1 || true
+  echo "Texts and buttons on screen when a check failed:"
+  grep -E "Test Case .*started|StaticText|Button|TextField|Window|Not seen" result/test-without-building.log | grep -vE "^OK" | cut -c1-200 | tail -250
+  echo "What the app wrote:"
+  grep "GeoGuide [a-z]" result/taps-system.log | cut -c1-200 | tail -80
   exit 1
 }
 echo "All checks passed."
