@@ -9,8 +9,6 @@ public partial class MapPage
     /// <summary>Earned while another page or app was in front.</summary>
     private Stamp? _unseenStamp;
 
-    private bool _isHidden;
-
     private void OnStampEarned(Stamp stamp)
     {
         _unseenStamp = stamp;

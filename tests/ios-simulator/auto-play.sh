@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks the main promise of GeoGuide on a virtual iPhone: walk near a place and the phone reads it aloud by itself,
-# with the app on screen and with another app in front. Expects the simulator build in app/. Runs on a Mac.
+# with the app on screen, with another app in front and with the phone locked. Expects the simulator build in app/. Runs on a Mac.
 set -euo pipefail
 
 APP=com.geoguide.mobile
@@ -109,7 +109,7 @@ done
 xcrun simctl launch booted $APP
 sleep 5
 screenshot 4-back-in-app
-wait_for_stamps 5 "all places"
+wait_for_stamps 5 "another app in front"
 
 # An update must keep the stamps.
 xcrun simctl terminate booted $APP
@@ -118,4 +118,23 @@ xcrun simctl launch booted $APP
 sleep 15
 screenshot 5-installed-again
 wait_for_stamps 5 "installed again"
+xcrun simctl launch booted com.apple.Preferences
+sleep 5
+
+# simctl has no command to lock the phone, but the Simulator window does it with Cmd+L.
+open -a Simulator --args -CurrentDeviceUDID "$DEVICE"
+sleep 15
+wait_until_calm "window opened"
+osascript -e 'tell application "Simulator" to activate' -e 'delay 2' \
+  -e 'tell application "System Events" to keystroke "l" using command down'
+sleep 5
+screenshot 6-locked
+LOCKED=$(xcrun simctl spawn booted notifyutil -g com.apple.springboard.lockstate)
+echo "$LOCKED"
+[[ "$LOCKED" == *" 1" ]] || fail "the phone is not locked"
+for place in 8 10; do
+  stand_at $place
+  wait_until_heard $place "phone locked"
+done
+wait_for_stamps 7 "all places"
 echo "All checks passed."
