@@ -100,7 +100,14 @@ public static partial class PoiStorySeedData
                 "Hãy nhìn lên phía trên cao, giữa mặt tiền. Người phụ nữ ở đó là Marianne, biểu tượng của nước Pháp, đứng cùng hai đứa trẻ và hai con sư tử. Hai bên còn có hai tượng Marianne khác. Bên trái, bà đội vòng nguyệt quế, một tay cầm bánh lái tàu, một tay đặt lên chiếc bình đang rót nước. Bên phải, bà cầm gươm và khiên, trên mũ có con gà trống, một biểu tượng khác của nước Pháp. Người trang trí tòa nhà cũng thay đổi giữa chừng: nghệ sĩ Ruffier làm trước, rồi ông Bonnet thay vào năm 1907.",
                 "The French lady on the roof",
                 "Look up at the middle of the front. The woman there is Marianne, the symbol of France, with two children and two lions. On either side is another Marianne. The one on the left wears a laurel wreath, with one hand on a ship's rudder and the other on a vase pouring water. The one on the right holds a sword and a shield, and on her helmet sits a rooster, another symbol of France. The decorators changed halfway too: an artist named Ruffier began the work, and Bonnet took over in 1907.",
-                trier, vnexpress, wikipedia)
+                trier, vnexpress, wikipedia),
+            Story("606e4802-e576-5b4b-bf24-86e1533df99a", poi, 3,
+                "Người phụ nữ đeo quá nhiều trang sức",
+                "Bạn thấy tòa nhà này đẹp hay rườm rà? Lúc mới xong, nhiều người Việt không hề thích nó. Họ bực vì tiền xây quá tốn, một triệu rưỡi franc. Báo chí trong thành phố chê tòa nhà lố bịch, kém thẩm mỹ, còn tượng trên mặt tiền thì người xem chẳng hiểu muốn nói gì. Kiến trúc sư lấy cảm hứng từ tòa thị chính Paris, rồi gom vào đây đủ kiểu trang trí của châu Âu. Vì vậy nó từng bị ví như một người phụ nữ đeo quá nhiều trang sức. Hơn một trăm năm sau, chính tòa nhà bị chê ấy lại là nơi người ta đứng chụp ảnh. Lần đầu tiên nó mở cửa cho công chúng vào xem là dịp 30 tháng 4 năm 2023.",
+                "The lady with too much jewellery",
+                "Do you find this building beautiful, or overdone? When it was new, many Vietnamese people did not like it at all. They were annoyed by the cost, one and a half million francs. The local press called it grotesque and in bad taste, and few could tell what the statues on the front were meant to say. The architect took the idea from the city hall of Paris and added decoration in many European styles. So it was once compared to a woman wearing too much jewellery. More than a hundred years later, the building they mocked is where people stop to take photos. It first opened to the public at the end of April 2023.",
+                wikipedia,
+                Page("VnExpress", "Kiến trúc đa văn hóa trong công trình 110 tuổi của Sài Gòn", "https://vnexpress.net/kien-truc-da-van-hoa-trong-cong-trinh-110-tuoi-cua-sai-gon-3910549.html"))
         ];
     }
 
@@ -121,7 +128,14 @@ public static partial class PoiStorySeedData
                 "Mỗi dịp Tết, con đường này đổi hẳn dáng vẻ. Hồi thế kỷ hai mươi, cuối năm âm lịch, người bán hoa từ bến Bạch Đằng lên đây họp chợ hoa. Sau năm 2003, chợ hoa được dời sang công viên 23 tháng 9. Rồi từ năm 2004, thành phố bắt đầu trang trí cả con đường bằng hoa trong những ngày Tết, và cái tên đường hoa Nguyễn Huệ ra đời. Chỉ có một năm đường hoa phải đi ở nhờ: Tết 2015, nó dời sang đường Hàm Nghi, vì nơi này đang được đào lên để làm phố đi bộ.",
                 "The street that turns into flowers",
                 "Every Lunar New Year this street changes completely. In the twentieth century flower sellers came up from Bach Dang Quay to hold a market here at the end of the lunar year. After 2003 the flower market moved to the 23 September Park. Then, from 2004, the city began to decorate the whole street with flowers for Tet, and the name Nguyen Hue flower street was born. Once it had to move away: for Tet 2015 it was held on Ham Nghi Boulevard, because this street was being rebuilt for walkers.",
-                wikipedia)
+                wikipedia),
+            Story("019cdb7d-3f92-5214-a799-5167e06ae82f", poi, 3,
+                "Góc phố từng bán xe hơi",
+                "Hãy tìm khách sạn Rex, ở góc Nguyễn Huệ và Lê Lợi. Năm 1927, góc này là một phòng trưng bày xe hơi. Chủ là ông Bainier, người bán xe Citroën ở Đông Dương. Về sau, vợ chồng ông Ưng Thi biến nơi đây thành khu Rex, có rạp chiếu phim và phòng khiêu vũ. Các nguồn kể không giống nhau: nhà nghiên cứu Tim Doling nói nhà cũ bị dỡ đi xây lại, còn Wikipedia nói nó được sửa sang. Trong chiến tranh, quân đội Mỹ họp báo hằng ngày tại Rex. Nhiều phóng viên thấy các sĩ quan lạc quan quá mức, nên họ đặt cho buổi họp một cái tên mỉa mai: trò hề lúc năm giờ.",
+                "The corner that used to sell cars",
+                "Look for the Rex Hotel, on the corner of Nguyen Hue and Le Loi. In 1927 this corner was a car showroom. It belonged to Mr Bainier, who sold Citroën cars in Indochina. Later Mr and Mrs Ung Thi turned the place into the Rex, with cinemas and a dance hall. The sources do not agree on how: the historian Tim Doling says the old building was pulled down, while Wikipedia says it was renovated. During the war the American military held its daily press conference at the Rex. Many reporters found the officers far too optimistic, so they gave the event a mocking name: the Five O'Clock Follies.",
+                Wikipedia("Rex Hotel", "Rex_Hotel"),
+                Page("Saigoneer", "Icons of Old Saigon: Établissements Bainier Auto Hall", "https://saigoneer.com/saigon-heritage/3697-icons-of-old-saigon-etablissements-bainier-auto-hall"))
         ];
     }
 
@@ -144,7 +158,14 @@ public static partial class PoiStorySeedData
                 "The ghost of the Hua family",
                 "This house has a famous ghost story. People say that Uncle Hoa's youngest daughter fell ill with leprosy, that her family hid her in a room until she died, and that her spirit still returns. The story was so gripping that it became a film in 1973. But it is only a rumour: nothing has ever proved it, and the family has never spoken about it. Remember too that Uncle Hoa died almost thirty years before this house was built. What is real is the old lift in the main hall, right in front of the staircase.",
                 Page("TheSmartLocal Vietnam", "Debunking the myths surrounding the ghost of the Hứa family", "https://thesmartlocal.com/vietnam/ghost-of-hua-family/"),
-                Page("TheSmartLocal Vietnam", "Ho Chi Minh City Fine Arts Museum, the mansion of Hui Bon Hoa", "https://thesmartlocal.com/vietnam/hcmc-city-fine-arts-museum/"))
+                Page("TheSmartLocal Vietnam", "Ho Chi Minh City Fine Arts Museum, the mansion of Hui Bon Hoa", "https://thesmartlocal.com/vietnam/hcmc-city-fine-arts-museum/")),
+            Story("fa5018b5-8c56-5fd3-a205-dc55c773ff0a", poi, 3,
+                "Bức tranh vẽ suốt hai mươi năm",
+                "Tác phẩm nổi tiếng nhất của bảo tàng là một bức sơn mài khổ lớn: Vườn xuân Trung Nam Bắc. Họa sĩ Nguyễn Gia Trí bắt đầu vẽ năm 1969, và đến năm 1989 mới xong, tròn hai mươi năm. Năm 1991, thành phố mua bức tranh với giá một trăm nghìn đô la Mỹ rồi trao cho bảo tàng. Sau này tranh được công nhận là bảo vật quốc gia. Rồi đến một chuyện buồn: năm 2019, báo chí đưa tin tranh bị hư hại vì một lần làm vệ sinh. Theo báo cáo của các chuyên gia, người ta đã dùng nước rửa chén và giấy nhám, làm hỏng lớp sơn bên ngoài. Trước khi vào xem, bạn nên hỏi nhân viên xem tranh có đang được trưng bày không.",
+                "The painting that took twenty years",
+                "The museum's most famous work is a large lacquer painting called Spring Garden of the Centre, South and North. The artist Nguyen Gia Tri began it in 1969 and finished it only in 1989, twenty years later. In 1991 the city bought it for one hundred thousand US dollars and gave it to the museum. Later it was named a national treasure. Then came a sad chapter: in 2019 the press reported that it had been damaged by a cleaning. According to the experts' report, washing-up liquid and sandpaper were used, and the outer lacquer was spoiled. Before you go in, ask the staff whether the painting is on display.",
+                Page("VietnamPlus", "Bức tranh 'Vườn xuân Trung Nam Bắc' bị hư hỏng do công tác vệ sinh?", "https://www.vietnamplus.vn/buc-tranh-vuon-xuan-trung-nam-bac-bi-hu-hong-do-cong-tac-ve-sinh-post565758.vnp"),
+                Page("VietNamNet", "Lacquer masterpiece damaged by improper cleaning: experts", "https://vietnamnet.vn/en/lacquer-masterpiece-damaged-by-improper-cleaning-experts-528594.html"))
         ];
     }
 
@@ -226,7 +247,14 @@ public static partial class PoiStorySeedData
                 "Người Sài Gòn có một lời đồn về hồ này. Họ kể rằng con rùa đồng được đặt ở đây để trấn yểm, giữ cho chiếc ghế tổng thống của ông Nguyễn Văn Thiệu được vững. Khi báo Tuổi Trẻ tìm hiểu, giáo sư Đỗ Văn Ninh nói ông không tin giả thuyết đó. Lịch sử thật của chỗ này cũng đủ ly kỳ. Trước đây ở giữa vòng xoay là một tháp nước. Sau khi dỡ tháp, người Pháp dựng tượng ba người lính, và dân quanh vùng gọi luôn là Công trường Ba Hình. Đến những năm 1960, tượng cũng bị kéo đổ.",
                 "The rumour of a spell",
                 "Saigon has a rumour about this lake. People say the bronze turtle was placed here as a charm, to keep President Nguyen Van Thieu safely in his chair. When the newspaper Tuoi Tre looked into it, Professor Do Van Ninh said he did not believe that theory. The true history is strange enough. A water tower used to stand in the middle of the roundabout. After it was taken down, the French put up a statue of three soldiers, and people nearby called the place Three-Figure Square. In the 1960s that statue was pulled down as well.",
-                tuoitre, saigoneer)
+                tuoitre, saigoneer),
+            Story("8ba9f3f8-9c14-5939-8bf8-990bb84cdd16", poi, 3,
+                "Nơi cả thành phố lấy nước",
+                "Trước khi có hồ, đây là nơi Sài Gòn lấy nước uống. Theo nhà nghiên cứu Tim Doling, năm 1877, khi đào móng Nhà thờ Đức Bà, thợ gặp một mạch nước ngầm sâu dưới đất. Người Pháp bèn xây một tháp nước ở vòng xoay này, dùng máy hơi nước để bơm. Về ngày hoàn thành, các nguồn không khớp nhau: ông Doling ghi đầu năm 1882, còn Wikipedia ghi năm 1878. Theo trang Saigoneer, dưới lòng đất còn có một hầm lọc dài một trăm hai mươi mét, nằm ngay bên dưới hồ bây giờ. Rồi thành phố đông lên, tháp không đủ nước cho mọi người. Đầu những năm 1920, khi có nhà máy nước mới, tháp bị dỡ bỏ.",
+                "Where the whole city got its water",
+                "Before there was a lake, this was where Saigon got its drinking water. According to the historian Tim Doling, workers digging the foundations of Notre-Dame Cathedral in 1877 struck water deep underground. So the French built a water tower at this roundabout, with a steam engine to pump. The sources do not agree on when it was finished: Doling says early 1882, Wikipedia says 1878. According to Saigoneer there was also a filtering chamber below ground, one hundred and twenty metres long, right under today's lake. Then the city grew, and the tower could no longer supply everyone. In the early 1920s, when a new waterworks was ready, it was taken down.",
+                Page("Historic Vietnam (Tim Doling)", "Saigon Waterworks tower", "https://historicvietnam.com/saigon-waterworks-tower"),
+                saigoneer, Wikipedia("Turtle Lake (Ho Chi Minh City)", "Turtle_Lake_(Ho_Chi_Minh_City)"))
         ];
     }
 
@@ -355,7 +383,14 @@ public static partial class PoiStorySeedData
                 "Đây là khách sạn Continental, mở cửa từ năm 1880. Thời chiến tranh chống Pháp, nơi này có biệt danh Đài Catinat, theo tên con đường trước cửa, vì phóng viên, chính khách và giới làm ăn đều tụ về đây trao đổi tin tức. Nhà văn Graham Greene ở dài ngày tại phòng 214, và khách sạn xuất hiện trong cuốn tiểu thuyết Người Mỹ trầm lặng của ông. Đến thời chiến tranh với Mỹ, hai tờ báo Time và Newsweek đặt văn phòng ngay trên tầng hai. Có điều thú vị: khi quay bộ phim năm 2002, đoàn phim lại dùng khách sạn Caravelle để đóng thế nơi này.",
                 "The hotel that heard all the news",
                 "This is the Hotel Continental, open since 1880. During the war against the French it was nicknamed Radio Catinat, after the street outside, because reporters, politicians and business people all came here to trade news. The writer Graham Greene stayed for a long time in room 214, and the hotel appears in his novel The Quiet American. During the American war both Time and Newsweek had their offices on the second floor. One curious detail: when the film was made in 2002, the Caravelle Hotel stood in for this one.",
-                wikipedia)
+                wikipedia),
+            Story("08ffdb8c-6b2d-5953-8a8d-a1deaf7b06d4", poi, 2,
+                "Ông công tước, người đảo Corse và phòng 37",
+                "Khách sạn này đổi chủ nhiều lần, và mỗi người chủ là một câu chuyện. Người xây nó, ông Pierre Cazeau, vốn làm đồ gia dụng và vật liệu xây dựng. Năm 1878, ông bắt đầu dựng khách sạn, để người Pháp vừa qua chuyến tàu biển dài có chỗ nghỉ sang trọng như ở quê nhà. Năm 1911, khách sạn được bán cho một công tước, ông Montpensier. Đến năm 1930, chủ mới là Mathieu Franchini, người đảo Corse, bị đồn là dân giang hồ. Sau ông, con trai ông là Philippe nối nghiệp. Rồi năm 1975, trong những ngày cuối của chiến tranh, nhà báo Mỹ Hunter Thompson ở phòng 37 để viết về Sài Gòn.",
+                "A duke, a Corsican and room 37",
+                "This hotel has changed hands many times, and every owner is a story. The man who built it, Pierre Cazeau, made household goods and building materials. In 1878 he began the hotel, so that French travellers could rest in the style of home after a long sea voyage. In 1911 it was sold to a duke, Montpensier. In 1930 the new owner was Mathieu Franchini, a Corsican who was rumoured to be a gangster. His son Philippe ran the hotel after him. Then, in the last days of the war in 1975, the American journalist Hunter Thompson stayed in room 37 to write about Saigon.",
+                wikipedia,
+                Page("Famous Hotels", "Continental Saigon", "https://famoushotels.org/hotels/continental-saigon"))
         ];
     }
 
