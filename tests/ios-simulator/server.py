@@ -1,15 +1,9 @@
-"""Stands in for the GeoGuide server: serves the sample places and writes down every listen it is told about."""
-import json
+"""Stands in for the GeoGuide server: serves the places and tours that are shipped with the app and writes down every listen it is told about."""
 import pathlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 POIS = pathlib.Path("src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json").read_bytes()
-# A tour of the places that the test visits with the phone locked, see auto-play.sh.
-TOURS = json.dumps([{
-    "id": "11111111-1111-1111-1111-111111111111",
-    "name": "Tour",
-    "poiIds": [json.loads(POIS)[i]["id"] for i in (8, 10)],
-}]).encode()
+TOURS = pathlib.Path("src/GeoGuide.Mobile/Resources/Raw/tour-fallback.json").read_bytes()
 LISTENS = pathlib.Path("result/listens.jsonl")
 
 
