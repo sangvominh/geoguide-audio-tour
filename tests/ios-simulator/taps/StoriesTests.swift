@@ -13,7 +13,13 @@ final class StoriesTests: VisitorTestCase {
         tap("Xem tất cả")
         let search = app.textFields.firstMatch
         waitFor("the list can be searched") { search.exists && search.isHittable }
-        search.tap()
+        waitFor("the search field takes text") {
+            // On a busy Mac a tap can be over before the field is ready; the visitor then taps again.
+            search.tap()
+            let end = Date(timeIntervalSinceNow: 10)
+            while !hasFocus(search), Date() < end { Thread.sleep(forTimeInterval: 1) }
+            return hasFocus(search)
+        }
         search.typeText("Dinh")
         tapPlace(palace.name)
 
@@ -48,6 +54,8 @@ final class StoriesTests: VisitorTestCase {
         waitFor("the visitor stopped it") { app.buttons["Nghe"].exists }
         tap("Quay lại")
     }
+
+    private func hasFocus(_ field: XCUIElement) -> Bool { field.value(forKey: "hasKeyboardFocus") as? Bool ?? false }
 
     /// On a very busy Mac the voice of the virtual iPhone can fail to start within the 40 seconds the app gives it.
     /// The app then asks the visitor to try again, so do that. An app that never reads still fails the test.
