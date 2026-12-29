@@ -18,13 +18,13 @@ xcode() {
 (cd tests/ios-simulator/taps && xcodegen generate)
 xcode build-for-testing
 
-xcrun simctl bootstatus "$DEVICE" -b
+bash tests/ios-simulator/boot-quiet.sh "$DEVICE"
 xcrun simctl install booted app/*.app
 xcrun simctl spawn booted defaults write $APP language vi
 xcrun simctl privacy booted grant location $APP
 sleep 60 # a phone that just started is too busy to speak
 # Some of GitHub's Macs stay busy with it for much longer.
-for _ in $(seq 32); do
+for _ in $(seq 80); do
   [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt 10 ] && break
   sleep 15
 done

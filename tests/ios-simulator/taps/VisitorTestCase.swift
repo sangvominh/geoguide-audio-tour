@@ -32,8 +32,9 @@ class VisitorTestCase: XCTestCase {
         quit()
     }
 
-    /// Closes the app and gives the virtual iPhone time to notice. Launching again within a second or two
-    /// left a black screen there: the app ran, but the home screen never brought it to the front.
+    /// Closes the app and waits until it is really gone. On a busy Mac that took up to 10 seconds, longer than Xcode
+    /// thinks. When Xcode opens the app again before that, the home screen never shows its window: the app runs
+    /// behind a black screen until someone goes to the home screen and back. Opening it with its icon was fine 25 times.
     func quit() {
         app.terminate()
         _ = app.wait(for: .notRunning, timeout: 60)

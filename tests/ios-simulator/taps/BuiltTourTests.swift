@@ -3,7 +3,7 @@ import XCTest
 /// Uses the app as a visitor with 45 minutes does: choose the time, start the tour and walk to every stop.
 final class BuiltTourTests: VisitorTestCase {
     func testTourOf45Minutes() throws {
-        app.launch()
+        launchWithoutTour()
 
         // Far from every place, the app says so.
         waitFor("a distance to the nearest place") { shows("Gần nhất") }
@@ -27,6 +27,7 @@ final class BuiltTourTests: VisitorTestCase {
         // It goes on where it was after the app was closed.
         waitFor("stop 1 was read") { nextStop?.number == 2 }
         quit()
+        app.launchArguments = []
         app.launch()
         waitFor("the tour goes on after the app was closed") { nextStop?.number == 2 }
         screenshot("7-tour-goes-on")
@@ -48,8 +49,16 @@ final class BuiltTourTests: VisitorTestCase {
         openTours()
         tap("Bắt đầu")
         let first = try XCTUnwrap(stopAt(1))
-        tap("Nghe cả tour từ đây")
-        waitFor("'\(first)' is told") { shows("Đang đọc • \(first)") }
+        // A notice can appear above the button just then and move it, so the tap misses. A visitor taps again.
+        let listen = app.buttons["Nghe cả tour từ đây"].firstMatch
+        let told = text("Đang đọc • \(first)")
+        waitFor("'\(first)' is told") {
+            if !told.exists && listen.exists && listen.isHittable {
+                print("OK: taps 'Nghe cả tour từ đây'")
+                listen.tap()
+            }
+            return told.waitForExistence(timeout: 15)
+        }
         screenshot("16-tour-from-afar")
         waitFor("the next stop follows by itself") { nextStop?.number == 3 && shows("Đang đọc • ") && !shows("Đang đọc • \(first)") }
         tap("Dừng")
