@@ -18,7 +18,7 @@ xcode() {
 (cd tests/ios-simulator/taps && xcodegen generate)
 xcode build-for-testing
 
-xcrun simctl bootstatus "$DEVICE" -b
+bash tests/ios-simulator/boot-quiet.sh "$DEVICE"
 xcrun simctl install booted app/*.app
 xcrun simctl spawn booted defaults write $APP language vi
 xcrun simctl privacy booted grant location $APP

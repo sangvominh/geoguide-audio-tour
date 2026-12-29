@@ -84,7 +84,7 @@ python3 tests/ios-simulator/server.py > result/server.log 2>&1 &
 SERVER_PID=$!
 
 DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
-xcrun simctl bootstatus "$DEVICE" -b
+bash tests/ios-simulator/boot-quiet.sh "$DEVICE"
 xcrun simctl list devices booted
 wait_until_calm "phone started" 1200
 xcrun simctl install booted app/*.app
