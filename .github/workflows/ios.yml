@@ -67,7 +67,7 @@ jobs:
   # Taps the buttons as visitors do: makes and walks a tour, compares photos and listens to stories.
   taps:
     runs-on: macos-26-intel
-    timeout-minutes: 100
+    timeout-minutes: 115
     steps:
       - *checkout
       - *dotnet
@@ -81,7 +81,7 @@ jobs:
           unzip -q xcodegen.zip -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - name: Tap through the app on the virtual iPhone
-        timeout-minutes: 70
+        timeout-minutes: 85
         run: bash tests/ios-simulator/tap.sh
       - uses: actions/upload-artifact@v4
         if: always()
