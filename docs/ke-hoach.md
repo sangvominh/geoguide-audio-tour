@@ -17,17 +17,17 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | | "Tôi có 45 phút": chọn 30, 45 hoặc 90 phút (xong) | Tôi có 45 phút |
 | | Ảnh xưa và nay (xong) | Sài Gòn xưa và nay |
 | | Chuyện ngắn có nhãn nguồn, màn hình nghe chuyện (xong) | Chuyện thật |
-| 29/12 | Tour trung tâm bảy điểm; bài thử đi bộ liên tục hết cả tour với màn hình tắt, có đoạn mất mạng (xong trên Android ảo) | Tour bỏ túi |
+| 29/12 | Tour trung tâm bảy điểm; bài thử đi bộ liên tục hết cả tour với màn hình tắt, có đoạn mất mạng (xong) | Tour bỏ túi |
 | | Một lượt iPhone ảo trên `develop` đạt đủ mọi bài cùng lúc (xong) | Tất cả |
 | | Chuyện mở đầu bằng "Đây là…" thay cho "Bạn đang ở…", để nghe ở nhà cũng đúng (xong) | Chuyện thật |
 | 30/12 | Chuyện đầu tiên đọc ngay lúc mở app; ảnh thật trên thẻ địa điểm (xong) | Giao diện |
-| | Đi qua app như người mới trên cả hai điện thoại ảo, sửa chỗ khó hiểu hoặc giật | Giao diện |
-| | Nghe cả tour ngay tại nhà: ở xa, chuyện của từng điểm tự nối nhau | Chuyện thật |
+| | Đi qua app như người mới trên cả hai điện thoại ảo, sửa chỗ khó hiểu hoặc giật (xong) | Giao diện |
+| | Nghe cả tour ngay tại nhà: ở xa, chuyện của từng điểm tự nối nhau (xong) | Chuyện thật |
 | | Cuối ngày: mọi thứ đã gộp vào `develop`, sau đó chỉ sửa lỗi | Tất cả |
 | 31/12 | Thử tổng lần cuối trên bản sẽ phát hành | Tất cả |
 | | Trước 18:00: file cài Android và iPhone ở link cố định, kèm lộ trình ngắn để trải nghiệm từng tính năng | Tất cả |
 
-**iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Màn hình đen chỉ gặp trên iPhone ảo khi Xcode tắt rồi mở lại app ngay (4 trong 95 lần; 0 trong 25 lần mở bằng biểu tượng): lệnh mở đến khi app cũ chưa thoát hẳn. Về màn hình chính rồi mở lại là hết. Bài thử chờ một lúc trước khi mở lại. Chưa thử trên iPhone thật. Tour bảy điểm đi hết khi khóa máy mới được thử trên Android ảo; iPhone ảo thử với hai điểm.
+**iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Màn hình đen chỉ gặp trên iPhone ảo khi Xcode tắt rồi mở lại app ngay (4 trong 95 lần; 0 trong 25 lần mở bằng biểu tượng): lệnh mở đến khi app cũ chưa thoát hẳn. Về màn hình chính rồi mở lại là hết. Bài thử chờ một lúc trước khi mở lại. Chưa thử trên iPhone thật. Bản dựng 74 đạt cả ba phần ngay lần đầu, có nghe cả tour tại nhà.
 
 ## Nền tảng: cài đè bản mới
 

@@ -36,13 +36,16 @@ stand_at() {
   GPS_PID=$!
 }
 
-# The app reports a listen after it has read the whole script.
+# How often a place was read by itself.
+listens() { grep "$(jq -r ".[$1].id" "$POIS")" result/listens.jsonl | grep -c '"gps"' || true; }
+
+# The app reports a listen after it has read the whole script. $3 says how many there must be, one by default.
 wait_until_heard() {
   local id name end=$((SECONDS + 150))
   id=$(jq -r ".[$1].id" "$POIS")
   name=$(jq -r ".[$1].name" "$POIS")
-  until grep "$id" result/listens.jsonl | grep -q '"gps"'; do
-    [ $SECONDS -lt $end ] || { uptime; fail "'$name' was not read ($2)"; }
+  until [ "$(listens "$1")" -eq "${3:-1}" ]; do
+    [ $SECONDS -lt $end ] || { uptime; fail "'$name' was read $(listens "$1") times instead of ${3:-1} ($2)"; }
     sleep 1
   done
   echo "OK: '$name' was read ($2)"
@@ -67,7 +70,7 @@ wait_for_stamps() {
 
 # Between two stops of a tour the app says the way.
 wait_until_said() {
-  local end=$((SECONDS + 150))
+  local end=$((SECONDS + 240))
   until grep -F "GeoGuide said: $1" result/tour.log; do
     [ $SECONDS -lt $end ] || { cat result/tour.log; fail "the app did not say '$1'"; }
     sleep 1
@@ -80,8 +83,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
-python3 tests/ios-simulator/server.py > result/server.log 2>&1 &
-SERVER_PID=$!
+start_server() {
+  python3 tests/ios-simulator/server.py >> result/server.log 2>&1 &
+  SERVER_PID=$!
+}
+start_server
 
 DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][-1].udid')
 bash tests/ios-simulator/boot-quiet.sh "$DEVICE"
@@ -124,13 +130,19 @@ wait_for_stamps 5 "another app in front"
 # An update must keep the stamps.
 xcrun simctl terminate booted $APP
 xcrun simctl install booted app/*.app
-# The app goes on with this tour, as if the visitor had started it. The tour is in server.py.
-xcrun simctl spawn booted defaults write $APP tour_id 11111111-1111-1111-1111-111111111111
+# The app goes on with the tour of the centre, as if the visitor had started it.
+TOURS=src/GeoGuide.Mobile/Resources/Raw/tour-fallback.json
+COUNT=$(jq '.[0].poiIds | length' "$TOURS")
+stop_index() { jq --slurpfile tours "$TOURS" "map(.id) | index(\$tours[0][0].poiIds[$1 - 1])" "$POIS"; }
+stop_name() { jq -r ".[$(stop_index "$1")].name" "$POIS"; }
+BEFORE=()
+for ((stop = 1; stop <= COUNT; stop++)); do BEFORE[stop]=$(listens "$(stop_index $stop)"); done
+xcrun simctl spawn booted defaults write $APP tour_id "$(jq -r '.[0].id' "$TOURS")"
 xcrun simctl launch --stdout="$PWD/result/tour.log" --stderr="$PWD/result/tour.log" booted $APP
 sleep 15
 screenshot 5-installed-again
 wait_for_stamps 5 "installed again"
-wait_until_said "Điểm tiếp theo là $(jq -r '.[8].name' "$POIS")"
+wait_until_said "Điểm tiếp theo là $(stop_name 1)"
 xcrun simctl launch booted com.apple.Preferences
 sleep 5
 
@@ -142,14 +154,23 @@ osascript -e 'tell application "Simulator" to activate' -e 'delay 2' \
   -e 'tell application "System Events" to keystroke "l" using command down'
 sleep 5
 screenshot 6-locked
-LOCKED=$(xcrun simctl spawn booted notifyutil -g com.apple.springboard.lockstate)
-echo "$LOCKED"
-[[ "$LOCKED" == *" 1" ]] || fail "the phone is not locked"
-stand_at 8
-wait_until_heard 8 "phone locked"
-wait_until_said "Điểm tiếp theo là $(jq -r '.[10].name' "$POIS")"
-stand_at 10
-wait_until_heard 10 "phone locked"
-wait_until_said "Bạn đã đi hết tour."
-wait_for_stamps 7 "all places"
+is_locked() { [[ "$(xcrun simctl spawn booted notifyutil -g com.apple.springboard.lockstate)" == *" 1" ]]; }
+is_locked || fail "the phone is not locked"
+
+# The visitor walks the whole tour without touching the phone. The server cannot be reached at two stops in the middle.
+for ((stop = 1; stop <= COUNT; stop++)); do
+  [ $stop -ne 4 ] || { kill "$SERVER_PID"; echo "The server is gone"; }
+  [ $stop -ne 6 ] || { start_server; echo "The server is back"; }
+  stand_at "$(stop_index $stop)"
+  if [ $stop -lt "$COUNT" ]; then
+    wait_until_said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
+  else
+    wait_until_said "Bạn đã đi hết tour."
+  fi
+done
+is_locked || fail "the phone was unlocked on the way"
+for ((stop = 1; stop <= COUNT; stop++)); do
+  wait_until_heard "$(stop_index $stop)" "phone locked, stop $stop" $((BEFORE[stop] + 1))
+done
+wait_for_stamps 9 "all places"
 echo "All checks passed."
