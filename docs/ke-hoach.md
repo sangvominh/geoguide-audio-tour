@@ -23,11 +23,12 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | 30/12 | Chuyện đầu tiên đọc ngay lúc mở app; ảnh thật trên thẻ địa điểm (xong) | Giao diện |
 | | Đi qua app như người mới trên cả hai điện thoại ảo, sửa chỗ khó hiểu hoặc giật (xong) | Giao diện |
 | | Nghe cả tour ngay tại nhà: ở xa, chuyện của từng điểm tự nối nhau (xong) | Chuyện thật |
-| | Cuối ngày: mọi thứ đã gộp vào `develop`, sau đó chỉ sửa lỗi | Tất cả |
+| | Đủ 10 nơi ở trung tâm có từ 3 chuyện thật trở lên, 55 chuyện tất cả (xong) | Chuyện thật |
+| | Mọi thứ đã gộp vào `develop`, từ đây chỉ sửa lỗi (xong) | Tất cả |
 | 31/12 | Thử tổng lần cuối trên bản sẽ phát hành | Tất cả |
 | | Trước 18:00: file cài Android và iPhone ở link cố định, kèm lộ trình ngắn để trải nghiệm từng tính năng | Tất cả |
 
-**iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Màn hình đen chỉ gặp trên iPhone ảo khi Xcode tắt rồi mở lại app ngay (4 trong 95 lần; 0 trong 25 lần mở bằng biểu tượng): lệnh mở đến khi app cũ chưa thoát hẳn. Về màn hình chính rồi mở lại là hết. Bài thử chờ một lúc trước khi mở lại. Chưa thử trên iPhone thật. Bản dựng 74 đạt cả ba phần ngay lần đầu, có nghe cả tour tại nhà.
+**iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Màn hình đen chỉ gặp trên iPhone ảo khi Xcode tắt rồi mở lại app ngay (4 trong 95 lần; 0 trong 25 lần mở bằng biểu tượng): lệnh mở đến khi app cũ chưa thoát hẳn. Về màn hình chính rồi mở lại là hết. Bài thử chờ một lúc trước khi mở lại. Chưa thử trên iPhone thật. Bản dựng 79 (cùng mã với Android 100) đạt cả ba phần ngay lần đầu và có đủ mọi tính năng, kể cả nghe cả tour tại nhà và đi hết tour bảy điểm khi khóa máy.
 
 ## Nền tảng: cài đè bản mới
 
