@@ -23,4 +23,5 @@ jobs:
         with:
           name: streets
           path: streets.json
+          if-no-files-found: ignore
           retention-days: 7
