@@ -61,12 +61,33 @@ public static partial class PoiSeedData
             10.753564, 106.661192, 40, 24, "temple", "Đền chùa", "way/1497050780"),
         StoryPlace("c854d2ce-2a97-5ffb-a97b-26c6c3fba913", "Chợ Bình Tây",
             "Ngôi chợ lớn nhất Chợ Lớn, khánh thành năm 1928.",
-            10.749297, 106.650728, 90, 25, "attraction", "Tham quan", "relation/2552505")
+            10.749297, 106.650728, 90, 25, "attraction", "Tham quan", "relation/2552505"),
+        StoryPlace("6b73c26e-389f-5854-9058-e237a902bd7a", "Tòa nhà 22 Lý Tự Trọng",
+            "Tòa nhà có sân thượng trong bức ảnh trực thăng nổi tiếng tháng 4 năm 1975.",
+            10.778480, 106.701240, 45, 26, "attraction", "Tham quan", "way/801710772", SecondRound),
+        StoryPlace("c377114c-d00f-53b6-96ec-6f744326e078", "Khách sạn Rex",
+            "Khách sạn ở góc Lê Lợi và Nguyễn Huệ, nơi họp báo của quân đội Mỹ thời chiến.",
+            10.775581, 106.701067, 45, 27, "attraction", "Tham quan", "way/39598474", SecondRound),
+        StoryPlace("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3", "Khách sạn Caravelle",
+            "Khách sạn mở cửa đêm Giáng sinh năm 1959, từng là tòa nhà cao nhất Sài Gòn.",
+            10.776148, 106.703610, 35, 28, "attraction", "Tham quan", "way/39598465", SecondRound),
+        StoryPlace("4ef3047a-0b7f-5747-afcb-b45894bc1dc3", "Khách sạn Majestic",
+            "Khách sạn bên sông Sài Gòn, ở đầu đường Đồng Khởi, xây năm 1925.",
+            10.772930, 106.706071, 50, 29, "attraction", "Tham quan", "way/193142038", SecondRound),
+        StoryPlace("7655b46e-588f-5bed-bd36-60519a6e4a39", "Chùa Xá Lợi",
+            "Ngôi chùa có tháp chuông 32 mét, gắn với phong trào Phật giáo năm 1963.",
+            10.778060, 106.686482, 45, 30, "temple", "Đền chùa", "way/225209627", SecondRound),
+        StoryPlace("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140", "Nhà thờ Cha Tam",
+            "Nhà thờ Thánh Phanxicô Xaviê trong Chợ Lớn, khánh thành năm 1902.",
+            10.752038, 106.653949, 50, 31, "church", "Nhà thờ", "way/1482251693", SecondRound),
+        StoryPlace("24bf0501-14e7-5092-91f8-4af9648bea4e", "Lăng Ông Bà Chiểu",
+            "Lăng Tả quân Lê Văn Duyệt, vị tổng trấn được người miền Nam kính trọng.",
+            10.801832, 106.697001, 80, 32, "attraction", "Tham quan", "way/474635027", SecondRound)
     ];
 
     private static Poi StoryPlace(
         string id, string name, string description, double latitude, double longitude, int radius, int priority,
-        string categoryKey, string categoryLabel, string mapElement)
+        string categoryKey, string categoryLabel, string mapElement, DateOnly? mapReadOn = null)
     {
         var poiId = Guid.Parse(id);
         return new()
@@ -86,7 +107,7 @@ public static partial class PoiSeedData
             Sources =
             [
                 .. PoiStorySeedData.All.Where(s => s.PoiId == poiId).SelectMany(s => s.Sources).DistinctBy(s => s.Url),
-                Map(mapElement)
+                Map(mapElement, mapReadOn)
             ]
         };
     }

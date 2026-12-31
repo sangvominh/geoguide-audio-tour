@@ -16,19 +16,27 @@ public partial class StartupPage : ContentPage
     private static readonly TimeSpan PhotoDuration = TimeSpan.FromSeconds(2.5);
     private const uint PhotoFade = 1500;
 
+    /// <summary>A voice keeps downloading after the visitor has come back to the app.</summary>
+    private static readonly TimeSpan VoiceCheckInterval = TimeSpan.FromSeconds(5);
+
+    /// <summary>Android may build the screen again at any time; the visitor does not have to go back a step then.</summary>
+    private static bool _hasContinued;
+
     private readonly PoiStore _store;
     private readonly NarrationPlayer _player;
+    private readonly PhoneVoice _voice;
 
     private PoiDto? _place;
     private IReadOnlyList<Story> _stories = [];
     private int _shownStory;
     private bool _wasPlayed;
 
-    public StartupPage(PoiStore store, NarrationPlayer player)
+    public StartupPage(PoiStore store, NarrationPlayer player, PhoneVoice voice)
     {
         InitializeComponent();
         _store = store;
         _player = player;
+        _voice = voice;
 
         var photos = PlacePhotos.For(WelcomePlace);
         ShowPhoto(WelcomeNow, photos?.Now);
@@ -99,9 +107,9 @@ public partial class StartupPage : ContentPage
         var places = await _store.LoadSavedAsync();
         _place = places.FirstOrDefault(place => place.Stories.Count > 0) ?? places.FirstOrDefault();
         ShowTexts();
-        if (_place is null)
+        if (_place is null || _hasContinued)
         {
-            ShowStep(LocationStep);
+            await ShowLocationStepAsync();
             return;
         }
 
@@ -109,6 +117,27 @@ public partial class StartupPage : ContentPage
         await _player.CheckVoicesAsync([_place]);
         ShowPlayer();
         if (_player.Current is null)
+        {
+            await PlayAsync();
+        }
+
+        if (!_player.CanPlay(_place))
+        {
+            Dispatcher.StartTimer(VoiceCheckInterval, () =>
+            {
+                _ = PlayWithNewVoiceAsync();
+                return IsWaitingForVoice;
+            });
+        }
+    }
+
+    private bool IsWaitingForVoice => !_wasPlayed && StoryStep.IsVisible && Window is not null;
+
+    /// <summary>Starts the story when the voice has arrived.</summary>
+    private async Task PlayWithNewVoiceAsync()
+    {
+        await _player.CheckVoicesAsync([_place!]);
+        if (IsWaitingForVoice)
         {
             await PlayAsync();
         }
@@ -168,6 +197,13 @@ public partial class StartupPage : ContentPage
         {
             _player.Stop();
         }
+        else if (!_player.CanPlay(_place!) && _player.MissingVoice is { } language)
+        {
+            if (await DisplayAlertAsync(AppText.NoVoice(language), AppText.HowToDownloadVoice(language), AppText.Download, AppText.Close))
+            {
+                await _voice.OpenDownloadAsync(language);
+            }
+        }
         else
         {
             await PlayAsync();
@@ -193,20 +229,25 @@ public partial class StartupPage : ContentPage
         Wave.IsActive = isPlaying;
         Wave.IsVisible = canPlay;
         StatusLabel.Text = !canPlay ? AppText.ReadInstead : isPlaying ? AppText.Playing : _player.Error;
-        ListenButton.IsVisible = canPlay;
-        ListenButton.Text = isPlaying ? AppText.Stop : _wasPlayed ? AppText.ListenAgain : AppText.Listen;
+        ListenButton.Text = !canPlay ? AppText.Download : isPlaying ? AppText.Stop : _wasPlayed ? AppText.ListenAgain : AppText.Listen;
     }
 
     private async void OnContinueClicked(object? sender, EventArgs e)
     {
         ContinueButton.IsEnabled = false;
+        _hasContinued = true;
+        await ShowLocationStepAsync();
+    }
+
+    // ----- 3. Location -----
+
+    private async Task ShowLocationStepAsync()
+    {
         var isAllowed = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>() == PermissionStatus.Granted;
         AllowButton.Text = isAllowed ? AppText.StartWalking : AppText.AllowLocation;
         LaterButton.IsVisible = !isAllowed;
         ShowStep(LocationStep);
     }
-
-    // ----- 3. Location -----
 
     private async void OnAllowClicked(object? sender, EventArgs e)
     {

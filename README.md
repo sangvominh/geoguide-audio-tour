@@ -10,7 +10,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
-Dữ liệu ban đầu có 29 địa điểm thật ở TP.HCM và 3 tour. 25 nơi có chuyện kể ngắn bằng tiếng Việt và tiếng Anh, chuyện nào cũng ghi nguồn. Vị trí lấy từ OpenStreetMap và cẩm nang Michelin, chưa được kiểm tra tại chỗ.
+Dữ liệu ban đầu có 36 địa điểm thật ở TP.HCM và 3 tour. 32 nơi có chuyện kể ngắn bằng tiếng Việt và tiếng Anh, chuyện nào cũng ghi nguồn. Vị trí lấy từ OpenStreetMap và cẩm nang Michelin, chưa được kiểm tra tại chỗ.
 
 ## Ai dùng, làm gì
 
@@ -45,6 +45,7 @@ Muốn sửa phần nào thì mở:
 | Màn hình nghe chuyện | `src/GeoGuide.Mobile/Features/Places` |
 | Màu, chữ, kiểu nút, biểu tượng của app | `src/GeoGuide.Mobile/Resources/Styles`, `src/GeoGuide.Mobile/Controls` |
 | Tour | `src/GeoGuide.Shared/TourWalk.cs`, `src/GeoGuide.Shared/TourPlanner.cs`, `src/GeoGuide.Mobile/Features/Tours` |
+| Chỉ đường theo phố | `src/GeoGuide.Shared/StreetMap.cs`, `src/GeoGuide.Shared/WalkRoute.cs`, `src/GeoGuide.Shared/TourDirections.cs`, `tools/streets` |
 | Con dấu, sổ hành trình | `src/GeoGuide.Shared/StampAlbum.cs`, `src/GeoGuide.Mobile/Features/Stamps` |
 | Quét mã QR trong app | `src/GeoGuide.Mobile/Features/Scan`, `src/GeoGuide.Mobile/Features/Map/MapPage.Scan.cs` |
 | Trang web mở ra từ mã QR | `src/GeoGuide.Cms/Controllers/PlaceController.cs`, `src/GeoGuide.Cms/Views/Place` |
@@ -65,10 +66,10 @@ Muốn sửa phần nào thì mở:
 ## Tour hoạt động thế nào
 
 1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
-2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường nối.
-3. App nói thành tiếng điểm tiếp theo ở hướng nào, cách bao xa, và nhắc khi sắp tới hoặc khi khách đi xa dần. Tới nơi thì app đọc rồi chuyển sang điểm sau, nên khách có thể cất điện thoại. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
+2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường đi theo phố.
+3. App chỉ đường bằng giọng nói theo phố thật, từng chỗ rẽ một, báo khi sắp tới và tìm đường mới khi khách đi lệch. Khi khách còn ở xa hoặc ngoài vùng có dữ liệu đường (900 m quanh các địa điểm), app chỉ nói hướng và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau, nên khách có thể cất điện thoại. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
 4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
-5. Trong **Tour đi bộ**, khách chọn 30, 45 hoặc 90 phút để app ghép tour từ chỗ đang đứng, qua nhiều địa điểm nhất mà vẫn kịp giờ. App tính đi bộ 4 km/giờ, thời gian nghe và 2 phút dừng xem ở mỗi điểm. App không biết đường phố nên lấy khoảng cách thẳng nhân 1,7; chỗ có kênh chắn vẫn có thể lâu hơn. Nơi quá xa hoặc ở bên kia sông Sài Gòn thì app báo, không ghép tour.
+5. Trong **Tour đi bộ**, khách chọn 30, 45 hoặc 90 phút để app ghép tour từ chỗ đang đứng, qua nhiều địa điểm nhất mà vẫn kịp giờ. App tính đi bộ 4 km/giờ, thời gian nghe và 2 phút dừng xem ở mỗi điểm. Quãng đường đo theo phố thật; ở chỗ không có dữ liệu đường thì lấy khoảng cách thẳng nhân 1,7. Nơi quá xa hoặc ở bên kia sông Sài Gòn thì app báo, không ghép tour.
 
 ## Con dấu hoạt động thế nào
 

@@ -20,7 +20,10 @@
 
   <ItemGroup>
     <Content Include="street-distances.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="centre-tour-walk.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\src\GeoGuide.Mobile\Resources\Raw\poi-fallback.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\src\GeoGuide.Mobile\Resources\Raw\streets.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\src\GeoGuide.Mobile\Resources\Raw\tour-fallback.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

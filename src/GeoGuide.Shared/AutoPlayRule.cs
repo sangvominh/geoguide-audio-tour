@@ -24,13 +24,16 @@ public sealed class AutoPlayRule
     /// Call with every location reading. Returns the place to play now, or null.
     /// Visits to a place for which <paramref name="canPlay"/> is false are still tracked, but it is not chosen.
     /// </summary>
+    /// <param name="arrivedAt">The stop of a tour the visitor was led to. It counts as reached even outside its radius:
+    /// the street in front of a large building can be far from the middle of it.</param>
     public PoiDto? Update(
         IEnumerable<PoiDto> pois,
         double latitude,
         double longitude,
         double? accuracyMeters,
         DateTimeOffset now,
-        Func<PoiDto, bool> canPlay)
+        Func<PoiDto, bool> canPlay,
+        Guid? arrivedAt = null)
     {
         if (accuracyMeters > WorstUsableAccuracyMeters)
         {
@@ -42,7 +45,7 @@ public sealed class AutoPlayRule
         foreach (var poi in pois)
         {
             var distance = GeoDistance.Meters(latitude, longitude, poi.Latitude, poi.Longitude);
-            if (distance > poi.TriggerRadiusMeters)
+            if (distance > poi.TriggerRadiusMeters && poi.Id != arrivedAt)
             {
                 _enteredAt.Remove(poi.Id);
                 _playedThisVisit.Remove(poi.Id);

@@ -558,7 +558,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.702803,
                             Name = "Khách sạn Continental",
                             Priority = 10,
-                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Continental Saigon\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Continental_Saigon\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Famous Hotels\",\"title\":\"Continental Saigon\",\"url\":\"https://famoushotels.org/hotels/continental-saigon\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/relation/2204742\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Continental Saigon\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Continental_Saigon\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Famous Hotels\",\"title\":\"Continental Saigon\",\"url\":\"https://famoushotels.org/hotels/continental-saigon\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Đồng Khởi Street\",\"url\":\"https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Kh%E1%BB%9Fi_Street\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/relation/2204742\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 40,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -577,7 +577,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.69969500000001,
                             Name = "Đường Sách Nguyễn Văn Bình",
                             Priority = 11,
-                            Sources = "[{\"name\":\"Tuổi Trẻ\",\"title\":\"10 năm hoạt động, Đường sách TP.HCM thu trên 433 tỉ đồng\",\"url\":\"https://tuoitre.vn/10-nam-hoat-dong-duong-sach-tp-hcm-thu-tren-433-ti-dong-20260108141811215.htm\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/node/11708010270\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Tuổi Trẻ\",\"title\":\"10 năm hoạt động, Đường sách TP.HCM thu trên 433 tỉ đồng\",\"url\":\"https://tuoitre.vn/10-nam-hoat-dong-duong-sach-tp-hcm-thu-tren-433-ti-dong-20260108141811215.htm\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietNamNet\",\"title\":\"Proposal seeks to honor archbishop in Ho Chi Minh City street name\",\"url\":\"https://vietnamnet.vn/en/proposal-seeks-to-honor-archbishop-in-ho-chi-minh-city-street-name-2557985.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Paul Nguyễn Văn Bình\",\"url\":\"https://en.wikipedia.org/wiki/Paul_Nguy%E1%BB%85n_V%C4%83n_B%C3%ACnh\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Nông nghiệp và Môi trường\",\"title\":\"Đường sách Nguyễn Văn Bình, lật trang ký ức Sài thành\",\"url\":\"https://nongnghiepmoitruong.vn/duong-sach-nguyen-van-binh--lat-trang-ky-uc-sai-thanh-d795613.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/node/11708010270\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 40,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -634,7 +634,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.69228099999999,
                             Name = "Bảo tàng Chứng tích Chiến tranh",
                             Priority = 14,
-                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"War Remnants Museum\",\"url\":\"https://en.wikipedia.org/wiki/War_Remnants_Museum\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/186249226\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"War Remnants Museum\",\"url\":\"https://en.wikipedia.org/wiki/War_Remnants_Museum\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VVHP: Arts of War\",\"title\":\"Requiem – The Vietnam Collection\",\"url\":\"https://vvhp.vietvet.org/artsofwar/reqdoc2.htm\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Rusty Compass\",\"title\":\"War Remnants Museum, Saigon\",\"url\":\"https://rustycompass.com/gallery/war-remnants-museum-saigon-7\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Tim Page (photographer)\",\"url\":\"https://en.wikipedia.org/wiki/Tim_Page_(photographer)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/186249226\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 70,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -672,7 +672,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.69555800000001,
                             Name = "Đền Mariamman",
                             Priority = 16,
-                            Sources = "[{\"name\":\"Sài Gòn Giải Phóng\",\"title\":\"Saigon's most popular Hindu temple\",\"url\":\"https://en.sggp.org.vn/saigons-most-popular-hindu-temple-post81021.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mariamman Temple, Ho Chi Minh City\",\"url\":\"https://en.wikipedia.org/wiki/Mariamman_Temple,_Ho_Chi_Minh_City\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/187949849\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Sài Gòn Giải Phóng\",\"title\":\"Saigon's most popular Hindu temple\",\"url\":\"https://en.sggp.org.vn/saigons-most-popular-hindu-temple-post81021.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mariamman Temple, Ho Chi Minh City\",\"url\":\"https://en.wikipedia.org/wiki/Mariamman_Temple,_Ho_Chi_Minh_City\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietNamNet\",\"title\":\"Daily fire offering and stone prayer rituals at Saigon's 100-year-old temple\",\"url\":\"https://vietnamnet.vn/en/daily-fire-offering-and-stone-prayer-rituals-at-saigon-s-100-year-old-temple-2477166.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Scroll.in\",\"title\":\"Mariamman in Saigon: the story of Vietnam's most famous Hindu temple\",\"url\":\"https://scroll.in/magazine/1006862/mariamman-in-saigon-the-story-of-vietnams-most-famous-hindu-temple\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/187949849\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 35,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -691,7 +691,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.703701,
                             Name = "Cầu Mống",
                             Priority = 17,
-                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"The rainbow bridge: a true Eiffel classic\",\"url\":\"https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Debunking the Eiffel myth\",\"url\":\"https://www.historicvietnam.com/debunking-the-eiffel-myth/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mong Bridge\",\"url\":\"https://en.wikipedia.org/wiki/Mong_Bridge\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/286297477\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"The rainbow bridge: a true Eiffel classic\",\"url\":\"https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Debunking the Eiffel myth\",\"url\":\"https://www.historicvietnam.com/debunking-the-eiffel-myth/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mong Bridge\",\"url\":\"https://en.wikipedia.org/wiki/Mong_Bridge\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Znews\",\"title\":\"Cầu cổ 125 tuổi với kiến trúc Pháp ở Sài Gòn chi chít vết nứt lớn\",\"url\":\"https://znews.vn/cau-co-125-tuoi-voi-kien-truc-phap-o-sai-gon-chi-chit-vet-nut-lon-post779161.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VinWonders\",\"title\":\"Cầu Mống - điểm hò hẹn, check in được giới trẻ săn đón\",\"url\":\"https://vinwonders.com/vi/wonderpedia/news/cau-mong-sai-gon/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/286297477\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 60,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -710,7 +710,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.70680900000001,
                             Name = "Bến Nhà Rồng",
                             Priority = 18,
-                            Sources = "[{\"name\":\"VTC News\",\"title\":\"Bến Nhà Rồng có từ bao giờ, vì sao có cái tên này?\",\"url\":\"https://vtcnews.vn/ben-nha-rong-co-tu-bao-gio-vi-sao-co-cai-ten-nay-ar1033914.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Znews\",\"title\":\"Nguồn gốc tên gọi Bến Nhà Rồng\",\"url\":\"https://znews.vn/nguon-goc-ten-goi-ben-nha-rong-post1595414.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Dragon House (Ho Chi Minh City)\",\"url\":\"https://en.wikipedia.org/wiki/Dragon_House_(Ho_Chi_Minh_City)\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/808022726\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"VTC News\",\"title\":\"Bến Nhà Rồng có từ bao giờ, vì sao có cái tên này?\",\"url\":\"https://vtcnews.vn/ben-nha-rong-co-tu-bao-gio-vi-sao-co-cai-ten-nay-ar1033914.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Znews\",\"title\":\"Nguồn gốc tên gọi Bến Nhà Rồng\",\"url\":\"https://znews.vn/nguon-goc-ten-goi-ben-nha-rong-post1595414.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Dragon House (Ho Chi Minh City)\",\"url\":\"https://en.wikipedia.org/wiki/Dragon_House_(Ho_Chi_Minh_City)\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Nhân Dân\",\"title\":\"Thương cảng đầu tiên ở Việt Nam\",\"url\":\"https://nhandan.vn/post-565755.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/808022726\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 80,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -729,7 +729,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.704956,
                             Name = "Bảo tàng Lịch sử",
                             Priority = 19,
-                            Sources = "[{\"name\":\"VnExpress\",\"title\":\"Bảo tàng đầu tiên ở Sài Gòn\",\"url\":\"https://vnexpress.net/bao-tang-dau-tien-o-sai-gon-3974427.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Ho Chi Minh City Museum of History\",\"url\":\"https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Museum_of_History\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Bảo tàng Lịch sử TP.HCM\",\"title\":\"Room 15: The mummified body of Xom Cai\",\"url\":\"https://www.baotanglichsutphcm.com.vn/en-US/room-15-mummified-body-of-xom-cai\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietNamNet\",\"title\":\"The perfect mummy of a female Vietnamese aristocrat\",\"url\":\"https://vietnamnet.vn/en/the-perfect-mummy-of-a-female-vietnamese-aristocrat-E166343.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/relation/17758150\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"VnExpress\",\"title\":\"Bảo tàng đầu tiên ở Sài Gòn\",\"url\":\"https://vnexpress.net/bao-tang-dau-tien-o-sai-gon-3974427.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Ho Chi Minh City Museum of History\",\"url\":\"https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Museum_of_History\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Bảo tàng Lịch sử TP.HCM\",\"title\":\"Room 15: The mummified body of Xom Cai\",\"url\":\"https://www.baotanglichsutphcm.com.vn/en-US/room-15-mummified-body-of-xom-cai\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietNamNet\",\"title\":\"The perfect mummy of a female Vietnamese aristocrat\",\"url\":\"https://vietnamnet.vn/en/the-perfect-mummy-of-a-female-vietnamese-aristocrat-E166343.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Pháp luật Việt Nam\",\"title\":\"Tượng gỗ Phật Thích Ca Mâu Ni 1.500 tuổi tiêu biểu cho nghệ thuật điêu khắc của nền văn hóa Óc Eo\",\"url\":\"https://baophapluat.vn/tuong-go-phat-thich-ca-mau-ni-1500-tuoi-tieu-bieu-cho-nghe-thuat-dieu-khac-cua-nen-van-hoa-oc-eo-post378097.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress\",\"title\":\"Những bảo vật quốc gia\",\"url\":\"https://vnexpress.net/nhung-bao-vat-quoc-gia-3979922.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/relation/17758150\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 60,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -748,7 +748,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.70632999999999,
                             Name = "Thảo Cầm Viên",
                             Priority = 20,
-                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Saigon Zoo and Botanical Gardens\",\"url\":\"https://en.wikipedia.org/wiki/Saigon_Zoo_and_Botanical_Gardens\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/32735038\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Saigon Zoo and Botanical Gardens\",\"url\":\"https://en.wikipedia.org/wiki/Saigon_Zoo_and_Botanical_Gardens\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VnExpress\",\"title\":\"Thảo Cầm Viên xưa và nay\",\"url\":\"https://vnexpress.net/thao-cam-vien-xua-va-nay-4144995.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/32735038\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 120,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -767,7 +767,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.697687,
                             Name = "Chùa Ngọc Hoàng",
                             Priority = 21,
-                            Sources = "[{\"name\":\"vietnamtourism.com\",\"title\":\"Chùa Ngọc Hoàng ở TP.HCM: lịch sử, các điện thờ và hướng dẫn\",\"url\":\"https://www.vietnamtourism.com/vi/chua-ngoc-hoang-o-tp-hcm-lich-su-cac-dien-tho-va-huong-dan\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Jade Emperor Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/Jade_Emperor_Pagoda\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1272651080\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"vietnamtourism.com\",\"title\":\"Chùa Ngọc Hoàng ở TP.HCM: lịch sử, các điện thờ và hướng dẫn\",\"url\":\"https://www.vietnamtourism.com/vi/chua-ngoc-hoang-o-tp-hcm-lich-su-cac-dien-tho-va-huong-dan\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Jade Emperor Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/Jade_Emperor_Pagoda\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Pháp luật Việt Nam\",\"title\":\"Bí ẩn trong ngôi chùa cầu con nổi tiếng Sài thành\",\"url\":\"https://baophapluat.vn/bi-an-trong-ngoi-chua-cau-con-noi-tieng-sai-thanh-post219178.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1272651080\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 45,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -824,7 +824,7 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.661192,
                             Name = "Chùa Bà Thiên Hậu",
                             Priority = 24,
-                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Thien Hau Temple (Cholon)\",\"url\":\"https://en.wikipedia.org/wiki/Thien_Hau_Temple_(Cholon)\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1497050780\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Thien Hau Temple (Cholon)\",\"url\":\"https://en.wikipedia.org/wiki/Thien_Hau_Temple_(Cholon)\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mazu\",\"url\":\"https://en.wikipedia.org/wiki/Mazu\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Thien Hau Temple of Cholon\",\"url\":\"https://en.wikipedia.org/wiki/Thien_Hau_Temple_of_Cholon\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1497050780\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 40,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
@@ -843,8 +843,141 @@ namespace GeoGuide.Cms.Migrations
                             Longitude = 106.650728,
                             Name = "Chợ Bình Tây",
                             Priority = 25,
-                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Quach Dam: Cho Lon's King of Commerce\",\"url\":\"https://www.historicvietnam.com/quach-dam/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Bình Tây Market\",\"url\":\"https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/relation/2552505\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
+                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Quach Dam: Cho Lon's King of Commerce\",\"url\":\"https://www.historicvietnam.com/quach-dam/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Bình Tây Market\",\"url\":\"https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Saigoneer\",\"title\":\"The Story of Quách Đàm, the Man Who Shaped Modern Chợ Lớn, Part 2\",\"url\":\"https://saigoneer.com/saigon-heritage/1816-quach-dam-the-man-who-shaped-modern-ch-l-n-part-21\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Việt Nam News\",\"title\":\"Through the lens: 90-year-old Bình Tây Market reopens after renovation\",\"url\":\"https://vietnamnews.vn/life-style/480224/through-the-lens-90-year-old-binh-tay-market-reopens-after-renovation.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/relation/2552505\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
                             TriggerRadiusMeters = 90,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("6b73c26e-389f-5854-9058-e237a902bd7a"),
+                            ApprovalStatus = 1,
+                            CategoryKey = "attraction",
+                            CategoryLabel = "Tham quan",
+                            CooldownMinutes = 15,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Tòa nhà có sân thượng trong bức ảnh trực thăng nổi tiếng tháng 4 năm 1975.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Latitude = 10.77848,
+                            Longitude = 106.70124,
+                            Name = "Tòa nhà 22 Lý Tự Trọng",
+                            Priority = 26,
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"22 Gia Long Street\",\"url\":\"https://en.wikipedia.org/wiki/22_Gia_Long_Street\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hubert van Es\",\"url\":\"https://en.wikipedia.org/wiki/Hubert_van_Es\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/801710772\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
+                            TriggerRadiusMeters = 45,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("c377114c-d00f-53b6-96ec-6f744326e078"),
+                            ApprovalStatus = 1,
+                            CategoryKey = "attraction",
+                            CategoryLabel = "Tham quan",
+                            CooldownMinutes = 15,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Khách sạn ở góc Lê Lợi và Nguyễn Huệ, nơi họp báo của quân đội Mỹ thời chiến.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Latitude = 10.775581000000001,
+                            Longitude = 106.70106699999999,
+                            Name = "Khách sạn Rex",
+                            Priority = 27,
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Five O'Clock Follies\",\"url\":\"https://en.wikipedia.org/wiki/Five_O%27Clock_Follies\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Rex Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Rex_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/39598474\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
+                            TriggerRadiusMeters = 45,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3"),
+                            ApprovalStatus = 1,
+                            CategoryKey = "attraction",
+                            CategoryLabel = "Tham quan",
+                            CooldownMinutes = 15,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Khách sạn mở cửa đêm Giáng sinh năm 1959, từng là tòa nhà cao nhất Sài Gòn.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Latitude = 10.776147999999999,
+                            Longitude = 106.70361,
+                            Name = "Khách sạn Caravelle",
+                            Priority = 28,
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Manifesto\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Manifesto\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/39598465\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
+                            TriggerRadiusMeters = 35,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("4ef3047a-0b7f-5747-afcb-b45894bc1dc3"),
+                            ApprovalStatus = 1,
+                            CategoryKey = "attraction",
+                            CategoryLabel = "Tham quan",
+                            CooldownMinutes = 15,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Khách sạn bên sông Sài Gòn, ở đầu đường Đồng Khởi, xây năm 1925.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Latitude = 10.772930000000001,
+                            Longitude = 106.70607099999999,
+                            Name = "Khách sạn Majestic",
+                            Priority = 29,
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Majestic (Saigon)\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Majestic_(Saigon)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Continental Saigon\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Continental_Saigon\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/193142038\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
+                            TriggerRadiusMeters = 50,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("7655b46e-588f-5bed-bd36-60519a6e4a39"),
+                            ApprovalStatus = 1,
+                            CategoryKey = "temple",
+                            CategoryLabel = "Đền chùa",
+                            CooldownMinutes = 15,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Ngôi chùa có tháp chuông 32 mét, gắn với phong trào Phật giáo năm 1963.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Latitude = 10.77806,
+                            Longitude = 106.686482,
+                            Name = "Chùa Xá Lợi",
+                            Priority = 30,
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Xá Lợi Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/X%C3%A1_L%E1%BB%A3i_Pagoda\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress International\",\"title\":\"A spiritual high: tallest bell tower in Saigon\",\"url\":\"https://e.vnexpress.net/news/travel-life/a-spiritual-high-tallest-bell-tower-in-saigon-3764238.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Arrest and assassination of Ngo Dinh Diem\",\"url\":\"https://en.wikipedia.org/wiki/Arrest_and_assassination_of_Ngo_Dinh_Diem\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Tuổi Trẻ\",\"title\":\"Lễ an vị vĩnh viễn xá lợi trái tim Bồ tát Thích Quảng Đức tại Việt Nam Quốc Tự\",\"url\":\"https://tuoitre.vn/le-an-vi-vinh-vien-xa-loi-trai-tim-bo-tat-thich-quang-duc-tai-viet-nam-quoc-tu-2025122908390169.htm\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/225209627\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
+                            TriggerRadiusMeters = 45,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140"),
+                            ApprovalStatus = 1,
+                            CategoryKey = "church",
+                            CategoryLabel = "Nhà thờ",
+                            CooldownMinutes = 15,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Nhà thờ Thánh Phanxicô Xaviê trong Chợ Lớn, khánh thành năm 1902.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Latitude = 10.752038000000001,
+                            Longitude = 106.653949,
+                            Name = "Nhà thờ Cha Tam",
+                            Priority = 31,
+                            Sources = "[{\"name\":\"Local Vietnam\",\"title\":\"Cha Tam Church in Saigon – A local guide\",\"url\":\"https://localvietnam.com/ho-chi-minh-city/cha-tam-church/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Arrest and assassination of Ngo Dinh Diem\",\"url\":\"https://en.wikipedia.org/wiki/Arrest_and_assassination_of_Ngo_Dinh_Diem\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1482251693\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
+                            TriggerRadiusMeters = 50,
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("24bf0501-14e7-5092-91f8-4af9648bea4e"),
+                            ApprovalStatus = 1,
+                            CategoryKey = "attraction",
+                            CategoryLabel = "Tham quan",
+                            CooldownMinutes = 15,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Description = "Lăng Tả quân Lê Văn Duyệt, vị tổng trấn được người miền Nam kính trọng.",
+                            IsActive = true,
+                            IsDeleted = false,
+                            Latitude = 10.801831999999999,
+                            Longitude = 106.697001,
+                            Name = "Lăng Ông Bà Chiểu",
+                            Priority = 32,
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Tomb of Lê Văn Duyệt\",\"url\":\"https://en.wikipedia.org/wiki/Tomb_of_L%C3%AA_V%C4%83n_Duy%E1%BB%87t\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Luật sư Việt Nam\",\"title\":\"Oai uy và thú tiêu khiển của Tổng trấn Lê Văn Duyệt\",\"url\":\"https://lsvn.vn/oai-uy-va-thu-tieu-khien-cua-tong-tran-le-van-duyet-a22308.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress\",\"title\":\"Hát bội ở Lăng Ông - Bà Chiểu\",\"url\":\"https://vnexpress.net/hat-boi-o-lang-ong-ba-chieu-4163769.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/474635027\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
+                            TriggerRadiusMeters = 80,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
                 });
@@ -1600,6 +1733,160 @@ namespace GeoGuide.Cms.Migrations
                             PoiId = new Guid("c854d2ce-2a97-5ffb-a97b-26c6c3fba913"),
                             TtsContent = "This is Binh Tay Market, the largest market in Cholon. The man who gave the land and helped to pay for it was Quach Dam, a merchant born in 1863 in the Chaozhou region of China. He began by buying and selling old bottles, moved on to buffalo hides and fish bladders, and slowly grew rich. In 1925 he gave this land to the city. He died in May 1927, when the market was only half built. It opened on the twenty-eighth of September 1928. His bronze statue once stood in the middle of the courtyard and is now at the Museum of Fine Arts. A bust stands in front of the market fountain today.",
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("f3924c2f-3788-51f2-96f4-204b2c7b463c"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "vi",
+                            PoiId = new Guid("6b73c26e-389f-5854-9058-e237a902bd7a"),
+                            TtsContent = "Đây là tòa nhà số 22 Lý Tự Trọng. Có thể bạn đã thấy nóc nhà này rồi: một chiếc trực thăng đậu trên mái, một hàng người leo thang chen nhau lên. Bức ảnh chụp ngày 29 tháng 4 năm 1975, và nhiều nơi trên thế giới ghi đó là Đại sứ quán Mỹ. Thật ra không phải. Đây là chung cư Pittman, nơi ở của nhân viên cơ quan viện trợ Mỹ, còn tầng trên cùng dành cho một quan chức CIA. Người chụp, ông Hubert van Es, đã ghi chú thích đúng. Nhưng văn phòng hãng tin ở Tokyo sửa lại, và ông đính chính mãi không được.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("0f8845d6-deb3-528d-b7c4-4919d04c88b0"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "en",
+                            PoiId = new Guid("6b73c26e-389f-5854-9058-e237a902bd7a"),
+                            TtsContent = "This is number 22 Ly Tu Trong Street. You may have seen its roof before: a helicopter on top, and a line of people climbing a ladder towards it. The picture was taken on the twenty-ninth of April 1975, and it was widely said to show the American embassy. It did not. This was the Pittman Apartments, home to staff of the American aid agency, with the top floor kept for a senior CIA officer. The photographer, Hubert van Es, wrote the correct caption. But his agency's office in Tokyo changed it, and he never managed to have it put right.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("d4709c7d-c7d3-506f-b744-5960f8964b3f"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "vi",
+                            PoiId = new Guid("c377114c-d00f-53b6-96ec-6f744326e078"),
+                            TtsContent = "Đây là khách sạn Rex. Trong chiến tranh, chiều nào quân đội Mỹ cũng họp báo ở đây, kể lại trận đánh trong ngày. Các phóng viên nghe nhiều đến mức không còn tin, và đặt cho buổi họp một biệt danh: Trò hề lúc năm giờ. Thật ra họp báo bắt đầu lúc bốn giờ bốn mươi lăm. Có phóng viên gọi đó là vở bi hài kịch diễn lâu nhất Đông Nam Á. Người thì nói đùa cay đắng, người thì lớn tiếng cãi với sĩ quan. Buổi cuối cùng diễn ra ngày 27 tháng 1 năm 1973, đúng ngày Hiệp định Paris có hiệu lực.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("e18940d6-f555-51c7-abdf-03a5c6696fb5"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "en",
+                            PoiId = new Guid("c377114c-d00f-53b6-96ec-6f744326e078"),
+                            TtsContent = "This is the Rex Hotel. During the war the American military held a press briefing here every afternoon, to describe the day's fighting. The reporters heard so much that they stopped believing it, and gave the briefing a nickname: the Five O'Clock Follies. In fact it began at a quarter to five. One journalist called it the longest-playing tragicomedy in Southeast Asia. Some made bitter jokes, others shouted at the officers. The last briefing was held on the twenty-seventh of January 1973, the very day the Paris peace agreement came into force.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("947576f4-5d96-5957-af38-8776d1e456e1"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "vi",
+                            PoiId = new Guid("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3"),
+                            TtsContent = "Đây là khách sạn Caravelle. Cái tên không lấy từ một con người hay một vùng đất, mà từ một chiếc máy bay phản lực của hãng Air France, chủ khách sạn lúc bấy giờ. Trước đó, góc phố này là Café de la Terrasse, một trong những quán cà phê đầu tiên và nổi tiếng nhất Sài Gòn. Khách sạn mở cửa đúng đêm Giáng sinh năm 1959. Khi ấy, nó là tòa nhà cao nhất và hiện đại nhất thành phố, có cẩm thạch Ý, kính chống đạn và máy phát điện riêng. Mà nó chỉ cao mười tầng.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("1812cf8d-cff5-52a1-8a21-54ed3c08c0a6"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "en",
+                            PoiId = new Guid("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3"),
+                            TtsContent = "This is the Caravelle Hotel. Its name comes not from a person or a place, but from a jet airliner flown by Air France, which owned the hotel at the time. Before that, this corner was the Café de la Terrasse, one of the first and most famous cafés in Saigon. The hotel opened on Christmas Eve 1959. It was then the tallest and most modern building in the city, with Italian marble, bullet-proof glass and its own generator. And it was only ten storeys high.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("68d52e5b-d1fc-5b7a-8e50-c470c1c22828"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "vi",
+                            PoiId = new Guid("4ef3047a-0b7f-5747-afcb-b45894bc1dc3"),
+                            TtsContent = "Đây là khách sạn Majestic, nằm ở đầu đường Đồng Khởi, nhìn ra sông Sài Gòn. Khách sạn xây năm 1925, lúc đầu có ba tầng và bốn mươi bốn phòng. Nhiều nơi ghi người xây là Hui Bon Hoa, tức chú Hỏa, một trong những người giàu nhất miền Nam. Nhưng có một điều khó hiểu: chú Hỏa mất từ năm 1901, trong chuyến về thăm quê ở Trung Quốc. Vì vậy, có người nói đúng hơn thì gia đình ông mới là người xây. Đến năm 1948, một phần khách sạn về tay Mathieu Franchini, cũng là chủ khách sạn Continental trên cùng con đường.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("af573642-0b0f-5221-b271-6c59ec2425dd"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "en",
+                            PoiId = new Guid("4ef3047a-0b7f-5747-afcb-b45894bc1dc3"),
+                            TtsContent = "This is the Hotel Majestic, at the river end of Dong Khoi Street. It was built in 1925, with three storeys and forty-four rooms. Many accounts say that the builder was Hui Bon Hoa, known as Uncle Hoa, one of the richest men in the south. But something does not fit: he died in 1901, on a visit to his home town in China. So some say it was really his family who built it. In 1948 part of the hotel was bought by Mathieu Franchini, who also owned the Continental, further up the same street.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("13d69748-a7ef-5136-b3b6-6003d2f4fc5b"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "vi",
+                            PoiId = new Guid("7655b46e-588f-5bed-bd36-60519a6e4a39"),
+                            TtsContent = "Đây là chùa Xá Lợi. Xá lợi là phần còn lại của Đức Phật hay các vị cao tăng sau khi hỏa táng, và ngôi chùa được xây để thờ xá lợi Phật. Chùa được xây năm 1956, khánh thành năm 1958, và được coi là ngôi chùa hiện đại đầu tiên của Sài Gòn: chánh điện chỉ thờ một pho tượng Phật Thích Ca lớn, và có giảng đường cho bốn trăm người. Tháp chuông cao ba mươi hai mét, có bảy tầng. Trên tầng cao nhất treo quả chuông nặng hai tấn, đúc theo mẫu chuông chùa Thiên Mụ ở Huế.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("f06fd695-b74e-5244-9661-fd31790a05e8"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "en",
+                            PoiId = new Guid("7655b46e-588f-5bed-bd36-60519a6e4a39"),
+                            TtsContent = "This is Xa Loi Pagoda. Xa loi are the relics of the Buddha or of great monks, left after cremation, and this pagoda was built to hold a relic of the Buddha. Work began in 1956 and it opened in 1958. It is described as the first modern-style pagoda in Saigon, with one single large statue of the Buddha in the main hall, and a preaching hall for four hundred people. The bell tower is thirty-two metres high and has seven storeys. At the very top hangs a bell weighing two tonnes, modelled on the bell of Thien Mu Pagoda in Hue.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("c460f9fa-2e7e-5b71-bdcd-1c003be32d26"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "vi",
+                            PoiId = new Guid("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140"),
+                            TtsContent = "Đây là nhà thờ Cha Tam, trong Chợ Lớn. Tên chính thức là nhà thờ Thánh Phanxicô Xaviê, nhưng ai cũng gọi theo tên vị linh mục lập ra nó, cha Pierre d'Assou, tức cha Tam. Nhà thờ khởi công ngày 3 tháng 12 năm 1900, khánh thành ngày 10 tháng 1 năm 1902. Quanh nhà thờ khi ấy còn có trường mẫu giáo, nhà nội trú và nhà cho thuê. Sau khi cha Tam mất năm 1934, giáo dân thưa dần. Đến năm 1952, các linh mục từ Trung Quốc sang, và cộng đồng ở đây sống lại.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("6c264e35-5ce0-59a4-a3ff-b308659c02ce"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "en",
+                            PoiId = new Guid("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140"),
+                            TtsContent = "This is Cha Tam Church, in Cholon. Its official name is the Church of Saint Francis Xavier, but everyone calls it after the priest who founded it, Pierre d'Assou, known as Father Tam. Work began on the third of December 1900, and the church opened on the tenth of January 1902. Around it there were once a kindergarten, a boarding house and houses for rent. After Father Tam died in 1934 the number of parishioners fell. Then, in 1952, priests arrived from China and brought the community back to life.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("2deab545-7f22-51b4-bc89-9cc8df4ed94e"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "vi",
+                            PoiId = new Guid("24bf0501-14e7-5092-91f8-4af9648bea4e"),
+                            TtsContent = "Đây là Lăng Ông Bà Chiểu. Nghe tên, nhiều người tưởng đây là lăng của một ông và một bà tên Chiểu. Thật ra, Bà Chiểu là tên vùng đất này, còn Ông là Tả quân Lê Văn Duyệt. Ông sinh trong một gia đình nông dân, theo Nguyễn Ánh đánh Tây Sơn, rồi làm tổng trấn cai quản cả miền Nam. Ông mất năm 1832, và được chôn ở đây cùng vợ. Nhà nghiên cứu Choi Byung Wook nhận xét rằng người Việt hay người Hoa, theo Phật hay theo Chúa, cư dân Sài Gòn đều kính ông.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                        },
+                        new
+                        {
+                            Id = new Guid("192a5632-6e05-55ab-af8a-884821e5f906"),
+                            ContentType = 2,
+                            CreatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsDeleted = false,
+                            LanguageCode = "en",
+                            PoiId = new Guid("24bf0501-14e7-5092-91f8-4af9648bea4e"),
+                            TtsContent = "This is Lang Ong Ba Chieu. From the name many people think it is the tomb of a lord and a lady called Chieu. In fact Ba Chieu is simply the name of this area, and Ong, the Lord, is Marshal Le Van Duyet. He was born into a peasant family, fought beside Nguyen Anh against the Tay Son, and became viceroy of the whole south. He died in 1832 and is buried here with his wife. The researcher Choi Byung Wook wrote that Vietnamese or Chinese, Buddhist or Christian, the people of Saigon have long honoured him.",
+                            UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
                 });
 
@@ -1817,6 +2104,14 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("fcebcc02-a4fc-5ea2-a652-faff822898bf"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("5807657e-240d-42cb-b6e8-b46fd35652ce"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Tao Đàn Park\",\"url\":\"https://en.wikipedia.org/wiki/Tao_%C4%90%C3%A0n_Park\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"vietnamtourism.com\",\"title\":\"Công viên Tao Đàn, TP.HCM: lịch sử, quán cà phê chim cảnh, đền Hùng Vương và cẩm nang tham quan\",\"url\":\"https://www.vietnamtourism.com/vi/cong-vien-tao-dan-tp-hcm-lich-su-quan-ca-phe-chim-canh\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Quán cà phê để nghe chim\",\"script\":\"Sáng sớm ở Tao Đàn từng có một quán cà phê đặc biệt. Khách mang theo lồng chim. Họ treo lồng lên những cái móc dưới tán cây, gọi ly cà phê, rồi ngồi nghe chim của mình hót cùng chim của người khác. Có sơn ca, hoàng yến, chích bông. Buổi họp chợ tiếng hót này bắt đầu từ khoảng sáu giờ, và đến giữa buổi sáng thì tan. Theo Wikipedia, khi khu đất trong công viên được dùng để làm ga metro, quán đã dời sang bên kia đường. Còn nếu bạn đến vào dịp trước Tết, công viên có Hội Hoa Xuân, tổ chức mỗi năm.\"},{\"languageCode\":\"en\",\"title\":\"The café for listening to birds\",\"script\":\"Early mornings in Tao Dan Park used to have a special café. The guests brought birdcages. They hung them on hooks under the trees, ordered coffee, and sat listening to their own birds sing along with everyone else's. There were larks, canaries and tailorbirds. The gathering began at about six and was over by the middle of the morning. According to Wikipedia, when that part of the park became a building site for a metro station, the café moved across the street. And if you come shortly before the Lunar New Year, the park holds its spring flower festival, as it does every year.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("f93bd59e-97a3-52b5-80c5-6a40e53ceebe"),
                             OrderIndex = 1,
                             PoiId = new Guid("6e885a0f-7f5e-5873-9063-32bb355f783b"),
@@ -1905,6 +2200,14 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("1dc76a0f-7617-51a3-bf3e-06e9d230fc82"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("a406bbbb-c440-5f35-a6d9-af518425321e"),
+                            Sources = "[{\"name\":\"Pháp luật Việt Nam\",\"title\":\"Tượng gỗ Phật Thích Ca Mâu Ni 1.500 tuổi tiêu biểu cho nghệ thuật điêu khắc của nền văn hóa Óc Eo\",\"url\":\"https://baophapluat.vn/tuong-go-phat-thich-ca-mau-ni-1500-tuoi-tieu-bieu-cho-nghe-thuat-dieu-khac-cua-nen-van-hoa-oc-eo-post378097.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress\",\"title\":\"Những bảo vật quốc gia\",\"url\":\"https://vnexpress.net/nhung-bao-vat-quoc-gia-3979922.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Pho tượng Phật tạc từ một thân cây\",\"script\":\"Giữa năm 1937, người dân ấp Lợi Mỹ, ở vùng Sa Đéc cũ, tìm thấy một pho tượng Phật bằng gỗ. Tượng cao hai mét, nặng hơn một trăm ký, và được tạc từ đúng một thân cây trai. Nhà khảo cổ Louis Malleret cho rằng tượng mang nét điêu khắc của văn hóa Óc Eo, cách nay khoảng một nghìn năm trăm năm. Tượng được đưa về chính bảo tàng này, khi ấy còn mang tên Blanchard de la Brosse. Vùng đồng bằng còn cho thấy những pho tượng gỗ khác. Năm 1943, ở Đồng Tháp, người ta tìm thấy một pho bằng gỗ sao, cao gần hai mét bảy. Năm 1947, ở Long An, lại có một pho nhỏ hơn, bằng gỗ bằng lăng.\"},{\"languageCode\":\"en\",\"title\":\"A Buddha carved from a single tree\",\"script\":\"In the middle of 1937 people in the hamlet of Loi My, in the old Sa Dec area, found a wooden Buddha. It is two metres high, weighs more than a hundred kilos, and was carved from the trunk of a single tree. The archaeologist Louis Malleret saw in it the sculpture of the Oc Eo culture, about fifteen hundred years ago. It was brought to this very museum, then still named after Blanchard de la Brosse. The delta has given up other wooden Buddhas too. In 1943 one almost two metres seventy high was found in Dong Thap, and in 1947 a smaller one was found in Long An.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("c4bf51ec-e001-56f9-a066-2b36fc2defc7"),
                             OrderIndex = 1,
                             PoiId = new Guid("edc288ca-a186-5d0e-8d75-7bbe01bbe825"),
@@ -1921,11 +2224,35 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("c84f0a69-6e9f-53f1-9f22-d69b85db8329"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("edc288ca-a186-5d0e-8d75-7bbe01bbe825"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Dragon House (Ho Chi Minh City)\",\"url\":\"https://en.wikipedia.org/wiki/Dragon_House_(Ho_Chi_Minh_City)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Nhân Dân\",\"title\":\"Thương cảng đầu tiên ở Việt Nam\",\"url\":\"https://nhandan.vn/post-565755.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Bến cảng qua nhiều người thuê\",\"script\":\"Bến cảng này mở cửa đón tàu quốc tế từ những năm 1860, và người ra vào thay đổi theo từng thời. Đầu tiên là hãng tàu Pháp Messageries, bên đã xây bến cảng từ năm 1862. Năm 1914, cảng được công nhận là cảng công lập. Đến thời chiến tranh với Mỹ, tòa nhà có hai con rồng này được cơ quan vận tải biển của quân đội Mỹ sử dụng. Rồi năm 1979, nơi đây thành khu lưu niệm về một người từng rời bến trên một chuyến tàu Pháp. Cũng một mái nhà rồng ấy, nhưng mỗi thời người ta nhìn nó một cách khác.\"},{\"languageCode\":\"en\",\"title\":\"One wharf, many tenants\",\"script\":\"This port has received ships from abroad since the 1860s, and the people coming and going changed with the times. First came the French shipping line Messageries, which had begun building the port in 1862. In 1914 the port was made a public one. During the American war the house with the two dragons was used by the sea transport service of the United States military. Then in 1979 it became a memorial to a man who had once left this wharf on a French ship. It is the same dragon roof, but each era has looked at it in a different way.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("4a34a172-0df4-5c2f-83c3-3e4e90152b4e"),
                             OrderIndex = 1,
                             PoiId = new Guid("b263eb11-a1ac-5457-bb87-4c30597cd507"),
                             Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"The rainbow bridge: a true Eiffel classic\",\"url\":\"https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Debunking the Eiffel myth\",\"url\":\"https://www.historicvietnam.com/debunking-the-eiffel-myth/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mong Bridge\",\"url\":\"https://en.wikipedia.org/wiki/Mong_Bridge\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"}]",
                             Texts = "[{\"languageCode\":\"vi\",\"title\":\"Đây mới là Eiffel thật\",\"script\":\"Đây là Cầu Mống. Nhiều người nghe rằng Bưu điện Sài Gòn là của Eiffel, nhưng công trình thật của hãng Eiffel lại ở ngay đây, và ít ai để ý. Cây cầu sắt một nhịp này được xây trong hai năm 1881 và 1882, cho một hãng tàu biển Pháp, bảy năm trước khi tháp Eiffel ra đời ở Paris. Theo nhà nghiên cứu Tim Doling, đây là công trình lớn duy nhất của Eiffel còn lại ở Việt Nam. Khi làm hầm sông Sài Gòn, người ta tháo cả cây cầu ra, rồi lắp lại thành cầu cho người đi bộ. Tên Cầu Mống đến từ dáng cong như cầu vồng.\"},{\"languageCode\":\"en\",\"title\":\"This is the real Eiffel\",\"script\":\"This is Mong Bridge. Many people are told that the Saigon Post Office is by Eiffel, but the real work of Eiffel's company is right here, and few people notice it. This single-arch iron bridge was built in 1881 and 1882 for a French shipping line, seven years before the Eiffel Tower rose in Paris. According to the historian Tim Doling, it is the only major work by Eiffel that survives in Vietnam. When the tunnel under the Saigon River was built, the whole bridge was taken apart and later put back as a footbridge. Its name means rainbow, after its curve.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("6c2b3792-2120-5320-bc81-1285fbfe5618"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("b263eb11-a1ac-5457-bb87-4c30597cd507"),
+                            Sources = "[{\"name\":\"Znews\",\"title\":\"Cầu cổ 125 tuổi với kiến trúc Pháp ở Sài Gòn chi chít vết nứt lớn\",\"url\":\"https://znews.vn/cau-co-125-tuoi-voi-kien-truc-phap-o-sai-gon-chi-chit-vet-nut-lon-post779161.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VinWonders\",\"title\":\"Cầu Mống - điểm hò hẹn, check in được giới trẻ săn đón\",\"url\":\"https://vinwonders.com/vi/wonderpedia/news/cau-mong-sai-gon/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"The rainbow bridge: a true Eiffel classic\",\"url\":\"https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Cây cầu có hai ngày sinh\",\"script\":\"Cầu Mống bao nhiêu tuổi? Còn tùy bạn hỏi ai. Một số báo và trang du lịch trong nước ghi cầu được xây năm 1893, và có trang nói do công ty Levallois Perret làm. Nhà nghiên cứu Tim Doling thì ghi năm 1881 và 1882, do hãng Eiffel làm. Ông còn cho biết một chi tiết giúp gỡ rối: Levallois Perret chính là cái tên mới của hãng Eiffel, đổi sau năm 1893. Như vậy, về người xây, có thể cả hai bên đều nói về cùng một công ty. Còn năm sinh của cây cầu thì đến nay các nguồn vẫn chưa thống nhất.\"},{\"languageCode\":\"en\",\"title\":\"The bridge with two birthdays\",\"script\":\"How old is Mong Bridge? It depends on whom you ask. Some Vietnamese newspapers and travel pages say it was built in 1893, and one names a company called Levallois Perret. The historian Tim Doling gives 1881 and 1882, and the company of Eiffel. He also offers a detail that helps: Levallois Perret was simply the new name of Eiffel's company, taken after 1893. So when it comes to the builder, both sides may be talking about the same firm. As for the year, the sources still do not agree.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("f92a6801-11ad-5b94-b99a-3ba9998564b6"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("b263eb11-a1ac-5457-bb87-4c30597cd507"),
+                            Sources = "[{\"name\":\"Znews\",\"title\":\"Cầu cổ 125 tuổi với kiến trúc Pháp ở Sài Gòn chi chít vết nứt lớn\",\"url\":\"https://znews.vn/cau-co-125-tuoi-voi-kien-truc-phap-o-sai-gon-chi-chit-vet-nut-lon-post779161.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"The rainbow bridge: a true Eiffel classic\",\"url\":\"https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Những ổ khóa trên lan can\",\"script\":\"Cầu Mống được xây để đi làm: nó nối khu trung tâm với trụ sở hãng tàu bên Khánh Hội, và xe cộ từng chạy qua đây. Bây giờ cầu chỉ còn dành cho người đi bộ, và có thêm một cái tên khác: cầu Tình Yêu. Các đôi trẻ đến đây hẹn hò, móc ổ khóa lên lan can để hẹn ước. Năm 2012, cầu được lắp đèn, nên buổi tối cả nhịp cầu sáng đèn. Cầu Mống từng có một người chị em gần như giống hệt ở Chợ Lớn, tên là cầu Malabars, nhưng cây cầu ấy đã bị phá từ những năm 1930.\"},{\"languageCode\":\"en\",\"title\":\"The padlocks on the railing\",\"script\":\"Mong Bridge was built for work: it joined the town centre to the offices of a shipping line in Khanh Hoi, and vehicles used to cross it. Now it belongs to people on foot, and it has another name: the Bridge of Love. Young couples meet here and hang padlocks on the railing as a promise. Lights were installed in 2012, so the whole arch is lit in the evening. Mong Bridge once had a sister in Cholon that looked almost the same, the Pont des Malabars, but that one was demolished in the 1930s.\"}]"
                         },
                         new
                         {
@@ -1969,11 +2296,35 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("e8344cf8-0b2b-56eb-b1d0-0776b5c6dbbc"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("2d1b290b-5f20-5847-a970-45b071046a5d"),
+                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Saigon's Favourite Churches – Tan Dinh Church\",\"url\":\"https://historicvietnam.com/tan-dinh-church\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Những đứa trẻ bên nhà thờ\",\"script\":\"Bên cạnh nhà thờ từng có một nơi đầy trẻ em. Linh mục Éveillard, người trông coi việc xây nhà thờ đầu tiên, mời các nữ tu dòng Thánh Phaolô đến mở trại mồ côi và trường nội trú ở đây, từ năm 1877. Chỉ vài năm sau, nơi đây có khoảng ba trăm trẻ. Ông còn lập nhà in để dạy nghề cho những em nghèo. Về sau có thêm trường cho trẻ câm điếc. Ông mất năm 1883 và được chôn dưới nền nhà thờ, nay vẫn còn thấy bia mộ. Phần lớn khu trường cũ bây giờ là trường trung học Hai Bà Trưng.\"},{\"languageCode\":\"en\",\"title\":\"The children beside the church\",\"script\":\"Beside the church there was once a place full of children. Father Éveillard, who oversaw the first church, invited the Sisters of Saint Paul to open an orphanage and boarding school here, from 1877. Within a few years it had about three hundred children. He also set up a printing house, to teach a trade to children from poor families. Later there was a school for deaf and mute children too. He died in 1883 and was buried beneath the church, where his tombstone can still be seen. Most of the old school is now Hai Ba Trung High School.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("b2a0148e-348f-58e4-86d7-47be9bd83a2c"),
                             OrderIndex = 1,
                             PoiId = new Guid("3a8003f7-ba71-5fdb-87f8-72583d1a0080"),
                             Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Saigon's Favourite Churches: Huyện Sỹ Church\",\"url\":\"https://www.historicvietnam.com/huyen-sy-church/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"}]",
                             Texts = "[{\"languageCode\":\"vi\",\"title\":\"Một phần bảy gia tài\",\"script\":\"Đây là nhà thờ Huyện Sỹ. Phần lớn nhà thờ mang tên một vị thánh, còn nhà thờ này được gọi theo tên người trả tiền. Ông Huyện Sỹ, một đại điền chủ, hiến đất và một phần bảy gia tài để xây. Công trình làm từ năm 1902 đến 1905, theo thiết kế của linh mục Boutier, có tháp chuông cao năm mươi bảy mét và cột đá hoa cương Biên Hòa. Nhưng ông không kịp nhìn thấy nó: ông mất năm 1900. Hiện ông nằm ở đây, trong gian nguyện phía sau bàn thờ, bên cạnh vợ. Trên hai ngôi mộ cẩm thạch là tượng nằm của hai người.\"},{\"languageCode\":\"en\",\"title\":\"One seventh of a fortune\",\"script\":\"This is Huyen Sy Church. Most churches are known by the name of a saint; this one is known by the name of the man who paid for it. Huyen Sy, a great landowner, gave the land and one seventh of his family's fortune. The church was built from 1902 to 1905 to a design by Father Boutier, with a bell tower fifty-seven metres high and pillars of Bien Hoa granite. But he never saw it: he died in 1900. He lies here now, in the chapel behind the altar, beside his wife. On their two marble tombs lie statues of them both.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("0fb99929-7940-56d9-aad5-618d756a54a0"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("3a8003f7-ba71-5fdb-87f8-72583d1a0080"),
+                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Saigon's Favourite Churches – Huyện Sỹ Church\",\"url\":\"https://www.historicvietnam.com/huyen-sy-church/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Nhất Sỹ, nhì Phương\",\"script\":\"Người Sài Gòn xưa có câu nói về bốn người giàu nhất miền Nam: nhất Sỹ, nhì Phương, tam Xường, tứ Hỏa. Người đứng đầu, ông Sỹ, chính là người xây nhà thờ này. Tên thật của ông là Lê Phát Đạt. Ông sinh ở Cầu Kho trong một gia đình Công giáo gốc Tân An, từng đi học để làm linh mục ở Penang, rồi về làm thông ngôn. Năm 1880, ông vào Hội đồng Quản hạt Nam Kỳ, và từ đó có được những khu đất làm nên gia tài. Còn một chi tiết nữa: cháu gái của ông, Nguyễn Hữu Thị Lan, về sau là Nam Phương Hoàng hậu, vợ vua Bảo Đại.\"},{\"languageCode\":\"en\",\"title\":\"First comes Sy\",\"script\":\"Old Saigon had a saying about the four richest men in the south: first Sy, second Phuong, third Xuong, fourth Hoa. The man at the top, Sy, is the one who built this church. His real name was Le Phat Dat. He was born in Cau Kho to a Catholic family from Tan An, studied for the priesthood in Penang, and came home to work as an interpreter. In 1880 he joined the Colonial Council of Cochinchina, and there he acquired the land that made his fortune. One more detail: his granddaughter, Nguyen Huu Thi Lan, became Empress Nam Phuong, the wife of Bao Dai.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("9f3aacfa-5131-5969-b128-09e2e729f49c"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("3a8003f7-ba71-5fdb-87f8-72583d1a0080"),
+                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Saigon's Favourite Churches – Huyện Sỹ Church\",\"url\":\"https://www.historicvietnam.com/huyen-sy-church/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Người lái buôn được phong thánh\",\"script\":\"Trước nhà thờ có tượng một người Việt: thánh Matthêu Lê Văn Gẫm. Ông là một thương nhân ở tỉnh Biên Hòa. Ông bị bắt rồi bị xử chém ngay ở vùng Chợ Đũi này. Năm 1900, Giáo hoàng Lêô mười ba phong chân phước cho ông. Năm ấy cũng là năm ông Huyện Sỹ qua đời, hai năm trước khi nhà thờ khởi công. Mỗi năm, vào ngày 11 tháng 5, nhà thờ vẫn làm lễ tưởng nhớ người lái buôn ấy. Trong tháp phía trên có bốn quả chuông đúc ở Pháp năm 1905. Hai quả lớn nhất là quà của con trai ông Huyện Sỹ và vợ.\"},{\"languageCode\":\"en\",\"title\":\"The merchant who was honoured\",\"script\":\"In front of the church stands the statue of a Vietnamese man: Saint Matthew Le Van Gam. He was a merchant from Bien Hoa province. He was captured and beheaded here, in the Cho Dui area. In 1900 Pope Leo the Thirteenth beatified him. That was also the year Huyen Sy died, two years before work on the church began. Every year, on the eleventh of May, the church still holds a feast in memory of the merchant. In the tower above hang four bells cast in France in 1905. The two largest were a gift from Huyen Sy's son and his wife.\"}]"
                         },
                         new
                         {
@@ -1993,6 +2344,14 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("9dfdb7bb-95a3-56a9-9835-763e76280b03"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("bf3b357d-ae29-583a-a46e-225bb863b27d"),
+                            Sources = "[{\"name\":\"VVHP: Arts of War\",\"title\":\"Requiem – The Vietnam Collection\",\"url\":\"https://vvhp.vietvet.org/artsofwar/reqdoc2.htm\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Rusty Compass\",\"title\":\"War Remnants Museum, Saigon\",\"url\":\"https://rustycompass.com/gallery/war-remnants-museum-saigon-7\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Tim Page (photographer)\",\"url\":\"https://en.wikipedia.org/wiki/Tim_Page_(photographer)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Những người chụp ảnh không trở về\",\"script\":\"Trong bảo tàng có một phòng ảnh mang tên Requiem, nghĩa là khúc cầu hồn. Người chụp những tấm ảnh này đều đã chết hoặc mất tích khi đang làm việc. Có một trăm ba mươi lăm phóng viên ảnh như thế, từ mọi phía của cuộc chiến. Hai đồng nghiệp của họ, Horst Faas và Tim Page, tập hợp những tấm ảnh và làm thành sách năm 1997. Người dân và công ty ở bang Kentucky, Mỹ, góp tiền để đưa bộ ảnh sang Việt Nam. Năm 2000, triển lãm ở thành phố này dự định mở hai tuần, nhưng người xem đông đến mức kéo dài gần ba tháng.\"},{\"languageCode\":\"en\",\"title\":\"The photographers who did not come back\",\"script\":\"In this museum there is a room of photographs called Requiem. The people who took these pictures all died or went missing at work. There were one hundred and thirty-five of them, from every side of the war. Two of their colleagues, Horst Faas and Tim Page, gathered the pictures and made them into a book in 1997. People and companies in the American state of Kentucky paid to bring the collection to Vietnam. In 2000 the exhibition in this city was planned for two weeks, but so many people came that it stayed open for almost three months.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("103d50ae-40e3-5e34-a1c6-db9f657819fb"),
                             OrderIndex = 1,
                             PoiId = new Guid("22d6e1db-38c1-5f3e-9541-1cdf679c0556"),
@@ -2006,6 +2365,14 @@ namespace GeoGuide.Cms.Migrations
                             PoiId = new Guid("22d6e1db-38c1-5f3e-9541-1cdf679c0556"),
                             Sources = "[{\"name\":\"vietnamtourism.com\",\"title\":\"Chùa Ngọc Hoàng ở TP.HCM: lịch sử, các điện thờ và hướng dẫn\",\"url\":\"https://www.vietnamtourism.com/vi/chua-ngoc-hoang-o-tp-hcm-lich-su-cac-dien-tho-va-huong-dan\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"}]",
                             Texts = "[{\"languageCode\":\"vi\",\"title\":\"Mười hai bà mụ và ông tơ bà nguyệt\",\"script\":\"Bên trong có khoảng ba trăm pho tượng, một số làm bằng giấy bồi. Hãy tìm gian thờ Kim Hoa Thánh Mẫu cùng mười hai bà mụ, nơi nhiều người đến cầu con. Gần đó là ông Tơ bà Nguyệt, hai vị se duyên. Có một gian khác kể chuyện ngược lại: những tấm gỗ chạm mười điện Diêm Vương, nơi người chết bị phán xét. Đi hết một vòng, bạn gặp đủ từ lúc chào đời, lấy vợ lấy chồng, cho đến sau khi chết. Ngôi chùa được công nhận là di tích quốc gia năm 1994.\"},{\"languageCode\":\"en\",\"title\":\"Twelve midwives and two matchmakers\",\"script\":\"Inside are about three hundred statues, some of them made of papier-mâché. Look for the hall of Kim Hoa and the twelve midwives, where many people come to pray for a child. Nearby are the two matchmakers who tie couples together. Another hall tells the opposite story: carved wooden panels of the ten courts of hell, where the dead are judged. Walk all the way round and you will have met birth, marriage, and what comes after death. The temple has been a national monument since 1994.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("1b2e5b61-9e91-5ab9-9132-00b4995c8dd0"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("22d6e1db-38c1-5f3e-9541-1cdf679c0556"),
+                            Sources = "[{\"name\":\"Pháp luật Việt Nam\",\"title\":\"Bí ẩn trong ngôi chùa cầu con nổi tiếng Sài thành\",\"url\":\"https://baophapluat.vn/bi-an-trong-ngoi-chua-cau-con-noi-tieng-sai-thanh-post219178.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Người lập chùa và hội kín\",\"script\":\"Vì sao một thương nhân lại bỏ tiền xây ngôi chùa lớn thế này? Theo học giả Vương Hồng Sển, ông Lưu Minh ăn chay trường, theo đạo Minh Sư, và nuôi chí lật đổ nhà Mãn Thanh bên Trung Quốc. Ông lập chùa vừa để thờ phượng, vừa để làm nơi hội kín. Nhà Thanh sụp đổ đã lâu, còn ngôi chùa thì vẫn đông. Nhiều người đến để xin con. Họ được cho một sợi chỉ đỏ: muốn con trai thì treo lên tượng bên phải, muốn con gái thì treo bên trái. Rồi họ xoa bụng bà mụ ba cái, và xoa bụng mình ba cái.\"},{\"languageCode\":\"en\",\"title\":\"The founder and the secret society\",\"script\":\"Why would a merchant pay for a temple as large as this? According to the scholar Vuong Hong Sen, Luu Minh was a strict vegetarian who followed the Minh Su faith and was determined to overthrow the Qing dynasty in China. He founded the temple both as a place of worship and as a meeting place for a secret society. The Qing dynasty fell long ago, but the temple is still busy. Many people come to ask for a child. They are given a red thread: for a boy they hang it on a statue to the right, for a girl to the left. Then they rub the midwife's belly three times, and their own three times.\"}]"
                         },
                         new
                         {
@@ -2025,11 +2392,35 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("7e538f34-d1e3-5681-8d6c-8285a9999760"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("e85cdd6b-d177-5ad7-9702-0cb2ad31633b"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mazu\",\"url\":\"https://en.wikipedia.org/wiki/Mazu\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Thien Hau Temple of Cholon\",\"url\":\"https://en.wikipedia.org/wiki/Thien_Hau_Temple_of_Cholon\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Cô gái được thăng chức\",\"script\":\"Trước khi là nữ thần, Bà Thiên Hậu được tin là một cô gái có thật. Tên cô là Lâm Mặc Nương, sống ở Phúc Kiến, Trung Quốc, vào khoảng thế kỷ thứ mười. Truyền thuyết kể rằng trong một cơn bão, cô đã dùng năng lực tâm linh cứu người thân trong nhà. Sau khi cô mất, những người đi biển bắt đầu thờ cô. Rồi các triều đình lần lượt ban tước cho cô, mỗi lần một cao hơn: năm 1156 là Phu nhân, năm 1192 là Phi, năm 1281 là Thiên Phi. Cuối cùng, cô được gọi là Thiên Hậu, nghĩa là hoàng hậu của trời.\"},{\"languageCode\":\"en\",\"title\":\"The girl who kept being promoted\",\"script\":\"Before she was a goddess, Thien Hau is believed to have been a real girl. Her name was Lin Moniang, and she lived in Fujian, China, around the tenth century. Legend says that during a typhoon she used her spiritual power to save members of her family. After her death, sailors began to worship her. Then the imperial court gave her titles, each one higher than the last: Lady in 1156, Princess in 1192, Princess of Heaven in 1281. In the end she was called Thien Hau, which means Empress of Heaven.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("837afed7-5f2e-59ad-8f18-bd1326987e40"),
                             OrderIndex = 1,
                             PoiId = new Guid("269136a0-1a33-5c6d-97ba-d62f633d8e63"),
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mê Linh Square\",\"url\":\"https://en.wikipedia.org/wiki/M%C3%AA_Linh_Square\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"}]",
                             Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ba bức tượng trên một chỗ đứng\",\"script\":\"Đây là công trường Mê Linh, nơi tượng Trần Hưng Đạo nhìn ra sông Sài Gòn. Trước ông, chỗ này đã có hai bức tượng khác, và cả hai đều bị kéo đổ. Đầu tiên là đô đốc Pháp Rigault de Genouilly, dựng năm 1879, bị lấy đi sau Cách mạng tháng Tám năm 1945. Tháng 3 năm 1962, bà Ngô Đình Nhu cho dựng tượng Hai Bà Trưng. Chỉ hơn một năm sau, khi chính quyền ông Diệm sụp đổ, đám đông kéo tượng xuống và lăn chiếc đầu tượng qua các con phố. Chiếc bệ bỏ trống đến năm 1967, khi hải quân dựng tượng Trần Hưng Đạo.\"},{\"languageCode\":\"en\",\"title\":\"Three statues in one spot\",\"script\":\"This is Me Linh Square, where the statue of Tran Hung Dao looks out over the Saigon River. Two other statues stood here before him, and both were taken down. The first was the French admiral Rigault de Genouilly, put up in 1879 and removed after the August Revolution of 1945. In March 1962 Madame Nhu had a statue of the Trung Sisters erected. Little more than a year later, when President Diem's government fell, a crowd pulled it down and rolled its head through the streets. The pedestal stood empty until 1967, when the navy put up Tran Hung Dao.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("12d11104-1e81-5efd-8faf-a93fcf7b8fa3"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("269136a0-1a33-5c6d-97ba-d62f633d8e63"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mê Linh Square\",\"url\":\"https://en.wikipedia.org/wiki/M%C3%AA_Linh_Square\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Bức tượng mang gương mặt bà Nhu?\",\"script\":\"Tượng Hai Bà Trưng từng đứng ở đây có hình dáng rất lạ. Hai bà đứng trên một chiếc bệ ba chân: một chân giống vòi voi, hai chân kia giống chân voi. Nhưng người Sài Gòn lại bàn tán về khuôn mặt. Họ nói hai bà trông giống bà Ngô Đình Nhu, người cho dựng tượng, và có lời đồn rằng chính bà đã yêu cầu tạc theo mình. Lời đồn ấy không có bằng chứng. Nhưng nó đi theo bức tượng đến cùng: tháng 11 năm 1963, khi chính quyền sụp đổ, đám đông kéo tượng xuống.\"},{\"languageCode\":\"en\",\"title\":\"A statue with Madame Nhu's face?\",\"script\":\"The statue of the Trung Sisters that once stood here had a very odd shape. The two sisters stood on a pedestal with three legs: one like an elephant's trunk, the other two like an elephant's legs. But Saigon talked about the faces. People said the sisters looked like Madame Nhu, who had put the statue up, and a rumour spread that she had asked for it. Nobody has proved the rumour. But it followed the statue to the end: in November 1963, when the government fell, a crowd tore it down.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("a4a0160a-1eda-57ea-ac05-a5fc8a6a4ba6"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("269136a0-1a33-5c6d-97ba-d62f633d8e63"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mê Linh Square\",\"url\":\"https://en.wikipedia.org/wiki/M%C3%AA_Linh_Square\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ngón tay chỉ ra sông\",\"script\":\"Hãy nhìn tay phải của Trần Hưng Đạo: ông đang chỉ qua sông Sài Gòn. Hải quân Việt Nam Cộng hòa chọn ông làm vị thánh bảo trợ, vì ông từng chỉ huy trận thủy chiến trên sông Bạch Đằng, đánh thắng quân Mông Cổ năm 1288. Bức tượng do ông Phạm Thông làm, dựng năm 1967. Khúc sông trước mặt cũng có chuyện riêng. Theo học giả Vương Hồng Sển, chính ở bến đối diện quảng trường này, tàu chiến Pháp đã thả neo khi đến đánh Sài Gòn năm 1859. Vị tướng thắng thủy chiến bây giờ đứng nhìn đúng chỗ đó.\"},{\"languageCode\":\"en\",\"title\":\"The finger that points at the river\",\"script\":\"Look at the right hand of Tran Hung Dao: he is pointing across the Saigon River. The South Vietnamese navy chose him as its patron saint, because he commanded the river battle of Bach Dang, won against the Mongols in 1288. The statue is by Pham Thong and was put up in 1967. The water in front of it has a story too. According to the scholar Vuong Hong Sen, French warships anchored at the wharf opposite this square when they came to take Saigon in 1859. The general who won a river battle now looks out over that very spot.\"}]"
                         },
                         new
                         {
@@ -2049,11 +2440,35 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("a7383de7-42d4-554e-ac3e-5308d02cc276"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("3933356b-12be-5f20-81bc-773dd38408f1"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Continental Saigon\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Continental_Saigon\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Đồng Khởi Street\",\"url\":\"https://en.wikipedia.org/wiki/%C4%90%E1%BB%93ng_Kh%E1%BB%9Fi_Street\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Một con đường, bốn cái tên\",\"script\":\"Con đường trước khách sạn kể lại lịch sử thành phố chỉ bằng những cái tên. Khi người Pháp mới đến, nó chỉ là đường số 6. Sau đó, nó thành đường Catinat, theo tên một chiến hạm Pháp, mà chiến hạm ấy lại mang tên một vị thống chế. Sau khi người Pháp rời đi, năm 1955, nó được đặt tên là Tự Do. Sau tháng 4 năm 1975, nó đổi thành Đồng Khởi, như bây giờ. Khách sạn mở cửa năm 1880, nên đã đi qua ba trong bốn cái tên. Bản thân nó cũng đóng cửa mười năm, từ 1976 đến 1986, rồi được tu sửa và trở lại với tên Continental.\"},{\"languageCode\":\"en\",\"title\":\"One street, four names\",\"script\":\"The street outside this hotel tells the history of the city through its names alone. When the French first came it was simply Street Number Six. Then it became Rue Catinat, after a French warship, which was itself named after a marshal. After the French had left, in 1955, it was called Tu Do, which means freedom. After April 1975 it became Dong Khoi, meaning general uprising, as it is today. The hotel opened in 1880, so it has lived through three of the four. It closed for ten years itself, from 1976 to 1986, and was then restored under the name Continental.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("41a74a55-280a-5994-a831-6543dffdb01d"),
                             OrderIndex = 1,
                             PoiId = new Guid("5fd2bfe0-7ebb-584a-a93f-51f99711cfef"),
                             Sources = "[{\"name\":\"Tuổi Trẻ\",\"title\":\"10 năm hoạt động, Đường sách TP.HCM thu trên 433 tỉ đồng\",\"url\":\"https://tuoitre.vn/10-nam-hoat-dong-duong-sach-tp-hcm-thu-tren-433-ti-dong-20260108141811215.htm\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"}]",
                             Texts = "[{\"languageCode\":\"vi\",\"title\":\"Con đường chỉ bán sách\",\"script\":\"Đây là Đường Sách, trên đường Nguyễn Văn Bình, ngay cạnh Bưu điện. Con đường ngắn này thành đường sách từ ngày 9 tháng 1 năm 2016. Lúc mở cửa chỉ có mười chín gian hàng của mười bốn nhà xuất bản và công ty sách. Mười năm sau, theo báo Tuổi Trẻ, ở đây có ba mươi gian hàng của hơn hai mươi đơn vị. Mỗi ngày có khoảng ba nghìn lượt khách, gần một phần ba là người nước ngoài. Nếu đi mỏi chân, đây là chỗ hợp để ngồi xuống với một cuốn sách.\"},{\"languageCode\":\"en\",\"title\":\"The street that sells only books\",\"script\":\"This is Book Street, on Nguyen Van Binh Street, right beside the Post Office. This short street became a book street on the ninth of January 2016. It opened with only nineteen stalls. Ten years later, according to the newspaper Tuoi Tre, it has thirty, run by more than twenty publishers and book companies. About three thousand people come every day, and almost a third of them are from abroad. If your feet are tired, this is a good place to sit down with a book.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("e9b0a9a3-ddf0-5503-9a05-a92ace3d528a"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("5fd2bfe0-7ebb-584a-a93f-51f99711cfef"),
+                            Sources = "[{\"name\":\"VietNamNet\",\"title\":\"Proposal seeks to honor archbishop in Ho Chi Minh City street name\",\"url\":\"https://vietnamnet.vn/en/proposal-seeks-to-honor-archbishop-in-ho-chi-minh-city-street-name-2557985.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Paul Nguyễn Văn Bình\",\"url\":\"https://en.wikipedia.org/wiki/Paul_Nguy%E1%BB%85n_V%C4%83n_B%C3%ACnh\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Con đường đổi tên ba lần\",\"script\":\"Con đường này chỉ dài chừng hai trăm mét, nhưng đã đổi tên ba lần. Ban đầu nó là đường Hồng Kông. Năm 1897, người Pháp gọi nó là đường Cardis. Năm 1955, nó thành đường Nguyễn Hậu. Đến ngày 7 tháng 4 năm 2000, nó mang tên Nguyễn Văn Bình, vị tổng giám mục đầu tiên của Sài Gòn, người giữ chức suốt ba mươi lăm năm, từ 1960 đến 1995. Nhà thờ Đức Bà ở ngay bên cạnh. Tháng 9 năm 2026, một linh mục đề nghị ghi thêm chức giám mục hoặc tổng giám mục vào tên đường.\"},{\"languageCode\":\"en\",\"title\":\"The street that changed its name three times\",\"script\":\"This street is only about two hundred metres long, but it has changed its name three times. At first it was Hong Kong Street. In 1897 the French called it Cardis Street. In 1955 it became Nguyen Hau Street. Since the seventh of April 2000 it has carried the name of Nguyen Van Binh, the first archbishop of Saigon, who served for thirty-five years, from 1960 to 1995. Notre-Dame Cathedral is right beside it. In September 2026 a priest suggested adding the title Bishop or Archbishop to the name of the street.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("5ac807e7-6d29-5045-b47e-2b16bf4e590e"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("5fd2bfe0-7ebb-584a-a93f-51f99711cfef"),
+                            Sources = "[{\"name\":\"Nông nghiệp và Môi trường\",\"title\":\"Đường sách Nguyễn Văn Bình, lật trang ký ức Sài thành\",\"url\":\"https://nongnghiepmoitruong.vn/duong-sach-nguyen-van-binh--lat-trang-ky-uc-sai-thanh-d795613.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Những đường sách đã biến mất\",\"script\":\"Trước đường sách này, Sài Gòn từng có những đường sách khác, và chúng lần lượt biến mất. Trước năm 1975, sách cũ, sách mới bày bán ở góc Lê Lợi và Công Lý, nay là Nam Kỳ Khởi Nghĩa. Chợ sách ấy tan, thì ở góc Ký Con và Đặng Thị Nhu lại mọc lên một chỗ khác, rồi cũng hết vào đầu năm 1980. Đường Trần Huy Liệu cũng từng có một dãy quầy sách cũ, kéo dài gần hai thập kỷ rồi tàn. Theo một bài báo, vào những năm người ta phải ăn khoai mì thay gạo, quầy sách là nồi cơm của nhiều gia đình.\"},{\"languageCode\":\"en\",\"title\":\"The book streets that disappeared\",\"script\":\"Before this book street, Saigon had others, and they vanished one after another. Before 1975 old and new books were sold at the corner of Le Loi and Cong Ly, now Nam Ky Khoi Nghia. When that market broke up, another grew at the corner of Ky Con and Dang Thi Nhu, and it was gone by early 1980. Tran Huy Lieu Street had a row of second-hand bookstalls too, which lasted almost twenty years and then faded away. According to one newspaper, in the years when people ate cassava instead of rice, a bookstall was what fed many families.\"}]"
                         },
                         new
                         {
@@ -2065,6 +2480,22 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("2c65b129-241d-54db-8446-2e61f7e47421"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("8c48941c-5dd9-55ab-a896-62de678c4967"),
+                            Sources = "[{\"name\":\"VnExpress\",\"title\":\"Thảo Cầm Viên xưa và nay\",\"url\":\"https://vnexpress.net/thao-cam-vien-xua-va-nay-4144995.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Con voi đồng của vua Thái Lan\",\"script\":\"Trong Thảo Cầm Viên có hai loại voi. Loại thứ nhất là voi thật. Loại thứ hai chỉ có một con, bằng đồng, cao một mét rưỡi và nặng hơn ba tấn. Đó là quà của vua Thái Lan, tặng năm 1930. Từ đó đến nay, con voi đồng đã chứng kiến nhiều chuyện. Những năm 1945 đến 1955, quân đội Pháp đóng trong vườn, và nhiều chuồng trại bị phá. Năm 1956, khu vườn mới mang cái tên Thảo Cầm Viên Sài Gòn. Bạn thử tìm con voi đồng xem, nó đứng cạnh ngôi đền.\"},{\"languageCode\":\"en\",\"title\":\"The bronze elephant from the King of Siam\",\"script\":\"There are two kinds of elephant in this zoo. The first kind is real. Of the second kind there is only one: it is made of bronze, one and a half metres high, and weighs more than three tonnes. It was a gift from the King of Siam, today's Thailand, in 1930. The bronze elephant has seen a great deal since then. Between 1945 and 1955 French troops were stationed in the gardens and many enclosures were destroyed. In 1956 the gardens took the name they have today. See if you can find it. It stands beside the temple.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("56cbd6b0-66e8-5027-9c6a-ab1c4d3127b1"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("8c48941c-5dd9-55ab-a896-62de678c4967"),
+                            Sources = "[{\"name\":\"VnExpress\",\"title\":\"Thảo Cầm Viên xưa và nay\",\"url\":\"https://vnexpress.net/thao-cam-vien-xua-va-nay-4144995.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Quán nước của biệt động\",\"script\":\"Trong khuôn viên này có một quán nước tên là Nhan Hương, mở từ năm 1963. Thời chiến tranh, quán là một cơ sở bí mật của biệt động Sài Gòn. Ngày nay, quán được giữ gần như nguyên trạng để khách tham quan. Ngôi đền gần cổng cũng có hai cuộc đời. Người Pháp xây nó năm 1926 để tưởng niệm lính Việt chết vì nước Pháp trong Thế chiến thứ nhất. Sau năm 1954, nó trở thành đền thờ Quốc Tổ Hùng Vương.\"},{\"languageCode\":\"en\",\"title\":\"The commandos' café\",\"script\":\"In these grounds there is a refreshment stall called Nhan Huong, open since 1963. During the war it was a secret base of the Saigon commandos, who fought against the southern government. Today it is kept almost as it was, for visitors to see. The temple near the gate has had two lives as well. The French built it in 1926 in memory of Vietnamese soldiers who died for France in the First World War. After 1954 it became a temple to the Hung Kings, the legendary founders of the nation.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("bdb63e8d-cb88-5d52-a65a-993e2f06369f"),
                             OrderIndex = 1,
                             PoiId = new Guid("64a399fa-f9e3-595e-93df-4779068cba44"),
@@ -2073,11 +2504,219 @@ namespace GeoGuide.Cms.Migrations
                         },
                         new
                         {
+                            Id = new Guid("733def19-39f0-540d-8a6e-55f4ec2e2c59"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("64a399fa-f9e3-595e-93df-4779068cba44"),
+                            Sources = "[{\"name\":\"VietNamNet\",\"title\":\"Daily fire offering and stone prayer rituals at Saigon's 100-year-old temple\",\"url\":\"https://vietnamnet.vn/en/daily-fire-offering-and-stone-prayer-rituals-at-saigon-s-100-year-old-temple-2477166.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Lời thì thầm vào bức tường đá\",\"script\":\"Nếu vào đền, hãy đi vòng ra phía sau. Ở đó có một bức tường đá lớn. Sau khi khấn ở chính điện, người ta đến áp mặt và hai bàn tay lên đá, rồi thì thầm điều mình mong với nữ thần. Mỗi ngày hai lần, mười giờ sáng và năm giờ chiều, trong đền có lễ dâng lửa. Thầy tế cầm chiếc khay nhỏ đựng than hồng, đưa trước các vị thần và đọc kinh. Sau đó, mọi người hơ tay trên ngọn lửa rồi chạm nhẹ lên mặt. Tháng 10 năm 2025, ngôi đền được công nhận là di tích cấp thành phố.\"},{\"languageCode\":\"en\",\"title\":\"Whispering to the stone\",\"script\":\"If you go in, walk around to the back. There is a large stone wall there. After praying in the main hall, people come and press their face and both hands against the stone, and whisper their wish to the goddess. Twice a day, at ten in the morning and five in the afternoon, there is a fire offering. The priest holds a small tray of glowing charcoal, waves it before the gods and recites prayers. Then everyone holds their hands over the flame and gently touches their face. In October 2025 the temple was recognised as a heritage site of the city.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("3deaaa44-047a-51ee-9148-25ddef91b861"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("64a399fa-f9e3-595e-93df-4779068cba44"),
+                            Sources = "[{\"name\":\"Scroll.in\",\"title\":\"Mariamman in Saigon: the story of Vietnam's most famous Hindu temple\",\"url\":\"https://scroll.in/magazine/1006862/mariamman-in-saigon-the-story-of-vietnams-most-famous-hindu-temple\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Từ một pho tượng trong căn nhà nhỏ\",\"script\":\"Ngôi đền này bắt đầu rất nhỏ. Đầu những năm 1880, một người Tamil ở Sài Gòn dựng một căn nhà nhỏ để đặt pho tượng thần của mình. Sau đó, cộng đồng đưa thợ từ Madras, miền Nam Ấn Độ, sang xây ngôi đền như bạn thấy. Trong cộng đồng ấy có người Chettiar, nhiều người mở tiệm cho vay ở tận các làng ven sông Mê Kông. Sau năm 1975, ngôi đền được giao cho chính quyền địa phương trông coi. Từ giữa những năm 1990, người Tamil khá giả ở Malaysia và Singapore lại góp tiền giúp đền. Người Việt đến đây dâng hoa lài, hoa huệ, gạo và cả mì, và nhiều người thấy nữ thần này gần với Bà Đen.\"},{\"languageCode\":\"en\",\"title\":\"From one idol in a small house\",\"script\":\"This temple began very small. In the early 1880s a Tamil man in Saigon built a little house to keep his idol in. Later the community brought craftsmen from Madras, in southern India, to build the temple you see. Among them were the Chettiars, who even opened moneylending businesses in villages along the Mekong. After 1975 the temple was handed over to the local authorities. Since the mid-1990s wealthy Tamils in Malaysia and Singapore have given money to support it. Vietnamese visitors bring jasmine, lilies, rice and even noodles, and many feel that this goddess is close to Ba Den, the Black Lady.\"}]"
+                        },
+                        new
+                        {
                             Id = new Guid("40d48119-37db-5855-b761-d7b2ba8cdd3d"),
                             OrderIndex = 1,
                             PoiId = new Guid("c854d2ce-2a97-5ffb-a97b-26c6c3fba913"),
                             Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Quach Dam: Cho Lon's King of Commerce\",\"url\":\"https://www.historicvietnam.com/quach-dam/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Bình Tây Market\",\"url\":\"https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"}]",
                             Texts = "[{\"languageCode\":\"vi\",\"title\":\"Người xây chợ không kịp thấy chợ mở cửa\",\"script\":\"Đây là chợ Bình Tây, ngôi chợ lớn nhất Chợ Lớn. Người góp đất và tiền để xây là Quách Đàm, một thương nhân sinh năm 1863 ở vùng Triều Châu. Ông bắt đầu bằng nghề mua bán chai lọ cũ, rồi chuyển sang da trâu, bong bóng cá, và dần thành người giàu có. Năm 1925, ông tặng thành phố khu đất này. Chợ xây được nửa chừng thì ông mất, tháng 5 năm 1927. Đến ngày 28 tháng 9 năm 1928, chợ mới khánh thành. Tượng đồng của ông từng đứng giữa sân chợ, nay nằm ở Bảo tàng Mỹ thuật. Trước đài nước trong chợ bây giờ là một bức tượng bán thân.\"},{\"languageCode\":\"en\",\"title\":\"The man who never saw his market open\",\"script\":\"This is Binh Tay Market, the largest market in Cholon. The man who gave the land and helped to pay for it was Quach Dam, a merchant born in 1863 in the Chaozhou region of China. He began by buying and selling old bottles, moved on to buffalo hides and fish bladders, and slowly grew rich. In 1925 he gave this land to the city. He died in May 1927, when the market was only half built. It opened on the twenty-eighth of September 1928. His bronze statue once stood in the middle of the courtyard and is now at the Museum of Fine Arts. A bust stands in front of the market fountain today.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("7d53f073-c145-5d61-86a1-fc50e19e441b"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("c854d2ce-2a97-5ffb-a97b-26c6c3fba913"),
+                            Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Quach Dam – Cho Lon's \\\"King of Commerce\\\"\",\"url\":\"https://www.historicvietnam.com/quach-dam/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Saigoneer\",\"title\":\"The Story of Quách Đàm, the Man Who Shaped Modern Chợ Lớn, Part 2\",\"url\":\"https://saigoneer.com/saigon-heritage/1816-quach-dam-the-man-who-shaped-modern-ch-l-n-part-21\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ngày Chợ Lớn im lặng\",\"script\":\"Ngày 29 tháng 5 năm 1927, đám tang Quách Đàm đi từ nhà ông ra nghĩa trang Phú Thọ. Hơn một nghìn năm trăm tấm trướng và vòng hoa được gửi đến. Một tờ báo thời đó viết rằng thành phố vốn ồn ào bỗng chìm vào im lặng kính cẩn. Ba năm sau, bức tượng đồng của ông được khánh thành giữa chợ, trên đài phun nước. Trong tượng, một tay ông cầm tờ giấy hiến đất, tay kia cầm cuộn giấy ghi những việc thiện ông đã làm. Báo Pháp hồi ấy gọi ông là vua thương mại. Sau năm 1975, tượng bị hạ xuống và cất vào kho, đến năm 1992 mới được bày lại, nhưng ở Bảo tàng Mỹ thuật.\"},{\"languageCode\":\"en\",\"title\":\"The day Cholon fell silent\",\"script\":\"On the twenty-ninth of May 1927 the funeral of Quach Dam went from his house to the cemetery at Phu Tho. More than fifteen hundred banners and wreaths had been sent. A newspaper of the time wrote that the usually noisy city descended into respectful silence. Three years later his bronze statue was unveiled in the middle of the market, above a fountain. In one hand he holds the deed that gave the land, in the other a scroll of his good works. French newspapers called him the king of commerce. After 1975 the statue was put into storage. It was shown again in 1992, but at the Museum of Fine Arts.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("212f309a-a779-5435-bca7-d44b65901e83"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("c854d2ce-2a97-5ffb-a97b-26c6c3fba913"),
+                            Sources = "[{\"name\":\"Việt Nam News\",\"title\":\"Through the lens: 90-year-old Bình Tây Market reopens after renovation\",\"url\":\"https://vietnamnews.vn/life-style/480224/through-the-lens-90-year-old-binh-tay-market-reopens-after-renovation.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Bốn mặt đồng hồ và mái ngói âm dương\",\"script\":\"Hãy lùi ra và nhìn lên tháp. Trên đó có bốn mặt đồng hồ, nên đứng hướng nào cũng biết giờ, và có hai con rồng canh giữ. Mái chợ lợp ngói âm dương, trang trí rồng và phượng. Nhìn rất Trung Hoa, nhưng người vẽ kiểu lại là một kiến trúc sư Pháp. Cuối năm 2016, chợ đóng cửa để sửa chữa lớn, tốn hơn một trăm tỉ đồng, và giữ nguyên dáng cũ. Giữa tháng 11 năm 2018, chợ mở lại, với hơn một nghìn bốn trăm sạp trên hai tầng. Đây là chợ bán sỉ lớn nhất thành phố.\"},{\"languageCode\":\"en\",\"title\":\"Four clock faces and a yin-yang roof\",\"script\":\"Step back and look up at the tower. It has four clock faces, so you can read the time from any side, and two dragons keep watch. The roofs are laid with yin-yang tiles and decorated with dragons and phoenixes. It looks very Chinese, yet the man who designed it was a French architect. At the end of 2016 the market closed for major repairs, which cost more than one hundred billion dong and kept its old shape. It reopened in the middle of November 2018, with more than fourteen hundred stalls on two floors. This is a wholesale market, the largest in the city.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("caef4b4b-0994-5ad6-9321-aebc805c8133"),
+                            OrderIndex = 1,
+                            PoiId = new Guid("6b73c26e-389f-5854-9058-e237a902bd7a"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"22 Gia Long Street\",\"url\":\"https://en.wikipedia.org/wiki/22_Gia_Long_Street\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hubert van Es\",\"url\":\"https://en.wikipedia.org/wiki/Hubert_van_Es\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Bức ảnh ai cũng tưởng là đại sứ quán\",\"script\":\"Đây là tòa nhà số 22 Lý Tự Trọng. Có thể bạn đã thấy nóc nhà này rồi: một chiếc trực thăng đậu trên mái, một hàng người leo thang chen nhau lên. Bức ảnh chụp ngày 29 tháng 4 năm 1975, và nhiều nơi trên thế giới ghi đó là Đại sứ quán Mỹ. Thật ra không phải. Đây là chung cư Pittman, nơi ở của nhân viên cơ quan viện trợ Mỹ, còn tầng trên cùng dành cho một quan chức CIA. Người chụp, ông Hubert van Es, đã ghi chú thích đúng. Nhưng văn phòng hãng tin ở Tokyo sửa lại, và ông đính chính mãi không được.\"},{\"languageCode\":\"en\",\"title\":\"The photograph everyone gets wrong\",\"script\":\"This is number 22 Ly Tu Trong Street. You may have seen its roof before: a helicopter on top, and a line of people climbing a ladder towards it. The picture was taken on the twenty-ninth of April 1975, and it was widely said to show the American embassy. It did not. This was the Pittman Apartments, home to staff of the American aid agency, with the top floor kept for a senior CIA officer. The photographer, Hubert van Es, wrote the correct caption. But his agency's office in Tokyo changed it, and he never managed to have it put right.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("8ae22176-3cc5-597a-8cb7-92fee92bf252"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("6b73c26e-389f-5854-9058-e237a902bd7a"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hubert van Es\",\"url\":\"https://en.wikipedia.org/wiki/Hubert_van_Es\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Mười tấm phim trên nóc nhà\",\"script\":\"Hôm đó, từ xa, ông van Es thấy khoảng hai ba chục người trên nóc nhà này. Một người Mỹ mặc thường phục đứng trên đầu thang, kéo từng người lên và đẩy vào trực thăng. Loại máy bay ấy được khuyến cáo chở tối đa tám người. Nó cất cánh với mười hai hay mười bốn. Những người ở lại chờ nhiều giờ, mong có chuyến nữa, nhưng không có chuyến nào. Ông chụp khoảng mười tấm, rồi vội về phòng tối để kịp gửi ảnh sang Tokyo lúc năm giờ chiều. Hôm sau, chiến tranh kết thúc.\"},{\"languageCode\":\"en\",\"title\":\"Ten frames of a rooftop\",\"script\":\"That day, from a distance, van Es saw twenty or thirty people on this roof. An American in civilian clothes stood at the top of the ladder, pulling people up and pushing them into the helicopter. Eight was the recommended maximum for that model. It took off with twelve or fourteen. Those who were left waited for hours, hoping for another helicopter, but none came. He took about ten frames, then hurried back to the darkroom, in time to send a print to Tokyo at five in the afternoon. The next day the war was over.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("250125d5-cc4c-5b61-86c7-84ec6e96a0f3"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("6b73c26e-389f-5854-9058-e237a902bd7a"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"22 Gia Long Street\",\"url\":\"https://en.wikipedia.org/wiki/22_Gia_Long_Street\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Từ tên vua đến tên chàng trai mười bảy tuổi\",\"script\":\"Con đường này từng mang tên Gia Long, vị vua lên ngôi năm 1802. Sau năm 1975, nó được đổi thành Lý Tự Trọng, tên một chiến sĩ cộng sản bị người Pháp xử tử khi mới mười bảy tuổi. Còn sân thượng nổi tiếng kia thì khách có thể lên xem. Theo Wikipedia, bạn đi thang máy lên tầng chín, và hồi tháng 6 năm 2026, giá vào là một trăm nghìn đồng. Chiếc trực thăng trong bức ảnh đậu ngay trên nóc buồng thang máy.\"},{\"languageCode\":\"en\",\"title\":\"From an emperor to a boy of seventeen\",\"script\":\"This street used to be named after Gia Long, the emperor who took the throne in 1802. After 1975 it became Ly Tu Trong Street, after a young communist whom the French executed when he was only seventeen. As for the famous roof, visitors can go up to see it. According to Wikipedia you take the lift to the ninth floor, and in June 2026 the price was one hundred thousand dong. In the photograph the helicopter stands right on top of the lift shaft.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("d7c1c462-2136-5bc8-9c69-88180ca6bd8c"),
+                            OrderIndex = 1,
+                            PoiId = new Guid("c377114c-d00f-53b6-96ec-6f744326e078"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Five O'Clock Follies\",\"url\":\"https://en.wikipedia.org/wiki/Five_O%27Clock_Follies\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Rex Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Rex_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Trò hề lúc năm giờ\",\"script\":\"Đây là khách sạn Rex. Trong chiến tranh, chiều nào quân đội Mỹ cũng họp báo ở đây, kể lại trận đánh trong ngày. Các phóng viên nghe nhiều đến mức không còn tin, và đặt cho buổi họp một biệt danh: Trò hề lúc năm giờ. Thật ra họp báo bắt đầu lúc bốn giờ bốn mươi lăm. Có phóng viên gọi đó là vở bi hài kịch diễn lâu nhất Đông Nam Á. Người thì nói đùa cay đắng, người thì lớn tiếng cãi với sĩ quan. Buổi cuối cùng diễn ra ngày 27 tháng 1 năm 1973, đúng ngày Hiệp định Paris có hiệu lực.\"},{\"languageCode\":\"en\",\"title\":\"The Five O'Clock Follies\",\"script\":\"This is the Rex Hotel. During the war the American military held a press briefing here every afternoon, to describe the day's fighting. The reporters heard so much that they stopped believing it, and gave the briefing a nickname: the Five O'Clock Follies. In fact it began at a quarter to five. One journalist called it the longest-playing tragicomedy in Southeast Asia. Some made bitter jokes, others shouted at the officers. The last briefing was held on the twenty-seventh of January 1973, the very day the Paris peace agreement came into force.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("caf79811-3893-5e1d-a6a9-6ce225884dc1"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("c377114c-d00f-53b6-96ec-6f744326e078"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Rex Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Rex_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ba rạp chiếu phim dưới một mái nhà\",\"script\":\"Trước khi nổi tiếng vì họp báo, nơi này là chỗ đi chơi. Từ năm 1959, vợ chồng ông bà Ưng Thi biến một tòa nhà bán xe hơi cũ thành khu giải trí Rex. Ở đây có ba rạp chiếu phim, nhà hàng tự chọn, vũ trường và cả thư viện. Rạp lớn chứa được một nghìn hai trăm khách, có máy lạnh, âm thanh nổi và màn ảnh rộng một trăm năm mươi mét vuông, thuộc loại hiện đại nhất thời đó.\"},{\"languageCode\":\"en\",\"title\":\"Three cinemas under one roof\",\"script\":\"Before it was famous for briefings, this was a place to have fun. From 1959 Mr and Mrs Ung Thi turned an old car showroom into the Rex Complex. It had three cinemas, a cafeteria, a dance hall and even a library. The main cinema held up to twelve hundred people and offered air conditioning, stereo sound and a screen of one hundred and fifty square metres, among the most modern of its day.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("31c8ab45-d219-5d16-bc35-6f9524d104dd"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("c377114c-d00f-53b6-96ec-6f744326e078"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Rex Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Rex_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Những vị khách đầu tiên\",\"script\":\"Những vị khách đầu tiên của khách sạn này không phải khách du lịch. Năm 1961, khi tòa nhà còn đang hoàn thiện, bốn trăm lính Mỹ đã dọn vào ở. Tầng trệt khi ấy có thư viện Abraham Lincoln của Trung tâm Văn hóa Mỹ. Quán rượu trên sân thượng trở thành chỗ quen của sĩ quan và phóng viên chiến trường. Sau chiến tranh, năm 1976, nơi này đổi tên thành khách sạn Bến Thành. Mười năm sau, cái tên Rex trở lại. Chỗ thư viện ngày xưa bây giờ là dãy cửa hàng thời trang hạng sang.\"},{\"languageCode\":\"en\",\"title\":\"The first guests\",\"script\":\"The first guests of this hotel were not tourists. In 1961, while the building was still being finished, four hundred American soldiers moved in. On the ground floor was the Abraham Lincoln Library of the American Culture Centre. The rooftop bar became a favourite of officers and war correspondents. After the war, in 1976, the place was renamed the Ben Thanh Hotel. Ten years later the name Rex came back. Where the library used to be there is now a row of luxury fashion shops.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("1f7737c1-35dc-5524-8142-37e8f3fb4d4e"),
+                            OrderIndex = 1,
+                            PoiId = new Guid("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Khách sạn mang tên máy bay\",\"script\":\"Đây là khách sạn Caravelle. Cái tên không lấy từ một con người hay một vùng đất, mà từ một chiếc máy bay phản lực của hãng Air France, chủ khách sạn lúc bấy giờ. Trước đó, góc phố này là Café de la Terrasse, một trong những quán cà phê đầu tiên và nổi tiếng nhất Sài Gòn. Khách sạn mở cửa đúng đêm Giáng sinh năm 1959. Khi ấy, nó là tòa nhà cao nhất và hiện đại nhất thành phố, có cẩm thạch Ý, kính chống đạn và máy phát điện riêng. Mà nó chỉ cao mười tầng.\"},{\"languageCode\":\"en\",\"title\":\"The hotel named after an aeroplane\",\"script\":\"This is the Caravelle Hotel. Its name comes not from a person or a place, but from a jet airliner flown by Air France, which owned the hotel at the time. Before that, this corner was the Café de la Terrasse, one of the first and most famous cafés in Saigon. The hotel opened on Christmas Eve 1959. It was then the tallest and most modern building in the city, with Italian marble, bullet-proof glass and its own generator. And it was only ten storeys high.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("96efdab6-6e85-5317-9b09-089c6874cafa"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Quả bom ở phòng 514\",\"script\":\"Trong chiến tranh, khách sạn này đầy nhà báo. Ba hãng truyền hình lớn của Mỹ, NBC, ABC và CBS, đều đặt văn phòng ở đây, cùng với đại sứ quán Úc và New Zealand. Gần trưa ngày 25 tháng 8 năm 1964, một quả bom nổ trong phòng 514, đúng tầng có nhiều phóng viên nước ngoài ở. Chín phòng hư hại, kính xe dưới đường vỡ tung, một số người bị thương. Nhưng không ai chết. Lúc đó, các phóng viên ở tầng ấy đều đang ra ngoài săn tin.\"},{\"languageCode\":\"en\",\"title\":\"The bomb in room 514\",\"script\":\"During the war this hotel was full of journalists. The three big American networks, NBC, ABC and CBS, all had their offices here, as did the embassies of Australia and New Zealand. Late in the morning of the twenty-fifth of August 1964 a bomb went off in room 514, on a floor where many foreign reporters lived. Nine rooms were damaged, car windows in the street were blown out, and a number of people were hurt. But nobody died. The journalists on that floor were all out, looking for news.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("de4c5ffa-55de-56cf-be5d-a61f51c0e594"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Manifesto\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Manifesto\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Mười tám chữ ký\",\"script\":\"Tháng 4 năm 1960, mười tám chính khách họp báo tại khách sạn này. Họ đều chống cộng, và mười một người từng làm bộ trưởng. Nhưng hôm ấy, họ phê phán chính tổng thống của mình, ông Ngô Đình Diệm. Họ yêu cầu ông cho dân nhiều tự do hơn, sửa đổi bộ máy và chấp nhận có phe đối lập. Vì được công bố ở đây, bản tuyên bố được gọi là Tuyên ngôn Caravelle. Vài tháng sau, một cuộc đảo chính nổ ra và thất bại. Sau đó, phần lớn trong số mười tám người bị bắt.\"},{\"languageCode\":\"en\",\"title\":\"Eighteen signatures\",\"script\":\"In April 1960 eighteen politicians held a press conference in this hotel. All of them were anti-communists, and eleven had been cabinet ministers. But that day they criticised their own president, Ngo Dinh Diem. They asked him to allow more freedom, to reform the administration and to accept an opposition. Because it was presented here, their statement became known as the Caravelle Manifesto. A few months later a coup was attempted and failed. After that, most of the eighteen were arrested.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("7d5d41e6-0bcc-5406-88d2-47179ee93793"),
+                            OrderIndex = 4,
+                            PoiId = new Guid("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Khách sạn đi đóng phim\",\"script\":\"Năm 2002, khách sạn này đóng vai một khách sạn khác. Đạo diễn Phillip Noyce quay phim Người Mỹ trầm lặng, có nhiều cảnh ở Continental, ngay bên kia quảng trường. Nhưng Continental đang sửa chữa và chi phí quay quá cao, nên Caravelle được hóa trang để đóng thế, dù hai nơi chẳng giống nhau chút nào. Diễn viên Michael Caine ở luôn tại đây. Nhân viên nhớ ông rất dễ mến, hay ngồi uống trà và trò chuyện. Khi phát hiện bữa buffet có món thịt bò nướng kiểu Anh, ông trở thành khách quen của nhà hàng.\"},{\"languageCode\":\"en\",\"title\":\"The hotel that acted in a film\",\"script\":\"In 2002 this hotel played the part of another. The director Phillip Noyce was filming The Quiet American, which is set at the Continental, just across the square. But the Continental was being renovated and filming there cost too much, so the Caravelle was made up to stand in for it, although the two look nothing alike. The actor Michael Caine stayed here. The staff remember him as very friendly, drinking tea and chatting. When he discovered roast beef and Yorkshire pudding on the buffet, he became a regular at the restaurant.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("a757cfa2-1dcd-5cf8-af71-588f8b2f7675"),
+                            OrderIndex = 1,
+                            PoiId = new Guid("4ef3047a-0b7f-5747-afcb-b45894bc1dc3"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Majestic (Saigon)\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Majestic_(Saigon)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Continental Saigon\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Continental_Saigon\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Khách sạn của người đã khuất\",\"script\":\"Đây là khách sạn Majestic, nằm ở đầu đường Đồng Khởi, nhìn ra sông Sài Gòn. Khách sạn xây năm 1925, lúc đầu có ba tầng và bốn mươi bốn phòng. Nhiều nơi ghi người xây là Hui Bon Hoa, tức chú Hỏa, một trong những người giàu nhất miền Nam. Nhưng có một điều khó hiểu: chú Hỏa mất từ năm 1901, trong chuyến về thăm quê ở Trung Quốc. Vì vậy, có người nói đúng hơn thì gia đình ông mới là người xây. Đến năm 1948, một phần khách sạn về tay Mathieu Franchini, cũng là chủ khách sạn Continental trên cùng con đường.\"},{\"languageCode\":\"en\",\"title\":\"The hotel of a man who was already dead\",\"script\":\"This is the Hotel Majestic, at the river end of Dong Khoi Street. It was built in 1925, with three storeys and forty-four rooms. Many accounts say that the builder was Hui Bon Hoa, known as Uncle Hoa, one of the richest men in the south. But something does not fit: he died in 1901, on a visit to his home town in China. So some say it was really his family who built it. In 1948 part of the hotel was bought by Mathieu Franchini, who also owned the Continental, further up the same street.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("df707e3f-2fb9-5352-87b9-0f0c15f4aba4"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("4ef3047a-0b7f-5747-afcb-b45894bc1dc3"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Majestic (Saigon)\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Majestic_(Saigon)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ngày đám đông kéo đến\",\"script\":\"Sau Hiệp định Genève năm 1954, một ủy ban quốc tế được lập ra để giám sát việc đình chiến ở Việt Nam. Văn phòng của họ đặt ngay trong khách sạn Majestic. Ngày 20 tháng 7 năm 1955, đúng một năm sau ngày đất nước bị chia đôi, một đoàn người biểu tình kéo đến đây để phản đối ủy ban. Cuộc biểu tình biến thành bạo động, có đốt phá. Văn phòng ủy ban và cả khách sạn bị hư hại nặng. Mặt tiền sang trọng mà bạn thấy hôm nay từng trải qua một ngày như thế.\"},{\"languageCode\":\"en\",\"title\":\"The day the crowd came\",\"script\":\"After the Geneva Accords of 1954 an international commission was set up to supervise the ceasefire in Vietnam. Its offices were in the Hotel Majestic. On the twentieth of July 1955, exactly one year after the country was divided, a crowd of protesters marched here to demonstrate against the commission. The protest turned violent, with burning and destruction. The commission's offices and the hotel as a whole were badly damaged. The elegant front you see today has lived through a day like that.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("10c18a74-05a3-5baa-b17b-5a0a48e5138b"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("4ef3047a-0b7f-5747-afcb-b45894bc1dc3"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Majestic (Saigon)\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Majestic_(Saigon)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Bốn ngày trước khi chiến tranh kết thúc\",\"script\":\"Ngày 26 tháng 4 năm 1975, bốn ngày trước khi chiến tranh kết thúc, khách sạn này trúng đạn pháo và hư hại nặng. Khi ấy nó cao hơn lúc ban đầu: năm 1965, kiến trúc sư Ngô Viết Thụ, người vẽ Dinh Độc Lập, đã thiết kế thêm hai tầng. Tên của khách sạn cũng thay đổi theo thời cuộc. Có lúc nó là Hoàn Mỹ. Sau năm 1975, nó thành Cửu Long, và dùng làm nhà khách của nhà nước. Rồi cái tên Majestic trở lại.\"},{\"languageCode\":\"en\",\"title\":\"Four days before the end of the war\",\"script\":\"On the twenty-sixth of April 1975, four days before the war ended, this hotel was hit by artillery and badly damaged. It was taller by then than at the start: in 1965 two more storeys had been added to a design by Ngo Viet Thu, the architect of the Independence Palace. The name of the hotel changed with the times too. For a while it was the Hoan My. After 1975 it became the Cuu Long, after the Mekong River, and served as a government guest house. Later the name Majestic came back.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("908e2b4d-41c8-5178-97d2-0e01e0950e0b"),
+                            OrderIndex = 1,
+                            PoiId = new Guid("7655b46e-588f-5bed-bd36-60519a6e4a39"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Xá Lợi Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/X%C3%A1_L%E1%BB%A3i_Pagoda\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress International\",\"title\":\"A spiritual high: tallest bell tower in Saigon\",\"url\":\"https://e.vnexpress.net/news/travel-life/a-spiritual-high-tallest-bell-tower-in-saigon-3764238.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ngôi chùa có tháp chuông bảy tầng\",\"script\":\"Đây là chùa Xá Lợi. Xá lợi là phần còn lại của Đức Phật hay các vị cao tăng sau khi hỏa táng, và ngôi chùa được xây để thờ xá lợi Phật. Chùa được xây năm 1956, khánh thành năm 1958, và được coi là ngôi chùa hiện đại đầu tiên của Sài Gòn: chánh điện chỉ thờ một pho tượng Phật Thích Ca lớn, và có giảng đường cho bốn trăm người. Tháp chuông cao ba mươi hai mét, có bảy tầng. Trên tầng cao nhất treo quả chuông nặng hai tấn, đúc theo mẫu chuông chùa Thiên Mụ ở Huế.\"},{\"languageCode\":\"en\",\"title\":\"The pagoda with a seven-storey bell tower\",\"script\":\"This is Xa Loi Pagoda. Xa loi are the relics of the Buddha or of great monks, left after cremation, and this pagoda was built to hold a relic of the Buddha. Work began in 1956 and it opened in 1958. It is described as the first modern-style pagoda in Saigon, with one single large statue of the Buddha in the main hall, and a preaching hall for four hundred people. The bell tower is thirty-two metres high and has seven storeys. At the very top hangs a bell weighing two tonnes, modelled on the bell of Thien Mu Pagoda in Hue.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("b0aa877f-b00f-50fd-8fcc-031c9d17a0a5"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("7655b46e-588f-5bed-bd36-60519a6e4a39"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Xá Lợi Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/X%C3%A1_L%E1%BB%A3i_Pagoda\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Arrest and assassination of Ngo Dinh Diem\",\"url\":\"https://en.wikipedia.org/wiki/Arrest_and_assassination_of_Ngo_Dinh_Diem\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Tiếng chiêng lúc nửa đêm\",\"script\":\"Mùa hè năm 1963, ngôi chùa này là một trung tâm của phong trào Phật giáo phản đối chính quyền Ngô Đình Diệm. Sau nửa đêm, rạng sáng ngày 21 tháng 8, lính đặc biệt và cảnh sát phá cổng xông vào. Trong chùa, người ta đánh chiêng báo động, nhưng tiếng chiêng chìm trong tiếng súng và lựu đạn. Tăng ni chống đỡ bằng những tấm khiên gỗ. Hai nhà sư nhảy qua tường sau, sang khu nhà của cơ quan viện trợ Mỹ, và được cho tị nạn. Hơn hai tháng sau, chính quyền ông Diệm sụp đổ.\"},{\"languageCode\":\"en\",\"title\":\"The gong at midnight\",\"script\":\"In the summer of 1963 this pagoda was a centre of the Buddhist protests against the government of Ngo Dinh Diem. Shortly after midnight on the twenty-first of August, special forces and police broke through the gates. Inside, a gong was struck to raise the alarm, but it was drowned out by gunfire and grenades. Monks and nuns defended themselves behind wooden shields. Two monks jumped over the back wall into the grounds of the American aid mission, and were given asylum. A little more than two months later Diem's government fell.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("b73ae3d1-2e1c-564a-8e12-555cccfc3758"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("7655b46e-588f-5bed-bd36-60519a6e4a39"),
+                            Sources = "[{\"name\":\"Tuổi Trẻ\",\"title\":\"Lễ an vị vĩnh viễn xá lợi trái tim Bồ tát Thích Quảng Đức tại Việt Nam Quốc Tự\",\"url\":\"https://tuoitre.vn/le-an-vi-vinh-vien-xa-loi-trai-tim-bo-tat-thich-quang-duc-tai-viet-nam-quoc-tu-2025122908390169.htm\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Xá Lợi Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/X%C3%A1_L%E1%BB%A3i_Pagoda\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress International\",\"title\":\"A spiritual high: tallest bell tower in Saigon\",\"url\":\"https://e.vnexpress.net/news/travel-life/a-spiritual-high-tallest-bell-tower-in-saigon-3764238.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Trái tim không cháy\",\"script\":\"Năm 1963, hòa thượng Thích Quảng Đức tự thiêu ở Sài Gòn để phản đối việc đàn áp Phật giáo. Các nhân chứng kể rằng khi hỏa táng, trái tim ông không cháy, đốt lại lần nữa vẫn còn nguyên. Trái tim được đưa về chùa Xá Lợi để thờ. Trong cuộc đột kích tháng 8, nó bị lấy đi. Về sau, nó được giữ trong ngân hàng. Đến năm 2025, trái tim được rước ra cho Phật tử chiêm bái, và ngày 29 tháng 12 năm ấy, được an vị vĩnh viễn ở Việt Nam Quốc Tự.\"},{\"languageCode\":\"en\",\"title\":\"The heart that would not burn\",\"script\":\"In 1963 the monk Thich Quang Duc set himself on fire in Saigon, to protest against the persecution of Buddhists. Witnesses said that when his body was cremated his heart did not burn, and that it stayed whole even when it was burned again. The heart was brought to Xa Loi Pagoda. In the raid that August it was taken away. Later it was kept in a bank. In 2025 it was brought out for Buddhists to venerate, and on the twenty-ninth of December that year it was laid to rest for good at Vietnam Quoc Tu Pagoda.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("11c08d78-0258-5225-8d8d-02e7cdd2ddbf"),
+                            OrderIndex = 1,
+                            PoiId = new Guid("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140"),
+                            Sources = "[{\"name\":\"Local Vietnam\",\"title\":\"Cha Tam Church in Saigon – A local guide\",\"url\":\"https://localvietnam.com/ho-chi-minh-city/cha-tam-church/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Nhà thờ mang tên cha Tam\",\"script\":\"Đây là nhà thờ Cha Tam, trong Chợ Lớn. Tên chính thức là nhà thờ Thánh Phanxicô Xaviê, nhưng ai cũng gọi theo tên vị linh mục lập ra nó, cha Pierre d'Assou, tức cha Tam. Nhà thờ khởi công ngày 3 tháng 12 năm 1900, khánh thành ngày 10 tháng 1 năm 1902. Quanh nhà thờ khi ấy còn có trường mẫu giáo, nhà nội trú và nhà cho thuê. Sau khi cha Tam mất năm 1934, giáo dân thưa dần. Đến năm 1952, các linh mục từ Trung Quốc sang, và cộng đồng ở đây sống lại.\"},{\"languageCode\":\"en\",\"title\":\"The church named after Father Tam\",\"script\":\"This is Cha Tam Church, in Cholon. Its official name is the Church of Saint Francis Xavier, but everyone calls it after the priest who founded it, Pierre d'Assou, known as Father Tam. Work began on the third of December 1900, and the church opened on the tenth of January 1902. Around it there were once a kindergarten, a boarding house and houses for rent. After Father Tam died in 1934 the number of parishioners fell. Then, in 1952, priests arrived from China and brought the community back to life.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("e5890871-c007-56b1-af79-2828c21be320"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Arrest and assassination of Ngo Dinh Diem\",\"url\":\"https://en.wikipedia.org/wiki/Arrest_and_assassination_of_Ngo_Dinh_Diem\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Local Vietnam\",\"title\":\"Cha Tam Church in Saigon – A local guide\",\"url\":\"https://localvietnam.com/ho-chi-minh-city/cha-tam-church/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Buổi sáng cuối cùng của ông Diệm\",\"script\":\"Sáng ngày 2 tháng 11 năm 1963, hai người đàn ông mặc đồ xám đậm bước qua sân nhà thờ này. Đó là Tổng thống Ngô Đình Diệm và em trai, ông Ngô Đình Nhu. Đêm trước, họ trốn khỏi dinh khi đảo chính nổ ra, và tá túc trong nhà một thương nhân người Hoa ở Chợ Lớn. Hôm ấy là lễ cầu hồn của người Công giáo. Hai ông cầu nguyện và rước lễ. Vài phút sau mười giờ, một xe bọc thép và hai xe jeep đến đón. Họ được hứa sẽ an toàn. Nhưng trên đường về, cả hai bị giết ngay trong xe. Lúc đầu, phe đảo chính nói rằng họ tự sát.\"},{\"languageCode\":\"en\",\"title\":\"President Diem's last morning\",\"script\":\"On the morning of the second of November 1963 two men in dark grey suits walked through the yard of this church. They were President Ngo Dinh Diem and his brother Ngo Dinh Nhu. The night before, they had escaped from the palace as a coup broke out, and had taken shelter in the house of a Chinese merchant in Cholon. It was All Souls' Day, when Catholics remember the dead. The brothers prayed and received Communion. Just after ten o'clock an armoured car and two jeeps came for them. They had been promised safety. But on the way back both were killed inside the vehicle. At first the leaders of the coup claimed that they had committed suicide.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("b988b0be-cb8e-5ea4-9109-49b677412d59"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140"),
+                            Sources = "[{\"name\":\"Local Vietnam\",\"title\":\"Cha Tam Church in Saigon – A local guide\",\"url\":\"https://localvietnam.com/ho-chi-minh-city/cha-tam-church/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Búp sen trên mái nhà thờ\",\"script\":\"Nhìn từ xa, đây là một nhà thờ kiểu Gothic, có ngọn tháp cao và những đường nét cân xứng. Nhưng hãy lại gần. Trên mái có những búp sen. Trong các họa tiết có âm dương, ngũ hành và cả hình trong Kinh Dịch. Đó là cách một nhà thờ Công giáo hòa vào khu người Hoa. Bên trong, tường sơn màu xanh bạc hà và trắng, và nước thánh được đựng trong những vỏ sò lớn. Trên tháp có tượng cha Tam, người lập ra nhà thờ, vẫn nhìn xuống Chợ Lớn.\"},{\"languageCode\":\"en\",\"title\":\"Lotus buds on a church roof\",\"script\":\"From far away this is a Gothic church, with a tall tower and balanced lines. But come closer. On the roof there are lotus buds. Among the decorations are yin and yang, the five elements, and signs from the Book of Changes. It is how a Catholic church made itself at home among its Chinese neighbours. Inside, the walls are mint green and white, and the holy water is kept in large clam shells. On the tower is a statue of Father Tam, the founder, still looking down on Cholon.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("c6547e2a-c5ac-51a9-9e63-6383852c32eb"),
+                            OrderIndex = 1,
+                            PoiId = new Guid("24bf0501-14e7-5092-91f8-4af9648bea4e"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Tomb of Lê Văn Duyệt\",\"url\":\"https://en.wikipedia.org/wiki/Tomb_of_L%C3%AA_V%C4%83n_Duy%E1%BB%87t\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ông nào, Bà nào?\",\"script\":\"Đây là Lăng Ông Bà Chiểu. Nghe tên, nhiều người tưởng đây là lăng của một ông và một bà tên Chiểu. Thật ra, Bà Chiểu là tên vùng đất này, còn Ông là Tả quân Lê Văn Duyệt. Ông sinh trong một gia đình nông dân, theo Nguyễn Ánh đánh Tây Sơn, rồi làm tổng trấn cai quản cả miền Nam. Ông mất năm 1832, và được chôn ở đây cùng vợ. Nhà nghiên cứu Choi Byung Wook nhận xét rằng người Việt hay người Hoa, theo Phật hay theo Chúa, cư dân Sài Gòn đều kính ông.\"},{\"languageCode\":\"en\",\"title\":\"Which lord, which lady?\",\"script\":\"This is Lang Ong Ba Chieu. From the name many people think it is the tomb of a lord and a lady called Chieu. In fact Ba Chieu is simply the name of this area, and Ong, the Lord, is Marshal Le Van Duyet. He was born into a peasant family, fought beside Nguyen Anh against the Tay Son, and became viceroy of the whole south. He died in 1832 and is buried here with his wife. The researcher Choi Byung Wook wrote that Vietnamese or Chinese, Buddhist or Christian, the people of Saigon have long honoured him.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("8fd74ee1-f776-51bb-b22c-25c0a158b587"),
+                            OrderIndex = 2,
+                            PoiId = new Guid("24bf0501-14e7-5092-91f8-4af9648bea4e"),
+                            Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Tomb of Lê Văn Duyệt\",\"url\":\"https://en.wikipedia.org/wiki/Tomb_of_L%C3%AA_V%C4%83n_Duy%E1%BB%87t\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Ngôi mộ bị kết tội\",\"script\":\"Khi còn sống, ông Lê Văn Duyệt dám làm trái ý vua Minh Mạng: ông phản đối việc vua lên ngôi, và che chở những người theo đạo Công giáo. Khi ông mất, nhà vua cho điều tra ông. Con nuôi của ông là Lê Văn Khôi nổi dậy. Dẹp xong, vua cho phá mộ, và dựng lên đó một tấm bia ghi rằng đây là chỗ tên lại cái lộng quyền Lê Văn Duyệt chịu phép nước. Người đã chết vẫn bị xử tội. Phải đến đời vua sau, Thiệu Trị, ông mới được phục hồi danh dự, và ngôi mộ mới được sửa lại.\"},{\"languageCode\":\"en\",\"title\":\"The tomb that was put on trial\",\"script\":\"In his lifetime Le Van Duyet dared to go against Emperor Minh Mang: he had opposed his succession, and he protected Christians. After he died the emperor had him investigated. His adopted son, Le Van Khoi, rose in revolt. When the revolt had been put down, the emperor had the tomb destroyed and placed a stone on the ruins. It said that here the eunuch Le Van Duyet, who abused his power, was subjugated by law. A dead man had been punished. Only under the next emperor, Thieu Tri, was his honour restored and his tomb repaired.\"}]"
+                        },
+                        new
+                        {
+                            Id = new Guid("445629cc-4a9a-5a5b-95e2-f1aaba2153de"),
+                            OrderIndex = 3,
+                            PoiId = new Guid("24bf0501-14e7-5092-91f8-4af9648bea4e"),
+                            Sources = "[{\"name\":\"Luật sư Việt Nam\",\"title\":\"Oai uy và thú tiêu khiển của Tổng trấn Lê Văn Duyệt\",\"url\":\"https://lsvn.vn/oai-uy-va-thu-tieu-khien-cua-tong-tran-le-van-duyet-a22308.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress\",\"title\":\"Hát bội ở Lăng Ông - Bà Chiểu\",\"url\":\"https://vnexpress.net/hat-boi-o-lang-ong-ba-chieu-4163769.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"}]",
+                            Texts = "[{\"languageCode\":\"vi\",\"title\":\"Con hổ sợ giọng nói của ông\",\"script\":\"Người xưa kể nhiều chuyện về vị tổng trấn này. Học giả Trương Vĩnh Ký chép rằng ông lập một thao trường để người, hổ và voi đấu với nhau. Người ta kể những con hổ ông nuôi đều sợ ông và nghe theo giọng nói của ông. Có lần, một con voi tên Vinh nổi điên. Ông bước đến trước mặt nó, gọi tên và ra lệnh, và nó lập tức dịu xuống. Ông còn mê chọi gà và mê hát tuồng. Đây là những chuyện được kể lại, khó mà kiểm chứng. Nhưng hát tuồng ở đây là chuyện có thật: trong lễ giỗ lần thứ 188 của ông, các nghệ sĩ hát bội đã đến diễn ngay tại lăng.\"},{\"languageCode\":\"en\",\"title\":\"The tigers that feared his voice\",\"script\":\"People used to tell many stories about this viceroy. The scholar Truong Vinh Ky recorded that he set up an arena where men, tigers and elephants fought. It was said that the tigers he kept were afraid of him and obeyed his voice. Once an elephant named Vinh went wild. He walked up to it, called its name and gave an order, and it calmed down at once. He also loved cockfights and classical opera. These are tales that were handed down, and hard to check. But the opera is real: on the 188th anniversary of his death, artists came to perform it right here at the tomb.\"}]"
                         });
                 });
 

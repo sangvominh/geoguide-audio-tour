@@ -18,7 +18,7 @@ public sealed class TourStore(HttpClient http, LocalDatabase database)
             json = await reader.ReadToEndAsync();
         }
 
-        return JsonSerializer.Deserialize<List<TourDto>>(json, JsonSerializerOptions.Web) ?? [];
+        return InChosenLanguage(JsonSerializer.Deserialize<List<TourDto>>(json, JsonSerializerOptions.Web) ?? []);
     }
 
     /// <summary>Downloads every published tour and saves it for offline use. Returns null when the server cannot be reached.</summary>
@@ -28,11 +28,14 @@ public sealed class TourStore(HttpClient http, LocalDatabase database)
         {
             var tours = await http.GetFromJsonAsync<List<TourDto>>(ApiRoutes.Tours) ?? [];
             await database.SaveToursJsonAsync(JsonSerializer.Serialize(tours, JsonSerializerOptions.Web));
-            return tours;
+            return InChosenLanguage(tours);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
             return null;
         }
     }
+
+    private static IReadOnlyList<TourDto> InChosenLanguage(List<TourDto> tours) =>
+        AppSettings.Language == Languages.English ? tours.Select(EnglishNames.Of).ToList() : tours;
 }

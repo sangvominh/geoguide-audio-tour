@@ -1,0 +1,26 @@
+name: Street data
+
+# Overpass does not answer everywhere, so the streets are downloaded here. Run tools/streets/make.py on the result.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json'
+      - 'tools/streets/download.py'
+      - '.github/workflows/streets.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/streets/download.py streets.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: streets
+          path: streets.json
+          retention-days: 7

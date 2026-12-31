@@ -41,6 +41,8 @@ public class SavedPlacesTests
         });
     }
 
+    internal static IReadOnlyList<TourDto> ShippedTours() => Read<TourDto>("tour-fallback.json");
+
     private static List<T> Read<T>(string name, [CallerFilePath] string thisFile = "") =>
         JsonSerializer.Deserialize<List<T>>(
             File.ReadAllText(Path.Combine(Path.GetDirectoryName(thisFile)!, "../../src/GeoGuide.Mobile/Resources/Raw", name)),

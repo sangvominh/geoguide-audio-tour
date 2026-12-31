@@ -68,6 +68,8 @@ public static partial class AppText
     public static string Nearest(string name, string distance) =>
         Pick($"Gần nhất: {name} ({distance})", $"Nearest: {name} ({distance})");
 
+    public static string Category(string label) => AppSettings.Language == Languages.English ? EnglishNames.OfCategory(label) : label;
+
     private static string Pick(string vietnamese, string english) =>
         AppSettings.Language == Languages.English ? english : vietnamese;
 }

@@ -1,4 +1,5 @@
 using GeoGuide.Mobile.Features.Map;
+using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile.Features.Places;
 
@@ -26,14 +27,19 @@ public partial class PlacesPage : ContentPage
 
     private void OnSearchChanged(object? sender, TextChangedEventArgs e)
     {
-        var search = e.NewTextValue?.Trim() ?? string.Empty;
         PlaceList.ItemsSource = _items
-            .Where(item => item.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                || item.Poi.CategoryLabel.Contains(search, StringComparison.CurrentCultureIgnoreCase))
+            .Where(item => PlaceSearch.Matches(
+                e.NewTextValue,
+                [item.Name, item.Poi.LocalName, item.Poi.CategoryLabel, AppText.Category(item.Poi.CategoryLabel), .. item.StoryTitles]))
             .ToList();
     }
 
-    private async void OnPlaceTapped(object? sender, TappedEventArgs e) => await _open((PoiListItem)((Grid)sender!).BindingContext);
+    private async void OnPlaceTapped(object? sender, TappedEventArgs e)
+    {
+        // Otherwise the keyboard is still there after the visitor comes back.
+        SearchEntry.Unfocus();
+        await _open((PoiListItem)((Grid)sender!).BindingContext);
+    }
 
     private async void OnPlayClicked(object? sender, EventArgs e) => await _togglePlaying((PoiListItem)((Button)sender!).BindingContext);
 
