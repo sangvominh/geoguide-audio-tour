@@ -19,6 +19,9 @@ public partial class StartupPage : ContentPage
     /// <summary>A voice keeps downloading after the visitor has come back to the app.</summary>
     private static readonly TimeSpan VoiceCheckInterval = TimeSpan.FromSeconds(5);
 
+    /// <summary>Android may build the screen again at any time; the visitor does not have to go back a step then.</summary>
+    private static bool _hasContinued;
+
     private readonly PoiStore _store;
     private readonly NarrationPlayer _player;
     private readonly PhoneVoice _voice;
@@ -104,9 +107,9 @@ public partial class StartupPage : ContentPage
         var places = await _store.LoadSavedAsync();
         _place = places.FirstOrDefault(place => place.Stories.Count > 0) ?? places.FirstOrDefault();
         ShowTexts();
-        if (_place is null)
+        if (_place is null || _hasContinued)
         {
-            ShowStep(LocationStep);
+            await ShowLocationStepAsync();
             return;
         }
 
@@ -232,13 +235,19 @@ public partial class StartupPage : ContentPage
     private async void OnContinueClicked(object? sender, EventArgs e)
     {
         ContinueButton.IsEnabled = false;
+        _hasContinued = true;
+        await ShowLocationStepAsync();
+    }
+
+    // ----- 3. Location -----
+
+    private async Task ShowLocationStepAsync()
+    {
         var isAllowed = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>() == PermissionStatus.Granted;
         AllowButton.Text = isAllowed ? AppText.StartWalking : AppText.AllowLocation;
         LaterButton.IsVisible = !isAllowed;
         ShowStep(LocationStep);
     }
-
-    // ----- 3. Location -----
 
     private async void OnAllowClicked(object? sender, EventArgs e)
     {

@@ -151,8 +151,9 @@ wait_for "the first story is there at once" shows "Chuyện đầu tiên của b
 wait_for "without a voice, the visitor can read it" shows "Bạn đọc chuyện bằng chữ nhé"
 wait_for "the voice can be downloaded right there" shows "Tải giọng"
 screenshot 1-first-story
-wait_for "the visitor goes on" tap "Tiếp tục"
-wait_for "the app explains how to walk with it" shows "Tới nơi, app tự kể"
+# Android builds the screen again soon after the installation; a touch in that moment is lost, so people touch again.
+goes_on() { shows "Tới nơi, app tự kể" || { tap "Tiếp tục"; sleep 2; shows "Tới nơi, app tự kể"; }; }
+wait_for "the visitor goes on and the app explains how to walk with it" goes_on
 screenshot 1-walk
 wait_for "the visitor starts" tap "Bắt đầu đi"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
