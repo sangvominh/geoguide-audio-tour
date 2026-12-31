@@ -316,8 +316,13 @@ wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
 
 # At home, far from the tour, its stories follow one another without a tap.
-stand_at 106.6000 10.9000
-wait_for "the visitor is far away" shows "Gần nhất: Nhà thờ Tân Định (15"
+FAR_LNG=106.6000
+FAR_LAT=10.9000
+# Close enough to a flat map to tell which place is nearest.
+FAR_NEAREST=$(jq -r --argjson lng $FAR_LNG --argjson lat $FAR_LAT '
+  min_by(((.latitude - $lat) | . * .) + (((.longitude - $lng) * 0.982) | . * .)) | .name' result/pois.json)
+stand_at $FAR_LNG $FAR_LAT
+wait_for "the visitor is far away, nearest to '$FAR_NEAREST'" shows "Gần nhất: $FAR_NEAREST ("
 wait_for "the list of tours opened again" tap "Tour đi bộ"
 wait_for "the tour was started from afar" tap "Bắt đầu"
 wait_for "the visitor listens to the tour from afar" tap "Nghe cả tour từ đây"
