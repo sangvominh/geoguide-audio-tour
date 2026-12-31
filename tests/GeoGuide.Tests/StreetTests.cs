@@ -37,6 +37,35 @@ public class StreetTests
         }
     }
 
+    /// <summary>A large building can be far from its street. The radius has to reach the visitor on the pavement.</summary>
+    [Fact]
+    public void Every_place_is_read_to_a_visitor_on_the_street_in_front() => Assert.All(Places, place => Assert.All(
+        Places.Where(from => from != place).OrderBy(from => Meters(from, place)).Take(5), from =>
+        {
+            if (Streets.Walk(from.Latitude, from.Longitude, place.Latitude, place.Longitude) is { } walk)
+            {
+                var beside = GeoDistance.Meters(walk[^1].Latitude, walk[^1].Longitude, place.Latitude, place.Longitude);
+                Assert.True(beside <= place.TriggerRadiusMeters - 5, $"{place.Name} is {beside:0} m from the way from {from.Name}");
+            }
+        }));
+
+    private static double Meters(PoiDto a, PoiDto b) => GeoDistance.Meters(a.Latitude, a.Longitude, b.Latitude, b.Longitude);
+
+    [Fact]
+    public void The_length_of_a_tour_is_that_of_its_streets()
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        foreach (var tour in Tours)
+        {
+            var stops = TourWalk.StopsOf(tour, Places);
+            var straight = TourWalk.LengthMeters(stops);
+            Assert.InRange(TourWalk.LengthMeters(stops, Streets), straight * 1.05, straight * 1.8);
+        }
+
+        // The list of tours waits for this.
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(1), $"Took {watch.Elapsed}");
+    }
+
     [Fact]
     public void There_is_no_way_outside_the_map() =>
         Assert.Null(Streets.Walk(10.9, 106.6, Places[0].Latitude, Places[0].Longitude));

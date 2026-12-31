@@ -34,10 +34,11 @@ Minh muốn làm tiếp hết tốc lực, có lượt là làm ngay. Bốn vi�
 
 | Việc | Mục tiêu | Dự kiến |
 | --- | --- | --- |
-| Chỉ đường theo phố thật: app nói rẽ vào phố nào, đi bao xa, báo khi đi lệch; bản đồ vẽ đúng đường đi | Tour bỏ túi | 1/1 |
-| Tour 30, 45, 90 phút tính bằng quãng đường thật, để ghép được nhiều điểm hơn mà vẫn kịp giờ | Tôi có 45 phút | 2/1 |
-| Thêm chuyện thật cho nơi còn ít chuyện và nơi mới quanh trung tâm | Chuyện thật | 3/1 |
-| Ảnh xưa và nay từ 5 lên 10 nơi | Sài Gòn xưa và nay | 3/1 |
+| Chỉ đường theo phố thật: app nói rẽ vào phố nào, đi bao xa, báo khi đi lệch; bản đồ vẽ đúng đường đi | Tour bỏ túi | xong 31/12 |
+| Tour 30, 45, 90 phút tính bằng quãng đường thật, để ghép được nhiều điểm hơn mà vẫn kịp giờ | Tôi có 45 phút | xong 31/12 |
+| Thêm bảy nơi mới, mỗi nơi có từ 3 chuyện thật, 99 chuyện tất cả | Chuyện thật | xong 31/12 |
+| Ảnh xưa và nay từ 5 lên 10 nơi | Sài Gòn xưa và nay | xong 31/12 |
+| Đứng trên vỉa hè trước mọi nơi đều được nghe; bản đồ đi theo khách; độ dài tour tính theo phố | Tour bỏ túi | 1/1 |
 | Soi lại và làm đẹp từng màn hình | Giao diện | 2/1 |
 
 **iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Màn hình đen chỉ gặp trên iPhone ảo khi Xcode tắt rồi mở lại app ngay (4 trong 95 lần; 0 trong 25 lần mở bằng biểu tượng): lệnh mở đến khi app cũ chưa thoát hẳn. Về màn hình chính rồi mở lại là hết. Bài thử chờ một lúc trước khi mở lại. Chưa thử trên iPhone thật. Bản dựng 79 (cùng mã với Android 100) đạt cả ba phần ngay lần đầu và có đủ mọi tính năng, kể cả nghe cả tour tại nhà và đi hết tour bảy điểm khi khóa máy.

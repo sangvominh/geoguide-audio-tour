@@ -464,7 +464,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Bưu điện Trung tâm Sài Gòn",
                             Priority = 5,
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Saigon Central Post Office\",\"url\":\"https://en.wikipedia.org/wiki/Saigon_Central_Post_Office\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/39514793\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 45,
+                            TriggerRadiusMeters = 75,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -654,7 +654,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Bảo tàng Mỹ thuật",
                             Priority = 15,
                             Sources = "[{\"name\":\"TheSmartLocal Vietnam\",\"title\":\"The life story of Hui Bon Hoa, fondly known as Uncle Hỏa\",\"url\":\"https://thesmartlocal.com/vietnam/hui-bon-hoa/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Ho Chi Minh City Museum of Fine Arts\",\"url\":\"https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Museum_of_Fine_Arts\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"TheSmartLocal Vietnam\",\"title\":\"Debunking the myths surrounding the ghost of the Hứa family\",\"url\":\"https://thesmartlocal.com/vietnam/ghost-of-hua-family/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"TheSmartLocal Vietnam\",\"title\":\"Ho Chi Minh City Fine Arts Museum, the mansion of Hui Bon Hoa\",\"url\":\"https://thesmartlocal.com/vietnam/hcmc-city-fine-arts-museum/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietnamPlus\",\"title\":\"Bức tranh 'Vườn xuân Trung Nam Bắc' bị hư hỏng do công tác vệ sinh?\",\"url\":\"https://www.vietnamplus.vn/buc-tranh-vuon-xuan-trung-nam-bac-bi-hu-hong-do-cong-tac-ve-sinh-post565758.vnp\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietNamNet\",\"title\":\"Lacquer masterpiece damaged by improper cleaning: experts\",\"url\":\"https://vietnamnet.vn/en/lacquer-masterpiece-damaged-by-improper-cleaning-experts-528594.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/802157425\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 55,
+                            TriggerRadiusMeters = 70,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -673,7 +673,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Đền Mariamman",
                             Priority = 16,
                             Sources = "[{\"name\":\"Sài Gòn Giải Phóng\",\"title\":\"Saigon's most popular Hindu temple\",\"url\":\"https://en.sggp.org.vn/saigons-most-popular-hindu-temple-post81021.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mariamman Temple, Ho Chi Minh City\",\"url\":\"https://en.wikipedia.org/wiki/Mariamman_Temple,_Ho_Chi_Minh_City\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietNamNet\",\"title\":\"Daily fire offering and stone prayer rituals at Saigon's 100-year-old temple\",\"url\":\"https://vietnamnet.vn/en/daily-fire-offering-and-stone-prayer-rituals-at-saigon-s-100-year-old-temple-2477166.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Scroll.in\",\"title\":\"Mariamman in Saigon: the story of Vietnam's most famous Hindu temple\",\"url\":\"https://scroll.in/magazine/1006862/mariamman-in-saigon-the-story-of-vietnams-most-famous-hindu-temple\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/187949849\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 35,
+                            TriggerRadiusMeters = 45,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -711,7 +711,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Bến Nhà Rồng",
                             Priority = 18,
                             Sources = "[{\"name\":\"VTC News\",\"title\":\"Bến Nhà Rồng có từ bao giờ, vì sao có cái tên này?\",\"url\":\"https://vtcnews.vn/ben-nha-rong-co-tu-bao-gio-vi-sao-co-cai-ten-nay-ar1033914.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Znews\",\"title\":\"Nguồn gốc tên gọi Bến Nhà Rồng\",\"url\":\"https://znews.vn/nguon-goc-ten-goi-ben-nha-rong-post1595414.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Dragon House (Ho Chi Minh City)\",\"url\":\"https://en.wikipedia.org/wiki/Dragon_House_(Ho_Chi_Minh_City)\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Nhân Dân\",\"title\":\"Thương cảng đầu tiên ở Việt Nam\",\"url\":\"https://nhandan.vn/post-565755.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/808022726\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 80,
+                            TriggerRadiusMeters = 120,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -730,7 +730,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Bảo tàng Lịch sử",
                             Priority = 19,
                             Sources = "[{\"name\":\"VnExpress\",\"title\":\"Bảo tàng đầu tiên ở Sài Gòn\",\"url\":\"https://vnexpress.net/bao-tang-dau-tien-o-sai-gon-3974427.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Ho Chi Minh City Museum of History\",\"url\":\"https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Museum_of_History\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Bảo tàng Lịch sử TP.HCM\",\"title\":\"Room 15: The mummified body of Xom Cai\",\"url\":\"https://www.baotanglichsutphcm.com.vn/en-US/room-15-mummified-body-of-xom-cai\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VietNamNet\",\"title\":\"The perfect mummy of a female Vietnamese aristocrat\",\"url\":\"https://vietnamnet.vn/en/the-perfect-mummy-of-a-female-vietnamese-aristocrat-E166343.html\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Pháp luật Việt Nam\",\"title\":\"Tượng gỗ Phật Thích Ca Mâu Ni 1.500 tuổi tiêu biểu cho nghệ thuật điêu khắc của nền văn hóa Óc Eo\",\"url\":\"https://baophapluat.vn/tuong-go-phat-thich-ca-mau-ni-1500-tuoi-tieu-bieu-cho-nghe-thuat-dieu-khac-cua-nen-van-hoa-oc-eo-post378097.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress\",\"title\":\"Những bảo vật quốc gia\",\"url\":\"https://vnexpress.net/nhung-bao-vat-quoc-gia-3979922.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/relation/17758150\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 60,
+                            TriggerRadiusMeters = 75,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -749,7 +749,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Thảo Cầm Viên",
                             Priority = 20,
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Saigon Zoo and Botanical Gardens\",\"url\":\"https://en.wikipedia.org/wiki/Saigon_Zoo_and_Botanical_Gardens\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"VnExpress\",\"title\":\"Thảo Cầm Viên xưa và nay\",\"url\":\"https://vnexpress.net/thao-cam-vien-xua-va-nay-4144995.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/32735038\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 120,
+                            TriggerRadiusMeters = 165,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -768,7 +768,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Chùa Ngọc Hoàng",
                             Priority = 21,
                             Sources = "[{\"name\":\"vietnamtourism.com\",\"title\":\"Chùa Ngọc Hoàng ở TP.HCM: lịch sử, các điện thờ và hướng dẫn\",\"url\":\"https://www.vietnamtourism.com/vi/chua-ngoc-hoang-o-tp-hcm-lich-su-cac-dien-tho-va-huong-dan\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Jade Emperor Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/Jade_Emperor_Pagoda\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Pháp luật Việt Nam\",\"title\":\"Bí ẩn trong ngôi chùa cầu con nổi tiếng Sài thành\",\"url\":\"https://baophapluat.vn/bi-an-trong-ngoi-chua-cau-con-noi-tieng-sai-thanh-post219178.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1272651080\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 45,
+                            TriggerRadiusMeters = 70,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -787,7 +787,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Nhà thờ Tân Định",
                             Priority = 22,
                             Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Tan Dinh Church\",\"url\":\"https://historicvietnam.com/tan-dinh-church\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Saigoneer\",\"title\":\"How Nhà Thờ Tân Định, Saigon's Iconic Pink Church, Came to Be\",\"url\":\"https://saigoneer.com/saigon-heritage/2488-old-saigon-building-of-the-week-tan-d-nh-church\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/60118189\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 50,
+                            TriggerRadiusMeters = 70,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -806,7 +806,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Nhà thờ Huyện Sỹ",
                             Priority = 23,
                             Sources = "[{\"name\":\"Historic Vietnam (Tim Doling)\",\"title\":\"Saigon's Favourite Churches: Huyện Sỹ Church\",\"url\":\"https://www.historicvietnam.com/huyen-sy-church/\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/907280822\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 55,
+                            TriggerRadiusMeters = 65,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -825,7 +825,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Chùa Bà Thiên Hậu",
                             Priority = 24,
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Thien Hau Temple (Cholon)\",\"url\":\"https://en.wikipedia.org/wiki/Thien_Hau_Temple_(Cholon)\",\"accessedOn\":\"2026-12-28\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Mazu\",\"url\":\"https://en.wikipedia.org/wiki/Mazu\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Thien Hau Temple of Cholon\",\"url\":\"https://en.wikipedia.org/wiki/Thien_Hau_Temple_of_Cholon\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1497050780\",\"accessedOn\":\"2026-12-28\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 40,
+                            TriggerRadiusMeters = 50,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -882,7 +882,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Khách sạn Rex",
                             Priority = 27,
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Five O'Clock Follies\",\"url\":\"https://en.wikipedia.org/wiki/Five_O%27Clock_Follies\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Rex Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Rex_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/39598474\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 45,
+                            TriggerRadiusMeters = 60,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -901,7 +901,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Khách sạn Caravelle",
                             Priority = 28,
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Hotel\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Hotel\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Caravelle Manifesto\",\"url\":\"https://en.wikipedia.org/wiki/Caravelle_Manifesto\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/39598465\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 35,
+                            TriggerRadiusMeters = 50,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -920,7 +920,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Khách sạn Majestic",
                             Priority = 29,
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Majestic (Saigon)\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Majestic_(Saigon)\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Hotel Continental Saigon\",\"url\":\"https://en.wikipedia.org/wiki/Hotel_Continental_Saigon\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/193142038\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 50,
+                            TriggerRadiusMeters = 60,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -939,7 +939,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Chùa Xá Lợi",
                             Priority = 30,
                             Sources = "[{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Xá Lợi Pagoda\",\"url\":\"https://en.wikipedia.org/wiki/X%C3%A1_L%E1%BB%A3i_Pagoda\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"VnExpress International\",\"title\":\"A spiritual high: tallest bell tower in Saigon\",\"url\":\"https://e.vnexpress.net/news/travel-life/a-spiritual-high-tallest-bell-tower-in-saigon-3764238.html\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Arrest and assassination of Ngo Dinh Diem\",\"url\":\"https://en.wikipedia.org/wiki/Arrest_and_assassination_of_Ngo_Dinh_Diem\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Tuổi Trẻ\",\"title\":\"Lễ an vị vĩnh viễn xá lợi trái tim Bồ tát Thích Quảng Đức tại Việt Nam Quốc Tự\",\"url\":\"https://tuoitre.vn/le-an-vi-vinh-vien-xa-loi-trai-tim-bo-tat-thich-quang-duc-tai-viet-nam-quoc-tu-2025122908390169.htm\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/225209627\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 45,
+                            TriggerRadiusMeters = 60,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new
@@ -958,7 +958,7 @@ namespace GeoGuide.Cms.Migrations
                             Name = "Nhà thờ Cha Tam",
                             Priority = 31,
                             Sources = "[{\"name\":\"Local Vietnam\",\"title\":\"Cha Tam Church in Saigon – A local guide\",\"url\":\"https://localvietnam.com/ho-chi-minh-city/cha-tam-church/\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"Wikipedia (CC BY-SA 4.0)\",\"title\":\"Arrest and assassination of Ngo Dinh Diem\",\"url\":\"https://en.wikipedia.org/wiki/Arrest_and_assassination_of_Ngo_Dinh_Diem\",\"accessedOn\":\"2026-12-31\",\"use\":\"content\"},{\"name\":\"OpenStreetMap\",\"title\":\"© OpenStreetMap contributors (ODbL)\",\"url\":\"https://www.openstreetmap.org/way/1482251693\",\"accessedOn\":\"2026-12-31\",\"use\":\"location\"}]",
-                            TriggerRadiusMeters = 50,
+                            TriggerRadiusMeters = 80,
                             UpdatedAt = new DateTimeOffset(new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         },
                         new

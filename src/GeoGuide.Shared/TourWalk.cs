@@ -39,8 +39,10 @@ public sealed class TourWalk
         return tour.PoiIds.Where(byId.ContainsKey).Select(id => byId[id]).ToList();
     }
 
-    /// <summary>Length in a straight line from stop to stop; the streets are a little longer.</summary>
-    public static double LengthMeters(IReadOnlyList<PoiDto> stops) => stops
-        .Zip(stops.Skip(1), (from, to) => GeoDistance.Meters(from.Latitude, from.Longitude, to.Latitude, to.Longitude))
+    /// <summary>Length from stop to stop: along the streets where they are known, otherwise in a straight line.</summary>
+    public static double LengthMeters(IReadOnlyList<PoiDto> stops, StreetMap? streets = null) => stops
+        .Zip(stops.Skip(1), (from, to) => streets?.Walk(from.Latitude, from.Longitude, to.Latitude, to.Longitude) is { Count: > 1 } walk
+            ? new WalkRoute(walk).Length
+            : GeoDistance.Meters(from.Latitude, from.Longitude, to.Latitude, to.Longitude))
         .Sum();
 }

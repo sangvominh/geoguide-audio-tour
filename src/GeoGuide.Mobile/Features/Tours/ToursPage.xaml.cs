@@ -29,7 +29,7 @@ public partial class ToursPage : ContentPage
             button.CommandParameter = minutes;
         }
 
-        _tours = guide.Available.Select(item => new TourListItem(item.Tour, item.Stops)).ToList();
+        _tours = guide.Available.Select(item => new TourListItem(item.Tour, item.Stops, guide.Streets)).ToList();
         TourList.ItemsSource = _tours;
     }
 
@@ -91,7 +91,7 @@ public partial class ToursPage : ContentPage
 }
 
 /// <summary>One card in the list of tours.</summary>
-public sealed class TourListItem(TourDto tour, IReadOnlyList<PoiDto> stops)
+public sealed class TourListItem(TourDto tour, IReadOnlyList<PoiDto> stops, StreetMap? streets = null)
 {
     /// <summary>A tour made for this visitor.</summary>
     public TourListItem(TourPlan plan, int minutes)
@@ -117,7 +117,7 @@ public sealed class TourListItem(TourDto tour, IReadOnlyList<PoiDto> stops)
     public bool HasDescription => !string.IsNullOrWhiteSpace(Tour.Description);
 
     public string Details { get; } =
-        AppText.TourLength(stops.Count, PoiListItem.FormatDistance(TourWalk.LengthMeters(stops)));
+        AppText.TourLength(stops.Count, PoiListItem.FormatDistance(TourWalk.LengthMeters(stops, streets)));
 
     public IReadOnlyList<PoiListItem> Stops { get; } = stops.Select((stop, i) => new PoiListItem(stop, i + 1)).ToList();
 

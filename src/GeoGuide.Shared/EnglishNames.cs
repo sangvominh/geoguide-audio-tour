@@ -33,7 +33,14 @@ public static class EnglishNames
         [Guid.Parse("2d1b290b-5f20-5847-a970-45b071046a5d")] = "Tan Dinh Church",
         [Guid.Parse("3a8003f7-ba71-5fdb-87f8-72583d1a0080")] = "Huyen Sy Church",
         [Guid.Parse("e85cdd6b-d177-5ad7-9702-0cb2ad31633b")] = "Thien Hau Temple",
-        [Guid.Parse("c854d2ce-2a97-5ffb-a97b-26c6c3fba913")] = "Binh Tay Market"
+        [Guid.Parse("c854d2ce-2a97-5ffb-a97b-26c6c3fba913")] = "Binh Tay Market",
+        [Guid.Parse("6b73c26e-389f-5854-9058-e237a902bd7a")] = "22 Ly Tu Trong Street",
+        [Guid.Parse("c377114c-d00f-53b6-96ec-6f744326e078")] = "Rex Hotel",
+        [Guid.Parse("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3")] = "Caravelle Hotel",
+        [Guid.Parse("4ef3047a-0b7f-5747-afcb-b45894bc1dc3")] = "Hotel Majestic",
+        [Guid.Parse("7655b46e-588f-5bed-bd36-60519a6e4a39")] = "Xa Loi Pagoda",
+        [Guid.Parse("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140")] = "Cha Tam Church",
+        [Guid.Parse("24bf0501-14e7-5092-91f8-4af9648bea4e")] = "Lang Ong Ba Chieu"
     };
 
     private static readonly Dictionary<Guid, (string Name, string Description)> Tours = new()

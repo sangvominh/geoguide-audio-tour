@@ -244,10 +244,10 @@ public static partial class PoiSeedData
             ApprovalStatus = PoiApprovalStatus.Approved,
             Name = "Bưu điện Trung tâm Sài Gòn",
             Description = "Tòa bưu điện xây cuối thế kỷ 19, vẫn đang phục vụ người gửi thư.",
-            // OpenStreetMap way 39514793. A small radius, because the cathedral is 110 m away.
+            // OpenStreetMap way 39514793. The radius reaches the street in front, 58 m from the middle, but not the cathedral.
             Latitude = 10.779956,
             Longitude = 106.699992,
-            TriggerRadiusMeters = 45,
+            TriggerRadiusMeters = 75,
             Priority = 5,
             CategoryKey = "attraction",
             CategoryLabel = "Tham quan",
