@@ -25,12 +25,15 @@ public sealed class TourGuide(TourStore store, AutoPlayRule autoPlay)
         .Where(item => item.Item2.Count > 0)
         .ToList();
 
+    /// <summary>Null until they are loaded.</summary>
+    public StreetMap? Streets { get; set; }
+
     /// <summary>False until the app has places to lead to.</summary>
     public bool HasPlaces => _pois.Count > 0;
 
     /// <summary>Makes a tour from where the visitor stands. Null when no two places can be reached in time.</summary>
     public TourPlan? Plan(Position position, int minutes) => TourPlanner.Plan(
-        position.Latitude, position.Longitude, _pois, AppSettings.Language ?? Languages.Vietnamese, TimeSpan.FromMinutes(minutes));
+        position.Latitude, position.Longitude, _pois, AppSettings.Language ?? Languages.Vietnamese, TimeSpan.FromMinutes(minutes), Streets);
 
     public PoiDto NearestTo(Position position) =>
         _pois.MinBy(poi => GeoDistance.Meters(position.Latitude, position.Longitude, poi.Latitude, poi.Longitude))!;

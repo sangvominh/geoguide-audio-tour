@@ -291,7 +291,7 @@ public partial class MapPage : ContentPage
     /// <summary>The streets take a moment to load; until then a tour is led by direction and distance.</summary>
     private async Task LoadStreetsAsync()
     {
-        _directions.Streets = await Task.Run(async () =>
+        _directions.Streets = _tours.Streets = await Task.Run(async () =>
         {
             await using var file = await FileSystem.OpenAppPackageFileAsync("streets.json");
             return StreetMap.Load(file);

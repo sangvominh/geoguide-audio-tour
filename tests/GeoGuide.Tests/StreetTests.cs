@@ -20,6 +20,24 @@ public class StreetTests
         Assert.NotNull(Streets.Walk(place.Latitude, place.Longitude, place.Latitude + 0.003, place.Longitude + 0.003)));
 
     [Fact]
+    public void Distances_to_many_places_are_those_of_the_walks()
+    {
+        foreach (var from in Places)
+        {
+            var meters = Streets.MetersTo(from.Latitude, from.Longitude, Places);
+            Assert.All(Places.Zip(meters), item =>
+            {
+                var walk = Streets.Walk(from.Latitude, from.Longitude, item.First.Latitude, item.First.Longitude);
+                Assert.Equal(walk is null, item.Second is null);
+                if (walk is { Count: > 1 } && item.First != from)
+                {
+                    Assert.InRange(item.Second!.Value - new WalkRoute(walk).Length, -1, 120);
+                }
+            });
+        }
+    }
+
+    [Fact]
     public void There_is_no_way_outside_the_map() =>
         Assert.Null(Streets.Walk(10.9, 106.6, Places[0].Latitude, Places[0].Longitude));
 

@@ -195,8 +195,77 @@ public sealed class StreetMap
         }
     }
 
-    public static double LengthMeters(IReadOnlyList<WalkPoint> walk) =>
-        walk.Zip(walk.Skip(1), (a, b) => GeoDistance.Meters(a.Latitude, a.Longitude, b.Latitude, b.Longitude)).Sum();
+    /// <summary>How long the walks from one position to several places are; quicker than finding every walk.</summary>
+    /// <returns>Meters for every place, including the steps beside the street; null where <see cref="Walk"/> finds nothing.</returns>
+    public IReadOnlyList<double?> MetersTo(double latitude, double longitude, IReadOnlyList<PoiDto> places)
+    {
+        var starts = SnapsNear(latitude, longitude);
+        var best = new (double Cost, double Meters)?[places.Count];
+        var ends = places.SelectMany((place, i) => SnapsNear(place.Latitude, place.Longitude).Select(snap => (Place: i, Snap: snap))).ToList();
+        var endsAt = ends.SelectMany(end => new[] { (Node: _edges[end.Snap.Edge].From, end), (Node: _edges[end.Snap.Edge].To, end) })
+            .ToLookup(item => item.Node, item => item.end);
+        var open = ends.Select(end => end.Place).Distinct().Count();
+        var known = new Dictionary<int, double>();
+        var queue = new PriorityQueue<(int Node, double Meters), double>();
+
+        foreach (var start in starts)
+        {
+            var edge = _edges[start.Edge];
+            Reach(edge.From, start.Away * OffStreetFactor + edge.Cost(start.Along), start.Away + start.Along);
+            Reach(edge.To, start.Away * OffStreetFactor + edge.Cost(edge.Length - start.Along), start.Away + edge.Length - start.Along);
+            foreach (var (place, end) in ends.Where(end => end.Snap.Edge == start.Edge))
+            {
+                var along = Math.Abs(end.Along - start.Along);
+                Arrive(place, (start.Away + end.Away) * OffStreetFactor + edge.Cost(along), start.Away + end.Away + along);
+            }
+        }
+
+        var done = new HashSet<int>();
+        while (queue.TryDequeue(out var item, out var cost))
+        {
+            if (!done.Add(item.Node))
+            {
+                continue;
+            }
+
+            if (best.Count(found => found?.Cost <= cost) == open)
+            {
+                break;
+            }
+
+            foreach (var (place, end) in endsAt[item.Node])
+            {
+                var edge = _edges[end.Edge];
+                var along = edge.From == item.Node ? end.Along : edge.Length - end.Along;
+                Arrive(place, cost + end.Away * OffStreetFactor + edge.Cost(along), item.Meters + end.Away + along);
+            }
+
+            foreach (var index in _edgesAt[item.Node])
+            {
+                var edge = _edges[index];
+                Reach(edge.From == item.Node ? edge.To : edge.From, cost + edge.Cost(edge.Length), item.Meters + edge.Length);
+            }
+        }
+
+        return best.Select(found => found?.Meters).ToList();
+
+        void Reach(int node, double cost, double meters)
+        {
+            if (!known.TryGetValue(node, out var before) || cost < before)
+            {
+                known[node] = cost;
+                queue.Enqueue((node, meters), cost);
+            }
+        }
+
+        void Arrive(int place, double cost, double meters)
+        {
+            if (best[place] is not { } found || cost < found.Cost)
+            {
+                best[place] = (cost, meters);
+            }
+        }
+    }
 
     /// <summary>The part of an edge between two distances from its start, in either direction.</summary>
     private List<WalkPoint> Piece(int index, double from, double to)
