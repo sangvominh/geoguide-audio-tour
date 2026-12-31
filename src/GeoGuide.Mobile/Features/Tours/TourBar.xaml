@@ -15,10 +15,11 @@
                 <Label x:Name="TourLabel" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
                 <Label x:Name="NextLabel" Style="{StaticResource HeadingText}" />
                 <!-- What to do on the street -->
-                <Grid x:Name="WayPanel" ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,6,0,0">
+                <Grid x:Name="WayPanel" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="0,6,0,0">
                     <Label x:Name="WayArrow" Text="{x:Static controls:Icons.Ahead}" Style="{StaticResource IconText}"
                            TextColor="{StaticResource Primary}" FontSize="26" AutomationProperties.IsInAccessibleTree="False" />
                     <Label x:Name="WayLabel" Grid.Column="1" VerticalOptions="Center" />
+                    <Button x:Name="AgainButton" Grid.Column="2" Text="{x:Static controls:Icons.Speaking}" Style="{StaticResource IconButton}" Clicked="OnAgainClicked" />
                 </Grid>
                 <!-- Far from the tour, for example at home -->
                 <Button x:Name="ListenButton" Style="{StaticResource PrimaryButton}" Clicked="OnListenClicked" Margin="0,8,0,0" />

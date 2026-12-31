@@ -78,6 +78,7 @@ public partial class MapPage : ContentPage
         _player.Changed += (_, _) => MarkStopVisited();
         _tours.Changed += (_, _) => OnTourChanged();
         TourBar.ListenRequested += async (_, _) => await ListenToTourAsync();
+        TourBar.DirectionRequested += (_, _) => SayDirectionAgain();
         _stamps.Earned += (_, stamp) => OnStampEarned(stamp);
     }
 
@@ -225,7 +226,7 @@ public partial class MapPage : ContentPage
             ShowPins();
         }
 
-        TourBar.Show(_tours, _position, CanListenFromHere, _directions);
+        TourBar.Show(_tours, _position, CanListenFromHere, _directions, _player.IsAudible);
     }
 
     /// <summary>False for someone at home or in another city, and while the position is unknown.</summary>
@@ -321,6 +322,14 @@ public partial class MapPage : ContentPage
         if (_tours.Walk is not null)
         {
             _map.ZoomTo(_tours.Walk.Stops);
+        }
+    }
+
+    private void SayDirectionAgain()
+    {
+        if (_directions.Again() is { } cue)
+        {
+            _ = _player.SayAsync(AppText.Spoken(cue), AppSettings.Language ?? Languages.Vietnamese);
         }
     }
 

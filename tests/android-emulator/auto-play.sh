@@ -276,6 +276,16 @@ screenshot 11-tour-started
 stand_at $(stop_position 1)
 wait_for "stop 1 was read and the tour asks for stop 2" shows "Điểm tiếp theo 2/$COUNT"
 screenshot 12-tour-stop-1
+times_said() { adb logcat -d | grep -cF "GeoGuide said: $1"; }
+wait_for "the app said the way to stop 2" said "Điểm tiếp theo là $(stop_name 2)"
+# The button rests for up to 3 seconds after something was said.
+said_again() {
+  tap "Nghe lại chỉ đường"
+  sleep 15
+  [ "$(times_said "Điểm tiếp theo là $(stop_name 2)")" -ge 2 ]
+}
+wait_for "the app said it again when the visitor asked" said_again
+screenshot 12-tour-way
 adb shell am force-stop $APP
 stand_at 106.6000 10.9000
 adb shell monkey -p $APP -c android.intent.category.LAUNCHER 1 > /dev/null

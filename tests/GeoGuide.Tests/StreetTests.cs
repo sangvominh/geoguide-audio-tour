@@ -67,6 +67,27 @@ public class StreetTests
     }
 
     [Fact]
+    public void A_direction_can_be_heard_again_from_where_the_visitor_is()
+    {
+        var market = Place("Chợ Bến Thành");
+        var museum = Place("Bảo tàng Thành phố Hồ Chí Minh");
+        var directions = new TourDirections { Streets = Streets };
+        Assert.Null(directions.Again());
+
+        var first = directions.Update(museum, market.Latitude, market.Longitude, 8, _now);
+        var again = directions.Again();
+        Assert.Equal(first!.Way, again!.Way);
+        Assert.Equal(TourCueKind.Next, again.Kind);
+
+        // Right before a turn, that turn is what matters. Asking does not count as having told it.
+        var turn = directions.Route!.Turns[0];
+        var corner = directions.Route.At(turn.AtMeters - 20);
+        var told = directions.Update(museum, corner.Latitude, corner.Longitude, 8, _now += TimeSpan.FromMinutes(1));
+        Assert.Equal(told!.Turn, directions.Again()!.Turn);
+        Assert.Equal(TourCueKind.Turn, directions.Again()!.Kind);
+    }
+
+    [Fact]
     public void There_is_no_way_outside_the_map() =>
         Assert.Null(Streets.Walk(10.9, 106.6, Places[0].Latitude, Places[0].Longitude));
 

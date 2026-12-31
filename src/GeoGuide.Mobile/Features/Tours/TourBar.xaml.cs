@@ -19,9 +19,13 @@ public partial class TourBar : ContentView
     /// <summary>The visitor wants to hear the stops one after another without walking.</summary>
     public event EventHandler? ListenRequested;
 
+    /// <summary>The visitor did not hear the last direction.</summary>
+    public event EventHandler? DirectionRequested;
+
     /// <param name="canListenFromHere">The visitor is not where the tour is.</param>
     /// <param name="directions">What to do next on the street, if the way is known.</param>
-    public void Show(TourGuide guide, Position? position, bool canListenFromHere, TourDirections directions)
+    /// <param name="isReading">Nothing else can be said while a story or a direction is read aloud.</param>
+    public void Show(TourGuide guide, Position? position, bool canListenFromHere, TourDirections directions, bool isReading)
     {
         _guide = guide;
         _position = position;
@@ -45,6 +49,9 @@ public partial class TourBar : ContentView
         if (way is not null)
         {
             WayLabel.Text = AppText.OnScreen(way);
+            AgainButton.IsEnabled = !isReading;
+            AgainButton.Opacity = isReading ? 0.4 : 1;
+            SemanticProperties.SetDescription(AgainButton, AppText.HearDirectionAgain);
             WayArrow.Rotation = way.Turn?.Side switch
             {
                 TurnSide.Left => -90,
@@ -78,6 +85,8 @@ public partial class TourBar : ContentView
     }
 
     private void OnListenClicked(object? sender, EventArgs e) => ListenRequested?.Invoke(this, EventArgs.Empty);
+
+    private void OnAgainClicked(object? sender, EventArgs e) => DirectionRequested?.Invoke(this, EventArgs.Empty);
 
     private void OnSkipClicked(object? sender, EventArgs e)
     {

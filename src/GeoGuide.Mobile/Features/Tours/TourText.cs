@@ -11,6 +11,7 @@ public static partial class AppText
     public static string StartTour => Pick("Bắt đầu", "Start");
     public static string EndTour => Pick("Kết thúc", "End");
     public static string ListenFromHere => Pick("Nghe cả tour từ đây", "Hear the whole tour from here");
+    public static string HearDirectionAgain => Pick("Nghe lại chỉ đường", "Hear the direction again");
     public static string SkipStop => Pick("Bỏ qua", "Skip");
     public static string Visited => Pick("Đã qua", "Visited");
     public static string EndTourQuestion => Pick("Kết thúc tour khi chưa đi hết?", "End the tour before the last stop?");
