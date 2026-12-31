@@ -30,6 +30,8 @@ final class BuiltTourTests: VisitorTestCase {
         app.launchArguments = []
         app.launch()
         waitFor("the tour goes on after the app was closed") { nextStop?.number == 2 }
+        waitFor("the way can be heard again") { app.buttons["Nghe lại chỉ đường"].isEnabled }
+        tap("Nghe lại chỉ đường")
         screenshot("7-tour-goes-on")
 
         while let next = nextStop {

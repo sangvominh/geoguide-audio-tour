@@ -67,7 +67,7 @@ Muốn sửa phần nào thì mở:
 
 1. Quản trị viên chọn các địa điểm và thứ tự ở mục **Tour**. Tour cần ít nhất 2 địa điểm đang hiện.
 2. Khách bấm **Tour đi bộ** trên bản đồ rồi chọn một tour. App chỉ còn hiện và tự đọc các điểm của tour đó, kèm số thứ tự và đường đi theo phố.
-3. App chỉ đường bằng giọng nói theo phố thật, từng chỗ rẽ một, báo khi sắp tới và tìm đường mới khi khách đi lệch. Khi khách còn ở xa hoặc ngoài vùng có dữ liệu đường (900 m quanh các địa điểm), app chỉ nói hướng và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau, nên khách có thể cất điện thoại. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
+3. App chỉ đường bằng giọng nói theo phố thật, từng chỗ rẽ một, báo khi sắp tới và tìm đường mới khi khách đi lệch. Không nghe rõ thì bấm nút loa để nghe lại. Khi khách còn ở xa hoặc ngoài vùng có dữ liệu đường (900 m quanh các địa điểm), app chỉ nói hướng và khoảng cách. Tới nơi thì app đọc rồi chuyển sang điểm sau, nên khách có thể cất điện thoại. Khách có thể bỏ qua một điểm hoặc đi khác thứ tự.
 4. Tour dùng được khi mất mạng. Đóng app rồi mở lại vẫn đi tiếp từ điểm đang dở.
 5. Trong **Tour đi bộ**, khách chọn 30, 45 hoặc 90 phút để app ghép tour từ chỗ đang đứng, qua nhiều địa điểm nhất mà vẫn kịp giờ. App tính đi bộ 4 km/giờ, thời gian nghe và 2 phút dừng xem ở mỗi điểm. Quãng đường đo theo phố thật; ở chỗ không có dữ liệu đường thì lấy khoảng cách thẳng nhân 1,7. Nơi quá xa hoặc ở bên kia sông Sài Gòn thì app báo, không ghép tour.
 

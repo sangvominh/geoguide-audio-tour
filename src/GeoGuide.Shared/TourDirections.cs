@@ -276,6 +276,20 @@ public sealed class TourDirections
         }
     }
 
+    /// <summary>What to tell a visitor who did not hear the last direction, from where the visitor is now. Null without a way.</summary>
+    public TourCue? Again()
+    {
+        if (_stop is null || Ahead is not { } way)
+        {
+            return null;
+        }
+
+        var meters = Route!.Length - _at;
+        return way.Turn is { } turn && way.Meters <= TurnMeters
+            ? new TourCue(TourCueKind.Turn, _stop, meters, way.Direction, AheadOf(turn.EndMeters), turn)
+            : new TourCue(TourCueKind.Next, _stop, meters, way.Direction, way);
+    }
+
     /// <summary>Call when the visitor starts or ends a tour.</summary>
     public void Reset()
     {
