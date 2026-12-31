@@ -66,7 +66,7 @@ public partial class MapPage : ContentPage
         _tours = tours;
         _links = links;
         _stamps = stamps;
-        _map = new PoiMap(MapView);
+        _map = new PoiMap(MapView, TourBar);
 
         AutoPlaySwitch.IsToggled = AppSettings.AutoPlay;
         ApplyLanguage();

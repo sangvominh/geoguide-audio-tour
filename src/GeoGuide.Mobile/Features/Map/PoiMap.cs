@@ -20,6 +20,9 @@ public sealed class PoiMap
 {
     private const int StreetZoom = 16;
 
+    /// <summary>In points. A map this close to where the visitor was a moment ago was not moved by hand.</summary>
+    private const double FollowPoints = 60;
+
     /// <summary>Between the market and the cathedral; shown until the places or the visitor are known.</summary>
     private const double CityLatitude = 10.7765, CityLongitude = 106.6995;
 
@@ -30,6 +33,8 @@ public sealed class PoiMap
     private const string VisitorColor = "#1A73E8";
 
     private readonly MapControl _control;
+    private readonly View _panel;
+    private MPoint? _visitorAt;
     private readonly MemoryLayer _places = new() { Name = "Places", Style = null };
     private readonly MemoryLayer _playing = new() { Name = "Playing", Style = null };
     private readonly MemoryLayer _visitor = new() { Name = "Visitor", Style = VisitorDot() };
@@ -40,11 +45,13 @@ public sealed class PoiMap
 
     public event EventHandler<PoiDto>? PlaceTapped;
 
-    public PoiMap(MapControl control)
+    /// <param name="panel">Covers the upper part of the map while it is visible.</param>
+    public PoiMap(MapControl control, View panel)
     {
         Mapsui.Widgets.InfoWidgets.LoggingWidget.ShowLoggingInMap = Mapsui.Widgets.ActiveMode.No;
 
         _control = control;
+        _panel = panel;
         _control.Map.BackColor = Color.FromString("#E9EDF2"); // while the map picture loads, or without internet
 
         // Streets seen before are drawn at once, also without a network. OpenStreetMap asks apps to keep them.
@@ -125,14 +132,24 @@ public sealed class PoiMap
         _control.Map.Navigator.ZoomToBox(new MRect(box.MinX, box.MinY, box.MaxX, box.MaxY + box.Height * 0.5));
     }
 
+    /// <summary>The map moves along with the visitor, unless it was moved to look at something else.</summary>
     public void ShowVisitor(double latitude, double longitude)
     {
-        _visitor.Features = [new PointFeature(ToMap(latitude, longitude))];
+        var before = _visitorAt;
+        _visitorAt = ToMap(latitude, longitude);
+        _visitor.Features = [new PointFeature(_visitorAt)];
         _visitor.DataHasChanged();
+
+        var view = _control.Map.Navigator.Viewport;
+        if (before is not null && new MPoint(view.CenterX, view.CenterY).Distance(BelowPanel(before, view.Resolution)) < FollowPoints * view.Resolution)
+        {
+            MoveTo(latitude, longitude);
+        }
     }
 
     public void HideVisitor()
     {
+        _visitorAt = null;
         _visitor.Features = [];
         _visitor.DataHasChanged();
     }
@@ -140,12 +157,23 @@ public sealed class PoiMap
     public void CenterOn(double latitude, double longitude)
     {
         var navigator = _control.Map.Navigator;
-        navigator.CenterOnAndZoomTo(ToMap(latitude, longitude), navigator.Resolutions[StreetZoom]);
+        var resolution = navigator.Resolutions[StreetZoom];
+        navigator.CenterOnAndZoomTo(BelowPanel(ToMap(latitude, longitude), resolution), resolution);
     }
 
     /// <summary>Slides to a place without changing the zoom.</summary>
-    public void MoveTo(double latitude, double longitude) =>
-        _control.Map.Navigator.CenterOn(ToMap(latitude, longitude), Motion.IsReduced ? -1 : Motion.Appear);
+    public void MoveTo(double latitude, double longitude)
+    {
+        var navigator = _control.Map.Navigator;
+        navigator.CenterOn(BelowPanel(ToMap(latitude, longitude), navigator.Viewport.Resolution), Motion.IsReduced ? -1 : Motion.Appear);
+    }
+
+    /// <summary>The middle of the map that puts this point in the middle of the part not covered by the panel.</summary>
+    private MPoint BelowPanel(MPoint point, double resolution)
+    {
+        var covered = _panel.IsVisible && _panel.Height > 0 ? _panel.Height + _panel.Margin.VerticalThickness : 0;
+        return new MPoint(point.X, point.Y + Math.Min(covered, _control.Height / 2) / 2 * resolution);
+    }
 
     private static MPoint ToMap(double latitude, double longitude) =>
         SphericalMercator.FromLonLat(longitude, latitude).ToMPoint();
