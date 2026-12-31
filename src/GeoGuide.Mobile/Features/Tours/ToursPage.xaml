@@ -59,7 +59,11 @@
                                                         <Image Source="{Binding Photo}" IsVisible="{Binding HasPhoto}" Aspect="AspectFill" WidthRequest="100" HeightRequest="64" />
                                                     </Grid>
                                                 </Border>
-                                                <Label Text="{Binding Name}" Style="{StaticResource CaptionText}" WidthRequest="100" MaxLines="2" LineBreakMode="WordWrap" />
+                                                <Grid>
+                                                    <!-- Keeps space for two lines: the iPhone measures the list item before the name is there -->
+                                                    <Label Text="&#160;&#10;&#160;" Style="{StaticResource CaptionText}" AutomationProperties.IsInAccessibleTree="False" />
+                                                    <Label Text="{Binding Name}" Style="{StaticResource CaptionText}" WidthRequest="100" MaxLines="2" LineBreakMode="TailTruncation" />
+                                                </Grid>
                                             </VerticalStackLayout>
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>

@@ -41,6 +41,8 @@ public class SavedPlacesTests
         });
     }
 
+    internal static IReadOnlyList<PoiDto> ShippedPlaces() => Read<PoiDto>("poi-fallback.json");
+
     internal static IReadOnlyList<TourDto> ShippedTours() => Read<TourDto>("tour-fallback.json");
 
     private static List<T> Read<T>(string name, [CallerFilePath] string thisFile = "") =>

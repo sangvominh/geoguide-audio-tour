@@ -15,6 +15,14 @@ public class EnglishNamesTests
     }
 
     [Fact]
+    public void Every_place_with_stories_has_an_English_name()
+    {
+        // Eating places keep the name on their sign.
+        var missing = SavedPlacesTests.ShippedPlaces().Where(poi => poi.Stories.Count > 0 && !EnglishNames.PlaceIds.Contains(poi.Id));
+        Assert.Empty(missing.Select(poi => poi.Name));
+    }
+
+    [Fact]
     public void A_place_keeps_its_Vietnamese_name_beside_the_English_one()
     {
         var market = new PoiDto { Id = Guid.Parse("9f0bbf75-a9fc-4a94-93a1-7c5ef0fc6a01"), Name = "Chợ Bến Thành" };
