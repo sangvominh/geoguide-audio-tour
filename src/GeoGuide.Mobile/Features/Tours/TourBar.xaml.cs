@@ -20,7 +20,8 @@ public partial class TourBar : ContentView
     public event EventHandler? ListenRequested;
 
     /// <param name="canListenFromHere">The visitor is not where the tour is.</param>
-    public void Show(TourGuide guide, Position? position, bool canListenFromHere)
+    /// <param name="directions">What to do next on the street, if the way is known.</param>
+    public void Show(TourGuide guide, Position? position, bool canListenFromHere, TourDirections directions)
     {
         _guide = guide;
         _position = position;
@@ -39,17 +40,33 @@ public partial class TourBar : ContentView
         }
 
         TourLabel.Text = walk.Tour.Name;
+        var way = walk.Next is null ? null : directions.Ahead;
+        WayPanel.IsVisible = way is not null;
+        if (way is not null)
+        {
+            WayLabel.Text = AppText.OnScreen(way);
+            WayArrow.Rotation = way.Turn?.Side switch
+            {
+                TurnSide.Left => -90,
+                TurnSide.Right => 90,
+                TurnSide.SlightLeft => -45,
+                TurnSide.SlightRight => 45,
+                TurnSide.Back => 180,
+                _ => 0
+            };
+        }
+
         SkipButton.IsVisible = walk.Next is not null;
         ListenButton.Text = AppText.ListenFromHere;
         ListenButton.IsVisible = canListenFromHere && walk.Next is not null;
         NextLabel.Text = walk.Next is { } next
-            ? AppText.NextStop(walk.NumberOf(next), walk.Stops.Count, next.Name) + DistanceTo(next, position)
+            ? AppText.NextStop(walk.NumberOf(next), walk.Stops.Count, next.Name) + DistanceTo(next, position, directions.MetersToStop)
             : AppText.TourFinished;
     }
 
-    private static string DistanceTo(PoiDto stop, Position? position) => position is null
+    private static string DistanceTo(PoiDto stop, Position? position, double? walk) => position is null
         ? string.Empty
-        : $" ({PoiListItem.FormatDistance(GeoDistance.Meters(position.Latitude, position.Longitude, stop.Latitude, stop.Longitude))})";
+        : $" ({PoiListItem.FormatDistance(walk ?? GeoDistance.Meters(position.Latitude, position.Longitude, stop.Latitude, stop.Longitude))})";
 
     private async void OnChooseClicked(object? sender, EventArgs e)
     {

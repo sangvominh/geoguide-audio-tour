@@ -19,7 +19,8 @@ public static partial class PoiStorySeedData
         .. MongBridge(), .. TurtleLake(), .. TanDinhChurch(), .. HuyenSyChurch(),
         .. WarRemnants(), .. JadeEmperorPagoda(), .. ThienHauTemple(), .. MeLinhSquare(),
         .. ContinentalHotel(), .. BookStreet(), .. Zoo(), .. MariammanTemple(),
-        .. BinhTayMarket()
+        .. BinhTayMarket(), .. GiaLongBuilding(), .. RexHotel(), .. CaravelleHotel(),
+        .. MajesticHotel(), .. XaLoiPagoda(), .. ChaTamChurch(), .. MarshalTomb()
     ];
 
     private static PoiStory[] Cathedral()

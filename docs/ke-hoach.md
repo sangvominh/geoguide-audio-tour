@@ -25,8 +25,20 @@ Mỗi tính năng phải chạy trên cả Android và iPhone trong đúng ngày
 | | Nghe cả tour ngay tại nhà: ở xa, chuyện của từng điểm tự nối nhau (xong) | Chuyện thật |
 | | Đủ 10 nơi ở trung tâm có từ 3 chuyện thật trở lên, 55 chuyện tất cả (xong) | Chuyện thật |
 | | Mọi thứ đã gộp vào `develop`, từ đây chỉ sửa lỗi (xong) | Tất cả |
-| 31/12 | Thử tổng lần cuối trên bản sẽ phát hành | Tất cả |
-| | Trước 18:00: file cài Android và iPhone ở link cố định, kèm lộ trình ngắn để trải nghiệm từng tính năng | Tất cả |
+| 31/12 | Thử tổng lần cuối trên bản sẽ phát hành (xong) | Tất cả |
+| | Trước 18:00: file cài Android và iPhone ở link cố định, kèm lộ trình ngắn để trải nghiệm từng tính năng (xong) | Tất cả |
+
+## Đợt tiếp theo (từ 31/12)
+
+Minh muốn làm tiếp hết tốc lực, có lượt là làm ngay. Bốn việc chạy song song, gộp vào `develop` theo đợt khi đạt trên cả hai điện thoại ảo:
+
+| Việc | Mục tiêu | Dự kiến |
+| --- | --- | --- |
+| Chỉ đường theo phố thật: app nói rẽ vào phố nào, đi bao xa, báo khi đi lệch; bản đồ vẽ đúng đường đi | Tour bỏ túi | 1/1 |
+| Tour 30, 45, 90 phút tính bằng quãng đường thật, để ghép được nhiều điểm hơn mà vẫn kịp giờ | Tôi có 45 phút | 2/1 |
+| Thêm chuyện thật cho nơi còn ít chuyện và nơi mới quanh trung tâm | Chuyện thật | 3/1 |
+| Ảnh xưa và nay từ 5 lên 10 nơi | Sài Gòn xưa và nay | 3/1 |
+| Soi lại và làm đẹp từng màn hình | Giao diện | 2/1 |
 
 **iPhone (29/12):** bản dựng 63 trên `develop` đạt cả ba phần và đã có ở link cố định; phần chạm phải chạy lại một lần vì máy Mac không tải được công cụ. Màn hình đen chỉ gặp trên iPhone ảo khi Xcode tắt rồi mở lại app ngay (4 trong 95 lần; 0 trong 25 lần mở bằng biểu tượng): lệnh mở đến khi app cũ chưa thoát hẳn. Về màn hình chính rồi mở lại là hết. Bài thử chờ một lúc trước khi mở lại. Chưa thử trên iPhone thật. Bản dựng 79 (cùng mã với Android 100) đạt cả ba phần ngay lần đầu và có đủ mọi tính năng, kể cả nghe cả tour tại nhà và đi hết tour bảy điểm khi khóa máy.
 
@@ -49,7 +61,9 @@ Mỗi nơi có 3 đến 5 chuyện ngắn về lịch sử, kiến trúc và con
 
 ### Tour bỏ túi (31/12/2026)
 
-Khách bấm bắt đầu rồi cất điện thoại. App nói hướng đi và khoảng cách tới điểm kế, rồi tự kể chuyện khi tới nơi.
+Khách bấm bắt đầu rồi cất điện thoại. App chỉ đường tới điểm kế, rồi tự kể chuyện khi tới nơi.
+
+Đường phố quanh các địa điểm lấy từ OpenStreetMap và nằm sẵn trong app (`streets.json`), nên chỉ đường được cả khi mất mạng. Khi thêm địa điểm vào `poi-fallback.json`, GitHub tự tải lại dữ liệu đường (lượt chạy "Street data"); lấy file đó về rồi chạy `tools/streets/make.py`. Ở chỗ không có dữ liệu đường, app nói hướng và khoảng cách như trước.
 
 **Đạt khi:** điện thoại Android ảo và iPhone ảo đi hết tour trung tâm Sài Gòn với màn hình tắt, sau khi bấm bắt đầu thì không chạm lần nào, và mỗi điểm được đọc đúng một lần, đúng thứ tự.
 

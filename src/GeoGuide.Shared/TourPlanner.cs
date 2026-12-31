@@ -12,7 +12,7 @@ public sealed record TourPlan(IReadOnlyList<PoiDto> Stops, double WalkMeters, Ti
 
 /// <summary>
 /// Makes a walk that starts where the visitor stands and ends at its last stop within the time the visitor has.
-/// It works on the phone without internet, so it does not know the streets and estimates them on the long side:
+/// It works on the phone without internet. Where it does not know the streets it estimates them on the long side:
 /// a visitor who finishes early is better off than one who misses the last stop.
 /// </summary>
 public static class TourPlanner
@@ -28,6 +28,9 @@ public static class TourPlanner
     /// canal or around a closed block. With 1.7 whole tours stay within the time; with 1.4 some took 5 minutes too long.
     /// </summary>
     private const double StreetFactor = 1.7;
+
+    /// <summary>Known streets are a little longer on foot too: around parked motorbikes and over to the crossing.</summary>
+    private const double KnownStreetFactor = 1.05;
 
     /// <summary>Meters, more than anyone walks: the other side of the Saigon River.</summary>
     private const double Unreachable = 1_000_000;
@@ -48,17 +51,25 @@ public static class TourPlanner
     /// Returns the tour with the most stops, and of those the quickest.
     /// Null when the visitor is too far away to reach <see cref="FewestStops"/> places in time.
     /// </summary>
+    /// <param name="streets">Null while they are not loaded.</param>
     public static TourPlan? Plan(
-        double latitude, double longitude, IEnumerable<PoiDto> pois, string language, TimeSpan available)
+        double latitude, double longitude, IEnumerable<PoiDto> pois, string language, TimeSpan available, StreetMap? streets = null)
     {
-        var places = pois
-            .Select(poi => (Poi: poi, Meters: StreetMeters(latitude, longitude, poi)))
+        // Places that cannot be reached even in a straight line are not worth a search.
+        var all = pois
+            .Where(poi => WalkingTime(GeoDistance.Meters(latitude, longitude, poi.Latitude, poi.Longitude)) <= available)
+            .ToList();
+        var places = all
+            .Zip(StreetMeters(latitude, longitude, all, streets), (poi, meters) => (Poi: poi, Meters: meters))
             .Where(place => WalkingTime(place.Meters) <= available)
             .OrderBy(place => place.Meters)
             .Take(MostStops)
             .ToList();
 
-        var order = BestOrder(places, language, available);
+        var between = places
+            .Select(from => StreetMeters(from.Poi.Latitude, from.Poi.Longitude, places.Select(to => to.Poi).ToList(), streets))
+            .ToList();
+        var order = BestOrder(places, between, language, available);
         if (order.Count == 0)
         {
             return null;
@@ -68,7 +79,7 @@ public static class TourPlanner
         return new TourPlan(
             stops,
             places[order[0]].Meters
-                + stops.Zip(stops.Skip(1), (from, to) => StreetMeters(from.Latitude, from.Longitude, to)).Sum(),
+                + order.Zip(order.Skip(1), (from, to) => between[from][to]).Sum(),
             stops.Aggregate(TimeSpan.Zero, (sum, stop) => sum + ListeningTime(stop, language)),
             LookAround * stops.Count);
     }
@@ -88,11 +99,11 @@ public static class TourPlanner
     /// A set is a number whose bit i says that place i is in it; larger sets are built from smaller ones.
     /// </summary>
     private static IReadOnlyList<int> BestOrder(
-        IReadOnlyList<(PoiDto Poi, double Meters)> places, string language, TimeSpan available)
+        IReadOnlyList<(PoiDto Poi, double Meters)> places, IReadOnlyList<IReadOnlyList<double>> between, string language, TimeSpan available)
     {
         var count = places.Count;
         var atStop = places.Select(place => (ListeningTime(place.Poi, language) + LookAround).TotalMinutes).ToArray();
-        var walkMinutes = MinutesBetween(places);
+        var walkMinutes = between.Select(row => row.Select(meters => WalkingTime(meters).TotalMinutes).ToArray()).ToArray();
         var minutes = new double[1 << count, count];
         var previous = new int[1 << count, count];
         var best = (Stops: 0, Minutes: double.PositiveInfinity, Set: 0, Last: -1);
@@ -125,7 +136,7 @@ public static class TourPlanner
                         continue;
                     }
 
-                    var total = minutes[before, from] + walkMinutes[from, last] + atStop[last];
+                    var total = minutes[before, from] + walkMinutes[from][last] + atStop[last];
                     if (total <= available.TotalMinutes && total < minutes[set, last])
                     {
                         minutes[set, last] = total;
@@ -146,22 +157,6 @@ public static class TourPlanner
         return OrderOf(previous, best.Set, best.Last);
     }
 
-    /// <summary>Worked out once, because comparing the orders needs every walk thousands of times.</summary>
-    private static double[,] MinutesBetween(IReadOnlyList<(PoiDto Poi, double Meters)> places)
-    {
-        var minutes = new double[places.Count, places.Count];
-        for (var from = 0; from < places.Count; from++)
-        {
-            for (var to = 0; to < places.Count; to++)
-            {
-                var origin = places[from].Poi;
-                minutes[from, to] = WalkingTime(StreetMeters(origin.Latitude, origin.Longitude, places[to].Poi)).TotalMinutes;
-            }
-        }
-
-        return minutes;
-    }
-
     private static List<int> OrderOf(int[,] previous, int set, int last)
     {
         var stops = new List<int>();
@@ -176,7 +171,14 @@ public static class TourPlanner
         return stops;
     }
 
-    private static double StreetMeters(double latitude, double longitude, PoiDto to) =>
+    private static IReadOnlyList<double> StreetMeters(
+        double latitude, double longitude, IReadOnlyList<PoiDto> places, StreetMap? streets)
+    {
+        var known = streets?.MetersTo(latitude, longitude, places);
+        return places.Select((place, i) => known?[i] * KnownStreetFactor ?? Estimate(latitude, longitude, place)).ToList();
+    }
+
+    private static double Estimate(double latitude, double longitude, PoiDto to) =>
         SaigonRiver.IsBetween(latitude, longitude, to.Latitude, to.Longitude)
             ? Unreachable
             : GeoDistance.Meters(latitude, longitude, to.Latitude, to.Longitude) * StreetFactor;

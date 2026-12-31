@@ -1,4 +1,5 @@
 using System.Globalization;
+using GeoGuide.Mobile.Features.Map;
 using GeoGuide.Shared;
 
 namespace GeoGuide.Mobile;
@@ -53,7 +54,17 @@ public static partial class AppText
         return cue.Kind switch
         {
             TourCueKind.Finished => TourFinished,
+            TourCueKind.Near when cue.Side is { } side => Pick(
+                $"Sắp tới {name}, ở bên {(side == TurnSide.Left ? "trái" : "phải")} bạn, còn khoảng {distance}.",
+                $"You are almost at {name}, on your {(side == TurnSide.Left ? "left" : "right")}, about {distance} to go."),
             TourCueKind.Near => Pick($"Sắp tới {name}, còn khoảng {distance}.", $"You are almost at {name}, about {distance} to go."),
+            TourCueKind.Turn => SpokenTurn(cue.Turn!, cue.Way!),
+            TourCueKind.Away when cue.Way is { } way => Pick(
+                $"Bạn đi lệch đường rồi. {SpokenWay(way)} {name} còn cách khoảng {distance}.",
+                $"You have left the way. {SpokenWay(way)} {name} is about {distance} from here."),
+            TourCueKind.Next when cue.Way is { } way => Pick(
+                $"Điểm tiếp theo là {name}, đi bộ khoảng {distance}. {SpokenWay(way)}",
+                $"The next stop is {name}, a walk of about {distance}. {SpokenWay(way)}"),
             TourCueKind.Away => Pick(
                 $"Bạn đang đi xa dần. {name} ở phía {direction}, cách khoảng {distance}.",
                 $"You are walking away. {name} is to the {direction}, about {distance} from here."),
@@ -61,6 +72,62 @@ public static partial class AppText
                 $"Điểm tiếp theo là {name}, ở phía {direction}, cách khoảng {distance}.",
                 $"The next stop is {name}, to the {direction}, about {distance} from here.")
         };
+    }
+
+    /// <summary>The next turn, on screen.</summary>
+    public static string OnScreen(WayAhead way) => way.Turn is { } turn
+        ? Pick($"{PoiListItem.FormatDistance(way.Meters)} nữa, {TurnInto(turn)}", $"In {PoiListItem.FormatDistance(way.Meters)}, {TurnInto(turn)}")
+        : way.Street.Length > 0
+            ? Pick($"Đi thẳng {StreetName(way.Street)}", $"Straight on along {StreetName(way.Street)}")
+            : Pick("Đi thẳng", "Straight on");
+
+    /// <summary>Which street to follow, how far, and what comes then.</summary>
+    private static string SpokenWay(WayAhead way)
+    {
+        var street = way.Street.Length > 0
+            ? Pick($"Đi theo {StreetName(way.Street)} về phía {SpokenDirection(way.Direction)}", $"Follow {StreetName(way.Street)} to the {SpokenDirection(way.Direction)}")
+            : Pick($"Đi về phía {SpokenDirection(way.Direction)}", $"Walk to the {SpokenDirection(way.Direction)}");
+        return way.Turn is { } turn
+            ? Pick($"{street} khoảng {SpokenDistance(way.Meters)}, rồi {TurnInto(turn)}.", $"{street} for about {SpokenDistance(way.Meters)}, then {TurnInto(turn)}.")
+            : $"{street}.";
+    }
+
+    private static string SpokenTurn(Turn turn, WayAhead after)
+    {
+        var now = TurnInto(turn);
+        now = char.ToUpper(now[0], CultureInfo.CurrentCulture) + now[1..];
+        return after.Turn is { } following && after.Meters <= 2 * TourDirections.TurnMeters
+            ? Pick($"{now}, rồi {TurnInto(following)} ngay.", $"{now}, then at once {TurnInto(following)}.")
+            : Pick($"{now}, rồi đi khoảng {SpokenDistance(after.Meters)}.", $"{now}, then walk about {SpokenDistance(after.Meters)}.");
+    }
+
+    private static string TurnInto(Turn turn)
+    {
+        var side = turn.Side switch
+        {
+            TurnSide.Left => Pick("rẽ trái", "turn left"),
+            TurnSide.Right => Pick("rẽ phải", "turn right"),
+            TurnSide.SlightLeft => Pick("đi chếch sang trái", "bear left"),
+            TurnSide.SlightRight => Pick("đi chếch sang phải", "bear right"),
+            _ => Pick("quay ngược lại", "turn back")
+        };
+        var street = turn.Street.Length == 0
+            ? string.Empty
+            : turn.IsSameStreet
+                ? Pick($", đi tiếp {StreetName(turn.Street)}", $" and stay on {StreetName(turn.Street)}")
+                : Pick($" vào {StreetName(turn.Street)}", $" into {StreetName(turn.Street)}");
+        return turn.IsRoundabout
+            ? Pick($"qua vòng xoay {side}{street}", $"at the roundabout {side}{street}")
+            : side + street;
+    }
+
+    /// <summary>Most names on the map leave out the word for street; alleys, bridges and squares carry their own.</summary>
+    private static string StreetName(string name)
+    {
+        string[] complete = ["Hẻm", "Đường", "Cầu", "Đại", "Công", "Vòng"];
+        return complete.Contains(name.Split(' ')[0], StringComparer.CurrentCultureIgnoreCase)
+            ? char.ToLower(name[0], CultureInfo.CurrentCulture) + name[1..]
+            : Pick($"đường {name}", $"{name} Street");
     }
 
     // Written out, because voices read "m" and "km" in different ways.

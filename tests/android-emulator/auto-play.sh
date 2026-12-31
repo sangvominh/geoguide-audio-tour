@@ -63,18 +63,15 @@ stand_at() {
   GPS_PID=$!
 }
 
-# Walks in a straight line at 10 m a second, faster than people do, and then stands still.
-# walk <from longitude> <from latitude> <to longitude> <to latitude>
-walk() {
+# Walks along the streets to a stop of the first tour at 5 m a second, faster than people do, and then stands still.
+# walk_to <stop> [<points to leave out at the start>]
+walk_to() {
   kill "$GPS_PID" 2> /dev/null || true
   while read -r lng lat; do
     adb emu geo fix "$lng" "$lat" > /dev/null 2>&1
     sleep 1
-  done < <(awk -v x1="$1" -v y1="$2" -v x2="$3" -v y2="$4" 'BEGIN {
-    steps = int(sqrt(((x2 - x1) * 109200) ^ 2 + ((y2 - y1) * 111195) ^ 2) / 10) + 1
-    for (i = 1; i <= steps; i++) printf "%.6f %.6f\n", x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps
-    while (1) printf "%.6f %.6f\n", x2, y2
-  }') &
+  done < <(awk -v stop="$1" -v skip="${2:-0}" '$1 == stop && ++n > skip { last = $2 " " $3; print last }
+    END { while (1) print last }' tests/GeoGuide.Tests/centre-tour-walk.txt) &
   GPS_PID=$!
 }
 
@@ -154,8 +151,9 @@ wait_for "the first story is there at once" shows "Chuyện đầu tiên của b
 wait_for "without a voice, the visitor can read it" shows "Bạn đọc chuyện bằng chữ nhé"
 wait_for "the voice can be downloaded right there" shows "Tải giọng"
 screenshot 1-first-story
-wait_for "the visitor goes on" tap "Tiếp tục"
-wait_for "the app explains how to walk with it" shows "Tới nơi, app tự kể"
+# Android builds the screen again soon after the installation; a touch in that moment is lost, so people touch again.
+goes_on() { shows "Tới nơi, app tự kể" || { tap "Tiếp tục"; sleep 2; shows "Tới nơi, app tự kể"; }; }
+wait_for "the visitor goes on and the app explains how to walk with it" goes_on
 screenshot 1-walk
 wait_for "the visitor starts" tap "Bắt đầu đi"
 wait_for "the map opened" shows "Tự đọc khi đến gần"
@@ -291,22 +289,30 @@ adb shell input keyevent KEYCODE_SLEEP
 wait_for "the screen is off" asleep
 declare -A BEFORE
 counted_once() { [ $(($(listens "$(stop_id "$1")") - BEFORE[$1])) -eq 1 ]; }
+# A stop next to the one just heard is read right away, without telling the way to it.
+sent_beyond() {
+  said "Điểm tiếp theo là $(stop_name $(($1 + 1)))" \
+    || { [ $(($1 + 2)) -le "$COUNT" ] && said "Điểm tiếp theo là $(stop_name $(($1 + 2)))"; }
+}
 for ((stop = 2; stop <= COUNT; stop++)); do BEFORE[$stop]=$(listens "$(stop_id $stop)"); done
 for ((stop = 2; stop <= COUNT; stop++)); do
   [ $stop -ne $OFFLINE_FROM ] || adb shell cmd connectivity airplane-mode enable
   [ $stop -ne $((OFFLINE_TO + 1)) ] || adb shell cmd connectivity airplane-mode disable
   # The app has just been opened again, and would read stop 1 again if the walk began there.
-  FROM=$(stop_position $((stop - 1)))
-  [ $stop -ne 2 ] || FROM=$(awk '{ print ($1 + $3) / 2, ($2 + $4) / 2 }' CONVFMT=%.6f OFMT=%.6f <<< "$FROM $(stop_position 2)")
-  walk $FROM $(stop_position $stop)
+  walk_to $stop $([ $stop -ne 2 ] || echo 28)
   if [ $stop -lt "$COUNT" ]; then
-    WAIT=240 wait_for "stop $stop was read and the app said the way to stop $((stop + 1))" said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
+    WAIT=240 wait_for "stop $stop was read and the app said the way on" sent_beyond $stop
   else
     WAIT=240 wait_for "stop $stop was read and the app said that the tour is finished" said "Bạn đã đi hết tour."
   fi
   asleep || fail "the screen went on by itself"
 done
 said "Sắp tới " || fail "the app never said that a stop is near"
+for turn in "Rẽ phải vào đường Pasteur" "Rẽ trái vào đường Lê Thánh Tôn" "Rẽ phải vào đường Đồng Khởi"; do
+  said "$turn" || fail "the app never said '$turn'"
+done
+! said "Bạn đi lệch đường" || fail "the app lost a visitor who walked along the streets"
+adb logcat -d | grep -F "GeoGuide said: " > result/said.txt || true
 for ((stop = 2; stop <= COUNT; stop++)); do
   wait_for "the server counted stop $stop once" counted_once $stop
 done
@@ -318,8 +324,13 @@ wait_for "the tour was ended" tap "Kết thúc"
 wait_for "all places are back" shows "Tour đi bộ"
 
 # At home, far from the tour, its stories follow one another without a tap.
-stand_at 106.6000 10.9000
-wait_for "the visitor is far away" shows "Gần nhất: Nhà thờ Tân Định (15"
+FAR_LNG=106.6000
+FAR_LAT=10.9000
+# Close enough to a flat map to tell which place is nearest.
+FAR_NEAREST=$(jq -r --argjson lng $FAR_LNG --argjson lat $FAR_LAT '
+  min_by(((.latitude - $lat) | . * .) + (((.longitude - $lng) * 0.982) | . * .)) | .name' result/pois.json)
+stand_at $FAR_LNG $FAR_LAT
+wait_for "the visitor is far away, nearest to '$FAR_NEAREST'" shows "Gần nhất: $FAR_NEAREST ("
 wait_for "the list of tours opened again" tap "Tour đi bộ"
 wait_for "the tour was started from afar" tap "Bắt đầu"
 wait_for "the visitor listens to the tour from afar" tap "Nghe cả tour từ đây"

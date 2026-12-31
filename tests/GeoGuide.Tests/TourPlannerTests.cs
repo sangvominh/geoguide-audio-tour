@@ -4,7 +4,8 @@ using GeoGuide.Shared;
 namespace GeoGuide.Tests;
 
 /// <summary>
-/// Makes tours from the real places and walks them along the real streets, which the app does not know.
+/// Makes tours from the real places and walks them along the real streets,
+/// with and without the street map that the app takes along. The distances come from another program.
 /// </summary>
 public class TourPlannerTests
 {
@@ -14,19 +15,24 @@ public class TourPlannerTests
     private static readonly int[] TimeChoices = [30, 45, 90];
     private static readonly Streets Map = Read<Streets>("street-distances.json");
 
+    private static readonly StreetMap KnownStreets = LoadStreets();
+
     /// <summary>A place added later is left out until its distances are measured too.</summary>
     private static readonly List<PoiDto> Places =
         [.. Read<List<PoiDto>>("poi-fallback.json").Where(place => Map.Places.Contains(place.Name))];
 
-    public static TheoryData<string, int, string> Choices()
+    public static TheoryData<string, int, string, bool> Choices()
     {
-        var data = new TheoryData<string, int, string>();
+        var data = new TheoryData<string, int, string, bool>();
         foreach (var start in Map.Starts)
         {
             foreach (var minutes in TimeChoices)
             {
-                data.Add(start.Name, minutes, Languages.Vietnamese);
-                data.Add(start.Name, minutes, Languages.English);
+                foreach (var knowsStreets in new[] { true, false })
+                {
+                    data.Add(start.Name, minutes, Languages.Vietnamese, knowsStreets);
+                    data.Add(start.Name, minutes, Languages.English, knowsStreets);
+                }
             }
         }
 
@@ -35,10 +41,10 @@ public class TourPlannerTests
 
     [Theory]
     [MemberData(nameof(Choices))]
-    public void Walking_and_listening_fit_in_the_chosen_time(string startName, int minutes, string language)
+    public void Walking_and_listening_fit_in_the_chosen_time(string startName, int minutes, string language, bool knowsStreets)
     {
         var start = Map.Starts.Single(s => s.Name == startName);
-        var plan = Plan(start.Latitude, start.Longitude, minutes, language);
+        var plan = Plan(start.Latitude, start.Longitude, minutes, language, knowsStreets ? KnownStreets : null);
 
         if (plan is null)
         {
@@ -54,6 +60,18 @@ public class TourPlannerTests
         var walked = MetersOnStreets(start, plan.Stops) / MetersPerMinute;
         var onStreets = walked + (plan.Listening + plan.LookingAround).TotalMinutes;
         Assert.True(onStreets <= minutes, $"{onStreets:0.0} minutes: {string.Join(", ", plan.Stops.Select(s => s.Name))}");
+    }
+
+    [Fact]
+    public void Knowing_the_streets_makes_room_for_more_stops()
+    {
+        var plans = Map.Starts.SelectMany(start => TimeChoices.Select(minutes => (
+            Name: $"{start.Name}, {minutes}",
+            Guessed: Plan(start.Latitude, start.Longitude, minutes)?.Stops.Count ?? 0,
+            Known: Plan(start.Latitude, start.Longitude, minutes, streets: KnownStreets)?.Stops.Count ?? 0))).ToList();
+
+        Assert.All(plans, plan => Assert.True(plan.Known >= plan.Guessed, $"{plan}"));
+        Assert.True(plans.Sum(plan => plan.Known) > plans.Sum(plan => plan.Guessed), string.Join("\n", plans));
     }
 
     [Fact]
@@ -111,8 +129,14 @@ public class TourPlannerTests
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(2), $"Took {watch.Elapsed}");
     }
 
-    private static TourPlan? Plan(double latitude, double longitude, int minutes, string language = Languages.Vietnamese) =>
-        TourPlanner.Plan(latitude, longitude, Places, language, TimeSpan.FromMinutes(minutes));
+    private static TourPlan? Plan(double latitude, double longitude, int minutes, string language = Languages.Vietnamese, StreetMap? streets = null) =>
+        TourPlanner.Plan(latitude, longitude, Places, language, TimeSpan.FromMinutes(minutes), streets);
+
+    private static StreetMap LoadStreets()
+    {
+        using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "streets.json"));
+        return StreetMap.Load(stream);
+    }
 
     private static double MetersOnStreets(Start start, IReadOnlyList<PoiDto> stops)
     {
