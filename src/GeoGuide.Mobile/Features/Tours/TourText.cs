@@ -45,6 +45,9 @@ public static partial class AppText
     public static string TourLength(int stops, string distance) =>
         Pick($"{stops} điểm • khoảng {distance}", $"{stops} stops • about {distance}");
 
+    public static string FirstStopHere => Pick("Bạn đang ở điểm đầu tiên", "You are at the first stop");
+    public static string FirstStopAway(string distance) => Pick($"Điểm đầu tiên cách bạn {distance}", $"The first stop is {distance} away");
+
     /// <summary>What the app says aloud between two stops.</summary>
     public static string Spoken(TourCue cue)
     {

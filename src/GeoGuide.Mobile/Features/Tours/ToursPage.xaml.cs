@@ -9,6 +9,9 @@ public partial class ToursPage : ContentPage
 {
     private static readonly int[] TimeChoices = [30, 45, 90];
 
+    /// <summary>Beyond this, nobody walks to the start.</summary>
+    private const double FarMeters = 3000;
+
     private readonly TourGuide _guide;
     private readonly Func<Position?> _position;
     private readonly IReadOnlyList<TourListItem> _tours;
@@ -29,7 +32,12 @@ public partial class ToursPage : ContentPage
             button.CommandParameter = minutes;
         }
 
-        _tours = guide.Available.Select(item => new TourListItem(item.Tour, item.Stops, guide.Streets)).ToList();
+        // The tour that starts nearest comes first. Far from every tour, the order of the server says more.
+        var here = position();
+        _tours = guide.Available
+            .Select(item => new TourListItem(item.Tour, item.Stops, guide.Streets) { StartMeters = MetersTo(here, item.Stops[0]) })
+            .OrderBy(item => item.StartMeters ?? double.MaxValue)
+            .ToList();
         TourList.ItemsSource = _tours;
     }
 
@@ -66,6 +74,9 @@ public partial class ToursPage : ContentPage
         NoTourLabel.IsVisible = true;
         TourList.ItemsSource = _tours;
     }
+
+    private static double? MetersTo(Position? here, PoiDto start) =>
+        here is not null && GeoDistance.Meters(here.Latitude, here.Longitude, start.Latitude, start.Longitude) is var meters and < FarMeters ? meters : null;
 
     private string TooFar(Position position)
     {
@@ -118,6 +129,20 @@ public sealed class TourListItem(TourDto tour, IReadOnlyList<PoiDto> stops, Stre
 
     public string Details { get; } =
         AppText.TourLength(stops.Count, PoiListItem.FormatDistance(TourWalk.LengthMeters(stops, streets)));
+
+    private const double HereMeters = 50;
+
+    /// <summary>From the visitor to the first stop; null when that is unknown or too far to walk.</summary>
+    public double? StartMeters { get; init; }
+
+    public bool HasStart => StartMeters is not null;
+
+    public string Start => StartMeters switch
+    {
+        null => string.Empty,
+        < HereMeters => AppText.FirstStopHere,
+        { } meters => AppText.FirstStopAway(PoiListItem.FormatDistance(meters))
+    };
 
     public IReadOnlyList<PoiListItem> Stops { get; } = stops.Select((stop, i) => new PoiListItem(stop, i + 1)).ToList();
 

@@ -40,11 +40,15 @@
                                 <places:PlaceCover Place="{Binding Highlight.Poi}" />
                                 <controls:PhotoView Source="{Binding Highlight.Photo}" Credit="{Binding Highlight.PhotoCredit}" HasShade="False" IsVisible="{Binding Highlight.HasPhoto}" />
                                 <controls:TallPhotoShade />
-                                <VerticalStackLayout Padding="16,12" Spacing="2" VerticalOptions="End">
-                                    <Label Text="{Binding Name}" Style="{StaticResource DisplayText}" FontSize="28" LineHeight="0.95" MaxLines="2" LineBreakMode="TailTruncation" />
-                                    <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrand}" />
-                                </VerticalStackLayout>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="16,12" VerticalOptions="End">
+                                    <VerticalStackLayout Spacing="2" VerticalOptions="End">
+                                        <Label Text="{Binding Name}" Style="{StaticResource DisplayText}" FontSize="28" LineHeight="0.95" MaxLines="2" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrand}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="{Binding StartText}" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" VerticalOptions="End" />
+                                </Grid>
                             </Grid>
+                            <Label Text="{Binding Start}" IsVisible="{Binding HasStart}" FontFamily="BodyStrong" Padding="16,12,16,0" />
                             <Label Text="{Binding Description}" IsVisible="{Binding HasDescription}" Padding="16,12,16,0" />
 
                             <!-- The stops, in walking order -->
@@ -69,7 +73,6 @@
                                     </BindableLayout.ItemTemplate>
                                 </HorizontalStackLayout>
                             </ScrollView>
-                            <Button Text="{Binding StartText}" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" Margin="16,0,16,16" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>

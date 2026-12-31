@@ -638,6 +638,7 @@ public partial class MapPage : ContentPage
             // The names are in the language too.
             await _tours.LoadSavedAsync();
             ShowPlaces(await _store.LoadSavedAsync());
+            ShowPlayerBar();
             ShowLocation();
             await CheckVoicesAsync();
         }
