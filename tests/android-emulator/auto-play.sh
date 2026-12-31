@@ -520,6 +520,7 @@ sleep 5
 wait_for "the languages are offered" tap "VI"
 wait_for "the visitor chose English" tap "English"
 wait_for "the places have English names" shows "Ben Thanh Market"
+wait_for "the player says the name in English too" shows "Now playing • Ben Thanh Market"
 screenshot 22-english-map
 wait_for "the list of tours opened" tap "Walking tours"
 wait_for "the tours have English names" shows "The heart of Saigon"
