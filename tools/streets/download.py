@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Downloads the streets around every place of the app from OpenStreetMap (ODbL) to the file given as argument."""
+"""Downloads the streets around every place of the app from OpenStreetMap (ODbL) to the file given as argument.
+
+Does nothing while the map in the app covers every place. Delete that map to download everything again."""
 import json
+import os
 import sys
 import time
 import urllib.parse
 import urllib.request
 
 PLACES = "src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json"
+STREETS = "src/GeoGuide.Mobile/Resources/Raw/streets.json"
 METERS = 900
 SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 places = json.load(open(PLACES, encoding="utf-8"))
+covered = json.load(open(STREETS, encoding="utf-8")).get("around", []) if os.path.exists(STREETS) else []
+if all(any(abs(p["latitude"] - a[0]) + abs(p["longitude"] - a[1]) < 0.002 for a in covered) for p in places):
+    sys.exit(0)  # about 200 m
 
 
 def download(some):

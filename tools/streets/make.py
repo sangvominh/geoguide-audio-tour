@@ -11,6 +11,7 @@ import json
 import math
 import sys
 
+PLACES = "src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json"
 OUTPUT = "src/GeoGuide.Mobile/Resources/Raw/streets.json"
 WALKABLE = {
     "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link",
@@ -116,9 +117,13 @@ for node in nodes:
     flat += [here[0] - before[0], here[1] - before[1]]
     before = here
 
+# download.py skips places it finds here.
+around = [[place["latitude"], place["longitude"]] for place in json.load(open(PLACES, encoding="utf-8"))]
+
 compact = {"separators": (",", ":"), "ensure_ascii": False}
 with open(OUTPUT, "w", encoding="utf-8") as out:
     out.write('{"source":"© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",\n')
+    out.write(f'"around":{json.dumps(around, **compact)},\n')
     out.write(f'"names":{json.dumps(names, **compact)},\n"nodes":{json.dumps(flat, **compact)},\n"edges":[\n')
     out.write(",\n".join(json.dumps(edge, **compact) for edge in edges))
     out.write("\n]}\n")
