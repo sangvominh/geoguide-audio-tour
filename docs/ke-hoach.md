@@ -63,7 +63,7 @@ Mỗi nơi có 3 đến 5 chuyện ngắn về lịch sử, kiến trúc và con
 
 Khách bấm bắt đầu rồi cất điện thoại. App chỉ đường tới điểm kế, rồi tự kể chuyện khi tới nơi.
 
-Đường phố quanh các địa điểm lấy từ OpenStreetMap và nằm sẵn trong app (`streets.json`), nên chỉ đường được cả khi mất mạng. Thêm địa điểm mới thì làm lại file này: đẩy một thay đổi trong `tools/streets/download.py` để GitHub tải dữ liệu, rồi chạy `tools/streets/make.py`. Ở chỗ không có dữ liệu đường, app nói hướng và khoảng cách như trước.
+Đường phố quanh các địa điểm lấy từ OpenStreetMap và nằm sẵn trong app (`streets.json`), nên chỉ đường được cả khi mất mạng. Khi thêm địa điểm vào `poi-fallback.json`, GitHub tự tải lại dữ liệu đường (lượt chạy "Street data"); lấy file đó về rồi chạy `tools/streets/make.py`. Ở chỗ không có dữ liệu đường, app nói hướng và khoảng cách như trước.
 
 **Đạt khi:** điện thoại Android ảo và iPhone ảo đi hết tour trung tâm Sài Gòn với màn hình tắt, sau khi bấm bắt đầu thì không chạm lần nào, và mỗi điểm được đọc đúng một lần, đúng thứ tự.
 

@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'src/GeoGuide.Mobile/Resources/Raw/poi-fallback.json'
       - 'tools/streets/download.py'
       - '.github/workflows/streets.yml'
 
