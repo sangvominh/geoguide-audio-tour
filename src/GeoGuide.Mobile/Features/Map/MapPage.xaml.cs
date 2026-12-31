@@ -424,6 +424,8 @@ public partial class MapPage : ContentPage
     {
         var nearest = _items.MinBy(item => item.DistanceMeters ?? double.MaxValue);
 
+        // A long name gives way to the distance behind it; a sentence reads better from its start.
+        LocationLabel.LineBreakMode = _position is null ? LineBreakMode.TailTruncation : LineBreakMode.MiddleTruncation;
         LocationLabel.Text = _tracker.State switch
         {
             TrackingState.NeedsPermission or TrackingState.NeedsGps => AppText.UnknownLocation,
@@ -548,8 +550,11 @@ public partial class MapPage : ContentPage
         index = Math.Min(index, stories.Count - 1);
         var status = isPlaying ? AppText.Playing : AppText.ListenOn;
 
-        PlayerStatus.Text = stories.Count > 1 ? $"{status} • {poi.Name} • {index + 1}/{stories.Count}" : status;
-        PlayerTitle.Text = stories[index].Title.Length > 0 ? stories[index].Title : poi.Name;
+
+        // The language can change while a place is being read.
+        var name = FindPlace(poi.Id)?.Name ?? poi.Name;
+        PlayerStatus.Text = stories.Count > 1 ? $"{status} • {name} • {index + 1}/{stories.Count}" : status;
+        PlayerTitle.Text = stories[index].Title.Length > 0 ? stories[index].Title : name;
         StopButton.Text = isPlaying ? AppText.Stop : AppText.Listen;
     }
 
