@@ -53,7 +53,19 @@ public static class EnglishNames
             "An evening food walk around Vinh Khanh Street."),
         [Guid.Parse("8fc8fa9c-b1d9-5972-b1d1-dd6031f855be")] = (
             "From the old canal to the harbour",
-            "From the Opera House, along the street that used to be a canal, to the river and Nha Rong.")
+            "From the Opera House, along the street that used to be a canal, to the river and Nha Rong."),
+        [Guid.Parse("54fb8951-1a45-531f-91d0-c3d9d1ef8f33")] = (
+            "Reporters and old hotels",
+            "From the roof in the famous helicopter photo of 1975, past the hotels where reporters used to meet, and down Dong Khoi Street to the river."),
+        [Guid.Parse("dd4c02b5-e4f0-5565-b8bb-27babaf9efde")] = (
+            "A walk through Cho Lon",
+            "From the Thien Hau Temple past the Cha Tam Church to Binh Tay Market, three places in Saigon's Chinatown."),
+        [Guid.Parse("6a2b9593-b19a-5a4a-bfd9-31b286de494e")] = (
+            "From Tan Dinh to Xa Loi Pagoda",
+            "A pink church, a lake inside a roundabout, the war museum and a pagoda with a 32-metre bell tower."),
+        [Guid.Parse("f32b2742-b465-5334-9100-2cb88226e837")] = (
+            "From the Zoo to the Jade Emperor Pagoda",
+            "The Zoo and Botanical Gardens, the History Museum next to it, and then the Jade Emperor Pagoda.")
     };
 
     private static readonly Dictionary<string, string> Categories = new(StringComparer.CurrentCultureIgnoreCase)

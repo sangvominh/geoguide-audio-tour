@@ -37,5 +37,48 @@
       "b263eb11-a1ac-5457-bb87-4c30597cd507",
       "edc288ca-a186-5d0e-8d75-7bbe01bbe825"
     ]
+  },
+  {
+    "id": "54fb8951-1a45-531f-91d0-c3d9d1ef8f33",
+    "name": "Phóng viên và khách sạn xưa",
+    "description": "Từ mái nhà trong bức ảnh trực thăng năm 1975, qua những khách sạn phóng viên từng lui tới, rồi xuôi đường Đồng Khởi ra bờ sông.",
+    "poiIds": [
+      "6b73c26e-389f-5854-9058-e237a902bd7a",
+      "c377114c-d00f-53b6-96ec-6f744326e078",
+      "3933356b-12be-5f20-81bc-773dd38408f1",
+      "4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3",
+      "4ef3047a-0b7f-5747-afcb-b45894bc1dc3"
+    ]
+  },
+  {
+    "id": "dd4c02b5-e4f0-5565-b8bb-27babaf9efde",
+    "name": "Dạo Chợ Lớn",
+    "description": "Từ chùa Bà Thiên Hậu qua nhà thờ Cha Tam tới chợ Bình Tây, ba nơi của Chợ Lớn.",
+    "poiIds": [
+      "e85cdd6b-d177-5ad7-9702-0cb2ad31633b",
+      "1bc2c333-fecc-5c8c-9b8a-818b2ab5d140",
+      "c854d2ce-2a97-5ffb-a97b-26c6c3fba913"
+    ]
+  },
+  {
+    "id": "6a2b9593-b19a-5a4a-bfd9-31b286de494e",
+    "name": "Từ Tân Định tới chùa Xá Lợi",
+    "description": "Nhà thờ màu hồng, hồ nước giữa vòng xoay, bảo tàng về chiến tranh và ngôi chùa có tháp chuông 32 mét.",
+    "poiIds": [
+      "2d1b290b-5f20-5847-a970-45b071046a5d",
+      "b14350c2-9d7a-59a0-badd-a8551735b4cc",
+      "bf3b357d-ae29-583a-a46e-225bb863b27d",
+      "7655b46e-588f-5bed-bd36-60519a6e4a39"
+    ]
+  },
+  {
+    "id": "f32b2742-b465-5334-9100-2cb88226e837",
+    "name": "Từ Thảo Cầm Viên tới chùa Ngọc Hoàng",
+    "description": "Thảo Cầm Viên, Bảo tàng Lịch sử ngay bên cạnh, rồi chùa Ngọc Hoàng.",
+    "poiIds": [
+      "8c48941c-5dd9-55ab-a896-62de678c4967",
+      "a406bbbb-c440-5f35-a6d9-af518425321e",
+      "22d6e1db-38c1-5f3e-9541-1cdf679c0556"
+    ]
   }
 ]
