@@ -2,6 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:GeoGuide.Mobile.Controls"
+             xmlns:map="clr-namespace:GeoGuide.Mobile.Features.Map"
+             xmlns:places="clr-namespace:GeoGuide.Mobile.Features.Places"
              xmlns:tours="clr-namespace:GeoGuide.Mobile.Features.Tours"
              x:Class="GeoGuide.Mobile.Features.Tours.ToursPage"
              SafeAreaEdges="Container"
@@ -32,13 +34,38 @@
             </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="tours:TourListItem">
-                    <Border Style="{StaticResource Card}" Padding="16" Margin="16,8">
-                        <VerticalStackLayout Spacing="8">
-                            <Label Text="{Binding Name}" Style="{StaticResource HeadingText}" FontSize="18" />
-                            <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" />
-                            <Label Text="{Binding Description}" IsVisible="{Binding HasDescription}" />
-                            <Label Text="{Binding StopNames}" LineHeight="1.2" />
-                            <Button Text="{Binding StartText}" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" />
+                    <Border Style="{StaticResource Card}" Padding="0" Margin="16,8">
+                        <VerticalStackLayout>
+                            <Grid HeightRequest="150">
+                                <places:PlaceCover Place="{Binding Highlight.Poi}" />
+                                <controls:PhotoView Source="{Binding Highlight.Photo}" Credit="{Binding Highlight.PhotoCredit}" HasShade="False" IsVisible="{Binding Highlight.HasPhoto}" />
+                                <BoxView Background="{StaticResource TallPhotoShade}" />
+                                <VerticalStackLayout Padding="16,12" Spacing="2" VerticalOptions="End">
+                                    <Label Text="{Binding Name}" Style="{StaticResource DisplayText}" FontSize="28" LineHeight="0.95" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrand}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Label Text="{Binding Description}" IsVisible="{Binding HasDescription}" Padding="16,12,16,0" />
+
+                            <!-- The stops, in walking order -->
+                            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Padding="16,12">
+                                <HorizontalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Stops}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="map:PoiListItem">
+                                            <VerticalStackLayout WidthRequest="88" Spacing="4">
+                                                <Border HeightRequest="64" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                                                    <Grid>
+                                                        <places:PlaceCover Place="{Binding Poi}" />
+                                                        <Image Source="{Binding Photo}" IsVisible="{Binding HasPhoto}" Aspect="AspectFill" />
+                                                    </Grid>
+                                                </Border>
+                                                <Label Text="{Binding Name}" Style="{StaticResource CaptionText}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </HorizontalStackLayout>
+                            </ScrollView>
+                            <Button Text="{Binding StartText}" Style="{StaticResource PrimaryButton}" Clicked="OnStartClicked" Margin="16,0,16,16" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>

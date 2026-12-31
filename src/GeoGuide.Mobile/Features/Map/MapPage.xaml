@@ -17,7 +17,7 @@
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="16,8" BackgroundColor="{StaticResource Brand}">
             <VerticalStackLayout VerticalOptions="Center">
                 <Label Text="GeoGuide" Style="{StaticResource TitleText}" FontSize="24" TextColor="{StaticResource OnBrand}" />
-                <Label x:Name="LocationLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" LineBreakMode="TailTruncation" />
+                <Label x:Name="LocationLabel" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrandMuted}" LineBreakMode="MiddleTruncation" />
             </VerticalStackLayout>
             <Button x:Name="JournalButton" Grid.Column="1" Clicked="OnJournalClicked" Style="{StaticResource OnBrandButton}" VerticalOptions="Center">
                 <Button.ImageSource>

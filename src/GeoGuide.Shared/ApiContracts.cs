@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace GeoGuide.Shared;
 
 /// <summary>Paths of the API that the app calls. The server uses the same constants for its routes.</summary>
@@ -13,6 +15,11 @@ public sealed record PoiDto
 {
     public Guid Id { get; init; }
     public string Name { get; init; } = string.Empty;
+
+    /// <summary>The Vietnamese name while <see cref="Name"/> is in English; null otherwise. Only used inside the app.</summary>
+    [JsonIgnore]
+    public string? LocalName { get; init; }
+
     public string Description { get; init; } = string.Empty;
     public double Latitude { get; init; }
     public double Longitude { get; init; }

@@ -41,7 +41,7 @@
                         </Border>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                             <Label Text="{Binding Name}" Style="{StaticResource StoryTitleText}" FontSize="22" />
-                            <Label Text="{Binding StoryTitle}" IsVisible="{Binding HasStories}" LineBreakMode="TailTruncation" />
+                            <Label Text="{Binding StoryTitle}" IsVisible="{Binding HasStories}" MaxLines="2" LineBreakMode="TailTruncation" />
                             <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" LineBreakMode="TailTruncation" />
                         </VerticalStackLayout>
                         <Button Grid.Column="2" Text="{Binding Icon}" Style="{StaticResource ListenButton}" Clicked="OnPlayClicked" VerticalOptions="Center"

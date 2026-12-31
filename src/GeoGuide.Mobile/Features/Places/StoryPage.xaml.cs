@@ -93,7 +93,7 @@ public partial class StoryPage : ContentPage
 
     private void OnScrolled(object? sender, ScrolledEventArgs e) => TopBar.Opacity = Math.Clamp((e.ScrollY - 140) / 60, 0, 1);
 
-    private void ShowDetails() => DetailsLabel.Text = _item.Details;
+    private void ShowDetails() => DetailsLabel.Text = _item.Poi.LocalName is { } localName ? $"{localName}\n{_item.Details}" : _item.Details;
 
     // ----- The open story -----
 
