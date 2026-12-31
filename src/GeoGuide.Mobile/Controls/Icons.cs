@@ -3,6 +3,7 @@ namespace GeoGuide.Mobile.Controls;
 /// <summary>Symbols of the MaterialIcons font. Show them with the IconText or IconButton style.</summary>
 public static class Icons
 {
+    public const string Ahead = "\ue5d8";
     public const string Back = "\ue5c4";
     public const string Done = "\ue86c";
     public const string Drag = "\ue8d4";

@@ -32,7 +32,8 @@ public sealed class PoiMap
     private readonly MemoryLayer _places = new() { Name = "Places", Style = null };
     private readonly MemoryLayer _playing = new() { Name = "Playing", Style = null };
     private readonly MemoryLayer _visitor = new() { Name = "Visitor", Style = VisitorDot() };
-    private readonly MemoryLayer _route = new() { Name = "Route", Style = new VectorStyle { Line = new Pen(Color.FromString(VisitorColor), 4) } };
+    private readonly MemoryLayer _route = new() { Name = "Route", Style = Line(5, 0.4f) };
+    private readonly MemoryLayer _way = new() { Name = "Way", Style = Line(7, 1) };
     private List<Guid> _stops = [];
     private HashSet<Guid> _heard = [];
 
@@ -47,6 +48,7 @@ public sealed class PoiMap
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
         _control.Map.Layers.First().Opacity = 0.75; // paler, so that the places stand out
         _control.Map.Layers.Add(_route);
+        _control.Map.Layers.Add(_way);
         _control.Map.Layers.Add(_visitor);
         _control.Map.Layers.Add(_places);
         _control.Map.Layers.Add(_playing);
@@ -78,16 +80,35 @@ public sealed class PoiMap
     }
 
     /// <summary>Joins the stops of a tour with a line; ShowPlaces then puts their numbers in the pins. An empty list removes both.</summary>
-    public void ShowRoute(IReadOnlyList<PoiDto> stops)
+    /// <param name="streets">Draws the line along the streets it knows; null for straight lines.</param>
+    public void ShowRoute(IReadOnlyList<PoiDto> stops, StreetMap? streets)
     {
-        var points = stops.Select(stop => ToMap(stop.Latitude, stop.Longitude)).ToList();
-
-        _route.Features = points.Count < 2
-            ? []
-            : [new GeometryFeature(new LineString(points.Select(point => new Coordinate(point.X, point.Y)).ToArray()))];
-        _route.DataHasChanged();
+        Draw(_route, stops
+            .Zip(stops.Skip(1), (from, to) => streets?.Walk(from.Latitude, from.Longitude, to.Latitude, to.Longitude) is { } walk
+                ? walk.Select(point => (point.Latitude, point.Longitude))
+                : [(from.Latitude, from.Longitude), (to.Latitude, to.Longitude)])
+            .ToList());
         _stops = stops.Select(stop => stop.Id).ToList();
     }
+
+    /// <summary>The way in front of the visitor. An empty list removes it.</summary>
+    public void ShowWay(IReadOnlyList<(double Latitude, double Longitude)> points) => Draw(_way, [points]);
+
+    private static void Draw(MemoryLayer layer, IReadOnlyList<IEnumerable<(double Latitude, double Longitude)>> lines)
+    {
+        layer.Features = lines
+            .Select(line => line.Select(point => ToMap(point.Latitude, point.Longitude)).Select(point => new Coordinate(point.X, point.Y)).ToArray())
+            .Where(line => line.Length > 1)
+            .Select(line => new GeometryFeature(new LineString(line)))
+            .ToList();
+        layer.DataHasChanged();
+    }
+
+    private static VectorStyle Line(double width, float opacity) => new()
+    {
+        Line = new Pen(Color.FromString(VisitorColor), width) { PenStrokeCap = PenStrokeCap.Round, StrokeJoin = StrokeJoin.Round },
+        Opacity = opacity
+    };
 
     /// <summary>Shows all these places at once.</summary>
     public void ZoomTo(IReadOnlyList<PoiDto> pois)

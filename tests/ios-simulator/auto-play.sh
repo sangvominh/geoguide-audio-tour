@@ -36,6 +36,17 @@ stand_at() {
   GPS_PID=$!
 }
 
+# Walks along the streets to a stop of the first tour at 5 m a second, faster than people do.
+walk_to() {
+  local points
+  points=$(awk -v stop="$1" '$1 == stop { print $3 "," $2 }' tests/GeoGuide.Tests/centre-tour-walk.txt)
+  kill "$GPS_PID" 2> /dev/null || true
+  while read -r position; do
+    xcrun simctl location booted set "$position" > /dev/null 2>&1
+    sleep 1
+  done <<< "$points"
+}
+
 # How often a place was read by itself.
 listens() { grep "$(jq -r ".[$1].id" "$POIS")" result/listens.jsonl | grep -c '"gps"' || true; }
 
@@ -161,6 +172,12 @@ is_locked || fail "the phone is not locked"
 for ((stop = 1; stop <= COUNT; stop++)); do
   [ $stop -ne 4 ] || { kill "$SERVER_PID"; echo "The server is gone"; }
   [ $stop -ne 6 ] || { start_server; echo "The server is back"; }
+  # One part of the way is walked, to hear the turns; the rest would take too long here.
+  if [ $stop -eq 3 ]; then
+    walk_to 3
+    wait_until_said "Rẽ phải vào đường Pasteur"
+    wait_until_said "Rẽ trái vào đường Lê Thánh Tôn"
+  fi
   stand_at "$(stop_index $stop)"
   if [ $stop -lt "$COUNT" ]; then
     wait_until_said "Điểm tiếp theo là $(stop_name $((stop + 1)))"

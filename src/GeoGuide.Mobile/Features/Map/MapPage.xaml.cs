@@ -106,6 +106,7 @@ public partial class MapPage : ContentPage
         };
         Connectivity.ConnectivityChanged += (_, _) => Dispatcher.Dispatch(OnConnectivityChanged);
 
+        _ = LoadStreetsAsync();
         await _tours.LoadSavedAsync();
         ShowPlaces(await _store.LoadSavedAsync());
         if (_items.Count > 0)
@@ -197,7 +198,7 @@ public partial class MapPage : ContentPage
 
         _ = ShowHeardAsync();
         RefreshPlaces();
-        _map.ShowRoute(walk?.Stops ?? []);
+        _map.ShowRoute(walk?.Stops ?? [], _directions.Streets);
         ShowPins();
     }
 
@@ -223,7 +224,7 @@ public partial class MapPage : ContentPage
             ShowPins();
         }
 
-        TourBar.Show(_tours, _position, CanListenFromHere);
+        TourBar.Show(_tours, _position, CanListenFromHere, _directions);
     }
 
     /// <summary>Nearest first; on a tour, the stops still to visit in walking order.</summary>
@@ -287,6 +288,17 @@ public partial class MapPage : ContentPage
 
     // ----- Tour -----
 
+    /// <summary>The streets take a moment to load; until then a tour is led by direction and distance.</summary>
+    private async Task LoadStreetsAsync()
+    {
+        _directions.Streets = await Task.Run(async () =>
+        {
+            await using var file = await FileSystem.OpenAppPackageFileAsync("streets.json");
+            return StreetMap.Load(file);
+        });
+        _map.ShowRoute(_tours.Walk?.Stops ?? [], _directions.Streets);
+    }
+
     private void OnTourChanged()
     {
         if (_tours.Walk?.Tour.Id == _shownTourId)
@@ -296,6 +308,7 @@ public partial class MapPage : ContentPage
         }
 
         _directions.Reset();
+        _map.ShowWay([]);
 
         // A stop that was being read starts again as part of the tour.
         _player.Stop();
@@ -349,6 +362,12 @@ public partial class MapPage : ContentPage
             _map.CenterOn(position.Latitude, position.Longitude);
         }
 
+        // While something is read aloud the way is still followed, but not told.
+        var canLead = AppSettings.AutoPlay && !_player.IsAudible && !_isListeningToTour;
+        var cue = _tours.Walk is { } walk
+            ? _directions.Update(walk.Next, position.Latitude, position.Longitude, position.AccuracyMeters, DateTimeOffset.UtcNow, canLead)
+            : null;
+        _map.ShowWay(_directions.Remaining);
         RefreshPlaces();
         ShowLocation();
         ForgetNextAfterLeaving(position);
@@ -366,8 +385,7 @@ public partial class MapPage : ContentPage
         {
             _ = PlayNearbyAsync(next);
         }
-        else if (_tours.Walk is { } walk && AppSettings.AutoPlay && _player.Current is null && !_isListeningToTour
-            && _directions.Update(walk.Next, position.Latitude, position.Longitude, position.AccuracyMeters, DateTimeOffset.UtcNow) is { } cue)
+        else if (cue is not null)
         {
             _ = _player.SayAsync(AppText.Spoken(cue), AppSettings.Language ?? Languages.Vietnamese);
         }

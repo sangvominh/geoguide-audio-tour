@@ -62,18 +62,15 @@ stand_at() {
   GPS_PID=$!
 }
 
-# Walks in a straight line at 10 m a second, faster than people do, and then stands still.
-# walk <from longitude> <from latitude> <to longitude> <to latitude>
-walk() {
+# Walks along the streets to a stop of the first tour at 5 m a second, faster than people do, and then stands still.
+# walk_to <stop> [<points to leave out at the start>]
+walk_to() {
   kill "$GPS_PID" 2> /dev/null || true
   while read -r lng lat; do
     adb emu geo fix "$lng" "$lat" > /dev/null 2>&1
     sleep 1
-  done < <(awk -v x1="$1" -v y1="$2" -v x2="$3" -v y2="$4" 'BEGIN {
-    steps = int(sqrt(((x2 - x1) * 109200) ^ 2 + ((y2 - y1) * 111195) ^ 2) / 10) + 1
-    for (i = 1; i <= steps; i++) printf "%.6f %.6f\n", x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps
-    while (1) printf "%.6f %.6f\n", x2, y2
-  }') &
+  done < <(awk -v stop="$1" -v skip="${2:-0}" '$1 == stop && ++n > skip { last = $2 " " $3; print last }
+    END { while (1) print last }' tests/GeoGuide.Tests/centre-tour-walk.txt) &
   GPS_PID=$!
 }
 
@@ -294,9 +291,7 @@ for ((stop = 2; stop <= COUNT; stop++)); do
   [ $stop -ne $OFFLINE_FROM ] || adb shell cmd connectivity airplane-mode enable
   [ $stop -ne $((OFFLINE_TO + 1)) ] || adb shell cmd connectivity airplane-mode disable
   # The app has just been opened again, and would read stop 1 again if the walk began there.
-  FROM=$(stop_position $((stop - 1)))
-  [ $stop -ne 2 ] || FROM=$(awk '{ print ($1 + $3) / 2, ($2 + $4) / 2 }' CONVFMT=%.6f OFMT=%.6f <<< "$FROM $(stop_position 2)")
-  walk $FROM $(stop_position $stop)
+  walk_to $stop $([ $stop -ne 2 ] || echo 28)
   if [ $stop -lt "$COUNT" ]; then
     WAIT=240 wait_for "stop $stop was read and the app said the way to stop $((stop + 1))" said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
   else
@@ -305,6 +300,11 @@ for ((stop = 2; stop <= COUNT; stop++)); do
   asleep || fail "the screen went on by itself"
 done
 said "Sắp tới " || fail "the app never said that a stop is near"
+for turn in "Rẽ phải vào đường Pasteur" "Rẽ trái vào đường Lê Thánh Tôn" "Rẽ phải vào đường Đồng Khởi"; do
+  said "$turn" || fail "the app never said '$turn'"
+done
+! said "Bạn đi lệch đường" || fail "the app lost a visitor who walked along the streets"
+adb logcat -d | grep -F "GeoGuide said: " > result/said.txt || true
 for ((stop = 2; stop <= COUNT; stop++)); do
   wait_for "the server counted stop $stop once" counted_once $stop
 done
