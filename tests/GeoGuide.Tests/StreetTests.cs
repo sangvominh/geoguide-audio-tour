@@ -68,6 +68,36 @@ public class StreetTests
         }
     }
 
+    [Theory]
+    [MemberData(nameof(TourNames))]
+    public void Every_stop_is_read_in_its_turn_to_a_visitor_who_follows_the_way(string tour)
+    {
+        var stops = TourWalk.StopsOf(Tours.Single(t => t.Name == tour), Places);
+        var directions = new TourDirections { Streets = Streets };
+        var rule = new AutoPlayRule();
+        rule.MarkPlayed(stops[0].Id, _now);
+        var here = (stops[0].Latitude, stops[0].Longitude);
+
+        foreach (var stop in stops.Skip(1))
+        {
+            _now += TimeSpan.FromMinutes(1);
+            var route = new WalkRoute(Streets.Walk(here.Latitude, here.Longitude, stop.Latitude, stop.Longitude)!);
+            PoiDto? read = null;
+
+            // Two minutes longer than the walk takes.
+            for (var meters = 0.0; read is null && meters < route.Length + 144; meters += 3.6)
+            {
+                here = route.At(Math.Min(meters, route.Length));
+                _now += TimeSpan.FromSeconds(3);
+                directions.Update(stop, here.Latitude, here.Longitude, 8, _now);
+                read = rule.Update(
+                    stops, here.Latitude, here.Longitude, 8, _now, directions.MayTellAbout, directions.ArrivedAt);
+            }
+
+            Assert.Equal(stop.Name, read?.Name);
+        }
+    }
+
     /// <summary>
     /// The virtual phones walk the first tour along this file: stop, longitude and latitude, every 5 meters.
     /// Set UPDATE_WALK to the path of the file to write it again after the tour or the streets changed.

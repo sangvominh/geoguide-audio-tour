@@ -379,7 +379,8 @@ public partial class MapPage : ContentPage
             position.Longitude,
             position.AccuracyMeters,
             DateTimeOffset.UtcNow,
-            canPlay: poi => AppSettings.AutoPlay && _player.Current is null && _player.CanPlay(poi));
+            canPlay: poi => AppSettings.AutoPlay && _player.Current is null && _player.CanPlay(poi) && _directions.MayTellAbout(poi),
+            arrivedAt: _directions.ArrivedAt);
 
         if (next is not null)
         {

@@ -51,6 +51,9 @@ public sealed class TourDirections
     /// <summary>A visitor farther than this from the way has left it; pavements of wide streets are closer.</summary>
     public const double BesideMeters = 45;
 
+    /// <summary>The visitor is at the end of the way when no more than this is left of it.</summary>
+    private const double ArrivedMeters = 20;
+
     /// <summary>Nobody walks to a stop farther away than this.</summary>
     private const double LongestWalkMeters = 2500;
 
@@ -79,6 +82,7 @@ public sealed class TourDirections
     private int _turnsSaid;
     private DateTimeOffset? _lostSince;
     private bool _isNewWay;
+    private bool _wasThereAlready;
 
     /// <summary>Null until the streets are loaded.</summary>
     public StreetMap? Streets { get; set; }
@@ -88,6 +92,15 @@ public sealed class TourDirections
 
     /// <summary>Along the streets; null without a way.</summary>
     public double? MetersToStop => Route?.Length - _at;
+
+    /// <summary>The next stop, once the visitor has walked to the end of the way.</summary>
+    public Guid? ArrivedAt => _wasThereAlready || (_lostSince is null && MetersToStop <= ArrivedMeters) ? _stop?.Id : null;
+
+    /// <summary>
+    /// False for another place right before the next stop. Stops can be close together,
+    /// and the visitor was just told the name of the one that comes now.
+    /// </summary>
+    public bool MayTellAbout(PoiDto poi) => poi.Id == _stop?.Id || !(ArrivedAt is not null || MetersToStop <= NearMeters);
 
     /// <summary>The way still to walk; empty without a way.</summary>
     public IReadOnlyList<(double Latitude, double Longitude)> Remaining => Route?.From(_at) ?? [];
@@ -106,6 +119,7 @@ public sealed class TourDirections
         if (next is null)
         {
             Route = null;
+            _wasThereAlready = false;
             if (_stop is null || !canSpeak)
             {
                 return null;
@@ -145,7 +159,7 @@ public sealed class TourDirections
         }
 
         // At the stop itself its introduction starts in a moment.
-        if (!canSpeak || meters <= next.TriggerRadiusMeters)
+        if (!canSpeak || meters <= next.TriggerRadiusMeters || ArrivedAt is not null)
         {
             return null;
         }
@@ -187,6 +201,7 @@ public sealed class TourDirections
             _searchedAt = now;
             var points = meters > LongestWalkMeters ? null : Streets?.Walk(latitude, longitude, next.Latitude, next.Longitude);
             Route = points is { Count: > 1 } ? new WalkRoute(points) : null;
+            _wasThereAlready = points is { Count: <= 1 };
             _at = _furthest = 0;
             _turnsSaid = 0;
             _lostSince = null;
@@ -266,6 +281,7 @@ public sealed class TourDirections
     {
         _stop = null;
         Route = null;
+        _wasThereAlready = false;
     }
 
     /// <summary>The first turn not yet said; turns next to the stop do not matter, because it is read before.</summary>
