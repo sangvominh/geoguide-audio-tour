@@ -286,6 +286,11 @@ adb shell input keyevent KEYCODE_SLEEP
 wait_for "the screen is off" asleep
 declare -A BEFORE
 counted_once() { [ $(($(listens "$(stop_id "$1")") - BEFORE[$1])) -eq 1 ]; }
+# A stop next to the one just heard is read right away, without telling the way to it.
+sent_beyond() {
+  said "Điểm tiếp theo là $(stop_name $(($1 + 1)))" \
+    || { [ $(($1 + 2)) -le "$COUNT" ] && said "Điểm tiếp theo là $(stop_name $(($1 + 2)))"; }
+}
 for ((stop = 2; stop <= COUNT; stop++)); do BEFORE[$stop]=$(listens "$(stop_id $stop)"); done
 for ((stop = 2; stop <= COUNT; stop++)); do
   [ $stop -ne $OFFLINE_FROM ] || adb shell cmd connectivity airplane-mode enable
@@ -293,7 +298,7 @@ for ((stop = 2; stop <= COUNT; stop++)); do
   # The app has just been opened again, and would read stop 1 again if the walk began there.
   walk_to $stop $([ $stop -ne 2 ] || echo 28)
   if [ $stop -lt "$COUNT" ]; then
-    WAIT=240 wait_for "stop $stop was read and the app said the way to stop $((stop + 1))" said "Điểm tiếp theo là $(stop_name $((stop + 1)))"
+    WAIT=240 wait_for "stop $stop was read and the app said the way on" sent_beyond $stop
   else
     WAIT=240 wait_for "stop $stop was read and the app said that the tour is finished" said "Bạn đã đi hết tour."
   fi
