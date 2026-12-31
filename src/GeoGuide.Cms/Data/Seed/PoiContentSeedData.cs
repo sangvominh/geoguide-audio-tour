@@ -90,7 +90,14 @@ public static class PoiContentSeedData
         .. FirstStory("2d1b290b-5f20-5847-a970-45b071046a5d", "9808b82c-0325-59ff-88fd-fd9e9d10093c", "75f7be89-fde3-588f-bdd1-433379443d6f"),
         .. FirstStory("3a8003f7-ba71-5fdb-87f8-72583d1a0080", "d780f0d1-b853-5473-a824-18abffd1c916", "6f523215-7760-5cd0-9528-549823ea2679"),
         .. FirstStory("e85cdd6b-d177-5ad7-9702-0cb2ad31633b", "be2614b6-dbad-5a71-bbff-abb704870a06", "ee6ede02-4864-5ad4-85df-0a6dc9d6a63f"),
-        .. FirstStory("c854d2ce-2a97-5ffb-a97b-26c6c3fba913", "4111bb02-5ef2-571f-8a2d-5d238f4cbbe9", "c3987e6b-a3fd-5f50-8e6a-dee6d1510fc1")
+        .. FirstStory("c854d2ce-2a97-5ffb-a97b-26c6c3fba913", "4111bb02-5ef2-571f-8a2d-5d238f4cbbe9", "c3987e6b-a3fd-5f50-8e6a-dee6d1510fc1"),
+        .. FirstStory("6b73c26e-389f-5854-9058-e237a902bd7a", "f3924c2f-3788-51f2-96f4-204b2c7b463c", "0f8845d6-deb3-528d-b7c4-4919d04c88b0"),
+        .. FirstStory("c377114c-d00f-53b6-96ec-6f744326e078", "d4709c7d-c7d3-506f-b744-5960f8964b3f", "e18940d6-f555-51c7-abdf-03a5c6696fb5"),
+        .. FirstStory("4db25b09-55a1-5a4c-9e8c-0eb73ff8d4f3", "947576f4-5d96-5957-af38-8776d1e456e1", "1812cf8d-cff5-52a1-8a21-54ed3c08c0a6"),
+        .. FirstStory("4ef3047a-0b7f-5747-afcb-b45894bc1dc3", "68d52e5b-d1fc-5b7a-8e50-c470c1c22828", "af573642-0b0f-5221-b271-6c59ec2425dd"),
+        .. FirstStory("7655b46e-588f-5bed-bd36-60519a6e4a39", "13d69748-a7ef-5136-b3b6-6003d2f4fc5b", "f06fd695-b74e-5244-9661-fd31790a05e8"),
+        .. FirstStory("1bc2c333-fecc-5c8c-9b8a-818b2ab5d140", "c460f9fa-2e7e-5b71-bdcd-1c003be32d26", "6c264e35-5ce0-59a4-a3ff-b308659c02ce"),
+        .. FirstStory("24bf0501-14e7-5092-91f8-4af9648bea4e", "2deab545-7f22-51b4-bc89-9cc8df4ed94e", "192a5632-6e05-55ab-af8a-884821e5f906")
     ];
 
     private static PoiAudio Script(string id, string poiId, string languageCode, string text) => new()

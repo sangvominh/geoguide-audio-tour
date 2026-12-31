@@ -77,7 +77,15 @@ public static partial class PoiStorySeedData
                 "Năm 1902, một góc khu vườn này thành câu lạc bộ thể thao của người Pháp, có hồ bơi, sân quần vợt và sân bóng đá. Thời đó, đây là sân bóng duy nhất ở Sài Gòn đủ chuẩn để đón các đội nước ngoài. Trước đó vài năm, trong vườn còn có trụ sở hội yêu nhạc và hội Tam Điểm. Ngày nay, câu lạc bộ cũ là Cung Văn hóa Lao động. Trong công viên còn có đền thờ vua Hùng, xây năm 1992, và một ngôi mộ cổ. Tương truyền đó là mộ ông Lâm Tam Lang, mất năm 1795, nhưng tài liệu của thành phố lại ghi mộ xây năm 1895.",
                 "The only proper football pitch",
                 "In 1902 one corner of this garden became a French sports club, with a swimming pool, tennis courts and a football pitch. At that time it was the only pitch in Saigon good enough to host teams from abroad. A few years earlier a music society and the Freemasons had also set up in the garden. Today the old club is the Labour Culture Palace. The park also holds a temple to the Hung Kings, built in 1992, and an old tomb. Tradition says it belongs to Lam Tam Lang, who died in 1795, but the city's own list says the tomb was built in 1895.",
-                wikipedia)
+                wikipedia),
+            Story("fcebcc02-a4fc-5ea2-a652-faff822898bf", poi, 3,
+                "Quán cà phê để nghe chim",
+                "Sáng sớm ở Tao Đàn từng có một quán cà phê đặc biệt. Khách mang theo lồng chim. Họ treo lồng lên những cái móc dưới tán cây, gọi ly cà phê, rồi ngồi nghe chim của mình hót cùng chim của người khác. Có sơn ca, hoàng yến, chích bông. Buổi họp chợ tiếng hót này bắt đầu từ khoảng sáu giờ, và đến giữa buổi sáng thì tan. Theo Wikipedia, khi khu đất trong công viên được dùng để làm ga metro, quán đã dời sang bên kia đường. Còn nếu bạn đến vào dịp trước Tết, công viên có Hội Hoa Xuân, tổ chức mỗi năm.",
+                "The café for listening to birds",
+                "Early mornings in Tao Dan Park used to have a special café. The guests brought birdcages. They hung them on hooks under the trees, ordered coffee, and sat listening to their own birds sing along with everyone else's. There were larks, canaries and tailorbirds. The gathering began at about six and was over by the middle of the morning. According to Wikipedia, when that part of the park became a building site for a metro station, the café moved across the street. And if you come shortly before the Lunar New Year, the park holds its spring flower festival, as it does every year.",
+                Wikipedia("Tao Đàn Park", "Tao_%C4%90%C3%A0n_Park", SecondRound),
+                Page("vietnamtourism.com", "Công viên Tao Đàn, TP.HCM: lịch sử, quán cà phê chim cảnh, đền Hùng Vương và cẩm nang tham quan",
+                    "https://www.vietnamtourism.com/vi/cong-vien-tao-dan-tp-hcm-lich-su-quan-ca-phe-chim-canh", SecondRound))
         ];
     }
 
@@ -187,7 +195,16 @@ public static partial class PoiStorySeedData
                 "The woman in room 15",
                 "In this museum lies a woman who has been at rest since the Nguyen dynasty. In 1994, when an old tomb was excavated in Xom Cai, District 5, her body was found almost intact. She was about sixty years old and one and a half metres tall, wrapped in many layers of cloth and soaked in a reddish-brown liquid. According to the museum, her name was Tran Thi Hieu. The year of her death is uncertain: the stone only says the Year of the Snake, and the museum suggests 1869, with a question mark. She was buried with rings, bracelets, a string of beads and a pair of shoes. If you visit her, please keep quiet.",
                 Page("Bảo tàng Lịch sử TP.HCM", "Room 15: The mummified body of Xom Cai", "https://www.baotanglichsutphcm.com.vn/en-US/room-15-mummified-body-of-xom-cai"),
-                Page("VietNamNet", "The perfect mummy of a female Vietnamese aristocrat", "https://vietnamnet.vn/en/the-perfect-mummy-of-a-female-vietnamese-aristocrat-E166343.html"))
+                Page("VietNamNet", "The perfect mummy of a female Vietnamese aristocrat", "https://vietnamnet.vn/en/the-perfect-mummy-of-a-female-vietnamese-aristocrat-E166343.html")),
+            Story("1dc76a0f-7617-51a3-bf3e-06e9d230fc82", poi, 3,
+                "Pho tượng Phật tạc từ một thân cây",
+                "Giữa năm 1937, người dân ấp Lợi Mỹ, ở vùng Sa Đéc cũ, tìm thấy một pho tượng Phật bằng gỗ. Tượng cao hai mét, nặng hơn một trăm ký, và được tạc từ đúng một thân cây trai. Nhà khảo cổ Louis Malleret cho rằng tượng mang nét điêu khắc của văn hóa Óc Eo, cách nay khoảng một nghìn năm trăm năm. Tượng được đưa về chính bảo tàng này, khi ấy còn mang tên Blanchard de la Brosse. Vùng đồng bằng còn cho thấy những pho tượng gỗ khác. Năm 1943, ở Đồng Tháp, người ta tìm thấy một pho bằng gỗ sao, cao gần hai mét bảy. Năm 1947, ở Long An, lại có một pho nhỏ hơn, bằng gỗ bằng lăng.",
+                "A Buddha carved from a single tree",
+                "In the middle of 1937 people in the hamlet of Loi My, in the old Sa Dec area, found a wooden Buddha. It is two metres high, weighs more than a hundred kilos, and was carved from the trunk of a single tree. The archaeologist Louis Malleret saw in it the sculpture of the Oc Eo culture, about fifteen hundred years ago. It was brought to this very museum, then still named after Blanchard de la Brosse. The delta has given up other wooden Buddhas too. In 1943 one almost two metres seventy high was found in Dong Thap, and in 1947 a smaller one was found in Long An.",
+                Page("Pháp luật Việt Nam", "Tượng gỗ Phật Thích Ca Mâu Ni 1.500 tuổi tiêu biểu cho nghệ thuật điêu khắc của nền văn hóa Óc Eo",
+                    "https://baophapluat.vn/tuong-go-phat-thich-ca-mau-ni-1500-tuoi-tieu-bieu-cho-nghe-thuat-dieu-khac-cua-nen-van-hoa-oc-eo-post378097.html", SecondRound),
+                Page("VnExpress", "Những bảo vật quốc gia",
+                    "https://vnexpress.net/nhung-bao-vat-quoc-gia-3979922.html", SecondRound))
         ];
     }
 
@@ -209,7 +226,15 @@ public static partial class PoiStorySeedData
                 "Ngày 5 tháng 6 năm 1911, một thanh niên tên Nguyễn Tất Thành rời bến cảng này trên con tàu Pháp Amiral de Latouche-Tréville. Ba mươi năm sau anh mới trở về nước, và cả thế giới biết đến anh với tên Hồ Chí Minh. Vì chuyến đi đó, năm 1979 tòa nhà trở thành khu lưu niệm, nay là bảo tàng mang tên ông. Còn cảng thì đã dời đi: từ năm 2016, bến cảng Nhà Rồng và Khánh Hội chuyển về Hiệp Phước, trả lại cho thành phố hơn ba mươi hai héc ta đất ven sông.",
                 "The ship of the fifth of June",
                 "On the fifth of June 1911 a young man named Nguyen Tat Thanh left this port on a French ship, the Amiral de Latouche-Tréville. He did not come home for thirty years, and by then the world would know him as Ho Chi Minh. Because of that journey the building became a memorial in 1979, and today it is a museum that bears his name. The port itself has moved away: from 2016 the Nha Rong and Khanh Hoi docks went to Hiep Phuoc, returning more than thirty-two hectares of riverside land to the city.",
-                Wikipedia("Dragon House (Ho Chi Minh City)", "Dragon_House_(Ho_Chi_Minh_City)"), znews, vtc)
+                Wikipedia("Dragon House (Ho Chi Minh City)", "Dragon_House_(Ho_Chi_Minh_City)"), znews, vtc),
+            Story("c84f0a69-6e9f-53f1-9f22-d69b85db8329", poi, 3,
+                "Bến cảng qua nhiều người thuê",
+                "Bến cảng này mở cửa đón tàu quốc tế từ những năm 1860, và người ra vào thay đổi theo từng thời. Đầu tiên là hãng tàu Pháp Messageries, bên đã xây bến cảng từ năm 1862. Năm 1914, cảng được công nhận là cảng công lập. Đến thời chiến tranh với Mỹ, tòa nhà có hai con rồng này được cơ quan vận tải biển của quân đội Mỹ sử dụng. Rồi năm 1979, nơi đây thành khu lưu niệm về một người từng rời bến trên một chuyến tàu Pháp. Cũng một mái nhà rồng ấy, nhưng mỗi thời người ta nhìn nó một cách khác.",
+                "One wharf, many tenants",
+                "This port has received ships from abroad since the 1860s, and the people coming and going changed with the times. First came the French shipping line Messageries, which had begun building the port in 1862. In 1914 the port was made a public one. During the American war the house with the two dragons was used by the sea transport service of the United States military. Then in 1979 it became a memorial to a man who had once left this wharf on a French ship. It is the same dragon roof, but each era has looked at it in a different way.",
+                Wikipedia("Dragon House (Ho Chi Minh City)", "Dragon_House_(Ho_Chi_Minh_City)", SecondRound),
+                Page("Nhân Dân", "Thương cảng đầu tiên ở Việt Nam",
+                    "https://nhandan.vn/post-565755.html", SecondRound))
         ];
     }
 
@@ -225,7 +250,27 @@ public static partial class PoiStorySeedData
                 "This is Mong Bridge. Many people are told that the Saigon Post Office is by Eiffel, but the real work of Eiffel's company is right here, and few people notice it. This single-arch iron bridge was built in 1881 and 1882 for a French shipping line, seven years before the Eiffel Tower rose in Paris. According to the historian Tim Doling, it is the only major work by Eiffel that survives in Vietnam. When the tunnel under the Saigon River was built, the whole bridge was taken apart and later put back as a footbridge. Its name means rainbow, after its curve.",
                 Page("Historic Vietnam (Tim Doling)", "The rainbow bridge: a true Eiffel classic", "https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/"),
                 Page("Historic Vietnam (Tim Doling)", "Debunking the Eiffel myth", "https://www.historicvietnam.com/debunking-the-eiffel-myth/"),
-                Wikipedia("Mong Bridge", "Mong_Bridge"))
+                Wikipedia("Mong Bridge", "Mong_Bridge")),
+            Story("6c2b3792-2120-5320-bc81-1285fbfe5618", poi, 2,
+                "Cây cầu có hai ngày sinh",
+                "Cầu Mống bao nhiêu tuổi? Còn tùy bạn hỏi ai. Một số báo và trang du lịch trong nước ghi cầu được xây năm 1893, và có trang nói do công ty Levallois Perret làm. Nhà nghiên cứu Tim Doling thì ghi năm 1881 và 1882, do hãng Eiffel làm. Ông còn cho biết một chi tiết giúp gỡ rối: Levallois Perret chính là cái tên mới của hãng Eiffel, đổi sau năm 1893. Như vậy, về người xây, có thể cả hai bên đều nói về cùng một công ty. Còn năm sinh của cây cầu thì đến nay các nguồn vẫn chưa thống nhất.",
+                "The bridge with two birthdays",
+                "How old is Mong Bridge? It depends on whom you ask. Some Vietnamese newspapers and travel pages say it was built in 1893, and one names a company called Levallois Perret. The historian Tim Doling gives 1881 and 1882, and the company of Eiffel. He also offers a detail that helps: Levallois Perret was simply the new name of Eiffel's company, taken after 1893. So when it comes to the builder, both sides may be talking about the same firm. As for the year, the sources still do not agree.",
+                Page("Znews", "Cầu cổ 125 tuổi với kiến trúc Pháp ở Sài Gòn chi chít vết nứt lớn",
+                    "https://znews.vn/cau-co-125-tuoi-voi-kien-truc-phap-o-sai-gon-chi-chit-vet-nut-lon-post779161.html", SecondRound),
+                Page("VinWonders", "Cầu Mống - điểm hò hẹn, check in được giới trẻ săn đón",
+                    "https://vinwonders.com/vi/wonderpedia/news/cau-mong-sai-gon/", SecondRound),
+                Page("Historic Vietnam (Tim Doling)", "The rainbow bridge: a true Eiffel classic",
+                    "https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/", SecondRound)),
+            Story("f92a6801-11ad-5b94-b99a-3ba9998564b6", poi, 3,
+                "Những ổ khóa trên lan can",
+                "Cầu Mống được xây để đi làm: nó nối khu trung tâm với trụ sở hãng tàu bên Khánh Hội, và xe cộ từng chạy qua đây. Bây giờ cầu chỉ còn dành cho người đi bộ, và có thêm một cái tên khác: cầu Tình Yêu. Các đôi trẻ đến đây hẹn hò, móc ổ khóa lên lan can để hẹn ước. Năm 2012, cầu được lắp đèn, nên buổi tối cả nhịp cầu sáng đèn. Cầu Mống từng có một người chị em gần như giống hệt ở Chợ Lớn, tên là cầu Malabars, nhưng cây cầu ấy đã bị phá từ những năm 1930.",
+                "The padlocks on the railing",
+                "Mong Bridge was built for work: it joined the town centre to the offices of a shipping line in Khanh Hoi, and vehicles used to cross it. Now it belongs to people on foot, and it has another name: the Bridge of Love. Young couples meet here and hang padlocks on the railing as a promise. Lights were installed in 2012, so the whole arch is lit in the evening. Mong Bridge once had a sister in Cholon that looked almost the same, the Pont des Malabars, but that one was demolished in the 1930s.",
+                Page("Znews", "Cầu cổ 125 tuổi với kiến trúc Pháp ở Sài Gòn chi chít vết nứt lớn",
+                    "https://znews.vn/cau-co-125-tuoi-voi-kien-truc-phap-o-sai-gon-chi-chit-vet-nut-lon-post779161.html", SecondRound),
+                Page("Historic Vietnam (Tim Doling)", "The rainbow bridge: a true Eiffel classic",
+                    "https://www.historicvietnam.com/the-rainbow-bridge-a-true-eiffel-classic/", SecondRound))
         ];
     }
 
@@ -276,7 +321,14 @@ public static partial class PoiStorySeedData
                 "Nếu vào trong, hãy nhìn bàn thờ chính bằng cẩm thạch Ý. Đó là quà của một đôi vợ chồng trong giáo xứ: ông François Haasz, người Pháp, và bà Anne Tống Thị Mực, người Việt. Bên cạnh nhà thờ từng có một nhà in. Người điều hành, linh mục Génibrel, bỏ ra mười bốn năm để làm cuốn từ điển Việt - Pháp, in năm 1898. Nhà in hoạt động đến năm 1951. Còn vị linh mục cho xây tháp chuông, cha Nguyễn Bá Tòng, về sau trở thành giám mục người Việt đầu tiên.",
                 "A couple's altar and a dictionary",
                 "If you go inside, look at the main altar of Italian marble. It was a gift from a couple in the parish: François Haasz, who was French, and Anne Tong Thi Muc, who was Vietnamese. Beside the church there was once a printing house. Father Génibrel, who ran it, spent fourteen years on a Vietnamese and French dictionary, printed in 1898. The press worked until 1951. The priest who had the bell tower built, Father Nguyen Ba Tong, later became the first Vietnamese bishop.",
-                saigoneer, doling)
+                saigoneer, doling),
+            Story("e8344cf8-0b2b-56eb-b1d0-0776b5c6dbbc", poi, 3,
+                "Những đứa trẻ bên nhà thờ",
+                "Bên cạnh nhà thờ từng có một nơi đầy trẻ em. Linh mục Éveillard, người trông coi việc xây nhà thờ đầu tiên, mời các nữ tu dòng Thánh Phaolô đến mở trại mồ côi và trường nội trú ở đây, từ năm 1877. Chỉ vài năm sau, nơi đây có khoảng ba trăm trẻ. Ông còn lập nhà in để dạy nghề cho những em nghèo. Về sau có thêm trường cho trẻ câm điếc. Ông mất năm 1883 và được chôn dưới nền nhà thờ, nay vẫn còn thấy bia mộ. Phần lớn khu trường cũ bây giờ là trường trung học Hai Bà Trưng.",
+                "The children beside the church",
+                "Beside the church there was once a place full of children. Father Éveillard, who oversaw the first church, invited the Sisters of Saint Paul to open an orphanage and boarding school here, from 1877. Within a few years it had about three hundred children. He also set up a printing house, to teach a trade to children from poor families. Later there was a school for deaf and mute children too. He died in 1883 and was buried beneath the church, where his tombstone can still be seen. Most of the old school is now Hai Ba Trung High School.",
+                Page("Historic Vietnam (Tim Doling)", "Saigon's Favourite Churches – Tan Dinh Church",
+                    "https://historicvietnam.com/tan-dinh-church", SecondRound))
         ];
     }
 
@@ -291,7 +343,21 @@ public static partial class PoiStorySeedData
                 "Đây là nhà thờ Huyện Sỹ. Phần lớn nhà thờ mang tên một vị thánh, còn nhà thờ này được gọi theo tên người trả tiền. Ông Huyện Sỹ, một đại điền chủ, hiến đất và một phần bảy gia tài để xây. Công trình làm từ năm 1902 đến 1905, theo thiết kế của linh mục Boutier, có tháp chuông cao năm mươi bảy mét và cột đá hoa cương Biên Hòa. Nhưng ông không kịp nhìn thấy nó: ông mất năm 1900. Hiện ông nằm ở đây, trong gian nguyện phía sau bàn thờ, bên cạnh vợ. Trên hai ngôi mộ cẩm thạch là tượng nằm của hai người.",
                 "One seventh of a fortune",
                 "This is Huyen Sy Church. Most churches are known by the name of a saint; this one is known by the name of the man who paid for it. Huyen Sy, a great landowner, gave the land and one seventh of his family's fortune. The church was built from 1902 to 1905 to a design by Father Boutier, with a bell tower fifty-seven metres high and pillars of Bien Hoa granite. But he never saw it: he died in 1900. He lies here now, in the chapel behind the altar, beside his wife. On their two marble tombs lie statues of them both.",
-                doling)
+                doling),
+            Story("0fb99929-7940-56d9-aad5-618d756a54a0", poi, 2,
+                "Nhất Sỹ, nhì Phương",
+                "Người Sài Gòn xưa có câu nói về bốn người giàu nhất miền Nam: nhất Sỹ, nhì Phương, tam Xường, tứ Hỏa. Người đứng đầu, ông Sỹ, chính là người xây nhà thờ này. Tên thật của ông là Lê Phát Đạt. Ông sinh ở Cầu Kho trong một gia đình Công giáo gốc Tân An, từng đi học để làm linh mục ở Penang, rồi về làm thông ngôn. Năm 1880, ông vào Hội đồng Quản hạt Nam Kỳ, và từ đó có được những khu đất làm nên gia tài. Còn một chi tiết nữa: cháu gái của ông, Nguyễn Hữu Thị Lan, về sau là Nam Phương Hoàng hậu, vợ vua Bảo Đại.",
+                "First comes Sy",
+                "Old Saigon had a saying about the four richest men in the south: first Sy, second Phuong, third Xuong, fourth Hoa. The man at the top, Sy, is the one who built this church. His real name was Le Phat Dat. He was born in Cau Kho to a Catholic family from Tan An, studied for the priesthood in Penang, and came home to work as an interpreter. In 1880 he joined the Colonial Council of Cochinchina, and there he acquired the land that made his fortune. One more detail: his granddaughter, Nguyen Huu Thi Lan, became Empress Nam Phuong, the wife of Bao Dai.",
+                Page("Historic Vietnam (Tim Doling)", "Saigon's Favourite Churches – Huyện Sỹ Church",
+                    "https://www.historicvietnam.com/huyen-sy-church/", SecondRound)),
+            Story("9f3aacfa-5131-5969-b128-09e2e729f49c", poi, 3,
+                "Người lái buôn được phong thánh",
+                "Trước nhà thờ có tượng một người Việt: thánh Matthêu Lê Văn Gẫm. Ông là một thương nhân ở tỉnh Biên Hòa. Ông bị bắt rồi bị xử chém ngay ở vùng Chợ Đũi này. Năm 1900, Giáo hoàng Lêô mười ba phong chân phước cho ông. Năm ấy cũng là năm ông Huyện Sỹ qua đời, hai năm trước khi nhà thờ khởi công. Mỗi năm, vào ngày 11 tháng 5, nhà thờ vẫn làm lễ tưởng nhớ người lái buôn ấy. Trong tháp phía trên có bốn quả chuông đúc ở Pháp năm 1905. Hai quả lớn nhất là quà của con trai ông Huyện Sỹ và vợ.",
+                "The merchant who was honoured",
+                "In front of the church stands the statue of a Vietnamese man: Saint Matthew Le Van Gam. He was a merchant from Bien Hoa province. He was captured and beheaded here, in the Cho Dui area. In 1900 Pope Leo the Thirteenth beatified him. That was also the year Huyen Sy died, two years before work on the church began. Every year, on the eleventh of May, the church still holds a feast in memory of the merchant. In the tower above hang four bells cast in France in 1905. The two largest were a gift from Huyen Sy's son and his wife.",
+                Page("Historic Vietnam (Tim Doling)", "Saigon's Favourite Churches – Huyện Sỹ Church",
+                    "https://www.historicvietnam.com/huyen-sy-church/", SecondRound))
         ];
     }
 
@@ -312,7 +378,17 @@ public static partial class PoiStorySeedData
                 "Trong sân có một chiếc trực thăng Huey, một máy bay F-5A, một xe tăng M48 và nhiều vũ khí khác. Hãy nhìn kỹ dòng chữ Không quân Mỹ trên thân máy bay. Theo Wikipedia, nhiều chiếc thật ra từng thuộc Không quân Việt Nam Cộng hòa, và được sơn lại để trưng bày. Trong bảo tàng còn có một chiếc máy chém, được dùng lần cuối năm 1960. Và có những bức ảnh của Bunyo Ishikawa, phóng viên ảnh người Nhật, người đã tặng tác phẩm của mình cho bảo tàng năm 1998.",
                 "The repainted aircraft",
                 "In the yard stand a Huey helicopter, an F-5A fighter, an M48 tank and many other weapons. Look closely at the words US Air Force on the aircraft. According to Wikipedia, many of them in fact belonged to the South Vietnamese Air Force and were repainted for display. The museum also has a guillotine that was last used in 1960. And there are photographs by Bunyo Ishikawa, a Japanese photojournalist who gave his work to the museum in 1998.",
-                wikipedia)
+                wikipedia),
+            Story("9dfdb7bb-95a3-56a9-9835-763e76280b03", poi, 3,
+                "Những người chụp ảnh không trở về",
+                "Trong bảo tàng có một phòng ảnh mang tên Requiem, nghĩa là khúc cầu hồn. Người chụp những tấm ảnh này đều đã chết hoặc mất tích khi đang làm việc. Có một trăm ba mươi lăm phóng viên ảnh như thế, từ mọi phía của cuộc chiến. Hai đồng nghiệp của họ, Horst Faas và Tim Page, tập hợp những tấm ảnh và làm thành sách năm 1997. Người dân và công ty ở bang Kentucky, Mỹ, góp tiền để đưa bộ ảnh sang Việt Nam. Năm 2000, triển lãm ở thành phố này dự định mở hai tuần, nhưng người xem đông đến mức kéo dài gần ba tháng.",
+                "The photographers who did not come back",
+                "In this museum there is a room of photographs called Requiem. The people who took these pictures all died or went missing at work. There were one hundred and thirty-five of them, from every side of the war. Two of their colleagues, Horst Faas and Tim Page, gathered the pictures and made them into a book in 1997. People and companies in the American state of Kentucky paid to bring the collection to Vietnam. In 2000 the exhibition in this city was planned for two weeks, but so many people came that it stayed open for almost three months.",
+                Page("VVHP: Arts of War", "Requiem – The Vietnam Collection",
+                    "https://vvhp.vietvet.org/artsofwar/reqdoc2.htm", SecondRound),
+                Page("Rusty Compass", "War Remnants Museum, Saigon",
+                    "https://rustycompass.com/gallery/war-remnants-museum-saigon-7", SecondRound),
+                Wikipedia("Tim Page (photographer)", "Tim_Page_(photographer)", SecondRound))
         ];
     }
 
@@ -333,7 +409,14 @@ public static partial class PoiStorySeedData
                 "Bên trong có khoảng ba trăm pho tượng, một số làm bằng giấy bồi. Hãy tìm gian thờ Kim Hoa Thánh Mẫu cùng mười hai bà mụ, nơi nhiều người đến cầu con. Gần đó là ông Tơ bà Nguyệt, hai vị se duyên. Có một gian khác kể chuyện ngược lại: những tấm gỗ chạm mười điện Diêm Vương, nơi người chết bị phán xét. Đi hết một vòng, bạn gặp đủ từ lúc chào đời, lấy vợ lấy chồng, cho đến sau khi chết. Ngôi chùa được công nhận là di tích quốc gia năm 1994.",
                 "Twelve midwives and two matchmakers",
                 "Inside are about three hundred statues, some of them made of papier-mâché. Look for the hall of Kim Hoa and the twelve midwives, where many people come to pray for a child. Nearby are the two matchmakers who tie couples together. Another hall tells the opposite story: carved wooden panels of the ten courts of hell, where the dead are judged. Walk all the way round and you will have met birth, marriage, and what comes after death. The temple has been a national monument since 1994.",
-                tourism)
+                tourism),
+            Story("1b2e5b61-9e91-5ab9-9132-00b4995c8dd0", poi, 3,
+                "Người lập chùa và hội kín",
+                "Vì sao một thương nhân lại bỏ tiền xây ngôi chùa lớn thế này? Theo học giả Vương Hồng Sển, ông Lưu Minh ăn chay trường, theo đạo Minh Sư, và nuôi chí lật đổ nhà Mãn Thanh bên Trung Quốc. Ông lập chùa vừa để thờ phượng, vừa để làm nơi hội kín. Nhà Thanh sụp đổ đã lâu, còn ngôi chùa thì vẫn đông. Nhiều người đến để xin con. Họ được cho một sợi chỉ đỏ: muốn con trai thì treo lên tượng bên phải, muốn con gái thì treo bên trái. Rồi họ xoa bụng bà mụ ba cái, và xoa bụng mình ba cái.",
+                "The founder and the secret society",
+                "Why would a merchant pay for a temple as large as this? According to the scholar Vuong Hong Sen, Luu Minh was a strict vegetarian who followed the Minh Su faith and was determined to overthrow the Qing dynasty in China. He founded the temple both as a place of worship and as a meeting place for a secret society. The Qing dynasty fell long ago, but the temple is still busy. Many people come to ask for a child. They are given a red thread: for a boy they hang it on a statue to the right, for a girl to the left. Then they rub the midwife's belly three times, and their own three times.",
+                Page("Pháp luật Việt Nam", "Bí ẩn trong ngôi chùa cầu con nổi tiếng Sài thành",
+                    "https://baophapluat.vn/bi-an-trong-ngoi-chua-cau-con-noi-tieng-sai-thanh-post219178.html", SecondRound))
         ];
     }
 
@@ -354,7 +437,14 @@ public static partial class PoiStorySeedData
                 "Trong miếu có một quả chuông đồng lớn, đúc năm 1830. Người ta đánh chuông khi có ai cúng dường một khoản lớn. Trên bàn thờ là ba pho tượng Bà. Mỗi năm, vào ngày 23 tháng 3 âm lịch, ngày vía Bà, pho tượng chính được rước khỏi bàn thờ và đi qua các con phố Chợ Lớn. Hơn hai trăm năm qua, ngôi miếu được sửa nhiều lần, vào những năm 1800, 1842, 1882, 1890 và 1916, nhưng vẫn ở nguyên chỗ này.",
                 "The bell that says thank you",
                 "The temple has a large bronze bell, cast in 1830. It is rung when someone makes a large donation. On the altar are three statues of the goddess. Every year, on the twenty-third day of the third lunar month, her birthday, the main statue is taken from the altar and carried through the streets of Cholon. In more than two hundred years the temple has been repaired many times, in 1800, 1842, 1882, 1890 and 1916, but it has stayed in this place.",
-                wikipedia)
+                wikipedia),
+            Story("7e538f34-d1e3-5681-8d6c-8285a9999760", poi, 3,
+                "Cô gái được thăng chức",
+                "Trước khi là nữ thần, Bà Thiên Hậu được tin là một cô gái có thật. Tên cô là Lâm Mặc Nương, sống ở Phúc Kiến, Trung Quốc, vào khoảng thế kỷ thứ mười. Truyền thuyết kể rằng trong một cơn bão, cô đã dùng năng lực tâm linh cứu người thân trong nhà. Sau khi cô mất, những người đi biển bắt đầu thờ cô. Rồi các triều đình lần lượt ban tước cho cô, mỗi lần một cao hơn: năm 1156 là Phu nhân, năm 1192 là Phi, năm 1281 là Thiên Phi. Cuối cùng, cô được gọi là Thiên Hậu, nghĩa là hoàng hậu của trời.",
+                "The girl who kept being promoted",
+                "Before she was a goddess, Thien Hau is believed to have been a real girl. Her name was Lin Moniang, and she lived in Fujian, China, around the tenth century. Legend says that during a typhoon she used her spiritual power to save members of her family. After her death, sailors began to worship her. Then the imperial court gave her titles, each one higher than the last: Lady in 1156, Princess in 1192, Princess of Heaven in 1281. In the end she was called Thien Hau, which means Empress of Heaven.",
+                Wikipedia("Mazu", "Mazu", SecondRound),
+                Wikipedia("Thien Hau Temple of Cholon", "Thien_Hau_Temple_of_Cholon", SecondRound))
         ];
     }
 
@@ -368,7 +458,19 @@ public static partial class PoiStorySeedData
                 "Đây là công trường Mê Linh, nơi tượng Trần Hưng Đạo nhìn ra sông Sài Gòn. Trước ông, chỗ này đã có hai bức tượng khác, và cả hai đều bị kéo đổ. Đầu tiên là đô đốc Pháp Rigault de Genouilly, dựng năm 1879, bị lấy đi sau Cách mạng tháng Tám năm 1945. Tháng 3 năm 1962, bà Ngô Đình Nhu cho dựng tượng Hai Bà Trưng. Chỉ hơn một năm sau, khi chính quyền ông Diệm sụp đổ, đám đông kéo tượng xuống và lăn chiếc đầu tượng qua các con phố. Chiếc bệ bỏ trống đến năm 1967, khi hải quân dựng tượng Trần Hưng Đạo.",
                 "Three statues in one spot",
                 "This is Me Linh Square, where the statue of Tran Hung Dao looks out over the Saigon River. Two other statues stood here before him, and both were taken down. The first was the French admiral Rigault de Genouilly, put up in 1879 and removed after the August Revolution of 1945. In March 1962 Madame Nhu had a statue of the Trung Sisters erected. Little more than a year later, when President Diem's government fell, a crowd pulled it down and rolled its head through the streets. The pedestal stood empty until 1967, when the navy put up Tran Hung Dao.",
-                Wikipedia("Mê Linh Square", "M%C3%AA_Linh_Square"))
+                Wikipedia("Mê Linh Square", "M%C3%AA_Linh_Square")),
+            Story("12d11104-1e81-5efd-8faf-a93fcf7b8fa3", poi, 2,
+                "Bức tượng mang gương mặt bà Nhu?",
+                "Tượng Hai Bà Trưng từng đứng ở đây có hình dáng rất lạ. Hai bà đứng trên một chiếc bệ ba chân: một chân giống vòi voi, hai chân kia giống chân voi. Nhưng người Sài Gòn lại bàn tán về khuôn mặt. Họ nói hai bà trông giống bà Ngô Đình Nhu, người cho dựng tượng, và có lời đồn rằng chính bà đã yêu cầu tạc theo mình. Lời đồn ấy không có bằng chứng. Nhưng nó đi theo bức tượng đến cùng: tháng 11 năm 1963, khi chính quyền sụp đổ, đám đông kéo tượng xuống.",
+                "A statue with Madame Nhu's face?",
+                "The statue of the Trung Sisters that once stood here had a very odd shape. The two sisters stood on a pedestal with three legs: one like an elephant's trunk, the other two like an elephant's legs. But Saigon talked about the faces. People said the sisters looked like Madame Nhu, who had put the statue up, and a rumour spread that she had asked for it. Nobody has proved the rumour. But it followed the statue to the end: in November 1963, when the government fell, a crowd tore it down.",
+                Wikipedia("Mê Linh Square", "M%C3%AA_Linh_Square", SecondRound)),
+            Story("a4a0160a-1eda-57ea-ac05-a5fc8a6a4ba6", poi, 3,
+                "Ngón tay chỉ ra sông",
+                "Hãy nhìn tay phải của Trần Hưng Đạo: ông đang chỉ qua sông Sài Gòn. Hải quân Việt Nam Cộng hòa chọn ông làm vị thánh bảo trợ, vì ông từng chỉ huy trận thủy chiến trên sông Bạch Đằng, đánh thắng quân Mông Cổ năm 1288. Bức tượng do ông Phạm Thông làm, dựng năm 1967. Khúc sông trước mặt cũng có chuyện riêng. Theo học giả Vương Hồng Sển, chính ở bến đối diện quảng trường này, tàu chiến Pháp đã thả neo khi đến đánh Sài Gòn năm 1859. Vị tướng thắng thủy chiến bây giờ đứng nhìn đúng chỗ đó.",
+                "The finger that points at the river",
+                "Look at the right hand of Tran Hung Dao: he is pointing across the Saigon River. The South Vietnamese navy chose him as its patron saint, because he commanded the river battle of Bach Dang, won against the Mongols in 1288. The statue is by Pham Thong and was put up in 1967. The water in front of it has a story too. According to the scholar Vuong Hong Sen, French warships anchored at the wharf opposite this square when they came to take Saigon in 1859. The general who won a river battle now looks out over that very spot.",
+                Wikipedia("Mê Linh Square", "M%C3%AA_Linh_Square", SecondRound))
         ];
     }
 
@@ -390,7 +492,14 @@ public static partial class PoiStorySeedData
                 "A duke, a Corsican and room 37",
                 "This hotel has changed hands many times, and every owner is a story. The man who built it, Pierre Cazeau, made household goods and building materials. In 1878 he began the hotel, so that French travellers could rest in the style of home after a long sea voyage. In 1911 it was sold to a duke, Montpensier. In 1930 the new owner was Mathieu Franchini, a Corsican who was rumoured to be a gangster. His son Philippe ran the hotel after him. Then, in the last days of the war in 1975, the American journalist Hunter Thompson stayed in room 37 to write about Saigon.",
                 wikipedia,
-                Page("Famous Hotels", "Continental Saigon", "https://famoushotels.org/hotels/continental-saigon"))
+                Page("Famous Hotels", "Continental Saigon", "https://famoushotels.org/hotels/continental-saigon")),
+            Story("a7383de7-42d4-554e-ac3e-5308d02cc276", poi, 3,
+                "Một con đường, bốn cái tên",
+                "Con đường trước khách sạn kể lại lịch sử thành phố chỉ bằng những cái tên. Khi người Pháp mới đến, nó chỉ là đường số 6. Sau đó, nó thành đường Catinat, theo tên một chiến hạm Pháp, mà chiến hạm ấy lại mang tên một vị thống chế. Sau khi người Pháp rời đi, năm 1955, nó được đặt tên là Tự Do. Sau tháng 4 năm 1975, nó đổi thành Đồng Khởi, như bây giờ. Khách sạn mở cửa năm 1880, nên đã đi qua ba trong bốn cái tên. Bản thân nó cũng đóng cửa mười năm, từ 1976 đến 1986, rồi được tu sửa và trở lại với tên Continental.",
+                "One street, four names",
+                "The street outside this hotel tells the history of the city through its names alone. When the French first came it was simply Street Number Six. Then it became Rue Catinat, after a French warship, which was itself named after a marshal. After the French had left, in 1955, it was called Tu Do, which means freedom. After April 1975 it became Dong Khoi, meaning general uprising, as it is today. The hotel opened in 1880, so it has lived through three of the four. It closed for ten years itself, from 1976 to 1986, and was then restored under the name Continental.",
+                Wikipedia("Hotel Continental Saigon", "Hotel_Continental_Saigon", SecondRound),
+                Wikipedia("Đồng Khởi Street", "%C4%90%E1%BB%93ng_Kh%E1%BB%9Fi_Street", SecondRound))
         ];
     }
 
@@ -404,7 +513,22 @@ public static partial class PoiStorySeedData
                 "Đây là Đường Sách, trên đường Nguyễn Văn Bình, ngay cạnh Bưu điện. Con đường ngắn này thành đường sách từ ngày 9 tháng 1 năm 2016. Lúc mở cửa chỉ có mười chín gian hàng của mười bốn nhà xuất bản và công ty sách. Mười năm sau, theo báo Tuổi Trẻ, ở đây có ba mươi gian hàng của hơn hai mươi đơn vị. Mỗi ngày có khoảng ba nghìn lượt khách, gần một phần ba là người nước ngoài. Nếu đi mỏi chân, đây là chỗ hợp để ngồi xuống với một cuốn sách.",
                 "The street that sells only books",
                 "This is Book Street, on Nguyen Van Binh Street, right beside the Post Office. This short street became a book street on the ninth of January 2016. It opened with only nineteen stalls. Ten years later, according to the newspaper Tuoi Tre, it has thirty, run by more than twenty publishers and book companies. About three thousand people come every day, and almost a third of them are from abroad. If your feet are tired, this is a good place to sit down with a book.",
-                Page("Tuổi Trẻ", "10 năm hoạt động, Đường sách TP.HCM thu trên 433 tỉ đồng", "https://tuoitre.vn/10-nam-hoat-dong-duong-sach-tp-hcm-thu-tren-433-ti-dong-20260108141811215.htm"))
+                Page("Tuổi Trẻ", "10 năm hoạt động, Đường sách TP.HCM thu trên 433 tỉ đồng", "https://tuoitre.vn/10-nam-hoat-dong-duong-sach-tp-hcm-thu-tren-433-ti-dong-20260108141811215.htm")),
+            Story("e9b0a9a3-ddf0-5503-9a05-a92ace3d528a", poi, 2,
+                "Con đường đổi tên ba lần",
+                "Con đường này chỉ dài chừng hai trăm mét, nhưng đã đổi tên ba lần. Ban đầu nó là đường Hồng Kông. Năm 1897, người Pháp gọi nó là đường Cardis. Năm 1955, nó thành đường Nguyễn Hậu. Đến ngày 7 tháng 4 năm 2000, nó mang tên Nguyễn Văn Bình, vị tổng giám mục đầu tiên của Sài Gòn, người giữ chức suốt ba mươi lăm năm, từ 1960 đến 1995. Nhà thờ Đức Bà ở ngay bên cạnh. Tháng 9 năm 2026, một linh mục đề nghị ghi thêm chức giám mục hoặc tổng giám mục vào tên đường.",
+                "The street that changed its name three times",
+                "This street is only about two hundred metres long, but it has changed its name three times. At first it was Hong Kong Street. In 1897 the French called it Cardis Street. In 1955 it became Nguyen Hau Street. Since the seventh of April 2000 it has carried the name of Nguyen Van Binh, the first archbishop of Saigon, who served for thirty-five years, from 1960 to 1995. Notre-Dame Cathedral is right beside it. In September 2026 a priest suggested adding the title Bishop or Archbishop to the name of the street.",
+                Page("VietNamNet", "Proposal seeks to honor archbishop in Ho Chi Minh City street name",
+                    "https://vietnamnet.vn/en/proposal-seeks-to-honor-archbishop-in-ho-chi-minh-city-street-name-2557985.html", SecondRound),
+                Wikipedia("Paul Nguyễn Văn Bình", "Paul_Nguy%E1%BB%85n_V%C4%83n_B%C3%ACnh", SecondRound)),
+            Story("5ac807e7-6d29-5045-b47e-2b16bf4e590e", poi, 3,
+                "Những đường sách đã biến mất",
+                "Trước đường sách này, Sài Gòn từng có những đường sách khác, và chúng lần lượt biến mất. Trước năm 1975, sách cũ, sách mới bày bán ở góc Lê Lợi và Công Lý, nay là Nam Kỳ Khởi Nghĩa. Chợ sách ấy tan, thì ở góc Ký Con và Đặng Thị Nhu lại mọc lên một chỗ khác, rồi cũng hết vào đầu năm 1980. Đường Trần Huy Liệu cũng từng có một dãy quầy sách cũ, kéo dài gần hai thập kỷ rồi tàn. Theo một bài báo, vào những năm người ta phải ăn khoai mì thay gạo, quầy sách là nồi cơm của nhiều gia đình.",
+                "The book streets that disappeared",
+                "Before this book street, Saigon had others, and they vanished one after another. Before 1975 old and new books were sold at the corner of Le Loi and Cong Ly, now Nam Ky Khoi Nghia. When that market broke up, another grew at the corner of Ky Con and Dang Thi Nhu, and it was gone by early 1980. Tran Huy Lieu Street had a row of second-hand bookstalls too, which lasted almost twenty years and then faded away. According to one newspaper, in the years when people ate cassava instead of rice, a bookstall was what fed many families.",
+                Page("Nông nghiệp và Môi trường", "Đường sách Nguyễn Văn Bình, lật trang ký ức Sài thành",
+                    "https://nongnghiepmoitruong.vn/duong-sach-nguyen-van-binh--lat-trang-ky-uc-sai-thanh-d795613.html", SecondRound))
         ];
     }
 
@@ -419,7 +543,21 @@ public static partial class PoiStorySeedData
                 "Đây là Thảo Cầm Viên, người Sài Gòn gọi là Sở Thú. Nơi này được lập năm 1864, theo lệnh đô đốc Pháp de La Grandière, và mở cửa cho công chúng ngày 17 tháng 2 năm 1869. Từ đó đến nay, sở thú chưa từng ngừng hoạt động. Người gây dựng vườn cây là nhà thực vật học Louis Pierre, làm giám đốc đến năm 1877. Trong khuôn viên có đền thờ vua Hùng, nhưng ban đầu tòa nhà ấy được dựng để tưởng nhớ những người lính Đông Dương chết cho nước Pháp trong Thế chiến thứ nhất.",
                 "One of the oldest zoos in the world",
                 "This is the Saigon Zoo and Botanical Gardens. The French admiral de La Grandière ordered it in 1864, and it opened to the public on the seventeenth of February 1869. It is one of the oldest zoos in the world that has never stopped operating. The botanist Louis Pierre created the gardens and directed them until 1877. In the grounds stands a temple to the Hung Kings, but it was first built as a memorial to soldiers from Indochina who died for France in the First World War.",
-                wikipedia)
+                wikipedia),
+            Story("2c65b129-241d-54db-8446-2e61f7e47421", poi, 2,
+                "Con voi đồng của vua Thái Lan",
+                "Trong Thảo Cầm Viên có hai loại voi. Loại thứ nhất là voi thật. Loại thứ hai chỉ có một con, bằng đồng, cao một mét rưỡi và nặng hơn ba tấn. Đó là quà của vua Thái Lan, tặng năm 1930. Từ đó đến nay, con voi đồng đã chứng kiến nhiều chuyện. Những năm 1945 đến 1955, quân đội Pháp đóng trong vườn, và nhiều chuồng trại bị phá. Năm 1956, khu vườn mới mang cái tên Thảo Cầm Viên Sài Gòn. Bạn thử tìm con voi đồng xem, nó đứng cạnh ngôi đền.",
+                "The bronze elephant from the King of Siam",
+                "There are two kinds of elephant in this zoo. The first kind is real. Of the second kind there is only one: it is made of bronze, one and a half metres high, and weighs more than three tonnes. It was a gift from the King of Siam, today's Thailand, in 1930. The bronze elephant has seen a great deal since then. Between 1945 and 1955 French troops were stationed in the gardens and many enclosures were destroyed. In 1956 the gardens took the name they have today. See if you can find it. It stands beside the temple.",
+                Page("VnExpress", "Thảo Cầm Viên xưa và nay",
+                    "https://vnexpress.net/thao-cam-vien-xua-va-nay-4144995.html", SecondRound)),
+            Story("56cbd6b0-66e8-5027-9c6a-ab1c4d3127b1", poi, 3,
+                "Quán nước của biệt động",
+                "Trong khuôn viên này có một quán nước tên là Nhan Hương, mở từ năm 1963. Thời chiến tranh, quán là một cơ sở bí mật của biệt động Sài Gòn. Ngày nay, quán được giữ gần như nguyên trạng để khách tham quan. Ngôi đền gần cổng cũng có hai cuộc đời. Người Pháp xây nó năm 1926 để tưởng niệm lính Việt chết vì nước Pháp trong Thế chiến thứ nhất. Sau năm 1954, nó trở thành đền thờ Quốc Tổ Hùng Vương.",
+                "The commandos' café",
+                "In these grounds there is a refreshment stall called Nhan Huong, open since 1963. During the war it was a secret base of the Saigon commandos, who fought against the southern government. Today it is kept almost as it was, for visitors to see. The temple near the gate has had two lives as well. The French built it in 1926 in memory of Vietnamese soldiers who died for France in the First World War. After 1954 it became a temple to the Hung Kings, the legendary founders of the nation.",
+                Page("VnExpress", "Thảo Cầm Viên xưa và nay",
+                    "https://vnexpress.net/thao-cam-vien-xua-va-nay-4144995.html", SecondRound))
         ];
     }
 
@@ -434,7 +572,21 @@ public static partial class PoiStorySeedData
                 "The temple of fifty families",
                 "This is the Mariamman Temple, a Hindu temple near Ben Thanh Market. Traders from Tamil Nadu in southern India built it in the late nineteenth century for the goddess Mariamman. Look at the tower above the gate: it is about twelve metres high and covered with statues of gods. Only about fifty Tamil families in the city come here now. But the temple is not empty, because most of the people who pray here are Vietnamese and Chinese, who believe in the power of the goddess.",
                 Page("Sài Gòn Giải Phóng", "Saigon's most popular Hindu temple", "https://en.sggp.org.vn/saigons-most-popular-hindu-temple-post81021.html"),
-                Wikipedia("Mariamman Temple, Ho Chi Minh City", "Mariamman_Temple,_Ho_Chi_Minh_City"))
+                Wikipedia("Mariamman Temple, Ho Chi Minh City", "Mariamman_Temple,_Ho_Chi_Minh_City")),
+            Story("733def19-39f0-540d-8a6e-55f4ec2e2c59", poi, 2,
+                "Lời thì thầm vào bức tường đá",
+                "Nếu vào đền, hãy đi vòng ra phía sau. Ở đó có một bức tường đá lớn. Sau khi khấn ở chính điện, người ta đến áp mặt và hai bàn tay lên đá, rồi thì thầm điều mình mong với nữ thần. Mỗi ngày hai lần, mười giờ sáng và năm giờ chiều, trong đền có lễ dâng lửa. Thầy tế cầm chiếc khay nhỏ đựng than hồng, đưa trước các vị thần và đọc kinh. Sau đó, mọi người hơ tay trên ngọn lửa rồi chạm nhẹ lên mặt. Tháng 10 năm 2025, ngôi đền được công nhận là di tích cấp thành phố.",
+                "Whispering to the stone",
+                "If you go in, walk around to the back. There is a large stone wall there. After praying in the main hall, people come and press their face and both hands against the stone, and whisper their wish to the goddess. Twice a day, at ten in the morning and five in the afternoon, there is a fire offering. The priest holds a small tray of glowing charcoal, waves it before the gods and recites prayers. Then everyone holds their hands over the flame and gently touches their face. In October 2025 the temple was recognised as a heritage site of the city.",
+                Page("VietNamNet", "Daily fire offering and stone prayer rituals at Saigon's 100-year-old temple",
+                    "https://vietnamnet.vn/en/daily-fire-offering-and-stone-prayer-rituals-at-saigon-s-100-year-old-temple-2477166.html", SecondRound)),
+            Story("3deaaa44-047a-51ee-9148-25ddef91b861", poi, 3,
+                "Từ một pho tượng trong căn nhà nhỏ",
+                "Ngôi đền này bắt đầu rất nhỏ. Đầu những năm 1880, một người Tamil ở Sài Gòn dựng một căn nhà nhỏ để đặt pho tượng thần của mình. Sau đó, cộng đồng đưa thợ từ Madras, miền Nam Ấn Độ, sang xây ngôi đền như bạn thấy. Trong cộng đồng ấy có người Chettiar, nhiều người mở tiệm cho vay ở tận các làng ven sông Mê Kông. Sau năm 1975, ngôi đền được giao cho chính quyền địa phương trông coi. Từ giữa những năm 1990, người Tamil khá giả ở Malaysia và Singapore lại góp tiền giúp đền. Người Việt đến đây dâng hoa lài, hoa huệ, gạo và cả mì, và nhiều người thấy nữ thần này gần với Bà Đen.",
+                "From one idol in a small house",
+                "This temple began very small. In the early 1880s a Tamil man in Saigon built a little house to keep his idol in. Later the community brought craftsmen from Madras, in southern India, to build the temple you see. Among them were the Chettiars, who even opened moneylending businesses in villages along the Mekong. After 1975 the temple was handed over to the local authorities. Since the mid-1990s wealthy Tamils in Malaysia and Singapore have given money to support it. Vietnamese visitors bring jasmine, lilies, rice and even noodles, and many feel that this goddess is close to Ba Den, the Black Lady.",
+                Page("Scroll.in", "Mariamman in Saigon: the story of Vietnam's most famous Hindu temple",
+                    "https://scroll.in/magazine/1006862/mariamman-in-saigon-the-story-of-vietnams-most-famous-hindu-temple", SecondRound))
         ];
     }
 
@@ -449,7 +601,23 @@ public static partial class PoiStorySeedData
                 "The man who never saw his market open",
                 "This is Binh Tay Market, the largest market in Cholon. The man who gave the land and helped to pay for it was Quach Dam, a merchant born in 1863 in the Chaozhou region of China. He began by buying and selling old bottles, moved on to buffalo hides and fish bladders, and slowly grew rich. In 1925 he gave this land to the city. He died in May 1927, when the market was only half built. It opened on the twenty-eighth of September 1928. His bronze statue once stood in the middle of the courtyard and is now at the Museum of Fine Arts. A bust stands in front of the market fountain today.",
                 Page("Historic Vietnam (Tim Doling)", "Quach Dam: Cho Lon's King of Commerce", "https://www.historicvietnam.com/quach-dam/"),
-                Wikipedia("Bình Tây Market", "B%C3%ACnh_T%C3%A2y_Market"))
+                Wikipedia("Bình Tây Market", "B%C3%ACnh_T%C3%A2y_Market")),
+            Story("7d53f073-c145-5d61-86a1-fc50e19e441b", poi, 2,
+                "Ngày Chợ Lớn im lặng",
+                "Ngày 29 tháng 5 năm 1927, đám tang Quách Đàm đi từ nhà ông ra nghĩa trang Phú Thọ. Hơn một nghìn năm trăm tấm trướng và vòng hoa được gửi đến. Một tờ báo thời đó viết rằng thành phố vốn ồn ào bỗng chìm vào im lặng kính cẩn. Ba năm sau, bức tượng đồng của ông được khánh thành giữa chợ, trên đài phun nước. Trong tượng, một tay ông cầm tờ giấy hiến đất, tay kia cầm cuộn giấy ghi những việc thiện ông đã làm. Báo Pháp hồi ấy gọi ông là vua thương mại. Sau năm 1975, tượng bị hạ xuống và cất vào kho, đến năm 1992 mới được bày lại, nhưng ở Bảo tàng Mỹ thuật.",
+                "The day Cholon fell silent",
+                "On the twenty-ninth of May 1927 the funeral of Quach Dam went from his house to the cemetery at Phu Tho. More than fifteen hundred banners and wreaths had been sent. A newspaper of the time wrote that the usually noisy city descended into respectful silence. Three years later his bronze statue was unveiled in the middle of the market, above a fountain. In one hand he holds the deed that gave the land, in the other a scroll of his good works. French newspapers called him the king of commerce. After 1975 the statue was put into storage. It was shown again in 1992, but at the Museum of Fine Arts.",
+                Page("Historic Vietnam (Tim Doling)", "Quach Dam – Cho Lon's \"King of Commerce\"",
+                    "https://www.historicvietnam.com/quach-dam/", SecondRound),
+                Page("Saigoneer", "The Story of Quách Đàm, the Man Who Shaped Modern Chợ Lớn, Part 2",
+                    "https://saigoneer.com/saigon-heritage/1816-quach-dam-the-man-who-shaped-modern-ch-l-n-part-21", SecondRound)),
+            Story("212f309a-a779-5435-bca7-d44b65901e83", poi, 3,
+                "Bốn mặt đồng hồ và mái ngói âm dương",
+                "Hãy lùi ra và nhìn lên tháp. Trên đó có bốn mặt đồng hồ, nên đứng hướng nào cũng biết giờ, và có hai con rồng canh giữ. Mái chợ lợp ngói âm dương, trang trí rồng và phượng. Nhìn rất Trung Hoa, nhưng người vẽ kiểu lại là một kiến trúc sư Pháp. Cuối năm 2016, chợ đóng cửa để sửa chữa lớn, tốn hơn một trăm tỉ đồng, và giữ nguyên dáng cũ. Giữa tháng 11 năm 2018, chợ mở lại, với hơn một nghìn bốn trăm sạp trên hai tầng. Đây là chợ bán sỉ lớn nhất thành phố.",
+                "Four clock faces and a yin-yang roof",
+                "Step back and look up at the tower. It has four clock faces, so you can read the time from any side, and two dragons keep watch. The roofs are laid with yin-yang tiles and decorated with dragons and phoenixes. It looks very Chinese, yet the man who designed it was a French architect. At the end of 2016 the market closed for major repairs, which cost more than one hundred billion dong and kept its old shape. It reopened in the middle of November 2018, with more than fourteen hundred stalls on two floors. This is a wholesale market, the largest in the city.",
+                Page("Việt Nam News", "Through the lens: 90-year-old Bình Tây Market reopens after renovation",
+                    "https://vietnamnews.vn/life-style/480224/through-the-lens-90-year-old-binh-tay-market-reopens-after-renovation.html", SecondRound))
         ];
     }
 }

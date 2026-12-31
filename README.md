@@ -10,7 +10,7 @@ Khách đi tới gần một địa điểm, điện thoại tự đọc lời g
 
 Lần đầu mở app, chọn ngôn ngữ, cho phép dùng vị trí và để app tải dữ liệu khi còn mạng. Nếu app báo điện thoại chưa có giọng đọc, bấm **Tải giọng** trong thông báo đó.
 
-Dữ liệu ban đầu có 29 địa điểm thật ở TP.HCM và 3 tour. 25 nơi có chuyện kể ngắn bằng tiếng Việt và tiếng Anh, chuyện nào cũng ghi nguồn. Vị trí lấy từ OpenStreetMap và cẩm nang Michelin, chưa được kiểm tra tại chỗ.
+Dữ liệu ban đầu có 36 địa điểm thật ở TP.HCM và 3 tour. 32 nơi có chuyện kể ngắn bằng tiếng Việt và tiếng Anh, chuyện nào cũng ghi nguồn. Vị trí lấy từ OpenStreetMap và cẩm nang Michelin, chưa được kiểm tra tại chỗ.
 
 ## Ai dùng, làm gì
 
