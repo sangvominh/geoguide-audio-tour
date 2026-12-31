@@ -39,7 +39,7 @@
                             <Grid HeightRequest="150">
                                 <places:PlaceCover Place="{Binding Highlight.Poi}" />
                                 <controls:PhotoView Source="{Binding Highlight.Photo}" Credit="{Binding Highlight.PhotoCredit}" HasShade="False" IsVisible="{Binding Highlight.HasPhoto}" />
-                                <BoxView Background="{StaticResource TallPhotoShade}" />
+                                <controls:TallPhotoShade />
                                 <VerticalStackLayout Padding="16,12" Spacing="2" VerticalOptions="End">
                                     <Label Text="{Binding Name}" Style="{StaticResource DisplayText}" FontSize="28" LineHeight="0.95" MaxLines="2" LineBreakMode="TailTruncation" />
                                     <Label Text="{Binding Details}" Style="{StaticResource CaptionText}" TextColor="{StaticResource OnBrand}" />
@@ -52,14 +52,14 @@
                                 <HorizontalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Stops}">
                                     <BindableLayout.ItemTemplate>
                                         <DataTemplate x:DataType="map:PoiListItem">
-                                            <VerticalStackLayout WidthRequest="88" Spacing="4">
+                                            <VerticalStackLayout WidthRequest="100" Spacing="4">
                                                 <Border HeightRequest="64" StrokeThickness="0" StrokeShape="RoundRectangle 12">
-                                                    <Grid>
+                                                    <Grid WidthRequest="100" HeightRequest="64" IsClippedToBounds="True">
                                                         <places:PlaceCover Place="{Binding Poi}" />
-                                                        <Image Source="{Binding Photo}" IsVisible="{Binding HasPhoto}" Aspect="AspectFill" />
+                                                        <Image Source="{Binding Photo}" IsVisible="{Binding HasPhoto}" Aspect="AspectFill" WidthRequest="100" HeightRequest="64" />
                                                     </Grid>
                                                 </Border>
-                                                <Label Text="{Binding Name}" Style="{StaticResource CaptionText}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                                <Label Text="{Binding Name}" Style="{StaticResource CaptionText}" WidthRequest="100" MaxLines="2" LineBreakMode="WordWrap" />
                                             </VerticalStackLayout>
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>

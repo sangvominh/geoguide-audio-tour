@@ -429,7 +429,7 @@ public partial class MapPage : ContentPage
             TrackingState.NeedsPermission or TrackingState.NeedsGps => AppText.UnknownLocation,
             _ when _position is null => AppText.FindingLocation,
             _ when _position.AccuracyMeters > AutoPlayRule.WorstUsableAccuracyMeters => AppText.WeakGps,
-            _ when nearest?.DistanceMeters is { } meters => AppText.Nearest(nearest.Name, PoiListItem.FormatDistance(meters)),
+            _ when nearest?.DistanceMeters is { } meters => AppText.Nearest(nearest.Poi.Name, PoiListItem.FormatDistance(meters)),
             _ => string.Empty
         };
 
