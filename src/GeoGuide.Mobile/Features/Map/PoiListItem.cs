@@ -65,6 +65,8 @@ public sealed class PoiListItem(PoiDto poi, int? stopNumber = null) : INotifyPro
     /// <summary>The title of the story the play button starts.</summary>
     public string StoryTitle => _stories[Math.Max(0, _heard.ToList().IndexOf(false))].Title;
 
+    public IEnumerable<string> StoryTitles => _stories.Select(story => story.Title);
+
     public ImageSource? Photo { get; } = PlacePhotos.For(poi.Id)?.Now?.Source;
 
     public string? PhotoCredit { get; } = PlacePhotos.For(poi.Id)?.Now?.Credit;
@@ -93,7 +95,7 @@ public sealed class PoiListItem(PoiDto poi, int? stopNumber = null) : INotifyPro
     {
         IsVisited ? AppText.Visited : null,
         IsHere ? AppText.YouAreHere : DistanceMeters is { } meters ? FormatDistance(meters) : null,
-        HasStories ? AppText.StoryCount(_stories.Count) : Poi.CategoryLabel
+        HasStories ? AppText.StoryCount(_stories.Count) : AppText.Category(Poi.CategoryLabel)
     }.Where(part => part is not null));
 
     public string Icon => IsPlaying ? Icons.Stop : Icons.Play;

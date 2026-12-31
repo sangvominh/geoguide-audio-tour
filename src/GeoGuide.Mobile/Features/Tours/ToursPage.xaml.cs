@@ -119,7 +119,10 @@ public sealed class TourListItem(TourDto tour, IReadOnlyList<PoiDto> stops)
     public string Details { get; } =
         AppText.TourLength(stops.Count, PoiListItem.FormatDistance(TourWalk.LengthMeters(stops)));
 
-    public string StopNames { get; } = string.Join('\n', stops.Select((stop, i) => $"{i + 1}. {stop.Name}"));
+    public IReadOnlyList<PoiListItem> Stops { get; } = stops.Select((stop, i) => new PoiListItem(stop, i + 1)).ToList();
+
+    /// <summary>The place at the top of the card: the last one with a photo, because the first one is on the map already.</summary>
+    public PoiListItem Highlight => Stops.LastOrDefault(stop => stop.HasPhoto) ?? Stops[0];
 
     public string StartText => AppText.StartTour;
 

@@ -1,3 +1,4 @@
+using BruTile.Cache;
 using GeoGuide.Mobile.Controls;
 using GeoGuide.Mobile.Features.Stamps;
 using GeoGuide.Shared;
@@ -45,6 +46,9 @@ public sealed class PoiMap
 
         _control = control;
         _control.Map.BackColor = Color.FromString("#E9EDF2"); // while the map picture loads, or without internet
+
+        // Streets seen before are drawn at once, also without a network. OpenStreetMap asks apps to keep them.
+        Mapsui.Tiling.OpenStreetMap.DefaultCache ??= new FileCache(Path.Combine(FileSystem.CacheDirectory, "map"), "png", TimeSpan.FromDays(30));
         _control.Map.Layers.Add(Mapsui.Tiling.OpenStreetMap.CreateTileLayer("GeoGuide-Android"));
         _control.Map.Layers.First().Opacity = 0.75; // paler, so that the places stand out
         _control.Map.Layers.Add(_route);

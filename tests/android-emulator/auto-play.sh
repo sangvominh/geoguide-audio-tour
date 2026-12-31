@@ -53,6 +53,7 @@ wait_for() {
 }
 
 shows() { screen_text | grep -qF "$1"; }
+does_not_show() { local text; text=$(screen_text) && [ -n "$text" ] && ! grep -qF "$1" <<< "$text"; }
 map_without_stamp() { screen_text | grep -F "Tự đọc khi đến gần" | grep -vqF "Bạn vừa nhận con dấu"; }
 
 # Stands at a place: sends its position again and again, as a real GPS does.
@@ -148,6 +149,7 @@ screenshot 1-language
 wait_for "Vietnamese was chosen" tap "Tiếng Việt"
 wait_for "the first story is there at once" shows "Chuyện đầu tiên của bạn"
 wait_for "without a voice, the visitor can read it" shows "Bạn đọc chuyện bằng chữ nhé"
+wait_for "the voice can be downloaded right there" shows "Tải giọng"
 screenshot 1-first-story
 wait_for "the visitor goes on" tap "Tiếp tục"
 wait_for "the app explains how to walk with it" shows "Tới nơi, app tự kể"
@@ -385,6 +387,13 @@ screenshot 14-cards
 wait_for "the list of all places opened" tap "Xem tất cả"
 wait_for "the list can be searched" shows "Tìm địa điểm"
 screenshot 14-all-places
+wait_for "the search box is ready" tap "Tìm địa điểm"
+adb shell input text "nha%stho%sduc"
+wait_for "a place is found without typing accents" shows "Nhà thờ Đức Bà"
+wait_for "the other places are left out" does_not_show "$SECOND"
+screenshot 14-search
+adb shell input keyevent KEYCODE_MOVE_END
+for _ in $(seq 12); do adb shell input keyevent KEYCODE_DEL; done
 wait_for "a place was chosen in the list" tap "$SECOND"
 wait_for "its page opened" shows "Quay lại"
 screenshot 14-place
@@ -498,4 +507,23 @@ screenshot 20-ask-location
 wait_for "the visitor listens at home" tap "Để sau, tôi nghe ở nhà"
 wait_for "the story goes on over the map" shows "Đang đọc"
 screenshot 21-story-goes-on
+
+# The whole app in English, with larger text.
+adb shell settings put system font_scale 1.3
+sleep 5
+wait_for "the languages are offered" tap "VI"
+wait_for "the visitor chose English" tap "English"
+wait_for "the places have English names" shows "Ben Thanh Market"
+screenshot 22-english-map
+wait_for "the list of tours opened" tap "Walking tours"
+wait_for "the tours have English names" shows "The heart of Saigon"
+screenshot 23-english-tours
+adb shell input keyevent KEYCODE_BACK
+wait_for "the list of all places opened" tap "See all"
+wait_for "the list can be searched in English" shows "Search places"
+screenshot 24-english-places
+wait_for "a place was chosen in the list" tap "Ben Thanh Market"
+wait_for "the name on the street signs is shown too" shows "Chợ Bến Thành"
+screenshot 25-english-story
+adb shell settings put system font_scale 1.0
 echo "All checks passed."

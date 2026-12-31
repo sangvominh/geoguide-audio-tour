@@ -49,6 +49,7 @@ public partial class MapPage : ContentPage
     private Task _download = Task.CompletedTask;
     private int _failedDownloads;
     private Guid? _shownTourId;
+    private Guid? _lastPlayedId;
     private int _shownCard;
     private bool _isStarted;
     private bool _isHidden;
@@ -227,11 +228,14 @@ public partial class MapPage : ContentPage
         TourBar.Show(_tours, _position, CanListenFromHere, _directions);
     }
 
+    /// <summary>False for someone at home or in another city, and while the position is unknown.</summary>
+    private bool IsNearPlaces => _items.Min(item => item.DistanceMeters) < FarMeters;
+
     /// <summary>Nearest first; on a tour, the stops still to visit in walking order.</summary>
     private IEnumerable<PoiListItem> Sorted() => _items
         .OrderBy(item => item.IsVisited)
         .ThenBy(item => item.StopNumber ?? 0)
-        .ThenBy(item => _items.Min(other => other.DistanceMeters) < FarMeters ? item.DistanceMeters ?? 0 : 0)
+        .ThenBy(item => IsNearPlaces ? item.DistanceMeters ?? 0 : 0)
         .ThenBy(item => item.Poi.Priority);
 
     private void ShowPins() => _map.ShowPlaces(_items, _player.Current?.Id, CardAt(_shownCard)?.Poi.Id);
@@ -357,10 +361,6 @@ public partial class MapPage : ContentPage
         _position = position;
         RecenterButton.IsVisible = true;
         _map.ShowVisitor(position.Latitude, position.Longitude);
-        if (isNewArea)
-        {
-            _map.CenterOn(position.Latitude, position.Longitude);
-        }
 
         // While something is read aloud the way is still followed, but not told.
         var canLead = AppSettings.AutoPlay && !_player.IsAudible && !_isListeningToTour;
@@ -369,6 +369,11 @@ public partial class MapPage : ContentPage
             : null;
         _map.ShowWay(_directions.Remaining);
         RefreshPlaces();
+        if (isNewArea)
+        {
+            ShowArea(position);
+        }
+
         ShowLocation();
         ForgetNextAfterLeaving(position);
 
@@ -389,6 +394,19 @@ public partial class MapPage : ContentPage
         else if (cue is not null)
         {
             _ = _player.SayAsync(AppText.Spoken(cue), AppSettings.Language ?? Languages.Vietnamese);
+        }
+    }
+
+    /// <summary>Around the visitor, but from far away that map would be empty, so it stays with the places.</summary>
+    private void ShowArea(Position position)
+    {
+        if (IsNearPlaces)
+        {
+            _map.CenterOn(position.Latitude, position.Longitude);
+        }
+        else if (_tours.Walk is null && CardAt(_shownCard) is { } card)
+        {
+            _map.CenterOn(card.Poi.Latitude, card.Poi.Longitude);
         }
     }
 
@@ -431,7 +449,7 @@ public partial class MapPage : ContentPage
             TrackingState.NeedsPermission or TrackingState.NeedsGps => AppText.UnknownLocation,
             _ when _position is null => AppText.FindingLocation,
             _ when _position.AccuracyMeters > AutoPlayRule.WorstUsableAccuracyMeters => AppText.WeakGps,
-            _ when nearest?.DistanceMeters is { } meters => AppText.Nearest(nearest.Name, PoiListItem.FormatDistance(meters)),
+            _ when nearest?.DistanceMeters is { } meters => AppText.Nearest(nearest.Poi.Name, PoiListItem.FormatDistance(meters)),
             _ => string.Empty
         };
 
@@ -515,6 +533,18 @@ public partial class MapPage : ContentPage
 
         RefreshPlaces();
         _ = ShowHeardAsync();
+        ShowPlayingCard();
+    }
+
+    /// <summary>The cards follow a place that starts, for example after its QR code was scanned. On a tour they keep to the next stop.</summary>
+    private void ShowPlayingCard()
+    {
+        if (_player.Current is { } poi && poi.Id != _lastPlayedId && _tours.Walk is null)
+        {
+            ShowCard(poi);
+        }
+
+        _lastPlayedId = _player.Current?.Id;
     }
 
     /// <summary>What is being told, or the next story to go on with.</summary>
@@ -599,6 +629,11 @@ public partial class MapPage : ContentPage
         {
             AppSettings.Language = choice == "English" ? Languages.English : Languages.Vietnamese;
             ApplyLanguage();
+
+            // The names are in the language too.
+            await _tours.LoadSavedAsync();
+            ShowPlaces(await _store.LoadSavedAsync());
+            ShowLocation();
             await CheckVoicesAsync();
         }
     }
