@@ -131,13 +131,17 @@ public partial class StartupPage : ContentPage
         }
     }
 
-    private bool IsWaitingForVoice => !_wasPlayed && StoryStep.IsVisible && Window is not null;
+    /// <summary>
+    /// False as soon as the visitor has gone on, also in a screen that Android has replaced:
+    /// it would otherwise talk over the map when the voice arrives.
+    /// </summary>
+    private bool IsWaitingForVoice => !_wasPlayed && !_hasContinued && StoryStep.IsVisible && Window is not null;
 
     /// <summary>Starts the story when the voice has arrived.</summary>
     private async Task PlayWithNewVoiceAsync()
     {
         await _player.CheckVoicesAsync([_place!]);
-        if (IsWaitingForVoice)
+        if (IsWaitingForVoice && _player.Current is null)
         {
             await PlayAsync();
         }

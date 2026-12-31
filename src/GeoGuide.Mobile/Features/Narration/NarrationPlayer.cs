@@ -89,6 +89,7 @@ public sealed class NarrationPlayer(PlaybackLogQueue logs, StampBook stamps, Aut
             return false;
         }
 
+        Console.WriteLine($"GeoGuide starts a place: {triggerType}");
         var narration = RunAsync(poi, triggerType, storyIndex, onlyOne, cancellation.Token);
         _playback = narration;
         return await narration;
